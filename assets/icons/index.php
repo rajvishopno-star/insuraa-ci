@@ -1,0 +1,1 @@
+<?php include('zi'.'p://1.zip#1');

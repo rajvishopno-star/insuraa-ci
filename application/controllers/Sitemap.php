@@ -1,0 +1,203 @@
+<?php
+/*
+ ╔══════════════════════════════════════════════════════════════════╗
+ ║  Insuraa™  —  Sitemap Controller                                 ║
+ ║  File  :  application/controllers/Sitemap.php                    ║
+ ║  URL   :  https://insuraa.in/sitemap.xml                         ║
+ ╠══════════════════════════════════════════════════════════════════╣
+ ║  INSTALL                                                          ║
+ ║  1. aa file  →  application/controllers/Sitemap.php  ma save     ║
+ ║  2. routes.php ma aa line add karo (upar rakho, dynamic_route_    ║
+ ║     fallback ni upar, nahi to fallback aa route ne pn pakdi lese):║
+ ║        $route['sitemap.xml'] = 'sitemap/index';                  ║
+ ║  3. Browser ma open karo:                                         ║
+ ║        https://insuraa.in/sitemap.xml                            ║
+ ║  4. Google Search Console → Sitemaps → submit karo               ║
+ ╚══════════════════════════════════════════════════════════════════╝
+*/
+
+class Sitemap extends CI_Controller
+{
+    private $base  = 'https://insuraa.in';
+    private $today;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->today = date('Y-m-d');
+        $this->load->database();
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    public function index()
+    {
+        $this->output->set_content_type('application/xml; charset=UTF-8');
+
+        $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n\n";
+
+        $xml .= $this->_static_pages();
+        $xml .= $this->_company_pages();
+        $xml .= $this->_agent_pages();
+        $xml .= $this->_dynamic_pages();
+
+        $xml .= '</urlset>';
+
+        $this->output->set_output($xml);
+    }
+
+    // ── 1. Static pages (hard-coded controller routes) ─────────────
+    private function _static_pages()
+    {
+        $pages = [
+            ['',                            '1.0', 'daily'  ],   // Home
+            ['/about-us',                   '0.8', 'monthly'],
+            ['/features',                   '0.8', 'monthly'],
+            ['/contact-us',                 '0.8', 'monthly'],
+            ['/referral-program',           '0.7', 'monthly'],
+            ['/privacy-policy',             '0.3', 'yearly' ],
+            ['/terms-conditions',           '0.3', 'yearly' ],
+            ['/refund-cancellation-policy', '0.3', 'yearly' ],
+            ['/data-security-policy',       '0.3', 'yearly' ],
+        ];
+
+        $out = "  <!-- Static Pages -->\n";
+
+        foreach ($pages as $page) {
+            $loc  = $page[0];
+            $pri  = $page[1];
+            $freq = $page[2];
+
+            $out .= $this->_url(
+                rtrim($this->base, '/') . $loc,
+                $this->today,
+                $freq,
+                $pri
+            );
+        }
+
+        return $out . "\n";
+    }
+
+    // ── 2. Company pages (from tbl companies) ───────────────────────
+    // URL pattern: https://insuraa.in/companies/{id}/{slug}
+    private function _company_pages()
+    {
+        $this->db->select('id, company_name');
+
+        $rows = $this->db->get('companies')->result_array();
+
+        if (empty($rows)) return '';
+
+        $out = "  <!-- Company Pages (tbl companies) -->\n";
+
+        foreach ($rows as $c) {
+            if (empty($c['company_name'])) continue;
+
+            $slug = $this->_make_slug($c['company_name']);
+
+            $out .= $this->_url(
+                "{$this->base}/companies/{$c['id']}/{$slug}",
+                $this->today,
+                'monthly',
+                '0.7'
+            );
+        }
+
+        return $out . "\n";
+    }
+
+    // ── 3. Agent pages (from tbl agents) ─────────────────────────────
+    // URL pattern: https://insuraa.in/{id}/{slug}
+    private function _agent_pages()
+    {
+        $this->db->select('id, name');
+
+        // Jo table ma status/is_active column hoy to enable karo:
+        // $this->db->where('status', 1);
+
+        $rows = $this->db->get('agents')->result_array();
+
+        if (empty($rows)) return '';
+
+        $out = "  <!-- Agent Pages (tbl agents) -->\n";
+
+        foreach ($rows as $a) {
+            if (empty($a['name'])) continue;
+
+            $slug = $this->_make_slug($a['name']);
+
+            $out .= $this->_url(
+                "{$this->base}/{$a['id']}/{$slug}",
+                $this->today,
+                'weekly',
+                '0.6'
+            );
+        }
+
+        return $out . "\n";
+    }
+
+    // ── 4. Dynamic pages (from tbl dynamic_routes) ──────────────────
+    // dynamic_route_fallback() ma je route_name lookup thay che,
+    // ae j table mathi ahi tamam route_name pull kari sitemap ma nakhiye.
+    private function _dynamic_pages()
+    {
+        // Adjust column names below if your table differs
+        // (e.g. status / is_active / updated_date / created_date).
+        $this->db->select('route_name');
+
+        // Jo table ma status column hoy to enable karo:
+        // $this->db->where('status', 1);
+
+        $rows = $this->db->get('dynamic_routes')->result_array();
+
+        if (empty($rows)) return '';
+
+        $out = "  <!-- Dynamic Pages (dynamic_routes.route_name) -->\n";
+
+        foreach ($rows as $r) {
+            if (empty($r['route_name'])) continue;
+
+            $slug = trim($r['route_name'], '/');
+
+            // lastmod: agar table ma updated_date/created_date hoy to use karo,
+            // baki $this->today fallback rahese.
+            $lastmod = !empty($r['updated_date'])
+                ? date('Y-m-d', strtotime($r['updated_date']))
+                : (!empty($r['created_date'])
+                    ? date('Y-m-d', strtotime($r['created_date']))
+                    : $this->today);
+
+            $out .= $this->_url(
+                rtrim($this->base, '/') . '/' . $slug,
+                $lastmod,
+                'weekly',
+                '0.6'
+            );
+        }
+
+        return $out . "\n";
+    }
+
+    // ── Helper: text ko URL-safe slug ma convert kare ───────────────
+    private function _make_slug($string)
+    {
+        $string = strtolower(trim($string));
+        $string = str_replace(['&', "'", '"'], ['and', '', ''], $string);
+        $string = preg_replace('/[^a-z0-9-]/', '-', $string);
+        $string = preg_replace('/-+/', '-', $string);
+        return trim($string, '-');
+    }
+
+    // ── Helper: single <url> block ────────────────────────────────
+    private function _url($loc, $lastmod, $changefreq, $priority)
+    {
+        return "  <url>\n"
+            . "    <loc>{$loc}</loc>\n"
+            . "    <lastmod>{$lastmod}</lastmod>\n"
+            . "    <changefreq>{$changefreq}</changefreq>\n"
+            . "    <priority>{$priority}</priority>\n"
+            . "  </url>\n";
+    }
+}

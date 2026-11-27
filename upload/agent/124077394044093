@@ -1,0 +1,812 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta charset="utf-8" />
+        <meta name="description" content="" />
+        <meta name="keywords" content="" />
+        <meta property="og:title" content="" />
+        <meta property="og:description" content="" />
+        <meta property="og:image" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link rel="shortcut icon" type="image/x-icon" href="https://smartagent.co.in/images/favicon.png">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/bootstrap/css/bootstrap.min.css">
+    <!-- FontAwesome CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/fontawesome/css/all.min.css">
+    <!-- Flaticon CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/flaticon/flaticon.css">
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/owl.carousel/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/owl.carousel/css/owl.theme.default.min.css">
+    <!-- Animated Headlines CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/jquery-animated-headlines/css/jquery.animatedheadline.css">
+    <!-- Magnific Popup CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/magnific-popup/css/magnific-popup.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/animate.css/css/animate.min.css">
+    <!-- Meanmenu CSS -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/dependencies/meanmenu/css/meanmenu.min.css">
+    <!-- Site Stylesheet -->
+    <link rel="stylesheet" href="https://smartagent.co.in/WebsiteCss/assets/css/app.css">
+    <!-- Google Web Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:300,300i,400,400i,600,600i,700,700i,800,800i&amp;display=swap" rel="stylesheet" /><link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i,900,900i&amp;display=swap" rel="stylesheet" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-93337031-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-93337031-1');
+    </script>
+    <!-- End Global site tag (gtag.js) - Google Analytics -->
+    <!-- Start Adsense Code -->
+    <script data-ad-client="ca-pub-3075087886630715" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- End Adsense Code -->
+    <style type="text/css">
+        .entry-meta li i
+        {
+            color: #f85c70; /*padding-left: 10px;*/
+        }
+        
+        .store-banner-box
+        {
+            position: relative;
+            border-radius: 0.125rem; /*padding: 8.4375rem 1.5625rem 1.5625rem 1.5625rem; */
+            padding: 3.4375rem 5rem;
+            z-index: 2;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .widget-author-info .author-content .author-mail .mail-btn i
+        {
+            color: #e43d40;
+            margin-right: 1.4rem;
+        }
+        
+        .item-meta a
+        {
+            text-decoration: underline;
+        }
+        
+        .modal-close
+        {
+            top: 0.725rem;
+            right: 0.625rem;
+            opacity: 1;
+            z-index: 55;
+            position: absolute;
+            width: 32px;
+            height: 33px;
+            border-radius: 50%;
+            border: 0.1875rem solid #ffffff;
+            background-color: #2f3432;
+            box-shadow: 0rem 0rem 0.375rem 0rem rgba(0, 0, 0, 0.75);
+            font-size: 21px;
+            font-weight: 600;
+            padding-top: 0px;
+            color: #ffffff;
+            line-height: 0.826rem;
+        }
+        
+        .modalBackground
+        {
+            position: fixed;
+            background-color: #000;
+            filter: alpha(opacity=50);
+            opacity: 0.5;
+        }
+        
+        .ratingStar
+        {
+            white-space: nowrap;
+            margin: 1em;
+            height: 14px;
+            margin-left: 0px;
+        }
+        
+        .ratingStar .ratingItem
+        {
+            font-size: 0pt;
+            width: 20px;
+            height: 20px;
+            margin: 0px;
+            padding: 0px;
+            display: block;
+            background-repeat: no-repeat;
+            cursor: pointer;
+        }
+        
+        .ratingStar .Filled
+        {
+            background-image: url(https://smartagent.co.in/images/StarFilled_Icon-18.png);
+        }
+        
+        .ratingStar .Empty
+        {
+            background-image: url(https://smartagent.co.in/images/Star_Icon-18.png);
+        }
+        
+        .ratingStar .Saved
+        {
+            background-image: url(https://smartagent.co.in/images/StarFilled_Icon-18.png);
+        }
+        
+        .submit-btn-gray
+        {
+            background-color: #444444;
+            border: none;
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            padding: 0.625rem 1.875rem;
+            border-radius: 0.125rem;
+            -webkit-transition: all 0.3s ease-in-out;
+            transition: all 0.3s ease-in-out;
+            display: inline-block;
+        }
+    </style>
+    <style type="text/css">
+        .captcha-padding
+        {
+            /*padding-top: 22px;*/
+        }
+        
+        @media only screen and (max-width: 768px)
+        {
+            .captcha-padding
+            {
+                padding-top: 0px;
+            }
+        }
+    </style>
+    <!-- Start Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Smart Agent",
+      "alternateName": "Software For Insurance Agent",
+      "url": "https://smartagent.co.in/",
+      "logo": "https://smartagent.co.in/images/SmartAgentLogo.jpeg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91 72018 00188",
+        "contactType": "sales",
+        "contactOption": "TollFree",
+        "availableLanguage": "en"
+      },
+      "sameAs": [
+        "https://www.facebook.com/SmartAgent.co.in/",
+        "https://www.instagram.com/smart_agent.co.in/",
+        "https://www.youtube.com/channel/UCD978FUcUL8FYxKI86IgkoA",
+        "https://smartagent.co.in/"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/", 
+      "@type": "BreadcrumbList", 
+      "itemListElement": [{
+        "@type": "ListItem", 
+        "position": 1, 
+        "name": "Sign Up Free",
+        "item": "https://smartagent.co.in/SignUp"  
+      },{
+        "@type": "ListItem", 
+        "position": 2, 
+        "name": "Login",
+        "item": "https://smartagent.co.in/login"  
+      },{
+        "@type": "ListItem", 
+        "position": 3, 
+        "name": "Home",
+        "item": "https://smartagent.co.in/"  
+      },{
+        "@type": "ListItem", 
+        "position": 4, 
+        "name": "Insurance Agent",
+        "item": "https://smartagent.co.in/insurance-agents"  
+      },{
+        "@type": "ListItem", 
+        "position": 5, 
+        "name": "Software For Insurance Agent",
+        "item": "https://smartagent.co.in/software-for-insurance-agents"  
+      },{
+        "@type": "ListItem", 
+        "position": 6, 
+        "name": "Pricing",
+        "item": "https://smartagent.co.in/pricing"  
+      },{
+        "@type": "ListItem", 
+        "position": 7, 
+        "name": "Demo",
+        "item": "https://smartagent.co.in/demo-video"  
+      },{
+        "@type": "ListItem", 
+        "position": 8, 
+        "name": "Contact",
+        "item": "https://smartagent.co.in/contactus"  
+      },{
+        "@type": "ListItem", 
+        "position": 9, 
+        "name": "Terms & Conditions",
+        "item": "https://smartagent.co.in/termsandconditions"  
+      },{
+        "@type": "ListItem", 
+        "position": 10, 
+        "name": "Privacy Policy",
+        "item": "https://smartagent.co.in/privacypolicy"  
+      }]
+    }
+    </script>
+    <!-- End Schema Markup -->
+<title>
+
+</title></head>
+<body class="sticky-header">
+    <form method="post" action="./MONEYmantra--ARITRA-SAMANTA" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMjA0NDY1OTcwNmQYAgUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgEFDWltZ0J0blJlZnJlc2gFD0NhcHRjaGFDb250cm9sMQ8FJDFjOTg5ZTg3LWNlODUtNDU1OS05ZTMxLWQxYmNkYmYwN2ZmYmSmTBpg4YWngh0bG14LA2rd5u5wUQ==" />
+
+
+<script src="/ScriptResource.axd?d=r6ndn3V-V9pTegcNkIgoFI3s4On32YYGF7MwTE3x5DxLonXge5AzBMviTh98qNCUEvcRcDrvkAmv_4OxX7QFu5IeOE4tqH1hxM8BgWfhI6SM_JMzREG0SryeeWkHKqUszYJavg2&amp;t=7c776dc1" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="ControlPanel/Javascript/webkit.js" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=GJnk4297npZAiJB3EgC9AOSp7BEbufFRYFBC1noi3KThxzTakOO-2IXHxl29wHjoSKIUSSZy1iN2YQ2qFMiT2l6F63IbwZIPUXEgTut6Mhq_vwDKO-zHEaqUn1gx5e9kPYY79g2&amp;t=7c776dc1" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=J6TNEsuvyzRWDlqOoqrbbAWN7a87DhmltqtFXJHe1JxIwlJ6GoDYPJrXmY5XoJn5Jr6PHofDmMkhE4pGwFC-8U_sKOiEfZypXHEXSdmwVNSWdNrK6NNnVsoDN89b-PDZ4WUQJg2&amp;t=7c776dc1" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=SmPklVsW_ITWnULumyfIWfDEuCbf-MoGXaNhAKcvSHfPjSyJVMKvuKB-tLsyk891dhjW3r1u8ElHMO-PKGvw-ymPfmLENLXLdM75Lz9NO9EoOPEf4-fprnHl9NBTbMMKxA_I-Iw7FzE-h3i-b5FwaqXext01&amp;t=7c776dc1" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="F6E1E9FF" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAmDOJdEXq37z4Kab9tE22n7LN1WrfBA8RCN0ZOSVjCTTEza/Pg8fx/tnzXz4cYMnsfD6oLM29AcoJDCXz5jM4oTC43PO7GQdLAmwgrcXUiVF1+RgHENNeT5a4wkQaL+z/6Zf5MUp2golT/J9ICuDcwjzyZZo5/YfSLKe9CnBUIbYjzmltaUM7aEAN+g9cP/m10LiECF9wV/2IskvIZSBDqHkN7IZA==" />
+    
+    <!--[if lte IE 9]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+  	<![endif]-->
+    <!-- ScrollUp Start Here -->
+    <a href="#wrapper" data-type="section-switch" class="scrollup"><i class="fas fa-angle-double-up">
+    </i></a>
+    <!-- ScrollUp End Here -->
+    <!-- Preloader Start Here -->
+    <div id="preloader">
+    </div>
+    <!-- Preloader End Here -->
+    <div id="wrapper" class="wrapper">
+        <!--=====================================-->
+        <!--=            Header Start           =-->
+        <!--=====================================-->
+        <header class="header">
+           
+<div id="rt-sticky-placeholder">
+</div>
+<div id="header-menu" class="header-menu menu-layout2">
+    <div class="container">
+        <div class="row d-flex align-items-center">
+            <div class="col-lg-2">
+                <div class="logo-area">
+                    <a rel="canonical" href="https://smartagent.co.in/"
+                        class="temp-logo">
+                        <img src="https://smartagent.co.in/images/SmartAgentLogo.jpeg"
+                            alt="Software for insurance agent" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 d-flex justify-content-end">
+                <nav id="dropdown" class="template-main-menu">
+                    <ul>
+                        <li>
+                            <a rel="canonical" href='https://smartagent.co.in/'>Home</a>
+                        </li>
+                        <li>
+                            <a href='https://smartagent.co.in/aboutus'>About Us</a>
+                        </li>
+                        <li>
+                            <a href='https://smartagent.co.in/find-insurance-agents'>Insurance Agents</a>
+                        </li>
+                         <li>
+                            <a href='https://smartagent.co.in/features'>Features</a>
+                        </li>
+                        <li>
+                            <a href='https://smartagent.co.in/pricing'>Pricing</a>
+                        </li>
+                        <li>
+                            <a href="#">Demo</a>
+                            <ul class="sub-menu">
+                                <li>
+                                    <a href='https://smartagent.co.in/english-demo'>Demo Video in english</a>
+                                </li>
+                                <li>
+                                    <a href='https://smartagent.co.in/hindi-demo'>Demo video in hindi</a>
+                                </li>
+                                
+                             </ul>
+                        </li>
+                         <li>
+                            <a href='https://smartagent.co.in/blog'>Blog</a>
+                        </li>
+                        
+                         <li>
+                            <a href='https://smartagent.co.in/signUp' style="color: #f85c70;">SIGN UP FREE</a>
+                        </li>
+                        <li>
+                            <a href='https://smartagent.co.in/login' style="color: #f85c70;">LOG IN</a>
+                        </li>                       
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </header>
+        <!--=====================================-->
+        <!--=          Store Banner Start       =-->
+        <!--=====================================-->
+        <div class="store-banner-wrap-layout1" style="padding-top: 0px">
+            <div class="store-banner-box" style="background-image: url(https://smartagent.co.in/WebsiteCss/media/banner/black.jpg)">
+                <div class="banner-content">
+                    <div class="store-logo">
+                        <input type="hidden" name="hdfAgentId" id="hdfAgentId" />
+                        <img id="imgProfileImage" src="" style="width: 180px; height: 150px" />
+                        
+                    </div>
+                    <div class="store-content">
+                        <h2 id="hAgentName" class="item-title">
+                        </h2>
+                        <ul class="item-condition">
+                            <li style="color: White">
+                                <span id="lblAddress"></span></li>
+                        </ul>
+                        
+                        <div class="myaccount-listing">
+                            <div class="btn-group">
+                                <a id="ancherPhoneCall" title="Call Now" style="background-color: Red;
+                                    padding-top: 5px; padding-bottom: 5px;" class="mb-3"><i class="fas fa-phone"></i>
+                                </a><a id="anchorWPMobileNo" title="Whatsapp" style="background-color: Green;
+                                    padding-top: 5px; padding-bottom: 5px;" target="_blank" class="mb-3"><i class="fab fa-whatsapp">
+                                    </i></a><a href="#Enquiry" style="background-color: Blue; padding-top: 5px; padding-bottom: 5px;"
+                                        title="Enquiry" class="mb-3"><i class="fa fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--=====================================-->
+        <!--=          Product Start         =-->
+        <!--=====================================-->
+        <div class="single-product-wrap-layout2 section-padding-equal-70 bg-accent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-9 col-lg-8">
+                        <div class="single-product-box-layout1">
+                            <div class="product-info light-shadow-bg">
+                                <div class="product-content light-box-content">
+                                    <div class="item-features">
+                                        <h3 class="item-title">
+                                            Overview</h3>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <p>
+                                                    About
+                                                    <span id="lblAgentName"><b></b></span>
+                                                </p>
+                                                <p>
+                                                    <span id="lblDescription"></span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="divInsuranceCategories" class="item-google-map light-shadow-bg">
+                                <h3 class="widget-border-title">
+                                    Insurance Categories
+                                </h3>
+                                <div class="product-info light-shadow-bg">
+                                    <div class="product-content light-box-content">
+                                        <div class="item-features">
+                                            <div class="row">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="divInsurabceCompany" class="item-google-map light-shadow-bg">
+                                <h3 class="widget-border-title">
+                                    Insurance Companies
+                                </h3>
+                                <div class="product-info light-shadow-bg">
+                                    <div class="product-content light-box-content">
+                                        <div class="item-features">
+                                            <div class="row">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="divGallery" class="item-google-map light-shadow-bg">
+                                <h3 class="widget-border-title">
+                                    Plan Images</h3>
+                                <div class="product-info light-shadow-bg">
+                                    <div class="product-content light-box-content">
+                                        <div class="item-img-gallery" style="text-align: center;">
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="Enquiry" class="single-blog-box-layout1">
+                                <div class="comments-form light-shadow-bg">
+                                    <h3 class="widget-border-title">
+                                        ENQUIRY NOW</h3>
+                                    <div class="light-box-content form-box">
+                                        <div class="item-text">
+                                            Required fields are marked *
+                                        </div>
+                                        <div class="row gutters-20">
+                                            <div class="col-lg-4 form-group">
+                                                <input name="txtFirstName" type="text" maxlength="150" id="txtFirstName" class="form-control" placeholder="Name*" style="margin-bottom: 20px; width: 100%;" />
+                                                
+                                            </div>
+                                            <div class="col-lg-4 form-group">
+                                                <input name="txtEmailId" type="text" maxlength="50" id="txtEmailId" class="form-control" placeholder="Email*" style="margin-bottom: 20px; width: 100%;" />
+                                                
+                                                
+                                            </div>
+                                            <div class="col-lg-4 form-group">
+                                                <input name="txtPhoneNumber" type="text" maxlength="10" id="txtPhoneNumber" class="form-control" placeholder="Mobile No.*" style="margin-bottom: 20px; width: 100%;" />
+                                                
+                                                
+                                            </div>
+                                            <div class="col-lg-12 form-group">
+                                                <textarea name="txtComment" rows="2" cols="20" id="txtComment" class="form-control" placeholder="Message*" style="margin-bottom: 20px; width: 100%;">
+</textarea>
+                                                
+                                            </div>
+                                            <div class="col-lg-12 form-group">
+                                                <div class="row">
+                                                    <div class="col-lg-6 form-group">
+                                                        <div class="form-group">
+                                                            <input name="txtCaptcha" type="text" maxlength="5" id="txtCaptcha" title="Type security code" class="form-control" placeholder="Type security code" />
+                                                            
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6 form-group captcha-padding">
+                                                        <div id="updCaptcha">
+	
+                                                                <div class="form-inline">
+                                                                    <div class="table-responsive" style="border: 0px solid #ddd; margin-bottom: 0px;">
+                                                                        <table style="border-collapse: collapse;" cellpadding="0" cellspacing="0">
+                                                                            <tr>
+                                                                                <td>
+                                                                                    <div class="form-group">
+                                                                                        <div style='background-color:White;height:50px;width:180px;' ><img src="CaptchaImage.axd?guid=1c989e87-ce85-4559-9e31-d1bcdbf07ffb" border='1' alt="Captcha" width="180" height="50" /></div>
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div class="form-group">
+                                                                                        <input type="image" name="imgBtnRefresh" id="imgBtnRefresh" title="Refresh captcha code" src="images/Refresh_Icon-24.png" />
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            
+</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 form-group">
+                                                <input type="submit" name="btnSubmit" value="Submit" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;btnSubmit&quot;, &quot;&quot;, true, &quot;valContact&quot;, &quot;&quot;, false, false))" id="btnSubmit" class="submit-btn" style="margin-bottom: 20px; margin-top: 0px" />
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 sidebar-break-md sidebar-widget-area">
+                        <div class="widget-lg widget-author-info widget-light-bg">
+                            <h3 class="widget-border-title">
+                                Contact Us</h3>
+                            <div class="author-content">
+                                <div class="author-meta">
+                                    <ul>
+                                        <li id="liAddress"><i class="fas fa-map-marker-alt"></i>
+                                            <span id="lblCAddress"></span></li>
+                                        <li id="liPhone">
+                                            <div class="phone-number classima-phone-reveal not-revealed" style="color: #646464;
+                                                background-color: white; margin-bottom: 0; padding: 3px;" data-phone=''>
+                                                <div class="number" style="font-weight: 400;">
+                                                    <i class="fas fa-phone" style="color: #646464;"></i><span>
+                                                        <span id="lblMobile">0000000XXXX</span></span>
+                                                </div>
+                                                <div class="item-text" style="background-color: #f2f2f2;">
+                                                    Click to reveal phone number</div>
+                                            </div>
+                                        </li>
+                                        <li id="liEmail"><i class="fas fa-envelope"></i>
+                                            <span id="lblEmail" style="cursor: pointer;
+                                                word-break: break-all;">info@smartagent.co.in</span></li>
+                                        <li id="liWebsite" target="_blank"><a id="ancherCWebsite" target="_blank" style="color: #f85c70;"><i class="fas fa-globe-americas">
+                                            </i><u>
+                                                <span id="lblWebsiteName">https://www.ericsontpa.com/</span></u></a></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="author-mail">
+                                    <div id="divMail" class="mail-btn">
+                                        <a id="ancherFB" target="_blank"><i class="fab fa-facebook-f"></i>
+                                        </a><a id="ancherTwitter" target="_blank"><i class="fab fa-twitter"></i>
+                                        </a><a id="ancherInsta" target="_blank"><i class="fab fa-instagram"></i>
+                                        </a><a href="#" id="ancherYoutube" target="_blank"><i class="fab fa-youtube">
+                                        </i></a><a id="ancherLinkedIn" target="_blank"><i class="fab fa-linkedin-in">
+                                        </i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="widget-bottom-margin-md widget-accordian widget-product-category">
+                            <div class="accordion-box">
+                                <a href="#">
+                                    
+                                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                                    <!-- Responsive Page Level -->
+                                    <ins class="adsbygoogle" style="display: block" data-ad-client="ca-pub-3075087886630715"
+                                        data-ad-slot="5302024963" data-ad-format="auto" data-full-width-responsive="true">
+                                    </ins>
+                                    <script>
+                                        (adsbygoogle = window.adsbygoogle || []).push({});
+                                    </script>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--=====================================-->
+        <!--=       Footer Start           	=-->
+        <!--=====================================-->
+        <footer>
+           
+<style type="text/css">
+    .fab
+    {
+        margin-top: 10px;
+        font-family: "Font Awesome 5 Brands";
+    }
+    
+    .social
+    {
+        text-align: center;
+        height: 2.375rem;
+        width: 2.375rem;
+        line-height: 2.375rem;
+        background-color: rgba(255, 255, 255, 0.19);
+        border-radius: 50%;
+        color: #a5a5a5;
+        font-size: 1rem;
+        vertical-align: middle;
+    }
+    
+    .footer-menu-box ul li span
+    {
+        color: #a5a5a5;
+        padding-left: 10px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+</style>
+<div class="footer-top-wrap">
+    <div class="container">
+        <div class="row" style="padding-top: 40px">
+            <div class="col-lg-4 col-sm-5">
+                <div class="footer-box-layout1">
+                    <div class="footer-title">
+                        <h3>
+                            For Insurance Agent</h3>
+                    </div>
+                    <div class="footer-menu-box">
+                        <ul>
+                            <li><a href='https://smartagent.co.in/SignUp'>
+                                Insurance Agents Registration</a></li>
+                            <li><a href='https://smartagent.co.in/login'>
+                                Insurance Agents Login</a></li>
+                            <li><a href='https://smartagent.co.in/insurance-agent-mobile-app'>
+                                Insurance Agents Mobile Application</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-5">
+                <div class="footer-box-layout1">
+                    <div class="footer-title">
+                        <h3>
+                            Quick Links</h3>
+                    </div>
+                    <div class="footer-menu-box">
+                        <ul>
+                            <li><a rel="canonical" href='https://smartagent.co.in/'>
+                                Home</a></li>
+                            <li><a href='https://smartagent.co.in/aboutus'>
+                                About Us</a></li>
+                            <li><a href='https://smartagent.co.in/find-insurance-agents'>
+                                Insurance Agents</a></li>
+                            <li><a href='https://smartagent.co.in/features'>
+                                Features</a></li>
+                            <li><a href='https://smartagent.co.in/pricing'>
+                                Pricing</a></li>
+                            <li><a href='https://smartagent.co.in/faq'>
+                                FAQ</a></li>
+                            <li><a href='https://smartagent.co.in/blog'>
+                                Blog</a></li>
+                            <li><a href='https://smartagent.co.in/customer-reviews'>
+                                Customer Reviews</a></li>
+                            <li><a href='https://smartagent.co.in/new-updates'>
+                                New Updates</a></li>
+                            <li><a href='https://smartagent.co.in/contactus'>
+                                Contact Us</a></li>
+                            <li><a href='https://smartagent.co.in/termsandconditions'>
+                                Terms & Conditions</a></li>
+                            <li><a href='https://smartagent.co.in/privacypolicy'>
+                                Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-5">
+                <div class="footer-box-layout1">
+                    <div class="footer-title">
+                        <h3>
+                            Get In Touch With Us</h3>
+                    </div>
+                    <div class="footer-menu-box">
+                        <ul>
+                            <li><i class="fas fa-phone social"></i><span>+91
+                                7201800188<br />
+                                (From 10am to 5:30pm)</span> </li>
+                            <li style="padding-top: 10px"><i class="fab fa-whatsapp social" style="margin-top: 0px">
+                            </i><span>+91
+                                7201800188<br />
+                                (From 10am to 5:30pm)</span></li>
+                            <li style="padding-top: 10px"><i class="fas fa-envelope social"></i><span>support@smartagent.co.in</span></li>
+                            <li style="padding-top: 10px"><i class="fas fa-envelope social"></i><span>info@smartagent.co.in</span></li>
+                        </ul>
+                    </div>
+                    <br />
+                    <ul class="footer-social">
+                        <li><a href="https://www.facebook.com/SmartAgent.co.in/" target="_blank"><i class="fab fa-facebook-f">
+                        </i></a></li>
+                        
+                        <li><a href="https://www.instagram.com/smart_agent.co.in/" target="_blank"><i class="fab fa-instagram">
+                        </i></a></li>
+                        <li><a href="https://www.youtube.com/channel/UCD978FUcUL8FYxKI86IgkoA" target="_blank">
+                            <i class="fab fa-youtube"></i></a></li>
+                        <li><a href="https://api.whatsapp.com/send?phone=917201800188&text=Hi, I am interested in Smart Agent software."
+                            target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+                        
+                    </ul>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="row" style="padding-top: 40px; display: none">
+            <div class="col-lg-4 col-sm-6">
+                <div class="footer-box-layout1">
+                    <div class="footer-title">
+                        <h3>
+                            We Accept</h3>
+                    </div>
+                    <div class="footer-logo">
+                        <img src="https://smartagent.co.in/WebsiteCss/media/mastercard.png"
+                            alt="logo" class="img-responsive">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6">
+                <div class="footer-box-layout1">
+                    <div class="footer-title">
+                        <h3>
+                            Secure</h3>
+                    </div>
+                    <div class="footer-logo">
+                        <img src="https://smartagent.co.in/WebsiteCss/media/ssl.png"
+                            alt="logo" class="img-responsive">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6">
+                <div class="footer-box-layout1">
+                    <div class="footer-logo">
+                        <img src="https://smartagent.co.in/images/SmartAgentLogoBack.png"
+                            alt="logo">
+                    </div>
+                    <p>
+                        India's only dedicated local search portal for education Industry. Now search institutes,
+                        online courses, exam papers & even jobs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer-bottom-wrap">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="copyright-text">
+                    All rights reserved. Smart Agent ©
+                    2025
+                </div>
+            </div>
+            <div class="col-md-4" style="display: none">
+                <div class="payment-option">
+                    <a href="#">
+                        <img src="https://smartagent.co.in/WebsiteCss/media/figure/payment.png"
+                            alt="payment">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </footer>
+    </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.FilteredTextBoxBehavior, {"FilterType":2,"id":"ftxtPhoneNumber"}, null, null, $get("txtPhoneNumber"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.FilteredTextBoxBehavior, {"FilterType":3,"ValidChars":".","id":"fltxtCaptcha"}, null, null, $get("txtCaptcha"));
+});
+//]]>
+</script>
+</form>
+    <!-- Jquery Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/jquery/js/jquery.min.js"></script>
+    <!-- Popper Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/popper.js/js/popper.min.js"></script>
+    <!-- Bootstrap Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/bootstrap/js/bootstrap.min.js"></script>
+    <!-- Waypoints Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/waypoints/js/jquery.waypoints.min.js"></script>
+    <!-- Counterup Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/jquery.counterup/js/jquery.counterup.min.js"></script>
+    <!-- Owl Carousel Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/owl.carousel/js/owl.carousel.min.js"></script>
+    <!-- ImagesLoaded Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/imagesloaded/js/imagesloaded.pkgd.min.js"></script>
+    <!-- Isotope Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/isotope-layout/js/isotope.pkgd.min.js"></script>
+    <!-- Animated Headline Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/jquery-animated-headlines/js/jquery.animatedheadline.min.js"></script>
+    <!-- Magnific Popup Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/magnific-popup/js/jquery.magnific-popup.min.js"></script>
+    <!-- ElevateZoom Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/elevatezoom/js/jquery.elevateZoom-2.2.3.min.js"></script>
+    <!-- Bootstrap Validate Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/bootstrap-validator/js/validator.min.js"></script>
+    <!-- Meanmenu Js -->
+    <script src="https://smartagent.co.in/WebsiteCss/dependencies/meanmenu/js/jquery.meanmenu.min.js"></script>
+    <!-- Google Map js -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBtmXSwv4YmAKtcZyyad9W7D4AC08z0Rb4"></script>
+    <!-- Site Scripts -->
+    <script src="https://smartagent.co.in/WebsiteCss/assets/js/app.js"></script>
+</body>
+</html>
