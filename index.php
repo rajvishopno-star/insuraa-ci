@@ -1,8 +1,8 @@
 <?php
 
-define('MAIN_URL', 'http://localhost/insuraa_new/');
+define('MAIN_URL', 'http://localhost/insuraa-mini/insuraa_new/');
 
-$config_url = 'http://localhost/insuraa_new/';
+$config_url = 'http://localhost/insuraa-mini/insuraa_new/';
 if (isset($_SERVER['HTTP_HOST'])) {
     $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
     $config_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']);

@@ -22,6 +22,18 @@ class Website extends Web_Controller
         $this->load->view('website/footer', $data);
     }
 
+    /**
+     * Render the 404 page with an explicit HTTP 404 Not Found status code.
+     */
+    private function render_404()
+    {
+        $this->output->set_status_header(404);
+        $data = $this->data;
+        $data['title'] = '404';
+        $data['mtitle'] = '404 Page Not Found - Insuraa';
+        $this->load->view('404', $data);
+    }
+
     public function privacy_policy()
     {
         $data['mtitle'] = "Privacy Policy - Insuraa";
@@ -391,7 +403,16 @@ class Website extends Web_Controller
 
     public function companies($id = '')
     {
-        $this->data['companies'] = $this->db->select('*')->where('id', @$id)->get('companies')->row_array();
+        if (empty($id)) {
+            $this->render_404();
+            return;
+        }
+
+        $this->data['companies'] = $this->db->select('*')->where('id', $id)->get('companies')->row_array();
+        if (empty($this->data['companies'])) {
+            $this->render_404();
+            return;
+        }
 
         $company_name = $this->data['companies']['company_name'];
         $short_desc = $this->data['companies']['sort_des'];
@@ -424,8 +445,8 @@ class Website extends Web_Controller
                 $this->load->view('website/card1', $data);
             }
         } else {
-            $data['title'] = '404';
-            $this->load->view('404', $data);
+            $this->render_404();
+            return;
         }
     }
 
@@ -567,6 +588,11 @@ class Website extends Web_Controller
         $this->web_template('website/aboutus', $this->data);
     }
 
+    public function pricing()
+    {
+        return $this->pricing_bkp();
+    }
+
     public function pricing_bkp()
     {
         $this->data['mtitle'] = "Pricing - Insuraa";
@@ -602,7 +628,7 @@ class Website extends Web_Controller
     {
         $blog = $this->db->select('*')->where('slug', $slug)->get('blogs')->row_array();
         if (!$blog) {
-            show_404();
+            $this->render_404();
             return;
         }
 
@@ -938,8 +964,8 @@ class Website extends Web_Controller
             $this->data['header_script'] = $record['header_script'];
             $this->web_template('website/dynamic_landing', $this->data);
         } else {
-            $this->data['title'] = '404';
-            $this->load->view('404', $this->data);
+            $this->render_404();
+            return;
         }
     }
 

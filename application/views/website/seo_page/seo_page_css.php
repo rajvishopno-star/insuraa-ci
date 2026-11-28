@@ -9,7 +9,7 @@
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
   color: var(--text-main);
   line-height: 1.6;
 }

@@ -42,11 +42,12 @@
 
 <meta name="author" content="Insuraa">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://insuraa.in<?php echo $_SERVER['REQUEST_URI']; ?>" />
+<?php $card_canonical = htmlspecialchars(current_url(), ENT_QUOTES, 'UTF-8'); ?>
+<link rel="canonical" href="<?php echo $card_canonical; ?>" />
 
 <!-- ===== OPEN GRAPH (FACEBOOK / WHATSAPP) ===== -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://insuraa.in<?php echo $_SERVER['REQUEST_URI']; ?>" />
+<meta property="og:url" content="<?php echo $card_canonical; ?>" />
 <meta property="og:title" content="<?php echo @$card['vname']; ?> | Insurance Agent Profile – Powered by Insuraa" />
 <meta property="og:description" content="Manage insurance, investments and loans digitally with Insuraa – India’s trusted Insurance CRM & Policy Management Software." />
 <meta property="og:image" content="<?php echo base_url('upload/agent/').$card['vprofile']; ?>" />

@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Admin, Agent & Internal Dashboards
+Disallow: /admin/
+Disallow: /agent/
+Disallow: /dashboard/
+Disallow: /users/
+Disallow: /user_roles/
+
+# Authentication & Account Pages
+Disallow: /login
+Disallow: /register
+Disallow: /auth/
+
+# API, Payment & Internal Endpoints
+Disallow: /api/
+Disallow: /payment/
+Disallow: /seo_generator/
+Disallow: /website/
+
+# Internal Framework & Sensitive Directories
+Disallow: /application/
+Disallow: /system/
+Disallow: /upload/securedata/
+
+Sitemap: https://insuraa.in/sitemap.xml

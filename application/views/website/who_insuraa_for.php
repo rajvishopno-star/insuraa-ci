@@ -1,7 +1,7 @@
 <main>
   <style>
     .who-page {
-      font-family: "Inter", "Poppins", sans-serif;
+      font-family: var(--font-sans);
       color: #1e293b;
       background: #ffffff;
       position: relative;
@@ -22,7 +22,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      color: #00c988;
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1.2px;
@@ -34,7 +34,7 @@
       display: inline-block;
       width: 32px;
       height: 1.5px;
-      background: #00c988;
+      background: var(--secondary-color, #18cb96);
     }
 
     .who-title {
@@ -47,7 +47,7 @@
     }
 
     .who-title .title-green {
-      color: #00c988;
+      color: var(--primary-color, #2b439b);
     }
 
     .who-subtitle {
@@ -222,13 +222,13 @@
       display: inline-block;
       width: 44px;
       height: 1.5px;
-      background: #00c988;
+      background: var(--secondary-color, #18cb96);
     }
 
     .who-explore-btn {
       background: #ffffff;
-      color: #00c988 !important;
-      border: 1.5px solid #00c988;
+      color: var(--primary-color, #2b439b) !important;
+      border: 1.5px solid var(--primary-color, #2b439b);
       border-radius: 50px;
       padding: 10px 30px;
       font-size: 15px;
@@ -238,14 +238,14 @@
       gap: 10px;
       transition: all 0.3s ease;
       text-decoration: none;
-      box-shadow: 0 4px 15px rgba(0, 201, 136, 0.08);
+      box-shadow: 0 4px 15px var(--primary-soft, rgba(43, 67, 155, 0.08));
     }
 
     .who-explore-btn:hover {
-      background: #00c988;
+      background: var(--primary-color, #2b439b);
       color: #ffffff !important;
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 201, 136, 0.25);
+      box-shadow: 0 8px 24px var(--primary-soft, rgba(43, 67, 155, 0.25));
     }
 
     /* ----------------------------------------------------

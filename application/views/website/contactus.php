@@ -29,30 +29,30 @@
 
     .contact-info:hover {
       transform: translateY(-6px);
-      border-color: #13ce96;
-      box-shadow: 0 16px 36px rgba(19, 206, 150, 0.12);
+      border-color: var(--secondary-color, #18cb96);
+      box-shadow: 0 16px 36px var(--secondary-soft, rgba(24, 203, 150, 0.14));
     }
 
     .contact-icon-wrap {
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--primary-light, #eef2fb);
+      color: var(--primary-color, #2b439b);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 22px;
       transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
-      box-shadow: 0 4px 14px rgba(19, 206, 150, 0.14);
+      box-shadow: 0 4px 14px var(--primary-soft, rgba(43, 67, 155, 0.14));
       flex-shrink: 0;
     }
 
     .contact-info:hover .contact-icon-wrap {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff;
       transform: scale(1.08);
-      box-shadow: 0 8px 24px rgba(19, 206, 150, 0.35);
+      box-shadow: 0 8px 24px var(--primary-soft, rgba(43, 67, 155, 0.3));
     }
 
     .contact-icon-wrap svg {
@@ -89,7 +89,7 @@
 
     .contact-info h4 a:hover,
     .contact-info a:hover {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-decoration: none;
     }
 
@@ -315,7 +315,7 @@
           stopOnFocus: true,
           style: {
               background: type === 'success'
-                  ? "linear-gradient(to right, #13ce96, #0f9c73)"
+                  ? "linear-gradient(to right, #2b439b, #18cb96)"
                   : "linear-gradient(to right, #ff5f6d, #ffc371)",
           }
       }).showToast();

@@ -26,7 +26,7 @@
     font-size: 26px;
 }
 .details .fa{
-    color: #13ce96 !important;
+    color: var(--secondary-text, #0f8f69) !important;
     margin-right: 5px;
 }
 </style>    

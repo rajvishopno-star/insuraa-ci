@@ -14,32 +14,32 @@
   gtag('config', 'G-WHTQ7CYXYE');
 </script>
 
-<title>Insurance Management Software in India | Insurance CRM, Policy, Renewal & Commission System – Insuraa</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Insuraa is an all-in-one cloud-based Insurance Management Software in India for insurance agents, brokers and agencies. Manage insurance CRM, policy tracking, renewals, commissions, investments and loans with automated reminders, reports and secure cloud access.">
-<meta name="keywords" content="insurance management software india,insurance crm software,insurance policy management system,insurance agent software india,insurance broker software,policy renewal reminder software,insurance commission management software,cloud based insurance software india,investment management software india,loan management software india,financial advisor crm,insurance agency management system">
+<title>Book a Free Demo | Insurance Management Software – Insuraa</title>
+<meta name="description" content="Book a free personalized demo of Insuraa cloud-based Insurance Management Software for agents, brokers, and agencies in India.">
+<meta name="keywords" content="book demo insuraa, insurance management software demo, insurance crm demo, insurance agent software india">
 
 <meta name="author" content="Insuraa">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://insuraa.in/">
+<?php $page_canonical = htmlspecialchars(current_url(), ENT_QUOTES, 'UTF-8'); ?>
+<link rel="canonical" href="<?php echo $page_canonical; ?>">
 <meta name="theme-color" content="#2f5bea">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://insuraa.in/">
-<meta property="og:title" content="Insurance Management Software in India | Insurance CRM & Policy System – Insuraa">
-<meta property="og:description" content="Manage insurance CRM, policies, renewals, commissions, investments and loans from one secure cloud-based platform built for agents and brokers in India.">
-<meta property="og:image" content="https://insuraa.in/assets/preview.png">
+<meta property="og:url" content="<?php echo $page_canonical; ?>">
+<meta property="og:title" content="Book a Free Demo | Insurance Management Software – Insuraa">
+<meta property="og:description" content="Book a free personalized demo of Insuraa cloud-based Insurance Management Software for agents, brokers, and agencies in India.">
+<meta property="og:image" content="<?php echo base_url('assets/preview.png'); ?>">
 <meta property="og:site_name" content="Insuraa">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Insurance Management Software in India | Insurance CRM – Insuraa">
-<meta name="twitter:description" content="Cloud-based insurance management software for agents and brokers. CRM, policy tracking, renewals, commissions, investments and loans in one platform.">
-<meta name="twitter:image" content="https://insuraa.in/assets/preview.png">
+<meta name="twitter:title" content="Book a Free Demo | Insurance Management Software – Insuraa">
+<meta name="twitter:description" content="Book a free personalized demo of Insuraa cloud-based Insurance Management Software for agents, brokers, and agencies in India.">
+<meta name="twitter:image" content="<?php echo base_url('assets/preview.png'); ?>">
 
-<link rel="icon" href="https://insuraa.in/assets/favicon.png" type="image/png">
-<link rel="alternate" href="https://insuraa.in/" hreflang="en-in">
+<link rel="icon" href="<?php echo base_url('assets/favicon.png'); ?>" type="image/png">
+<link rel="alternate" href="<?php echo $page_canonical; ?>" hreflang="en-in">
 
 <script type="application/ld+json">
 {
@@ -98,44 +98,28 @@
 </script>
 
 
-<meta name="author" content="Insuraa">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://insuraa.in/">
-<meta name="theme-color" content="#2f5bea">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://insuraa.in/">
-<meta property="og:title" content="Insurance Management Software in India | Insurance CRM & Policy System – Insuraa">
-<meta property="og:description" content="Manage insurance CRM, policies, renewals, commissions, investments and loans from one secure cloud-based platform built for agents and brokers in India.">
-<meta property="og:image" content="https://insuraa.in/assets/preview.png">
-<meta property="og:site_name" content="Insuraa">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Insurance Management Software in India | Insurance CRM – Insuraa">
-<meta name="twitter:description" content="Cloud-based insurance management software for agents and brokers. CRM, policy tracking, renewals, commissions, investments and loans in one platform.">
-<meta name="twitter:image" content="https://insuraa.in/assets/preview.png">
-
-<link rel="icon" href="https://insuraa.in/assets/favicon.png" type="image/png">
-<link rel="alternate" href="https://insuraa.in/" hreflang="en-in">
-
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="<?php echo base_url(); ?>assets/website/css/manrope-font.css" rel="stylesheet">
 
 
 
 <style>
 :root {
-    --primary: #2f45c5;
-    --accent: #00ba86;
+    --primary-color: #2b439b;
+    --secondary-color: #18cb96;
+    --primary: var(--primary-color);
+    --accent: var(--secondary-color);
     --dark: #0f172a;
     --light-bg: #f8faff;
 }
 
+body, input, button, select, textarea {
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.011em;
+}
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: #fff;
     color: var(--dark);
 }
@@ -304,8 +288,8 @@ transition: 0.3s;
 }
 .contact-box:hover {
 background: #fff;
-box-shadow: 0 10px 25px rgba(47, 69, 197, 0.1);
-border-color: #2f45c5;
+box-shadow: 0 10px 25px rgba(43, 67, 155, 0.1);
+border-color: var(--primary-color);
 }
 .c-icon {
 width: 54px;
@@ -385,7 +369,7 @@ border: 1px dashed #cbd5e1;
     border-color: var(--primary);
 }
 .feature-box-blue.new-feature {
-    border: 1px dashed #2f45c5aa;
+    border: 1px dashed rgba(43, 67, 155, 0.65);
     position: relative;
 }
 .feature-box-blue.new-feature::after {
@@ -949,7 +933,7 @@ src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
 
             <div class="col-lg-6">
                 <div class="ps-lg-4">
-                    <h2 class="display-6 fw-bold mb-3">Book Your <span style="color: #2f45c5;">Free Demo</span> Today</h2>
+                    <h2 class="display-6 fw-bold mb-3">Book Your <span style="color: var(--primary-color, #2b439b);">Free Demo</span> Today</h2>
                     <p class="text-muted mb-5 fs-5">Connect with our experts to understand how Insuraa can transform your insurance business.</p>
 
                     <div class="contact-items mb-5">
@@ -1319,7 +1303,7 @@ function showToast(message, type = 'success') {
 
         style: {
             background: type === 'success'
-                ? "linear-gradient(to right, #13ce96, #0f9c73)"
+                ? "linear-gradient(to right, #2b439b, #18cb96)"
                 : "linear-gradient(to right, #ff5f6d, #ffc371)"
         }
 

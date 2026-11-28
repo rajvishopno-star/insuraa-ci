@@ -9,7 +9,7 @@
     /* Hero Section */
     .feat-hero {
       padding: 120px 0 60px;
-      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+      background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
@@ -20,8 +20,8 @@
       gap: 8px;
       padding: 6px 18px;
       border-radius: 50px;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--primary-light, #eef2fb);
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .5px;
@@ -42,7 +42,7 @@
     }
 
     .feat-hero h1 span.green-text {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
     }
 
     .feat-hero p.hero-desc {
@@ -61,35 +61,35 @@
     }
 
     .feat-btn-primary {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff !important;
       border-radius: 50px;
       padding: 12px 28px;
       font-weight: 700;
       font-size: 15px;
-      border: 2px solid #13ce96;
+      border: 2px solid var(--primary-color, #2b439b);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(19, 206, 150, 0.25);
+      box-shadow: 0 8px 20px var(--primary-soft, rgba(43, 67, 155, 0.25));
     }
 
     .feat-btn-primary:hover {
-      background: #0fa77b;
-      border-color: #0fa77b;
+      background: var(--primary-hover, #21347a);
+      border-color: var(--primary-hover, #21347a);
       transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(19, 206, 150, 0.35);
+      box-shadow: 0 12px 25px var(--primary-soft, rgba(43, 67, 155, 0.35));
     }
 
     .feat-btn-outline {
       background: #ffffff;
-      color: #13ce96 !important;
+      color: var(--primary-color, #2b439b) !important;
       border-radius: 50px;
       padding: 12px 28px;
       font-weight: 700;
       font-size: 15px;
-      border: 1.5px solid #13ce96;
+      border: 1.5px solid var(--secondary-color, #18cb96);
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -97,7 +97,7 @@
     }
 
     .feat-btn-outline:hover {
-      background: #e6f7f2;
+      background: var(--secondary-light, #e8fbf5);
       transform: translateY(-2px);
     }
 
@@ -120,7 +120,7 @@
     .feat-bar {
       width: 40px;
       height: 3.5px;
-      background: #13ce96;
+      background: var(--secondary-color, #18cb96);
       border-radius: 3px;
       margin: 0 auto 16px;
     }
@@ -133,7 +133,7 @@
     }
 
     .feat-section-header h2 span.green-text {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
     }
 
     .feat-section-header p {
@@ -151,7 +151,7 @@
 
     .feat-card {
       background: #ffffff;
-      border: 1px solid #13ce9640;
+      border: 1px solid var(--secondary-soft, rgba(24, 203, 150, 0.25));
       border-radius: 20px;
       padding: 0 0 28px 0;
       text-align: center;
@@ -165,8 +165,8 @@
 
     .feat-card:hover {
       transform: translateY(-6px);
-      border-color: #13ce96;
-      box-shadow: 0 16px 40px rgba(19, 206, 150, 0.15);
+      border-color: var(--secondary-color, #18cb96);
+      box-shadow: 0 16px 40px var(--primary-soft, rgba(43, 67, 155, 0.14));
     }
 
     .feat-card-icon {
@@ -214,13 +214,13 @@
       margin-top: 14px;
       font-size: 14px;
       font-weight: 700;
-      color: #13ce96 !important;
+      color: var(--primary-color, #2b439b) !important;
       text-decoration: none !important;
       transition: all 0.25s ease;
     }
 
     .feat-read-more:hover {
-      color: #0fa77b !important;
+      color: var(--secondary-text, #0f8f69) !important;
       gap: 10px;
     }
 

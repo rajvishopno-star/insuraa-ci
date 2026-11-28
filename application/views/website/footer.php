@@ -1,124 +1,1078 @@
-<!-- Footer Area -->
-<footer class="footer-area bg-black">
-  <div class="footer-top">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4">
-          <div class="footer-content">
-            <!-- <img src="<?php echo base_url(); ?>assets/insuraa2.png" alt="Insuraa Logo" /> -->
-            <img
-              src="<?= !empty($setting['footer_logo']) ? base_url($setting['footer_logo']) : base_url('assets/insuraa2.png'); ?>"
-              alt="Insuraa Logo">
-            <br>
-            <!--<span>All-in-One Solution for Insurance & CRM</span>-->
-            <!-- <ul class="social-link-bg">
-              <li>
-                <a href="https://www.facebook.com/profile.php?id=61572830352858" target="_blank"><i
-                    class="fab fa-facebook-f"></i></a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/insuraa.in/" target="_blank"><i class="fab fa-instagram"></i></a>
-              </li>
-              <li>
-                <a href="https://www.youtube.com/@insuraa-soft" target="_blank"><i class="fab fa-youtube"></i></a>
-              </li>
-            </ul> -->
-            <p style="color: white; margin-bottom: 20px;">
-              Insuraa is an AI-powered, all-in-one Insurance Management Software
-              that helps insurance agencies manage policies, customers, renewals,
-              agents, automation and business growth from one platform.
-          	</p>
-            <ul class="social-link-bg">
+<?php
+$footer_emails = [];
+if (!empty($setting['email'])) {
+  $decoded_emails = json_decode($setting['email'], true);
+  if (is_array($decoded_emails)) {
+    $footer_emails = array_values(array_filter(array_map('trim', $decoded_emails)));
+  } elseif (is_string($setting['email'])) {
+    $footer_emails = [trim($setting['email'])];
+  }
+}
 
-              <?php if (!empty($setting['facebook'])): ?>
-                <li>
-                  <a href="<?= $setting['facebook']; ?>" target="_blank">
-                    <i class="fab fa-facebook-f"></i>
-                  </a>
-                </li>
-              <?php endif; ?>
+$footer_mobiles = [];
+if (!empty($setting['mobile'])) {
+  $decoded_mobiles = json_decode($setting['mobile'], true);
+  if (is_array($decoded_mobiles)) {
+    $footer_mobiles = array_values(array_filter(array_map('trim', $decoded_mobiles)));
+  } elseif (is_string($setting['mobile'])) {
+    $footer_mobiles = [trim($setting['mobile'])];
+  }
+}
+if (empty($footer_mobiles) && !empty($setting['bookdemonumber'])) {
+  $footer_mobiles = [trim($setting['bookdemonumber'])];
+}
 
-              <?php if (!empty($setting['instagram'])): ?>
-                <li>
-                  <a href="<?= $setting['instagram']; ?>" target="_blank">
-                    <i class="fab fa-instagram"></i>
-                  </a>
-                </li>
-              <?php endif; ?>
+$primary_email = $footer_emails[0] ?? '';
+$primary_mobile = $footer_mobiles[0] ?? '';
+$primary_mobile_href = preg_replace('/[^\d+]/', '', $primary_mobile);
+$footer_logo_src = !empty($setting['footer_logo']) ? base_url($setting['footer_logo']) : base_url('assets/insuraa2.png');
 
-              <?php if (!empty($setting['youtube'])): ?>
-                <li>
-                  <a href="<?= $setting['youtube']; ?>" target="_blank">
-                    <i class="fab fa-youtube"></i>
-                  </a>
-                </li>
-              <?php endif; ?>
+$footer_faqs = [];
+if (!empty($faqs) && is_array($faqs)) {
+  $footer_faqs = $faqs;
+} else {
+  $ci_faq =& get_instance();
+  if (isset($ci_faq)) {
+    $ci_faq->load->model('faq_model');
+    $footer_faqs = $ci_faq->faq_model->get_all_ordered();
+  }
+}
+?>
 
-            </ul>
-          </div>
+<style>
+  .ins-footer-outer {
+    padding: 24px 12px 12px;
+    background: transparent;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-outer {
+      padding: 24px 16px 16px;
+    }
+  }
+
+  .ins-footer-box {
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 32px;
+    background-color: var(--primary-dark, #162457);
+    color: #ffffff;
+  }
+
+  .ins-footer-trust-bar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ins-footer-trust-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 40px;
+    padding: 24px 20px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-trust-inner {
+      padding: 24px 32px;
+    }
+  }
+
+  .ins-footer-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .ins-footer-trust-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .ins-footer-main {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 40px 20px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-main {
+      padding: 40px 32px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .ins-footer-main {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+  }
+
+  .ins-footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .ins-footer-logo-link img {
+    height: 34px;
+    width: auto;
+    max-width: 185px;
+    object-fit: contain;
+    display: block;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-logo-link img {
+      height: 38px;
+    }
+  }
+
+  .ins-footer-desc {
+    margin: 20px 0 0;
+    max-width: 320px;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.625;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .ins-footer-reach {
+    margin-top: 24px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .ins-footer-contact-link {
+    margin-top: 8px;
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-footer-contact-link:hover {
+    color: var(--secondary-color, #18cb96) !important;
+  }
+
+  .ins-footer-address {
+    margin: 12px 0 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 320px;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.625;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .ins-footer-address svg {
+    margin-top: 2px;
+    flex: none;
+  }
+
+  .ins-footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 992px) {
+    .ins-footer-cols {
+      display: contents;
+    }
+  }
+
+  .ins-footer-col-title {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #ffffff;
+  }
+
+  .ins-footer-nav-list {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ins-footer-outer .ins-footer-nav-list li a {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    text-transform: none;
+    transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-footer-outer .ins-footer-nav-list li a:hover {
+    color: #ffffff;
+  }
+
+  .ins-footer-watermark-wrap {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 0 20px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-watermark-wrap {
+      padding: 0 32px;
+    }
+  }
+
+  .ins-footer-watermark {
+    display: block;
+    transform: translateY(0.16em);
+    user-select: none;
+    white-space: nowrap;
+    text-align: center;
+    font-size: clamp(3rem, 13vw, 10rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #ffffff;
+    opacity: 0.05;
+  }
+
+  .ins-footer-bottom {
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ins-footer-bottom-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .ins-footer-bottom-inner {
+      padding: 24px 32px;
+    }
+  }
+
+  .ins-footer-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 20px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .ins-footer-outer .ins-footer-bottom-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-footer-outer .ins-footer-bottom-links a:hover {
+    color: #ffffff;
+  }
+
+  .ins-footer-copyright {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .ins-footer-outer .ins-footer-copyright a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .ins-footer-outer .ins-footer-copyright a:hover {
+    color: var(--secondary-color, #18cb96);
+  }
+
+  /* ===== Indisell-Replicated Pre-Footer CTA Section ===== */
+  .ins-prefooter-outer {
+    padding: 24px 12px;
+    background: transparent;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 640px) {
+    .ins-prefooter-outer {
+      padding: 24px 16px;
+    }
+  }
+
+  .ins-prefooter-card {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 32px;
+    background-color: var(--primary-color, #2b439b);
+    padding: 56px 24px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  @media (min-width: 640px) {
+    .ins-prefooter-card {
+      padding: 112px 24px;
+    }
+  }
+
+  .ins-prefooter-glow {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(45% 70% at 12% 10%, rgba(255, 255, 255, 0.18), transparent 60%),
+      radial-gradient(40% 60% at 90% 100%, rgba(22, 36, 87, 0.55), transparent 60%);
+  }
+
+  .ins-prefooter-ring-sm,
+  .ins-prefooter-ring-lg {
+    pointer-events: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+  }
+
+  .ins-prefooter-ring-sm {
+    bottom: -96px;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .ins-prefooter-ring-lg {
+    bottom: -160px;
+    width: 620px;
+    height: 620px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ins-prefooter-title {
+    position: relative;
+    margin: 0 auto;
+    max-width: 48rem;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: #ffffff !important;
+  }
+
+  @media (min-width: 640px) {
+    .ins-prefooter-title {
+      font-size: 52px;
+    }
+  }
+
+  .ins-prefooter-desc {
+    position: relative;
+    margin: 16px auto 0;
+    max-width: 36rem;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.625;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @media (min-width: 640px) {
+    .ins-prefooter-desc {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  }
+
+  .ins-prefooter-actions {
+    position: relative;
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .ins-prefooter-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 28px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: #0f172a !important;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-prefooter-btn-primary:hover {
+    transform: translateY(-2px);
+    color: #0f172a !important;
+    box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.55);
+  }
+
+  .ins-prefooter-btn-arrow {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    place-items: center;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.06);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-prefooter-btn-primary:hover .ins-prefooter-btn-arrow {
+    transform: translateX(2px);
+  }
+
+  .ins-prefooter-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 28px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-prefooter-btn-secondary:hover {
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ===== Indisell-Replicated FAQ Section ===== */
+  .ins-faq-section {
+    padding: 40px 0 32px;
+    background: #ffffff;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 640px) {
+    .ins-faq-section {
+      padding: 64px 0 40px;
+    }
+  }
+
+  .ins-faq-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-faq-container {
+      padding: 0 32px;
+    }
+  }
+
+  .ins-faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  @media (min-width: 992px) {
+    .ins-faq-grid {
+      grid-template-columns: 380px 1fr;
+      gap: 56px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .ins-faq-left {
+      position: sticky;
+      top: 96px;
+      align-self: flex-start;
+    }
+  }
+
+  .ins-faq-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--primary-color, #2b439b);
+  }
+
+  .ins-faq-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--secondary-color, #18cb96);
+    flex: none;
+  }
+
+  .ins-faq-title {
+    margin: 16px 0 0;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: #0f172a;
+  }
+
+  @media (min-width: 640px) {
+    .ins-faq-title {
+      margin-top: 20px;
+      font-size: 44px;
+    }
+  }
+
+  .ins-faq-title b,
+  .ins-faq-title strong {
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .ins-faq-desc {
+    margin: 16px 0 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.625;
+    color: #64748b;
+  }
+
+  @media (min-width: 640px) {
+    .ins-faq-desc {
+      font-size: 16px;
+    }
+  }
+
+  .ins-faq-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ins-faq-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    border: 1px solid rgba(15, 20, 36, 0.15);
+    background-color: #ffffff;
+    color: #0f172a !important;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-faq-btn-outline:hover {
+    border-color: #0f172a;
+    transform: translateY(-2px);
+    color: #0f172a !important;
+  }
+
+  .ins-faq-btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    border: none;
+    background-color: var(--primary-light, #eef2fb);
+    color: var(--primary-color, #2b439b) !important;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-faq-btn-soft:hover {
+    background-color: rgba(43, 67, 155, 0.16);
+    color: var(--primary-hover, #21347a) !important;
+  }
+
+  .ins-faq-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  details.ins-faq-item {
+    border-radius: 22px;
+    border: 1px solid #e6e3d9;
+    background-color: #f6f5f0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  details.ins-faq-item[open] {
+    border-color: rgba(15, 20, 36, 0.15);
+    background-color: #ffffff;
+    box-shadow: 0 20px 50px -30px rgba(16, 24, 40, 0.35);
+  }
+
+  details.ins-faq-item.ins-faq-extra-hidden {
+    display: none;
+  }
+
+  summary.ins-faq-summary {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  @media (min-width: 640px) {
+    summary.ins-faq-summary {
+      padding: 20px 24px;
+    }
+  }
+
+  summary.ins-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ins-faq-num {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    place-items: center;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  details.ins-faq-item[open] .ins-faq-num {
+    background-color: var(--primary-color, #2b439b);
+    color: #ffffff;
+  }
+
+  .ins-faq-q {
+    flex: 1;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.375;
+    color: #0f172a;
+  }
+
+  @media (min-width: 640px) {
+    .ins-faq-q {
+      font-size: 17px;
+    }
+  }
+
+  .ins-faq-toggle {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(15, 20, 36, 0.1);
+    color: #0f172a;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  details.ins-faq-item[open] .ins-faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  .ins-faq-a {
+    margin: 0;
+    padding: 0 20px 20px 68px;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.625;
+    color: #64748b;
+  }
+
+  @media (min-width: 640px) {
+    .ins-faq-a {
+      padding: 0 24px 24px 72px;
+      font-size: 15px;
+    }
+  }
+</style>
+
+<?php if (!empty($footer_faqs)): ?>
+<!-- FAQ Section (Indisell Reference Replicated Immediately Above Growth CTA) -->
+<section id="faq" class="ins-faq-section">
+  <div class="ins-faq-container">
+    <div class="ins-faq-grid">
+      <div class="ins-faq-left">
+        <span class="ins-faq-eyebrow">
+          <span class="ins-faq-dot" aria-hidden="true"></span>
+          FAQ
+        </span>
+        <h2 class="ins-faq-title">
+          The questions every demo <b>starts with.</b>
+        </h2>
+        <p class="ins-faq-desc">
+          Short answers here. Need full details on policy imports, WhatsApp renewals, permissions, or plans? Our team is happy to walk you through.
+        </p>
+        <div class="ins-faq-actions">
+          <?php if (count($footer_faqs) > 5): ?>
+            <button type="button" class="ins-faq-btn-outline" id="insFaqToggleAll" aria-expanded="false">
+              <span>Browse the full FAQ</span>
+            </button>
+          <?php endif; ?>
+          <a class="ins-faq-btn-soft" href="<?php echo base_url('contact-us'); ?>">
+            <span>Ask a human</span>
+          </a>
         </div>
-        <div class="col-lg-8">
-          <div class="row justify-content-between">
-            <div class="col-4 col-sm-4 col-md-4">
-              <div class="footer-menu">
-                <h4>Solution</h4>
-                <ul>
-                  <li><a href="<?php echo base_url('insurance-software'); ?>">- Insurance</a></li>
-                  <!-- <li><a href="<?php echo base_url('investment-software'); ?>">- Investment</a></li>
-                  <li><a href="<?php echo base_url('loan-software'); ?>">- Loan</a></li> -->
-                  <li><a href="<?php echo base_url('crm-software'); ?>">- CRM</a></li>
-                  <li><a href="<?php echo base_url('insurance-agent'); ?>">- Insurance Agent</a></li>
-                  <li><a href="<?php echo base_url('insurance-customer-app'); ?>">- Insurance Customer App</a></li>
-                  <li><a href="<?php echo base_url('insurance-role-permission'); ?>">- Insurance Role Permission</a></li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-4 col-sm-4 col-md-4">
-              <div class="footer-menu">
-                <h4>Company</h4>
-                <ul>
-                  <li><a href="<?php echo base_url('about-us'); ?>">- About Us</a></li>
-                  <!-- <li><a href="<?php echo base_url('pricing'); ?>">- Pricing</a></li> -->
-                  <!-- <li><a href="<?php echo base_url('agents'); ?>">- Agents</a></li>  -->
-                  <li><a href="<?php echo base_url('features'); ?>">- Features</a></li>
-                  <li><a href="<?php echo base_url('referral-program'); ?>">- Referral Program</a></li>
-                  <li><a href="<?php echo base_url('contact-us'); ?>">- Contact Us</a></li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-4 col-sm-4 col-md-4">
-              <div class="footer-menu">
-                <h4>Policy</h4>
-                <ul>
-                  <li><a href="<?php echo base_url('privacy-policy'); ?>">- Privacy Policy</a></li>
-                  <li><a href="<?php echo base_url('terms-conditions'); ?>">- Terms & Conditions</a></li>
-                  <li><a href="<?php echo base_url('refund-cancellation-policy'); ?>">- Refund & Cancellation Policy</a>
-                  </li>
-                  <li><a href="<?php echo base_url('data-security-policy'); ?>">- Data Security Policy</a></li>
-                </ul>
-              </div>
-            </div>
+      </div>
 
-          </div>
-        </div>
+      <div class="ins-faq-list" id="insFaqList">
+        <?php foreach ($footer_faqs as $idx => $faq_row):
+          $q_text = $faq_row['question'] ?? '';
+          $a_text = $faq_row['answer'] ?? '';
+          if (empty($q_text) && empty($a_text)) continue;
+          $is_extra = ($idx >= 5);
+        ?>
+          <details <?php echo ($idx === 0) ? 'open=""' : ''; ?>
+            class="ins-faq-item<?php echo $is_extra ? ' ins-faq-extra ins-faq-extra-hidden' : ''; ?>">
+            <summary class="ins-faq-summary">
+              <span class="ins-faq-num"><?php echo sprintf('%02d', $idx + 1); ?></span>
+              <span class="ins-faq-q"><?php echo htmlspecialchars($q_text, ENT_QUOTES, 'UTF-8'); ?></span>
+              <span class="ins-faq-toggle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </span>
+            </summary>
+            <p class="ins-faq-a"><?php echo nl2br(htmlspecialchars($a_text, ENT_QUOTES, 'UTF-8')); ?></p>
+          </details>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>
-  <div class="container">
-    <div class="footer-bottom">
-      <div class="row align-items-center text-center">
-        <div class="col-lg-12">
-          <p class="footerp">Copyright 2025, All Rights Reserved by <a href="https://insuraa.in/" target="_blank"
-              style="color:#fff">Insuraa  </a> <span class="footerp">Powered by <a
-                href="https://digitalkstechno.com/" target="_blank" style="color:#fff">Digitalks Techno LLP.</a></span></p>
-        </div>
-        <!-- <div class="col-lg-6">
-            <p class="fright"></p> 
-        </div> -->
+</section>
+<script>
+  (function () {
+    var btn = document.getElementById('insFaqToggleAll');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var extras = document.querySelectorAll('#insFaqList .ins-faq-extra');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      extras.forEach(function (el) {
+        if (expanded) {
+          el.classList.add('ins-faq-extra-hidden');
+        } else {
+          el.classList.remove('ins-faq-extra-hidden');
+        }
+      });
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var label = btn.querySelector('span');
+      if (label) label.textContent = expanded ? 'Browse the full FAQ' : 'Show fewer FAQs';
+    });
+  })();
+</script>
+<?php endif; ?>
+
+<!-- Pre-Footer CTA Section (Indisell Reference Replicated with Insuraa Branding & Actions) -->
+<section class="ins-prefooter-outer">
+  <div class="ins-prefooter-card">
+    <div aria-hidden="true" class="ins-prefooter-glow"></div>
+    <div aria-hidden="true" class="ins-prefooter-ring-sm"></div>
+    <div aria-hidden="true" class="ins-prefooter-ring-lg"></div>
+
+    <h2 class="ins-prefooter-title">
+      Ready to unlock your agency&#x27;s next stage of growth?
+    </h2>
+
+    <p class="ins-prefooter-desc">
+      See Insuraa live — manage policies, AI document extraction, sub-agents, and WhatsApp renewals from one unified platform.
+    </p>
+
+    <div class="ins-prefooter-actions">
+      <a class="ins-prefooter-btn-primary" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+        <span>Book a free demo</span>
+        <span class="ins-prefooter-btn-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </span>
+      </a>
+
+      <a class="ins-prefooter-btn-secondary" href="<?php echo base_url('features'); ?>">
+        <span>See every feature</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Area (Indisell Layout Replicated with Insuraa Brand & Dynamic Content) -->
+<footer class="ins-footer-outer">
+  <div class="ins-footer-box">
+    <!-- Top Trust Highlight Strip -->
+    <div class="ins-footer-trust-bar">
+      <div class="ins-footer-trust-inner">
+        <span class="ins-footer-trust-item">
+          <span class="ins-footer-trust-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          Cloud-encrypted &amp; secure daily backups
+        </span>
+        <span class="ins-footer-trust-item">
+          <span class="ins-footer-trust-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12 12 4l9 8"></path>
+              <path d="M5 10v10h14V10"></path>
+            </svg>
+          </span>
+          All-in-one Life, Health &amp; General CRM
+        </span>
+        <span class="ins-footer-trust-item">
+          <span class="ins-footer-trust-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
+            </svg>
+          </span>
+          WhatsApp-native renewal reminders
+        </span>
+      </div>
+    </div>
+
+    <!-- Main 5-Column Footer Content -->
+    <div class="ins-footer-main">
+      <div>
+        <a class="ins-footer-logo-link" href="<?php echo base_url(); ?>" aria-label="Insuraa home">
+          <img src="<?php echo htmlspecialchars($footer_logo_src, ENT_QUOTES, 'UTF-8'); ?>" alt="Insuraa Logo">
+        </a>
+
+        <p class="ins-footer-desc">
+          Insuraa is an AI-powered, all-in-one Insurance Management Software that helps insurance agencies manage policies, customers, renewals, agents, automation and business growth from one platform.
+        </p>
+
+        <?php if (!empty($primary_email) || !empty($primary_mobile) || !empty($setting['address'])): ?>
+          <div class="ins-footer-reach">Reach us at</div>
+
+          <?php if (!empty($primary_email)): ?>
+            <a href="mailto:<?php echo htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8'); ?>" class="ins-footer-contact-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+              <?php echo htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8'); ?>
+            </a>
+          <?php endif; ?>
+
+          <?php if (!empty($primary_mobile)): ?>
+            <a href="tel:<?php echo htmlspecialchars($primary_mobile_href, ENT_QUOTES, 'UTF-8'); ?>" class="ins-footer-contact-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <?php echo htmlspecialchars($primary_mobile, ENT_QUOTES, 'UTF-8'); ?>
+            </a>
+          <?php endif; ?>
+
+          <?php if (!empty($setting['address'])): ?>
+            <p class="ins-footer-address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span><?php echo htmlspecialchars($setting['address'], ENT_QUOTES, 'UTF-8'); ?></span>
+            </p>
+          <?php endif; ?>
+        <?php endif; ?>
+      </div>
+
+      <div class="ins-footer-cols">
+        <nav aria-label="Features">
+          <div class="ins-footer-col-title">Features</div>
+          <ul class="ins-footer-nav-list">
+            <li><a href="<?php echo base_url('ai-policy-extraction'); ?>">AI Policy Extraction</a></li>
+            <li><a href="<?php echo base_url('insurance-crm'); ?>">Insurance CRM</a></li>
+            <li><a href="<?php echo base_url('insurance-policy-management'); ?>">Policy Management</a></li>
+            <li><a href="<?php echo base_url('insurance-renewal-management'); ?>">Renewal Management</a></li>
+            <li><a href="<?php echo base_url('insurance-whatsapp-automation'); ?>">WhatsApp Automation</a></li>
+            <li><a href="<?php echo base_url('insurance-dashboard'); ?>">Business Dashboard</a></li>
+            <li><a href="<?php echo base_url('insurance-reports'); ?>">Reports &amp; Analytics</a></li>
+            <li><a href="<?php echo base_url('features'); ?>">All Features</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Solution">
+          <div class="ins-footer-col-title">Solution</div>
+          <ul class="ins-footer-nav-list">
+            <li><a href="<?php echo base_url('insurance-software'); ?>">Insurance Software</a></li>
+            <li><a href="<?php echo base_url('crm-software'); ?>">CRM Software</a></li>
+            <li><a href="<?php echo base_url('insurance-agent'); ?>">Insurance Agent</a></li>
+            <li><a href="<?php echo base_url('insurance-agent-app'); ?>">Insurance Agent App</a></li>
+            <li><a href="<?php echo base_url('insurance-customer-app'); ?>">Insurance Customer App</a></li>
+            <li><a href="<?php echo base_url('insurance-role-permission'); ?>">Role &amp; Permission</a></li>
+            <li><a href="<?php echo base_url('insurance-customization'); ?>">Customizations</a></li>
+            <li><a href="<?php echo base_url('who-is-insuraa-for'); ?>">Who Is Insuraa For</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Resources">
+          <div class="ins-footer-col-title">Resources</div>
+          <ul class="ins-footer-nav-list">
+            <li><a href="<?php echo base_url('pricing'); ?>">Pricing</a></li>
+            <li><a href="<?php echo base_url('happy-clients'); ?>">Customers</a></li>
+            <li><a href="<?php echo base_url('blog'); ?>">Blog</a></li>
+            <li><a href="<?php echo base_url('why-insuraa'); ?>">Why Insuraa</a></li>
+            <li><a href="<?php echo base_url('referral-program'); ?>">Referral Program</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <div class="ins-footer-col-title">Company</div>
+          <ul class="ins-footer-nav-list">
+            <li><a href="<?php echo base_url('about-us'); ?>">About Us</a></li>
+            <li><a href="<?php echo base_url('contact-us'); ?>">Contact Us</a></li>
+            <li><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a Demo</a></li>
+            <li><a href="<?php echo base_url('privacy-policy'); ?>">Privacy Policy</a></li>
+            <li><a href="<?php echo base_url('terms-conditions'); ?>">Terms &amp; Conditions</a></li>
+            <li><a href="<?php echo base_url('refund-cancellation-policy'); ?>">Refund &amp; Cancellation</a></li>
+            <li><a href="<?php echo base_url('data-security-policy'); ?>">Data Security Policy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Subtle Signature Watermark -->
+    <div aria-hidden="true" class="ins-footer-watermark-wrap">
+      <span class="ins-footer-watermark">insuraa</span>
+    </div>
+
+    <!-- Bottom Legal, Social Links & Attribution -->
+    <div class="ins-footer-bottom">
+      <div class="ins-footer-bottom-inner">
+        <span class="ins-footer-bottom-links">
+          <a href="<?php echo base_url('privacy-policy'); ?>">Privacy</a>
+          <a href="<?php echo base_url('terms-conditions'); ?>">Terms</a>
+          <a href="<?php echo base_url('refund-cancellation-policy'); ?>">Refunds</a>
+
+          <?php if (!empty($setting['facebook'])): ?>
+            <a href="<?php echo htmlspecialchars($setting['facebook'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="Insuraa on Facebook" class="ins-footer-social">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.69 4.54-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"></path>
+              </svg>
+            </a>
+          <?php endif; ?>
+
+          <?php if (!empty($setting['instagram'])): ?>
+            <a href="<?php echo htmlspecialchars($setting['instagram'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="Insuraa on Instagram" class="ins-footer-social">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"></path>
+              </svg>
+            </a>
+          <?php endif; ?>
+
+          <?php if (!empty($setting['youtube'])): ?>
+            <a href="<?php echo htmlspecialchars($setting['youtube'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="Insuraa on YouTube" class="ins-footer-social">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+              </svg>
+            </a>
+          <?php endif; ?>
+
+          <span>Built for Indian Insurance Agencies</span>
+        </span>
+
+        <span class="ins-footer-copyright">
+          Copyright <?php echo date('Y'); ?>, All Rights Reserved by
+          <a href="https://insuraa.in/" target="_blank" rel="noopener noreferrer">Insuraa</a>.
+          Powered by <a href="https://digitalkstechno.com/" target="_blank" rel="noopener noreferrer">Digitalks Techno LLP.</a>
+        </span>
       </div>
     </div>
   </div>
-  <span class="footer-shape"></span>
 </footer>
 <!-- Footer Area -->
 
@@ -250,7 +1204,7 @@
   }
 
   .contact_icon {
-    background-color: #009744;
+    background-color: var(--secondary-hover, #12a87c);
     color: #fff;
     width: 60px;
     height: 60px;
@@ -263,13 +1217,13 @@
     justify-content: center;
     transform: translatey(0px);
     animation: pulse 1.5s infinite;
-    box-shadow: 0 0 0 0 #009744;
+    box-shadow: 0 0 0 0 var(--secondary-color, #18cb96);
     -webkit-animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
     -moz-animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
     -ms-animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
     animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
     font-weight: normal;
-    font-family: sans-serif;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
     text-decoration: none !important;
     transition: all 300ms ease-in-out;
   }

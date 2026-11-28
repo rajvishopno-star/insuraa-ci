@@ -1,9 +1,7 @@
 <main class="happy-clients-page">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
-
     .happy-clients-page {
-      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-sans);
       background: #fff;
       color: #1f2937;
       overflow-x: hidden;
@@ -50,7 +48,7 @@
     .hc-dot-matrix span {
       width: 6px;
       height: 6px;
-      background: #10b981;
+      background: var(--secondary-color, #18cb96);
       border-radius: 50%;
     }
 
@@ -65,7 +63,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: #10b981;
+      color: var(--primary-color, #2b439b);
       font-weight: 700;
       font-size: 13px;
       letter-spacing: 1.2px;
@@ -77,7 +75,7 @@
       display: inline-block;
       width: 24px;
       height: 2.5px;
-      background: #10b981;
+      background: var(--secondary-color, #18cb96);
       border-radius: 2px;
     }
 
@@ -85,13 +83,13 @@
       font-size: 52px;
       font-weight: 800;
       line-height: 1.12;
-      color: #0f2050;
+      color: var(--primary-color, #2b439b);
       margin-bottom: 20px;
       letter-spacing: -1px;
     }
 
     .hc-hero-title-green {
-      color: #00b65e;
+      color: var(--secondary-text, #0f8f69);
       display: block;
     }
 
@@ -202,9 +200,10 @@
     }
 
     .hc-handwritten-text {
-      font-family: 'Caveat', cursive, sans-serif;
-      font-size: 22px;
+      font-family: var(--font-sans);
+      font-size: 20px;
       font-weight: 700;
+      font-style: italic;
       color: #0284c7;
       transform: rotate(-6deg);
       white-space: nowrap;
@@ -247,13 +246,13 @@
     .hc-sec-badge-dash {
       width: 24px;
       height: 2px;
-      background: #10b981;
+      background: var(--secondary-color, #18cb96);
       display: inline-block;
       border-radius: 2px;
     }
 
     .hc-sec-badge-text {
-      color: #10b981;
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1.2px;
@@ -263,7 +262,7 @@
     .hc-sec-title {
       font-size: 40px;
       font-weight: 800;
-      color: #0f2050;
+      color: var(--primary-color, #2b439b);
       margin-bottom: 12px;
       letter-spacing: -.6px;
     }
@@ -584,7 +583,7 @@
     .hc-bottom-line {
       width: 36px;
       height: 2px;
-      background: #10b981;
+      background: var(--secondary-color, #18cb96);
       display: inline-block;
       border-radius: 2px;
     }
@@ -592,7 +591,7 @@
     .hc-bottom-text {
       font-size: 14px;
       font-weight: 700;
-      color: #10b981;
+      color: var(--primary-color, #2b439b);
       letter-spacing: .5px;
     }
 

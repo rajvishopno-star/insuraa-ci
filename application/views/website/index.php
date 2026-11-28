@@ -12,7 +12,7 @@
     .image-bg {
         width: 430px;
         height: 430px;
-        background: linear-gradient(135deg, #13ce96, #0fa77b);
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         border-radius: 50%;
         position: absolute;
         left: 50%;
@@ -40,15 +40,15 @@
 
     .floating-card h4 {
         margin: 0;
-        color: #13ce96;
+        color: var(--primary-color);
         font-size: 30px;
         font-weight: 700;
     }
 
     .feature-badge {
         display: inline-block;
-        background: #13ce9620;
-        color: #13ce96;
+        background: var(--secondary-soft);
+        color: var(--primary-color);
         padding: 8px 18px;
         border-radius: 30px;
         font-weight: 600;
@@ -63,7 +63,7 @@
     }
 
     .hero-feature-ui h2 span {
-        color: #13ce96;
+        color: var(--secondary-text);
     }
 
     .hero-feature-ui p {
@@ -95,12 +95,12 @@
 
     .explore {
         color: white;
-        background-color: #13CE96;
+        background-color: var(--primary-color);
         border: none
     }
 
     .explore:hover {
-        background-color: #0fa77b;
+        background-color: var(--primary-hover);
         color: white;
     }
 
@@ -184,7 +184,7 @@
         .image-bg {
             width: 230px;
             height: 230px;
-            background: linear-gradient(135deg, #13ce96, #0fa77b);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             border-radius: 50%;
             position: absolute;
             left: 50%;
@@ -219,8 +219,8 @@
 
     .fcard:hover {
         transform: translateY(-6px);
-        border-color: #13ce965c;
-        box-shadow: 0 22px 40px -20px rgb(19 216 180 / 21%);
+        border-color: var(--secondary-color);
+        box-shadow: 0 22px 40px -20px var(--primary-soft);
     }
 
     .ficon {
@@ -319,7 +319,7 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #13ce96;
+        background: var(--secondary-color);
         /* black dot */
     }
 
@@ -360,8 +360,8 @@
         gap: 12px;
         padding: 6px 20px;
         border-radius: 50px;
-        background: #13ce961c;
-        color: #13ce96;
+        background: var(--secondary-soft);
+        color: var(--primary-color);
         font-size: 13px;
         font-weight: 700;
         letter-spacing: .5px;
@@ -374,7 +374,7 @@
         content: "";
         width: 24px;
         height: 1.5px;
-        background: #13ce96;
+        background: var(--secondary-color);
         display: inline-block;
     }
 
@@ -387,7 +387,7 @@
     }
 
     .who-use-head h2 span.blue-text {
-        color: #13ce96;
+        color: var(--primary-color);
     }
 
     .who-use-head p {
@@ -459,8 +459,8 @@
     }
 
     .who-card:hover {
-        border-color: #13ce96;
-        box-shadow: 0 10px 30px rgb(19 206 150 / 12%);
+        border-color: var(--primary-color);
+        box-shadow: 0 10px 30px var(--primary-soft);
         transform: translateY(-2px);
     }
 
@@ -554,8 +554,8 @@
     }
 
     .who-card:hover .who-card-arrow {
-        background: #13ce96;
-        border-color: #13ce96;
+        background: var(--primary-color);
+        border-color: var(--primary-color);
         color: #ffffff;
         transform: translateX(3px);
     }
@@ -568,12 +568,785 @@
     }
 
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-        .hero-noimage {
-            position: relative;
-            padding: 130px 0 180px;
-            background: linear-gradient(135deg, #f8fbff, #eef7f3);
+    /* ================= INDISSELL-STYLE INSURAA HERO SECTION ================= */
+    .ins-hero-mesh {
+        position: relative;
+        overflow: hidden;
+        padding: 138px 0 82px;
+        background:
+            radial-gradient(55% 70% at 88% 0%, rgba(43, 67, 155, 0.13), transparent 62%),
+            radial-gradient(40% 50% at 8% 100%, rgba(24, 203, 150, 0.10), transparent 60%),
+            linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
+        font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
+    }
+
+    .ins-hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    @media (min-width: 640px) {
+        .ins-hero-container {
+            padding: 0 32px;
+        }
+    }
+
+    .ins-hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 48px;
+    }
+
+    @media (min-width: 992px) {
+        .ins-hero-grid {
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 36px;
+        }
+    }
+
+    .ins-hero-left {
+        position: relative;
+        z-index: 10;
+    }
+
+    .ins-hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--primary-color, #2b439b);
+        margin-bottom: 18px;
+    }
+
+    .ins-hero-eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background-color: var(--secondary-color, #18cb96);
+        flex-shrink: 0;
+    }
+
+    .ins-hero-title {
+        font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: #0f172a;
+        margin: 0 0 22px;
+        max-width: 580px;
+    }
+
+    @media (min-width: 640px) {
+        .ins-hero-title {
+            font-size: 50px;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .ins-hero-title {
+            font-size: 56px;
+        }
+    }
+
+    .ins-hero-title span {
+        color: var(--primary-color, #2b439b);
+    }
+
+    .ins-hero-copy {
+        font-size: 16.5px;
+        line-height: 1.65;
+        color: #475569;
+        max-width: 540px;
+        margin: 0 0 28px;
+        font-weight: 300;
+    }
+
+    @media (min-width: 640px) {
+        .ins-hero-copy {
+            font-size: 20px;
+        }
+    }
+
+    .ins-hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .ins-hero-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 50px;
+        padding: 0 24px;
+        border-radius: 9999px;
+        background-color: var(--primary-color, #2b439b);
+        color: #ffffff !important;
+        font-size: 15.5px;
+        font-weight: 700;
+        text-decoration: none !important;
+        border: 1.5px solid var(--primary-color, #2b439b);
+        box-shadow: 0 18px 36px -16px rgba(43, 67, 155, 0.55);
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ins-hero-btn-primary:hover {
+        background-color: var(--primary-hover, #21347a);
+        border-color: var(--primary-hover, #21347a);
+        color: #ffffff !important;
+        transform: translateY(-2px);
+    }
+
+    .ins-hero-btn-arrow {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 9999px;
+        background: rgba(24, 203, 150, 0.24);
+        color: var(--secondary-color, #18cb96);
+        transition: transform 0.15s ease;
+    }
+
+    .ins-hero-btn-primary:hover .ins-hero-btn-arrow {
+        transform: translateX(2px);
+    }
+
+    .ins-hero-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        padding: 0 24px;
+        border-radius: 9999px;
+        background-color: #ffffff;
+        color: #0f172a !important;
+        font-size: 15.5px;
+        font-weight: 700;
+        text-decoration: none !important;
+        border: 1.5px solid rgba(15, 23, 42, 0.16);
+        box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18);
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ins-hero-btn-secondary:hover {
+        border-color: var(--primary-color, #2b439b);
+        background-color: var(--primary-light, #eef2fb);
+        color: var(--primary-color, #2b439b) !important;
+        transform: translateY(-2px);
+    }
+
+    .ins-hero-social-proof {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #64748b;
+        margin: 0 0 26px;
+    }
+
+    .ins-hero-social-proof strong {
+        color: var(--primary-color, #2b439b);
+        font-weight: 800;
+    }
+
+    .ins-hero-trust-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 20px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .ins-hero-trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ins-hero-trust-check {
+        display: grid;
+        width: 19px;
+        height: 19px;
+        place-items: center;
+        border-radius: 9999px;
+        background: var(--secondary-soft, rgba(24, 203, 150, 0.16));
+        color: var(--secondary-text, #0f8f69);
+        flex-shrink: 0;
+    }
+
+    /* Right Mockup Stage (Indisell Layered Card + Phone + Floating Pills) */
+    .ins-hero-right {
+        position: relative;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 18px 0 24px;
+    }
+
+    .ins-hero-orbit-outer {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 520px;
+        height: 520px;
+        transform: translate(-50%, -50%);
+        border-radius: 9999px;
+        border: 1px solid rgba(43, 67, 155, 0.10);
+        pointer-events: none;
+    }
+
+    .ins-hero-orbit-inner {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 390px;
+        height: 390px;
+        transform: translate(-50%, -50%);
+        border-radius: 9999px;
+        background: rgba(43, 67, 155, 0.05);
+        pointer-events: none;
+    }
+
+    .ins-hero-stage {
+        position: relative;
+        width: 100%;
+        min-height: 495px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (min-width: 576px) {
+        .ins-hero-stage {
+            justify-content: flex-end;
+        }
+    }
+
+    /* Left Dashboard Overview Card */
+    .ins-mock-stats-card {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 268px;
+        background: #ffffff;
+        border: 1px solid #e7e5df;
+        border-radius: 22px;
+        padding: 16px;
+        box-shadow: 0 30px 70px -40px rgba(16, 24, 40, 0.45);
+        z-index: 5;
+    }
+
+    @media (min-width: 576px) {
+        .ins-mock-stats-card {
+            display: block;
+        }
+    }
+
+    .ins-mock-stats-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+
+    .ins-mock-stats-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #64748b;
+    }
+
+    .ins-mock-stats-pill {
+        border-radius: 9999px;
+        background: #f5f3ee;
+        padding: 3px 8px;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+    }
+
+    .ins-mock-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+    }
+
+    .ins-mock-kpi {
+        background: #f7f6f2;
+        border-radius: 12px;
+        padding: 8px 9px;
+    }
+
+    .ins-mock-kpi-label {
+        font-size: 9.5px;
+        font-weight: 600;
+        color: #64748b;
+        white-space: nowrap;
+    }
+
+    .ins-mock-kpi-val {
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 2px;
+    }
+
+    .ins-mock-kpi-val.is-primary {
+        color: var(--primary-color, #2b439b);
+    }
+
+    .ins-mock-kpi-val.is-secondary {
+        color: var(--secondary-text, #0f8f69);
+    }
+
+    .ins-mock-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 62px;
+        margin-top: 12px;
+    }
+
+    .ins-mock-bar {
+        flex: 1;
+        border-radius: 5px 5px 0 0;
+        background: var(--primary-light, #eef2fb);
+    }
+
+    .ins-mock-bar.is-solid {
+        background: var(--primary-color, #2b439b);
+    }
+
+    .ins-mock-bar.is-mint {
+        background: var(--secondary-color, #18cb96);
+    }
+
+    .ins-mock-rows {
+        display: grid;
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .ins-mock-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #eceae4;
+        border-radius: 9px;
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    .ins-mock-row-id {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .ins-mock-row-tag {
+        border-radius: 6px;
+        background: var(--primary-light, #eef2fb);
+        color: var(--primary-color, #2b439b);
+        padding: 2px 6px;
+        font-weight: 700;
+        font-size: 9.5px;
+    }
+
+    .ins-mock-row-status {
+        font-weight: 700;
+        color: var(--secondary-text, #0f8f69);
+    }
+
+    .ins-mock-row-meta {
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    /* Right Phone Mockup */
+    .ins-mock-phone-glow {
+        display: none;
+        position: absolute;
+        right: 36px;
+        bottom: -20px;
+        width: 240px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.22);
+        filter: blur(22px);
+        pointer-events: none;
+    }
+
+    @media (min-width: 576px) {
+        .ins-mock-phone-glow {
+            display: block;
+        }
+    }
+
+    .ins-mock-phone {
+        position: relative;
+        z-index: 10;
+        width: 292px;
+        border-radius: 44px;
+        border: 6px solid #0f172a;
+        background: #0f172a;
+        padding: 3px;
+        box-shadow: 0 50px 100px -40px rgba(16, 24, 40, 0.6);
+    }
+
+    .ins-mock-notch {
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        transform: translateX(-50%);
+        width: 88px;
+        height: 20px;
+        border-radius: 9999px;
+        background: #0f172a;
+        z-index: 20;
+    }
+
+    .ins-mock-screen {
+        border-radius: 36px;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .ins-mock-statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 22px 4px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .ins-mock-signal {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .ins-mock-signal-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        background: rgba(15, 23, 42, 0.72);
+    }
+
+    .ins-mock-signal-bar {
+        width: 14px;
+        height: 7px;
+        border-radius: 2px;
+        background: rgba(15, 23, 42, 0.72);
+    }
+
+    .ins-mock-appbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 15px 9px;
+    }
+
+    .ins-mock-appicon {
+        display: grid;
+        width: 26px;
+        height: 26px;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--primary-color, #2b439b);
+        color: var(--secondary-color, #18cb96);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .ins-mock-appname {
+        font-size: 12px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .ins-mock-verified {
+        margin-left: auto;
+        border-radius: 9999px;
+        background: var(--secondary-light, #e8fbf5);
+        color: var(--secondary-text, #0f8f69);
+        padding: 3px 8px;
+        font-size: 9.5px;
+        font-weight: 700;
+    }
+
+    .ins-mock-banner {
+        background: var(--primary-light, #eef2fb);
+        color: var(--primary-color, #2b439b);
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 6px 10px;
+    }
+
+    .ins-mock-body {
+        padding: 10px 12px 12px;
+        display: grid;
+        gap: 8px;
+    }
+
+    .ins-mock-policy-card {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid #eceae4;
+        border-radius: 13px;
+        padding: 8px 10px;
+    }
+
+    .ins-mock-policy-ico {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 9px;
+        background: var(--secondary-light, #e8fbf5);
+        color: var(--secondary-text, #0f8f69);
+        flex-shrink: 0;
+    }
+
+    .ins-mock-policy-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.25;
+    }
+
+    .ins-mock-policy-sub {
+        font-size: 9.5px;
+        color: #64748b;
+    }
+
+    .ins-mock-policy-price {
+        margin-left: auto;
+        text-align: right;
+        font-size: 11px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .ins-mock-policy-price span {
+        display: block;
+        font-size: 8.5px;
+        font-weight: 600;
+        color: var(--secondary-text, #0f8f69);
+    }
+
+    .ins-mock-client-box {
+        border: 1px solid rgba(43, 67, 155, 0.25);
+        border-radius: 13px;
+        padding: 8px 10px;
+    }
+
+    .ins-mock-client-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-bottom: 3px;
+    }
+
+    .ins-mock-client-tag {
+        border-radius: 9999px;
+        background: var(--primary-light, #eef2fb);
+        color: var(--primary-color, #2b439b);
+        padding: 1px 6px;
+        font-size: 8.5px;
+        text-transform: none;
+    }
+
+    .ins-mock-client-name {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .ins-mock-client-meta {
+        font-size: 9.5px;
+        color: #64748b;
+    }
+
+    .ins-mock-actions-box {
+        border: 1px solid #eceae4;
+        border-radius: 13px;
+        padding: 8px;
+    }
+
+    .ins-mock-actions-label {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #64748b;
+        padding: 0 3px 5px;
+    }
+
+    .ins-mock-act-list {
+        display: grid;
+        gap: 5px;
+    }
+
+    .ins-mock-act {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #eceae4;
+        border-radius: 10px;
+        padding: 6px 9px;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .ins-mock-act.is-selected {
+        border: 1.5px solid var(--primary-color, #2b439b);
+        background: var(--primary-light, #eef2fb);
+        color: #0f172a;
+        font-weight: 700;
+    }
+
+    .ins-mock-act-badge {
+        border-radius: 9999px;
+        background: var(--secondary-color, #18cb96);
+        color: #0f172a;
+        padding: 1px 6px;
+        font-size: 8.5px;
+        font-weight: 800;
+    }
+
+    .ins-mock-act-right {
+        margin-left: auto;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--primary-color, #2b439b);
+    }
+
+    .ins-mock-cta-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 14px;
+        background: var(--primary-color, #2b439b);
+        color: #ffffff;
+        padding: 10px 14px;
+        font-size: 11.5px;
+        font-weight: 700;
+        animation: insHeroPulse 2.4s ease-out infinite;
+    }
+
+    .ins-mock-footnote {
+        text-align: center;
+        font-size: 9px;
+        color: #64748b;
+        margin: 0;
+        padding-bottom: 2px;
+    }
+
+    /* Floating Status Pills */
+    .ins-float-pill {
+        display: none;
+        position: absolute;
+        z-index: 20;
+        align-items: center;
+        gap: 9px;
+        background: #ffffff;
+        border: 1px solid #e7e5df;
+        border-radius: 9999px;
+        padding: 6px 14px 6px 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+        box-shadow: 0 18px 40px -18px rgba(16, 24, 40, 0.4);
+        animation: insHeroFloaty 6s ease-in-out infinite;
+        white-space: nowrap;
+    }
+
+    @media (min-width: 576px) {
+        .ins-float-pill {
+            display: inline-flex;
+        }
+    }
+
+    .ins-float-pill-ico {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 9999px;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    .ins-float-pill--top {
+        top: 6px;
+        left: 14%;
+        animation-delay: 0s;
+    }
+
+    .ins-float-pill--bottom-left {
+        bottom: 42px;
+        left: 0;
+        animation-delay: 1.8s;
+    }
+
+    .ins-float-pill--bottom-right {
+        bottom: -14px;
+        right: 6px;
+        animation-delay: 3.2s;
+    }
+
+    @keyframes insHeroFloaty {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @keyframes insHeroPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(43, 67, 155, 0.45); }
+        70% { box-shadow: 0 0 0 10px rgba(43, 67, 155, 0); }
+    }
+
+    @media (max-width: 991px) {
+        .ins-hero-mesh {
+            padding: 124px 0 64px;
+        }
+        .ins-hero-title {
+            max-width: none;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .ins-hero-mesh {
+            padding: 116px 0 48px;
+        }
+        .ins-hero-stage {
+            min-height: auto;
+        }
+        .ins-hero-cta-row a {
+            width: 100%;
         }
     }
 
@@ -627,152 +1400,1045 @@
 </style>
 <main>
 
-
-    <section class="hero-noimage">
-        <div class="container">
-            <div class="row">
-                <div class="hero-content-center col-12 col-xl-6 col-md-12 col-lg-12 col-sm-12 ">
-
-                    <span class="hero-badge">
-                        Trusted by Insurance Agents Across India
+    <section class="ins-hero-mesh">
+        <div class="ins-hero-container">
+            <div class="ins-hero-grid">
+                <!-- Left Column: Content from Image 2 in Indisell Hero Design -->
+                <div class="ins-hero-left">
+                    <span class="ins-hero-eyebrow">
+                        <span class="ins-hero-eyebrow-dot" aria-hidden="true"></span>
+                        Built for Indian Insurance Agencies
                     </span>
 
-                    <h1>
-                        All-in-One Insurance Agency Software
+                    <h1 class="ins-hero-title">
+                        Insurance Management Software for <span>Agents and Agencies</span> in India
                     </h1>
 
-                    <h2 class="hero-subtitle">
-                        <!-- For a software demo, please call <a href="tel:8980204400">+91 8980204400</a> -->
-                    </h2>
-                    <p class="hero-desc">
-                        Manage policies, customers, agents, renewals and your entire insurance business from one
-                        powerful
-                        platform — with AI-powered policy extraction, WhatsApp automation and custom development.<br>
-
-                        <b>Manage your entire insurance business from one platform.</b><br>
-                        Manage Life & General Insurance policies, customers, agents, sub-agents, renewals, premiums,
-                        reports
-                        and communications — with AI-powered automation.
-
+                    <p class="ins-hero-copy">
+                        Keep every Life and General insurance policy, customer, renewal, sub-agent and commission in one place. Upload a policy document and let AI fill in the details. Send renewal reminders on WhatsApp.
                     </p>
 
-                    <!-- BENEFITS -->
+                    <div class="ins-hero-cta-row">
+                        <a href="javascript:void(0);"
+                            class="ins-hero-btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#demoContactModal">
+                            <span>Book free demo</span>
+                            <span class="ins-hero-btn-arrow" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </a>
 
-                    <!-- CTA -->
-                    <!-- <form class="hero-form-center" action="<?php echo base_url('website/waenquiry'); ?>" method="post">
-                    <input type="tel" name="number" placeholder="Enter your mobile number" required>
-                    <button type="submit">Book Free Demo</button>
-                </form> -->
-
-
-
-                </div>
-                <div class="hero-logo-float col-12 col-xl-6 col-lg-12 col-sm-12 ">
-                    <img src="<?php echo base_url('/assets/insura_home1-removebg-preview1.png') ?>" alt="Insuraa Logo">
-                </div>
-
-
-            </div>
-            <div class="hero-benefits">
-                <div class="benefit">
-                    <div class="icon blue">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z" />
-                            <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
-                        </svg>
+                        <a href="<?php echo base_url('pricing'); ?>" class="ins-hero-btn-secondary">
+                            See pricing
+                        </a>
                     </div>
-                    <div>
-                        <span>AI Policy Extraction</span>
-                        <p>Upload policy → Data automatically extracted</p>
-                    </div>
-                </div>
 
-                <div class="benefit">
-                    <div class="icon amber">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                            <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-                        </svg>
-                    </div>
-                    <div>
-                        <span>Smart Renewal Management</span>
-                        <p>Never miss upcoming renewals</p>
-                    </div>
-                </div>
+                    <p class="ins-hero-social-proof">
+                        Used by <strong>100+</strong> insurance agencies and advisors across India
+                    </p>
 
-                <div class="benefit">
-                    <div class="icon purple">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path
-                                d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <span>Customizable Platform</span>
-                        <p>Software that adapts to your business</p>
+                    <div class="ins-hero-trust-row">
+                        <span class="ins-hero-trust-item">
+                            <span class="ins-hero-trust-check" aria-hidden="true">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            AI Policy Extraction
+                        </span>
+                        <span class="ins-hero-trust-item">
+                            <span class="ins-hero-trust-check" aria-hidden="true">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            WhatsApp Renewals
+                        </span>
+                        <span class="ins-hero-trust-item">
+                            <span class="ins-hero-trust-check" aria-hidden="true">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            Commission &amp; Sub-Agents
+                        </span>
                     </div>
                 </div>
-            </div>
-            <form class="hero-form-center" id="heroDemoForm">
-                <input type="tel" id="hero_mobile" placeholder="Enter your mobile number" required>
-                <button type="submit">Book Free Demo</button>
-            </form>
-        </div>
-    </section>
 
-  
+                <!-- Right Column: Indisell-Replicated Layered Card + Phone + Floating Pills -->
+                <div class="ins-hero-right" aria-hidden="true">
+                    <div class="ins-hero-orbit-outer"></div>
+                    <div class="ins-hero-orbit-inner"></div>
 
+                    <div class="ins-hero-stage">
+                        <!-- Floating Stats Dashboard Card -->
+                        <div class="ins-mock-stats-card">
+                            <div class="ins-mock-stats-head">
+                                <span class="ins-mock-stats-title">Today · IST</span>
+                                <span class="ins-mock-stats-pill">Live CRM</span>
+                            </div>
 
-    <!-- Businesses -->
-    <section class="client-area">
-        <div class="container">
-            <div class="client-wrapper">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="client-text">
-                            <h4 class="mt-n3">
-                                 <span>100+ Insurance Businesses</span>trust Insuraa to manage their
-                                <span>policies, customers, renewals and agency operations with AI-powered Insurance Management Software.</span> 
-                            </h4>
+                            <div class="ins-mock-kpis">
+                                <div class="ins-mock-kpi">
+                                    <div class="ins-mock-kpi-label">Policies</div>
+                                    <div class="ins-mock-kpi-val">1,248</div>
+                                </div>
+                                <div class="ins-mock-kpi">
+                                    <div class="ins-mock-kpi-label">Renewed</div>
+                                    <div class="ins-mock-kpi-val is-primary">92%</div>
+                                </div>
+                                <div class="ins-mock-kpi">
+                                    <div class="ins-mock-kpi-label">AI scans</div>
+                                    <div class="ins-mock-kpi-val is-secondary">48</div>
+                                </div>
+                            </div>
 
+                            <div class="ins-mock-bars">
+                                <span class="ins-mock-bar" style="height:40%"></span>
+                                <span class="ins-mock-bar" style="height:54%"></span>
+                                <span class="ins-mock-bar is-solid" style="height:48%"></span>
+                                <span class="ins-mock-bar" style="height:64%"></span>
+                                <span class="ins-mock-bar" style="height:58%"></span>
+                                <span class="ins-mock-bar is-solid" style="height:76%"></span>
+                                <span class="ins-mock-bar" style="height:68%"></span>
+                                <span class="ins-mock-bar" style="height:86%"></span>
+                                <span class="ins-mock-bar is-mint" style="height:78%"></span>
+                                <span class="ins-mock-bar" style="height:94%"></span>
+                            </div>
+
+                            <div class="ins-mock-rows">
+                                <div class="ins-mock-row">
+                                    <span class="ins-mock-row-id">#POL-4082</span>
+                                    <span class="ins-mock-row-tag">Life</span>
+                                    <span class="ins-mock-row-status">AI Synced</span>
+                                    <span class="ins-mock-row-meta">Active</span>
+                                </div>
+                                <div class="ins-mock-row">
+                                    <span class="ins-mock-row-id">#POL-4081</span>
+                                    <span class="ins-mock-row-tag">Health</span>
+                                    <span class="ins-mock-row-status">Due · 3d</span>
+                                    <span class="ins-mock-row-meta">Alerted</span>
+                                </div>
+                                <div class="ins-mock-row">
+                                    <span class="ins-mock-row-id">#POL-4079</span>
+                                    <span class="ins-mock-row-tag">Motor</span>
+                                    <span class="ins-mock-row-status">Renewed</span>
+                                    <span class="ins-mock-row-meta">₹24.8k</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ins-mock-phone-glow"></div>
+
+                        <!-- Smartphone Mockup -->
+                        <div class="ins-mock-phone">
+                            <div class="ins-mock-notch"></div>
+                            <div class="ins-mock-screen">
+                                <div class="ins-mock-statusbar">
+                                    <span>9:41</span>
+                                    <span class="ins-mock-signal">
+                                        <span class="ins-mock-signal-dot"></span>
+                                        <span class="ins-mock-signal-dot"></span>
+                                        <span class="ins-mock-signal-bar"></span>
+                                    </span>
+                                </div>
+
+                                <div class="ins-mock-appbar">
+                                    <span class="ins-mock-appicon">&raquo;</span>
+                                    <span class="ins-mock-appname">Insuraa CRM</span>
+                                    <span class="ins-mock-verified">✓ AI Verified</span>
+                                </div>
+
+                                <div class="ins-mock-banner">
+                                    Policy PDF extracted in 2 sec · Zero manual typing
+                                </div>
+
+                                <div class="ins-mock-body">
+                                    <div class="ins-mock-policy-card">
+                                        <span class="ins-mock-policy-ico">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                <polyline points="14 2 14 8 20 8"></polyline>
+                                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <div class="ins-mock-policy-title">Jeevan Anand · Life</div>
+                                            <div class="ins-mock-policy-sub">Policy #LI-88412</div>
+                                        </div>
+                                        <div class="ins-mock-policy-price">
+                                            ₹42,500
+                                            <span>Yearly</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="ins-mock-client-box">
+                                        <div class="ins-mock-client-top">
+                                            <span>Policyholder</span>
+                                            <span class="ins-mock-client-tag">Auto-filled</span>
+                                        </div>
+                                        <div class="ins-mock-client-name">Aarav Shah · Family Floater</div>
+                                        <div class="ins-mock-client-meta">Renewal: 18 Dec · Sub-agent mapped</div>
+                                    </div>
+
+                                    <div class="ins-mock-actions-box">
+                                        <div class="ins-mock-actions-label">Automation</div>
+                                        <div class="ins-mock-act-list">
+                                            <div class="ins-mock-act is-selected">
+                                                <span>WhatsApp Reminder</span>
+                                                <span class="ins-mock-act-badge">Auto</span>
+                                                <span class="ins-mock-act-right">Scheduled</span>
+                                            </div>
+                                            <div class="ins-mock-act">
+                                                <span>Sub-Agent Commission</span>
+                                                <span class="ins-mock-act-right">₹6,375</span>
+                                            </div>
+                                            <div class="ins-mock-act">
+                                                <span>Customer Portal</span>
+                                                <span class="ins-mock-act-right">Live</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="ins-mock-cta-bar">
+                                        <span>Send Renewal Reminder</span>
+                                        <span>WhatsApp &rarr;</span>
+                                    </div>
+
+                                    <p class="ins-mock-footnote">Cloud encrypted · Powered by <b>Insuraa</b></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Pills -->
+                        <div class="ins-float-pill ins-float-pill--top">
+                            <span class="ins-float-pill-ico" style="background: var(--primary-color, #2b439b);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"></path>
+                                </svg>
+                            </span>
+                            <span><b>AI extraction</b> · after PDF upload</span>
+                        </div>
+
+                        <div class="ins-float-pill ins-float-pill--bottom-left">
+                            <span class="ins-float-pill-ico" style="background: var(--secondary-hover, #12a87c);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
+                                </svg>
+                            </span>
+                            <span><b>WhatsApp alerts</b> · auto-scheduled</span>
+                        </div>
+
+                        <div class="ins-float-pill ins-float-pill--bottom-right">
+                            <span class="ins-float-pill-ico" style="background: var(--primary-color, #2b439b);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span><b>Less typing.</b> Every policy synced.</span>
                         </div>
                     </div>
                 </div>
-                <div class="client-logo-slider owl-carousel owl-theme">
-                    <?php if (!empty($sliders)): ?>
-                        <?php foreach ($sliders as $slider): ?>
-                            <div class="client-image">
-                                <?php if (!empty($slider['link'])): ?>
-                                    <a href="<?php echo htmlspecialchars($slider['link']); ?>" target="_blank" rel="noopener">
-                                        <img src="<?php echo base_url($slider['logo']); ?>" alt="Brand Image" />
-                                    </a>
-                                <?php else: ?>
-                                    <img src="<?php echo base_url($slider['logo']); ?>" alt="Brand Image" />
-                                <?php endif; ?>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Businesses (Indisell-Replicated Marquee Bar with Dynamic Admin Logos) -->
+    <?php
+    $dynamic_brand_logo = !empty($setting['header_logo'])
+        ? base_url($setting['header_logo'])
+        : base_url('assets/insuraa.png');
+
+    $client_marquee_items = [];
+    if (!empty($sliders) && is_array($sliders)) {
+        foreach ($sliders as $slider) {
+            if (!empty($slider['logo'])) {
+                $client_marquee_items[] = $slider;
+            }
+        }
+    }
+    // Ensure continuous seamless loop width even when few logos are configured
+    $client_loop_items = $client_marquee_items;
+    if (!empty($client_loop_items)) {
+        while (count($client_loop_items) < 10) {
+            $client_loop_items = array_merge($client_loop_items, $client_marquee_items);
+        }
+    }
+    $marquee_duration = !empty($client_loop_items) ? max(36, (int) round(count($client_loop_items) * 1.45)) : 40;
+    ?>
+    <style>
+        .ins-client-area {
+            position: relative;
+            z-index: 30;
+            margin-top: 0 !important;
+            padding: 6px 20px 28px;
+            background: #ffffff;
+            font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-area {
+                padding: 8px 32px 32px;
+            }
+        }
+
+        .ins-client-card {
+            max-width: 1200px;
+            margin: -25px auto;
+            transform: translateY(-8px);
+            overflow: hidden;
+            border-radius: 22px;
+            border: 1px solid #e6e3d9;
+            background: #ffffff;
+            box-shadow: 0 24px 60px -40px rgba(16, 24, 40, 0.35);
+        }
+
+        .ins-client-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-grid {
+                grid-template-columns: 245px 1fr;
+            }
+        }
+
+        .ins-client-label {
+            padding: 18px 22px;
+            border-bottom: 1px solid #e6e3d9;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-label {
+                padding: 18px 24px;
+                border-bottom: 0;
+                border-right: 1px solid #e6e3d9;
+            }
+        }
+
+      
+        .ins-client-headline {
+            font-size: 14.5px;
+            font-weight: 500;
+            line-height: 1.40;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .ins-client-brand-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .ins-client-brand-logo {
+            height: 20px;
+            width: auto;
+            max-width: 96px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .ins-client-rating {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #64748b;
+            line-height: 1.2;
+        }
+
+        .ins-client-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            color: #efba34;
+            font-size: 11px;
+        }
+
+        .ins-client-rating strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .ins-client-mq-pause {
+            position: relative;
+            overflow: hidden;
+            padding: 18px 0;
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-mq-pause {
+                padding: 20px 0;
+            }
+        }
+
+        .ins-client-fade-left,
+        .ins-client-fade-right {
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 10;
+            width: 44px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-fade-left,
+            .ins-client-fade-right {
+                width: 64px;
+            }
+        }
+
+        .ins-client-fade-left {
+            left: 0;
+            background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .ins-client-fade-right {
+            right: 0;
+            background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .ins-client-mq-track {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: max-content;
+            animation: insClientMqScroll <?php echo $marquee_duration; ?>s linear infinite;
+            will-change: transform;
+        }
+
+        .ins-client-mq-pause:hover .ins-client-mq-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes insClientMqScroll {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        .ins-client-pill-wrap {
+            flex-shrink: 0;
+            display: inline-flex;
+        }
+
+        .ins-client-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            padding: 7px 16px;
+            border-radius: 9999px;
+            border: 1px solid #e6e3d9;
+            background: #ffffff;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-pill {
+                height: 46px;
+                padding: 8px 18px;
+            }
+        }
+
+        a.ins-client-pill:hover {
+            border-color: var(--primary-color, #2b439b);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -12px rgba(43, 67, 155, 0.35);
+        }
+
+        .ins-client-pill img {
+            height: 24px;
+            width: auto;
+            max-width: 118px;
+            display: block;
+            object-fit: contain;
+        }
+
+        @media (min-width: 640px) {
+            .ins-client-pill img {
+                height: 28px;
+                max-width: 132px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ins-client-mq-track {
+                animation: none !important;
+                flex-wrap: wrap;
+                width: 100%;
+                padding: 0 20px;
+                justify-content: center;
+            }
+            .ins-client-pill-wrap[aria-hidden="true"] {
+                display: none;
+            }
+        }
+    </style>
+
+    <section class="client-area ins-client-area">
+        <div class="ins-client-card">
+            <div class="ins-client-grid">
+                <div class="ins-client-label">
+                    <p class="ins-client-headline">
+                    Trusted by 100+ Insurance Professionals Across India   </p>
+                    
                 </div>
 
-                <div class="client-meta">
-                    <ul class="client-review-icon">
-                        <li><i class="fas fa-star"></i></li>
-                        <li><i class="fas fa-star"></i></li>
-                        <li><i class="fas fa-star"></i></li>
-                        <li><i class="fas fa-star"></i></li>
-                        <li><i class="fas fa-star"></i></li>
-                    </ul>
-                    <div class="client-review-number"><span>4.9</span> Stars</div>
-                    <div class="client-review"><span>100+</span> Reviews</div>
+                <div class="ins-client-mq-pause" aria-label="Trusted Insurance Businesses">
+                    <div class="ins-client-fade-left" aria-hidden="true"></div>
+                    <div class="ins-client-fade-right" aria-hidden="true"></div>
+                    <div class="ins-client-mq-track">
+                        <?php if (!empty($client_loop_items)): ?>
+                            <?php foreach ([false, true] as $is_duplicate_pass): ?>
+                                <?php foreach ($client_loop_items as $slider): ?>
+                                    <span class="ins-client-pill-wrap" aria-hidden="<?php echo $is_duplicate_pass ? 'true' : 'false'; ?>">
+                                        <?php if (!empty($slider['link'])): ?>
+                                            <a class="ins-client-pill"
+                                                href="<?php echo htmlspecialchars($slider['link'], ENT_QUOTES, 'UTF-8'); ?>"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                <?php echo $is_duplicate_pass ? 'tabindex="-1"' : ''; ?>>
+                                                <img src="<?php echo htmlspecialchars(base_url($slider['logo']), ENT_QUOTES, 'UTF-8'); ?>"
+                                                    alt="<?php echo $is_duplicate_pass ? '' : 'Client Logo'; ?>"
+                                                    loading="lazy">
+                                            </a>
+                                        <?php else: ?>
+                                            <span class="ins-client-pill">
+                                                <img src="<?php echo htmlspecialchars(base_url($slider['logo']), ENT_QUOTES, 'UTF-8'); ?>"
+                                                    alt="<?php echo $is_duplicate_pass ? '' : 'Client Logo'; ?>"
+                                                    loading="lazy">
+                                            </span>
+                                        <?php endif; ?>
+                                    </span>
+                                <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
     <!-- end -->
+
+    <style>
+        /* ===== Indisell-Replicated Core Six Features Section (Above About Us) ===== */
+        .ins-sixfeat-sec {
+            padding: 40px 0;
+            background-color: #ffffff;
+            font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-sec {
+                padding: 64px 0;
+            }
+        }
+
+        .ins-sixfeat-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-container {
+                padding: 0 32px;
+            }
+        }
+
+        .ins-sixfeat-header {
+            max-width: 48rem;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-header {
+                margin-bottom: 56px;
+            }
+        }
+
+        .ins-sixfeat-eyebrow-wrap {
+            margin-bottom: 16px;
+        }
+
+        .ins-sixfeat-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--primary-color, #2b439b);
+        }
+
+        .ins-sixfeat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: var(--secondary-color, #18cb96);
+            flex: none;
+        }
+
+        .ins-sixfeat-title {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+            color: #0f172a;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-title {
+                font-size: 44px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .ins-sixfeat-title {
+                font-size: 48px;
+            }
+        }
+
+        .ins-sixfeat-title b,
+        .ins-sixfeat-title strong {
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .ins-sixfeat-sub {
+            margin: 16px auto 0;
+            max-width: 42rem;
+            font-size: 15.5px;
+            font-weight: 400;
+            line-height: 1.625;
+            color: #64748b;
+            text-wrap: pretty;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-sub {
+                margin-top: 20px;
+                font-size: 18px;
+            }
+        }
+
+        .ins-sixfeat-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .ins-sixfeat-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .ins-sixfeat-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            height: 100%;
+            border-radius: 20px;
+            border: 1px solid #e6e3d9;
+            background-color: #f6f5f0;
+            padding: 16px;
+            text-decoration: none !important;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-card {
+                flex-direction: column;
+                border-radius: 24px;
+                padding: 24px;
+            }
+        }
+
+        .ins-sixfeat-card:hover {
+            transform: translateY(-4px);
+            background-color: #ffffff;
+            border-color: rgba(43, 67, 155, 0.22);
+            box-shadow: 0 24px 50px -28px rgba(16, 24, 40, 0.35);
+        }
+
+        .ins-sixfeat-icon {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            flex: none;
+            place-items: center;
+            border-radius: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-icon {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        .ins-sixfeat-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .ins-sixfeat-card-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.375;
+            color: #0f172a;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-card-title {
+                margin-top: 20px;
+                font-size: 16.5px;
+            }
+        }
+
+        .ins-sixfeat-card-desc {
+            margin: 4px 0 0;
+            flex: 1;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.625;
+            color: #64748b;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-card-desc {
+                margin-top: 8px;
+                font-size: 14px;
+            }
+        }
+
+        .ins-sixfeat-more {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-more {
+                display: inline-flex;
+                margin-top: 20px;
+                font-size: 13.5px;
+            }
+        }
+
+        .ins-sixfeat-more svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ins-sixfeat-card:hover .ins-sixfeat-more svg {
+            transform: translateX(2px);
+        }
+
+        .ins-sixfeat-footer {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-sixfeat-footer {
+                margin-top: 40px;
+            }
+        }
+
+        .ins-sixfeat-footer-note {
+            margin: 0;
+            text-align: center;
+            font-size: 15px;
+            color: #344054;
+        }
+
+        .ins-sixfeat-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .ins-sixfeat-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 48px;
+            padding: 0 24px;
+            border-radius: 9999px;
+            background-color: var(--primary-color, #2b439b);
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none !important;
+            white-space: nowrap;
+            box-shadow: 0 12px 28px -12px var(--primary-soft, rgba(43, 67, 155, 0.65));
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ins-sixfeat-btn-primary:hover {
+            background-color: var(--primary-hover, #21347a);
+            color: #ffffff !important;
+            transform: translateY(-2px);
+        }
+
+        .ins-sixfeat-btn-arrow {
+            display: grid;
+            width: 24px;
+            height: 24px;
+            flex: none;
+            place-items: center;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ins-sixfeat-btn-primary:hover .ins-sixfeat-btn-arrow {
+            transform: translateX(2px);
+        }
+
+        .ins-sixfeat-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 48px;
+            padding: 0 24px;
+            border-radius: 9999px;
+            border: 1px solid rgba(15, 20, 36, 0.15);
+            background-color: #ffffff;
+            color: #0f172a !important;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none !important;
+            white-space: nowrap;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ins-sixfeat-btn-outline:hover {
+            border-color: #0f172a;
+            color: #0f172a !important;
+            transform: translateY(-2px);
+        }
+    </style>
+
+    <!-- Core Six Features Section (Indisell 6-Card Reference Placed Immediately Above About Us) -->
+    <section id="core-features" class="ins-sixfeat-sec">
+        <div class="ins-sixfeat-container">
+            <div class="ins-sixfeat-header">
+                <div class="ins-sixfeat-eyebrow-wrap">
+                    <span class="ins-sixfeat-eyebrow">
+                        <span class="ins-sixfeat-dot" aria-hidden="true"></span>
+                        Core Platform Features
+                    </span>
+                </div>
+                <h2 class="ins-sixfeat-title">
+                    Everything your insurance business runs on, <b>built in one place.</b>
+                </h2>
+                <p class="ins-sixfeat-sub">
+                    Manage Life and General policies, customer portfolios, urgent renewals, sub-agent commissions, WhatsApp alerts, and reports without switching tools.
+                </p>
+            </div>
+
+            <div class="ins-sixfeat-grid">
+                <div>
+                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-crm'); ?>">
+                        <span class="ins-sixfeat-icon" style="color: #2b439b; background: rgba(43, 67, 155, 0.09);" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </span>
+                        <span class="ins-sixfeat-body">
+                            <h3 class="ins-sixfeat-card-title">Insurance CRM</h3>
+                            <p class="ins-sixfeat-card-desc">Every policy, document and renewal for a customer in one view Manage customers, leads, policy details and documents in one place.</p>
+                            <span class="ins-sixfeat-more">
+                                Learn more
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <div>
+                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-policy-management'); ?>">
+                        <span class="ins-sixfeat-icon" style="color: #0f8f69; background: rgba(24, 203, 150, 0.14);" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </span>
+                        <span class="ins-sixfeat-body">
+                            <h3 class="ins-sixfeat-card-title">Policy management</h3>
+                            <p class="ins-sixfeat-card-desc">Life, Health, Motor, Fire, Marine, Travel insurance policies with complete policy details, premiums and customer records.</p>
+                            <span class="ins-sixfeat-more">
+                                Learn more
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <div>
+                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-renewal-management'); ?>">
+                        <span class="ins-sixfeat-icon" style="color: #ea580c; background: rgba(234, 88, 12, 0.09);" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15 14"></polyline>
+                            </svg>
+                        </span>
+                        <span class="ins-sixfeat-body">
+                            <h3 class="ins-sixfeat-card-title">Renewals</h3>
+                            <p class="ins-sixfeat-card-desc">Track upcoming, overdue and expired policies with smart renewal reminders to avoid missed renewals and maintain customer relationships.</p>
+                            <span class="ins-sixfeat-more">
+                                Learn more
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <div>
+                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-agent'); ?>">
+                        <span class="ins-sixfeat-icon" style="color: #7c3aed; background: rgba(124, 58, 237, 0.09);" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <span class="ins-sixfeat-body">
+                            <h3 class="ins-sixfeat-card-title">Commission reports</h3>
+                            <p class="ins-sixfeat-card-desc">Monitor policy-wise, agent-wise and agency-wise commissions. Get a clear overview of earnings and business performance.</p>
+                            <span class="ins-sixfeat-more">
+                                Learn more
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <div>
+                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-whatsapp-automation'); ?>">
+                        <span class="ins-sixfeat-icon" style="color: #12b76a; background: rgba(18, 183, 106, 0.1);" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
+                                <path d="M8.5 10.5c1 2.5 2.5 4 5 5"></path>
+                            </svg>
+                        </span>
+                        <span class="ins-sixfeat-body">
+                            <h3 class="ins-sixfeat-card-title">WhatsApp automation</h3>
+                            <p class="ins-sixfeat-card-desc">Automate policy renewal reminders, payment notifications, birthday wishes and anniversary messages to stay connected with customers.</p>
+                            <span class="ins-sixfeat-more">
+                                Learn more
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <div>
+                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-reports'); ?>">
+                        <span class="ins-sixfeat-icon" style="color: #0891b2; background: rgba(8, 145, 178, 0.09);" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 21H4a1 1 0 0 1-1-1V3"></path>
+                                <path d="M7 14l4-4 3 3 5-6"></path>
+                            </svg>
+                        </span>
+                        <span class="ins-sixfeat-body">
+                            <h3 class="ins-sixfeat-card-title">Reports</h3>
+                            <p class="ins-sixfeat-card-desc">Analyze policy registrations, premium collections, new and renewal business, and overall insurance performance with detailed reports.</p>
+                            <span class="ins-sixfeat-more">
+                                Learn more
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="ins-sixfeat-footer">
+                <p class="ins-sixfeat-footer-note">See how every policy, renewal reminder, and commission report stays synced automatically.</p>
+                <div class="ins-sixfeat-actions">
+                    <a class="ins-sixfeat-btn-primary" href="<?php echo base_url('features'); ?>">
+                        <span>Explore all features</span>
+                        <span class="ins-sixfeat-btn-arrow" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </span>
+                    </a>
+                    <a class="ins-sixfeat-btn-outline" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+                        <span>Book a demo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
 
     <!-- About -->
@@ -1323,6 +2989,8 @@
         </div>
     </section>
 
+   
+
     <style>
         /* Video Looping Carousel Styles */
         .video-looping-section {
@@ -1498,52 +3166,12 @@
             }
         }
     </style>
+     
     <!-- ==================== END VIDEO LOOPING SECTION ==================== -->
 
 
 
-    <?php if (!empty($faqs)): ?>
-        <section class="faq-area wow fadeInUp animate__fast">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="section-title-center">
-                            <h2 class="font-bold mt-n3 mt-md-n4">Frequently Asked Questions</h2>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="accordion project_Accordion" id="projectAccordion">
-
-                            <?php foreach ($faqs as $i => $faq): ?>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq-<?= (int) $faq['id'] ?>">
-                                            <span>Q<?= $i + 1 ?>.</span> <?= htmlspecialchars($faq['question']) ?>
-                                        </button>
-                                    </h2>
-                                    <div id="faq-<?= (int) $faq['id'] ?>" class="accordion-collapse collapse">
-                                        <div class="accordion-body">
-                                            <p><?= nl2br(htmlspecialchars($faq['answer'])) ?></p>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-
-                            <?php if (count($faqs) > 10): ?>
-                                <div class="text-center mt-4">
-                                    <button type="button" class="btn btn-pro mt-3" id="faqToggleBtn">
-                                        Read More FAQs
-                                    </button>
-                                </div>
-                            <?php endif; ?>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
+    
 
     <!-- end -->
     <section class="seo-keyword-section">
@@ -1911,58 +3539,233 @@
     </section>
 
 
-    <section class="seo-section-1">
-        <div class="container">
+    <style>
+        /* ===== Indisell-Replicated "Who Uses Insuraa" Section & 3 Cards ===== */
+        .seo-section-1.ins-who-sec {
+            background-color: #F6F5F0 !important;
+            padding: 40px 0 !important;
+            border-top: 1px solid #eceae4;
+            /* border-bottom: 1px solid #eceae4; */
+            font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+            -webkit-font-smoothing: antialiased;
+        }
 
-            <h2 class="text-center mb-2">
-                Who Uses Insuraa Management Software?
-            </h2>
-            <div class="seo-divider"></div>
-            <p class="text-center mb-5">
-                Insuraa is trusted by professionals who need reliable
-                <strong>Insurance Management Software</strong> with smart
-                <strong>CRM Policy Management</strong>.
-            </p>
+        @media (min-width: 640px) {
+            .seo-section-1.ins-who-sec {
+                padding: 64px 0 !important;
+            }
+        }
 
-            <div class="row g-4">
+        .ins-who-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="user-card text-center">
-                        <div class="user-icon">✓</div>
-                        <h5>Policy Holders</h5>
-                        <p>
-                            Track insurance policies, renewals, payments and documents using
-                            Insurance Management Software with customer access.
-                        </p>
-                    </div>
-                </div>
+        @media (min-width: 640px) {
+            .ins-who-container {
+                padding: 0 32px;
+            }
+        }
 
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="user-card text-center">
-                        <div class="user-icon">✓</div>
-                        <h5>Insurance Agents</h5>
-                        <p>
-                            Use Insurance CRM Software to manage clients, policies, commissions,
-                            renewals and daily operations.
-                        </p>
-                    </div>
-                </div>
+        .ins-who-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: start;
+            gap: 40px;
+        }
 
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="user-card text-center">
-                        <div class="user-icon">✓</div>
-                        <h5>Brokers & Agencies</h5>
-                        <p>
-                            All-in-one platform combining Insurance & Investment 
-                            in one system.
-                        </p>
-                    </div>
-                </div>
+        @media (min-width: 992px) {
+            .ins-who-grid {
+                grid-template-columns: 380px 1fr;
+            }
+        }
 
-            </div>
+        .ins-who-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--primary-color, #2b439b);
+        }
 
-        </div>
-    </section>
+        .ins-who-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: var(--secondary-color, #18cb96);
+            flex: none;
+        }
+
+        .seo-section-1.ins-who-sec .ins-who-title {
+            margin: 16px 0 0 !important;
+            font-size: 30px !important;
+            font-weight: 500 !important;
+            line-height: 1.04 !important;
+            letter-spacing: -0.035em !important;
+            text-wrap: balance;
+            color: #0f172a !important;
+            text-align: left !important;
+        }
+
+        @media (min-width: 640px) {
+            .seo-section-1.ins-who-sec .ins-who-title {
+                margin-top: 20px !important;
+                font-size: 44px !important;
+            }
+        }
+
+        .seo-section-1.ins-who-sec .ins-who-title b,
+        .seo-section-1.ins-who-sec .ins-who-title strong {
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .seo-section-1.ins-who-sec .ins-who-desc {
+            margin: 16px 0 0 !important;
+            font-size: 15px !important;
+            font-weight: 400;
+            line-height: 1.625 !important;
+            color: #64748b !important;
+            text-align: left !important;
+        }
+
+        @media (min-width: 640px) {
+            .seo-section-1.ins-who-sec .ins-who-desc {
+                margin-top: 20px !important;
+                font-size: 16px !important;
+            }
+        }
+
+        .ins-who-desc strong {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .ins-who-demo-link {
+            display: inline-block;
+            font-weight: 700;
+            color: var(--primary-color, #2b439b) !important;
+            text-decoration: none !important;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+
+        .ins-who-demo-link:hover {
+            color: var(--primary-hover, #21347a) !important;
+        }
+
+        ol.ins-who-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        @media (min-width: 640px) {
+            ol.ins-who-cards {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        ol.ins-who-cards li {
+            display: flex;
+            list-style: none;
+        }
+
+        .ins-who-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            width: 100%;
+            height: 100%;
+            border-radius: 22px;
+            background-color: #ffffff;
+            border: 1px solid #eceae4;
+            padding: 20px;
+            text-align: left;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .ins-who-card {
+                display: block;
+                padding: 24px;
+            }
+        }
+
+        .ins-who-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(43, 67, 155, 0.28);
+            box-shadow: 0 20px 44px -26px rgba(43, 67, 155, 0.24);
+        }
+
+        .ins-who-badge {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            flex: none;
+            place-items: center;
+            border-radius: 9999px;
+            background-color: var(--primary-color, #2b439b);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        @media (min-width: 640px) {
+            .ins-who-badge {
+                width: 40px;
+                height: 40px;
+                font-size: 15px;
+            }
+        }
+
+        .ins-who-card-body {
+            display: block;
+            min-width: 0;
+        }
+
+        .seo-section-1.ins-who-sec .ins-who-card-title {
+            margin: 0 !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 1.35 !important;
+            color: #0f172a !important;
+            text-align: left !important;
+        }
+
+        @media (min-width: 640px) {
+            .seo-section-1.ins-who-sec .ins-who-card-title {
+                margin-top: 20px !important;
+                font-size: 17px !important;
+            }
+        }
+
+        .seo-section-1.ins-who-sec .ins-who-card-desc {
+            margin: 6px 0 0 !important;
+            font-size: 13.5px !important;
+            font-weight: 400;
+            line-height: 1.625 !important;
+            color: #64748b !important;
+            text-align: left !important;
+        }
+
+        @media (min-width: 640px) {
+            .seo-section-1.ins-who-sec .ins-who-card-desc {
+                margin-top: 8px !important;
+                font-size: 14px !important;
+            }
+        }
+    </style>
+
+  
 
 
     <section class="crm-feature-section">
@@ -2110,7 +3913,7 @@
 
     
 
-    <section class="seo-popular-searches py-5">
+    <!-- <section class="seo-popular-searches py-5">
         <div class="container">
 
             <h4>Popular Insurance & Financial Software Searches in India</h4>
@@ -2126,121 +3929,358 @@
             </div>
 
         </div>
-    </section>
+    </section> -->
 
-
-
-    <!-- Contact -->
-    <section class="contact-address-area">
-        <div class="container">
-
-            <!-- Heading -->
-            <div class="row">
-                <div class="col-12">
-                    <div class="section-title-center text-center">
-                        <h2>Contact Us</h2>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contact Info Cards -->
-            <div class="row g-4 mb-5">
-                <div class="col-sm-6 col-lg-4">
-                    <div class="contact-info">
-                        <img src="<?php echo base_url(); ?>assets/website/images/icon/icon-9.svg" alt="">
-                        <h4>
-                             <a href="<?php echo htmlspecialchars($setting['maplink'] ?? ''); ?>" target="_blank">
-                                <?php echo htmlspecialchars($setting['address'] ?? ''); ?>
-                            </a>
-                        </h4>
-                    </div>
+      <section class="seo-section-1 ins-who-sec">
+        <div class="ins-who-container">
+            <div class="ins-who-grid">
+                <div>
+                    <span class="ins-who-eyebrow">
+                        <span class="ins-who-dot" aria-hidden="true"></span>
+                        Built for Insurance Teams
+                    </span>
+                    <h2 class="ins-who-title">
+                        Who Uses <b>Insuraa</b> Management Software?
+                    </h2>
+                    <p class="ins-who-desc">
+                        Insuraa is trusted by <strong>insurance professionals</strong> for smart policy management and CRM. <br>
+                        <a class="ins-who-demo-link" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a demo &rarr;</a>
+                    </p>
                 </div>
 
-                <div class="col-sm-6 col-lg-4">
-                    <div class="contact-info">
-                        <img src="<?php echo base_url(); ?>assets/website/images/icon/icon-10.svg" alt="">
-                        <h4><a href="tel:+918866779008">+91 8980204400</a></h4>
-                        <h4><a href="tel:+918866779008">+91 8866779008</a></h4>
-                        <h4><a href="tel:+917016268071">+91 7016268071</a></h4>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-lg-4">
-                    <div class="contact-info">
-                        <img src="<?php echo base_url(); ?>assets/website/images/icon/icon-11.svg" alt="">
-                        <h4>
-                            <a href="mailto:contact@insuraa.in">contact@insuraa.in</a><br>
-                            <a href="mailto:help@insuraa.in">help@insuraa.in</a>
-                        </h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Map & Form -->
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="contact-form">
-                        <div class="google-map">
-                            <?php
-                            $maplink = $setting['maplink'] ?? '';
-                            if (!empty($maplink)) {
-                                if (stripos($maplink, '<iframe') !== false) {
-                                    echo $maplink;
-                                } else {
-                                    $address = !empty($setting['address']) ? $setting['address'] : 'Surat, Gujarat';
-                                    $clean_address = str_replace(['(', ')'], '', $address);
-                                    // Remove any trailing typo mashes if present
-                                    $clean_address = str_replace('gbfbffgnnf', '', $clean_address);
-
-                                    $embed_url = 'https://maps.google.com/maps?q=' . urlencode(trim($clean_address)) . '&z=15&hl=en&output=embed';
-                                    echo '<iframe src="' . htmlspecialchars($embed_url) . '" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>';
-                                }
-                            }
-                            ?>
+                <ol class="ins-who-cards">
+                    <li>
+                        <div class="ins-who-card">
+                            <span class="ins-who-badge">1</span>
+                            <span class="ins-who-card-body">
+                                <h3 class="ins-who-card-title">Policy Holders</h3>
+                                <p class="ins-who-card-desc">
+                                    Track insurance policies, renewals, payments and documents using Insurance Management Software with customer access.
+                                </p>
+                            </span>
                         </div>
-                    </div>
-                </div>
+                    </li>
 
-                <div class="col-lg-6">
-                    <div class="contact-form">
-                        <form id="contactDemoForm">
-                            <div class="mb-3">
-                                <label>Your Name</label>
-                                <input type="text" id="contact_name" required>
-                            </div>
+                    <li>
+                        <div class="ins-who-card">
+                            <span class="ins-who-badge">2</span>
+                            <span class="ins-who-card-body">
+                                <h3 class="ins-who-card-title">Insurance Agents</h3>
+                                <p class="ins-who-card-desc">
+                                    Use Insurance CRM Software to manage clients, policies, commissions, renewals and daily operations.
+                                </p>
+                            </span>
+                        </div>
+                    </li>
 
-                            <div class="mb-3">
-                                <label>Your Number</label>
-                                <input type="tel" id="contact_number" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label>Company Name</label>
-                                <input type="text" id="contact_company" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label>City</label>
-                                <input type="text" id="contact_city" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label>Message</label>
-                                <textarea id="contact_message" required></textarea>
-                            </div>
-
-                            <div class="contact-form-button">
-                                <button type="submit" class="btn btn-red">Book A Demo</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                    <li>
+                        <div class="ins-who-card">
+                            <span class="ins-who-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            <span class="ins-who-card-body">
+                                <h3 class="ins-who-card-title">Brokers &amp; Agencies</h3>
+                                <p class="ins-who-card-desc">
+                                    All-in-one platform combining Insurance &amp; Investment in one system.
+                                </p>
+                            </span>
+                        </div>
+                    </li>
+                </ol>
             </div>
-
         </div>
     </section>
 
-    <!-- end -->
+    <style>
+        /* ===== Indisell-Replicated "Why Insuraa Exists" Split Card (Above FAQ) ===== */
+        .ins-story-sec {
+            padding: 40px 0;
+            background-color: #ffffff;
+            font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @media (min-width: 640px) {
+            .ins-story-sec {
+                padding: 64px 0;
+            }
+        }
+
+        .ins-story-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-story-container {
+                padding: 0 32px;
+            }
+        }
+
+        .ins-story-card {
+            max-width: 56rem;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 1px solid #e6e3d9;
+            background-color: #ffffff;
+        }
+
+        .ins-story-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .ins-story-grid {
+                grid-template-columns: 1fr 300px;
+            }
+        }
+
+        .ins-story-left {
+            padding: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-story-left {
+                padding: 48px;
+            }
+        }
+
+        .ins-story-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--primary-color, #2b439b);
+        }
+
+        .ins-story-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: var(--secondary-color, #18cb96);
+            flex: none;
+        }
+
+        .ins-story-title {
+            margin: 16px 0 0;
+            font-size: 26px;
+            font-weight: 500;
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+            color: #0f172a;
+        }
+
+        @media (min-width: 640px) {
+            .ins-story-title {
+                margin-top: 20px;
+                font-size: 36px;
+            }
+        }
+
+        .ins-story-title b,
+        .ins-story-title strong {
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .ins-story-desc {
+            margin: 16px 0 0;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.625;
+            color: #344054;
+        }
+
+        @media (min-width: 640px) {
+            .ins-story-desc {
+                margin-top: 20px;
+                font-size: 16px;
+            }
+        }
+
+        .ins-story-author {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ins-story-avatar {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            flex: none;
+            place-items: center;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--primary-color, #2b439b) 0%, var(--secondary-color, #18cb96) 100%);
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .ins-story-author-name {
+            display: block;
+            font-size: 14.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #0f172a;
+        }
+
+        .ins-story-author-org {
+            display: block;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #64748b;
+        }
+
+        .ins-story-right {
+            display: grid;
+            align-content: center;
+            gap: 10px;
+            border-top: 1px solid #e6e3d9;
+            background-color: #f6f5f0;
+            padding: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .ins-story-right {
+                padding: 32px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .ins-story-right {
+                border-top: 0;
+                border-left: 1px solid #e6e3d9;
+            }
+        }
+
+        .ins-story-point {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #0f172a;
+        }
+
+        .ins-story-check {
+            display: grid;
+            width: 18px;
+            height: 18px;
+            flex: none;
+            place-items: center;
+            border-radius: 9999px;
+            background-color: var(--secondary-soft, rgba(24, 203, 150, 0.16));
+            color: var(--secondary-text, #0f8f69);
+        }
+
+        .ins-story-about-link {
+            margin-top: 12px;
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color, #2b439b) !important;
+            text-decoration: none !important;
+            transition: color 0.15s ease;
+        }
+
+        .ins-story-about-link:hover {
+            color: var(--primary-hover, #21347a) !important;
+        }
+
+        .ins-story-about-link svg {
+            transition: transform 0.15s ease;
+        }
+
+        .ins-story-about-link:hover svg {
+            transform: translateX(2px);
+        }
+    </style>
+
+    <!-- Why Insuraa Exists Split Card (Placed Immediately Above FAQ) -->
+    <section id="why-insuraa-story" class="ins-story-sec">
+        <div class="ins-story-container">
+            <div class="ins-story-card">
+                <div class="ins-story-grid">
+                    <div class="ins-story-left">
+                        <span class="ins-story-eyebrow">
+                            <span class="ins-story-dot" aria-hidden="true"></span>
+                            Why Insuraa exists
+                        </span>
+
+                        <h2 class="ins-story-title">
+                            Built for Indian insurance agencies, <b>not generic spreadsheets.</b>
+                        </h2>
+
+                        <p class="ins-story-desc">
+                            Insurance agents and brokers lose hours every week chasing scattered policy PDFs, manual renewal sheets, sub-agent commissions, and missed client follow-ups. So we built Insuraa — unifying Life &amp; General policy tracking, AI document extraction, WhatsApp renewal alerts, and agency CRM into one secure platform built specifically for insurance professionals.
+                        </p>
+
+                        <div class="ins-story-author">
+                            <span class="ins-story-avatar" aria-hidden="true">I</span>
+                            <span>
+                                <span class="ins-story-author-name">Team Insuraa</span>
+                                <span class="ins-story-author-org">Digitalks Techno LLP.</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="ins-story-right">
+                        <span class="ins-story-point">
+                            <span class="ins-story-check" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            Built for Life &amp; General Insurance
+                        </span>
+
+                        <span class="ins-story-point">
+                            <span class="ins-story-check" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            Automated WhatsApp renewals
+                        </span>
+
+                        <span class="ins-story-point">
+                            <span class="ins-story-check" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                            Trusted by 100+ Indian agencies
+                        </span>
+
+                        <a class="ins-story-about-link" href="<?php echo base_url('about-us'); ?>">
+                            <span>About us</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </main>
 
 <script src="https://newtest.insuraa.in/assets/libs/jquery/jquery.min.js?v26487"></script>
@@ -2294,7 +4334,7 @@
             stopOnFocus: true,
             style: {
                 background: type === 'success'
-                    ? "linear-gradient(to right, #13ce96, #0f9c73)"
+                    ? "linear-gradient(to right, #2b439b, #18cb96)"
                     : "linear-gradient(to right, #ff5f6d, #ffc371)",
             }
         }).showToast();
@@ -2375,27 +4415,6 @@
                 "Read More FAQs";
         });
 
-    });
-</script>
-<script>
-    $(document).ready(function () {
-        $('.client-logo-slider').owlCarousel({
-            loop: true,
-            margin: 20,
-            autoplay: true,
-            autoplayTimeout: 1000,      // 1 second ma next slide
-            autoplayHoverPause: true,
-            smartSpeed: 600,
-            nav: false,
-            dots: false,
-            responsive: {
-                0: { items: 2 },
-                576: { items: 3 },
-                768: { items: 4 },
-                992: { items: 5 },
-                1200: { items: 6 }
-            }
-        });
     });
 </script>
 <script>

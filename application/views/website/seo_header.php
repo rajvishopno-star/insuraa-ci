@@ -35,30 +35,36 @@
     }
     ?>
 
-    <title><?php echo $mtitle; ?></title>
-    <meta name="description" content="<?php echo $mdiscription; ?>">
-    <meta name="keywords" content="<?php echo $mkeyword; ?>">
+    <?php
+    $safe_mtitle = htmlspecialchars((string)($mtitle ?? ''), ENT_QUOTES, 'UTF-8');
+    $safe_mdescription = htmlspecialchars((string)($mdiscription ?? ''), ENT_QUOTES, 'UTF-8');
+    $safe_mkeyword = htmlspecialchars((string)($mkeyword ?? ''), ENT_QUOTES, 'UTF-8');
+    $safe_current_url = htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8');
+    ?>
+    <title><?php echo $safe_mtitle; ?></title>
+    <meta name="description" content="<?php echo $safe_mdescription; ?>">
+    <meta name="keywords" content="<?php echo $safe_mkeyword; ?>">
     <meta name="author" content="Insuraa">
 
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="<?php echo $current_url; ?>" />
+    <link rel="canonical" href="<?php echo $safe_current_url; ?>" />
 
     <meta name="theme-color" content="#2c3e50">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="<?php echo $mtitle; ?>" />
-    <meta property="og:description" content="<?php echo $mdiscription; ?>" />
-    <meta property="og:url" content="<?php echo $current_url; ?>" />
+    <meta property="og:title" content="<?php echo $safe_mtitle; ?>" />
+    <meta property="og:description" content="<?php echo $safe_mdescription; ?>" />
+    <meta property="og:url" content="<?php echo $safe_current_url; ?>" />
     <meta property="og:site_name" content="Insuraa" />
     <meta property="og:image" content="<?php echo base_url('assets/preview.png'); ?>" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?php echo $mtitle; ?>">
-    <meta name="twitter:description" content="<?php echo $mdiscription; ?>">
+    <meta name="twitter:title" content="<?php echo $safe_mtitle; ?>">
+    <meta name="twitter:description" content="<?php echo $safe_mdescription; ?>">
     <meta name="twitter:image" content="<?php echo base_url('assets/preview.png'); ?>">
     <meta name="twitter:creator" content="@insuraa">
 
@@ -197,6 +203,8 @@
     <link rel="stylesheet"
         href="<?php echo base_url(); ?>assets/website/css/style.css?v=<?php echo rand(100, 100000); ?>" />
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/responsive.css" />
+    <link rel="stylesheet"
+        href="<?php echo base_url(); ?>assets/website/css/navbar-indisell.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/navbar-indisell.css') ?: 1; ?>" />
     <script src="<?php echo base_url(); ?>assets/website/js/plugin/jquery-3.5.0.min.js"></script>
 
 
@@ -206,28 +214,28 @@
         }
 
         .bg-red-150 {
-            background: #c1f2e366;
+            background: var(--primary-light, #eef2fb);
         }
 
         .testimonial-area-two .swiper-slide-active .testimonial-review {
-            background: #c1f2e366;
+            background: var(--primary-light, #eef2fb);
         }
 
         .features-content h2::before,
         .features-content h2::before {
-            background: #c1f2e366;
+            background: var(--secondary-soft, rgba(24, 203, 150, 0.14));
         }
 
         .testimonial-review {
-            background: #c1f2e366;
+            background: var(--primary-light, #eef2fb);
         }
 
         .features-image .round-object {
-            background: #c1f2e366;
+            background: var(--secondary-soft, rgba(24, 203, 150, 0.14));
         }
 
         .footer-area .footer-shape {
-            background-color: #13ce96;
+            background-color: var(--secondary-color, #18cb96);
         }
 
         .menu>.nav-item>.nav-link:after {
@@ -273,7 +281,7 @@
 
         .btn-red:hover {
             color: #ffffff;
-            background-color: #118663;
+            background-color: var(--primary-hover, #21347a);
         }
 
         .footerp {
@@ -286,6 +294,7 @@
 
         footer ul li a:hover {
             margin-left: 5px;
+            color: var(--secondary-color, #18cb96);
         }
 
         .fright {
@@ -348,7 +357,7 @@
         .btn-check:focus+.btn,
         .btn:focus {
             outline: 0;
-            box-shadow: 0 0 0 .25rem rgb(19 206 150 / 28%);
+            box-shadow: 0 0 0 .25rem var(--primary-soft, rgba(43, 67, 155, 0.2));
         }
 
         .navbar .right-nav a {
@@ -361,15 +370,15 @@
         }
 
         .software-titles li.active {
-            background-color: #13ce96;
+            background-color: var(--primary-color, #2b439b);
             color: #fff;
             border-radius: 6px;
-            box-shadow: 0px 6px 14px 0px rgb(19 206 150 / 10%);
+            box-shadow: 0px 6px 14px 0px var(--primary-soft, rgba(43, 67, 155, 0.14));
         }
 
         .software-item .item-link {
-            background-image: linear-gradient(73.52deg, #45539b 4.35%, #2a439f 59.44%);
-            box-shadow: 0px 6px 15px 0px rgb(157 162 200);
+            background-image: linear-gradient(73.52deg, var(--primary-color, #2b439b) 4.35%, var(--primary-hover, #21347a) 59.44%);
+            box-shadow: 0px 6px 15px 0px var(--primary-soft, rgba(43, 67, 155, 0.25));
         }
 
         .software-area {
@@ -418,7 +427,7 @@
         .seo-content {
             max-width: 100%;
             margin: 0 auto;
-            font-family: "Inter", "Poppins", sans-serif;
+            font-family: var(--font-sans);
             color: #2b2b2b;
             line-height: 1.8;
         }
@@ -449,7 +458,7 @@
         }
 
         .seo-content strong {
-            color: #0ea5e9;
+            color: var(--primary-color, #2b439b);
             /* highlight keywords */
         }
 
@@ -555,13 +564,13 @@
         }
 
         .mega-menu-list li a:hover {
-            color: #29449C;
+            color: var(--primary-color, #2b439b);
             padding-left: 5px;
         }
 
         .mega-menu-list li a .arrow-icon {
             font-size: 9px;
-            color: #367fa9;
+            color: var(--secondary-color, #18cb96);
             margin-right: 10px;
             transition: transform 0.2s ease;
         }
@@ -689,137 +698,7 @@
     </div>
 
     <!-- Header Area -->
-    <header class="header-area">
-        <nav class="navbar navbar-expand-xl menu_three sticky-nav">
-            <div class="container">
-                <a class="navbar-brand header_logo" href="<?php echo base_url(); ?>">
-                    <img class="main_logo" src="<?php echo base_url(); ?>assets/insuraa.png" alt="logo" />
-                </a>
-                <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="menu_toggle">
-                        <span class="hamburger">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </span>
-                        <span class="hamburger-cross">
-                            <span></span>
-                            <span></span>
-                        </span>
-                    </span>
-                </button>
-                <div class="collapse navbar-collapse justify-content-end" id="navbarText">
-                    <ul class="navbar-nav menu mx-auto">
-                        <?php $segment = $this->uri->segment(1); ?>
-                        <li class="nav-item <?php echo ($segment == '') ? 'active' : ''; ?>">
-                            <a href="<?php echo base_url(); ?>"
-                                class="nav-link <?php echo ($segment == '') ? 'active' : ''; ?>">Home</a>
-                        </li>
-                        <li class="nav-item <?php echo ($segment == 'about-us') ? 'active' : ''; ?>">
-                            <a href="<?php echo base_url('about-us'); ?>"
-                                class="nav-link <?php echo ($segment == 'about-us') ? 'active' : ''; ?>">About Us</a>
-                        </li>
-                        <li class="nav-item <?php echo ($segment == 'pricing') ? 'active' : ''; ?>"
-                            style="display:none;">
-                            <a href="<?php echo base_url('pricing'); ?>"
-                                class="nav-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>">Pricing</a>
-                        </li>
-
-                        <?php
-                        $ci =& get_instance();
-                        $ci->load->model('dynamic_route_model');
-                        $dynamic_routes = $ci->dynamic_route_model->get_all();
-
-                        $is_solution_active = FALSE;
-                        if (!empty($segment)) {
-                            foreach ($dynamic_routes as $route) {
-                                if ($route['route_name'] == $segment) {
-                                    $is_solution_active = TRUE;
-                                    break;
-                                }
-                            }
-                        }
-
-                        $total_routes = count($dynamic_routes);
-                        $cols = [[], [], []];
-                        if ($total_routes > 0) {
-                            $idx = 0;
-                            foreach ($dynamic_routes as $route) {
-                                $cols[$idx % 3][] = $route;
-                                $idx++;
-                            }
-                        }
-                        ?>
-                        <li class="nav-item dropdown-mega <?php echo $is_solution_active ? 'active' : ''; ?>">
-                            <a href="javascript:void(0);"
-                                class="nav-link solutions-nav-link <?php echo $is_solution_active ? 'active' : ''; ?>">Solution</a>
-                            <div class="mega-menu-content">
-                                <div class="mega-menu-row">
-                                    <?php for ($c = 0; $c < 3; $c++): ?>
-                                        <div class="mega-menu-col">
-                                            <ul class="mega-menu-list">
-                                                <?php if (!empty($cols[$c])): ?>
-                                                    <?php foreach ($cols[$c] as $route): ?>
-                                                        <li>
-                                                            <a href="<?php echo base_url($route['route_name']); ?>">
-                                                                <i class="fa fa-chevron-right arrow-icon"></i>
-                                                                <?php echo htmlspecialchars($route['title1'] ?? ''); ?>
-                                                            </a>
-                                                        </li>
-                                                    <?php endforeach; ?>
-                                                <?php endif; ?>
-                                            </ul>
-                                        </div>
-                                    <?php endfor; ?>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="nav-item <?php echo ($segment == 'features') ? 'active' : ''; ?>">
-                            <a href="<?php echo base_url('features'); ?>"
-                                class="nav-link <?php echo ($segment == 'features') ? 'active' : ''; ?>">Features</a>
-                        </li>
-                        <li class="nav-item <?php echo ($segment == 'blog') ? 'active' : ''; ?>">
-                            <a href="<?php echo base_url('blog'); ?>"
-                                class="nav-link <?php echo ($segment == 'blog') ? 'active' : ''; ?>">Blogs</a>
-                        </li>
-                        <li class="nav-item <?php echo ($segment == 'agents') ? 'active' : ''; ?>" style="display:none">
-                            <a href="<?php echo base_url('agents'); ?>"
-                                class="nav-link <?php echo ($segment == 'agents') ? 'active' : ''; ?>">Insurance
-                                Agents</a>
-                        </li>
-                         <li class="nav-item <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>" >
-                            <a href="<?php echo base_url('happy-clients'); ?>"
-                                class="nav-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>">Happy Clients 
-                                </a>
-                        </li>
-                        <li class="nav-item <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">
-                            <a href="<?php echo base_url('contact-us'); ?>"
-                                class="nav-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">Contact
-                                Us</a>
-                        </li>
-                    </ul>
-
-                    <div class="right-nav">
-                        <!-- Calendly link widget begin 
-        <a class="btn btn-red" href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/insuraa-in/45min'});return false;">Book Demo</a>
-     -->
-
-                        <a class="btn btn-red" href="javascript:void(0);" data-bs-toggle="modal"
-                            data-bs-target="#demoContactModal">
-                            Contact Us
-                        </a>
-
-
-                        <a class="btn btn-red" style="display:none;" href="<?php echo base_url('login'); ?>">Login</a>
-                        <a class="btn btn-red" style="display:none;" href="<?php echo base_url('register'); ?>"><i
-                                class="fa fa-plus"></i> &nbsp; New Agent</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php $this->load->view('website/_navbar'); ?>
     <!-- Header Area -->
     <style>
         .demo-button {
@@ -830,18 +709,18 @@
         }
 
         .btn-demo {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
             padding: 15px 30px;
             border-radius: 8px;
             font-weight: 600;
             font-size: 16px;
-            box-shadow: 0 4px 12px rgba(0, 107, 255, 0.3);
+            box-shadow: 0 4px 12px var(--primary-soft, rgba(43, 67, 155, 0.25));
             border: none;
         }
 
         .btn-demo:hover {
-            background: #0056d6;
+            background: var(--primary-hover, #21347a);
             color: white;
         }
 
@@ -992,14 +871,14 @@
         .month-nav-btn {
             background: none;
             border: none;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-size: 18px;
             cursor: pointer;
             padding: 5px 10px;
         }
 
         .month-nav-btn:hover {
-            background: #f0f7ff;
+            background: var(--primary-light, #eef2fb);
             border-radius: 4px;
         }
 
@@ -1068,21 +947,21 @@
         }
 
         .date-cell.available {
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-weight: 600;
         }
 
         .date-cell.available:hover {
-            background: #e6f0ff;
+            background: var(--primary-light, #eef2fb);
         }
 
         .date-cell.selected {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
         }
 
         .date-cell.today {
-            background: #14ae8533;
+            background: var(--secondary-soft, rgba(24, 203, 150, 0.14));
         }
 
         .timezone-box {
@@ -1135,7 +1014,7 @@
             border: 2px solid #e6e6e6;
             background: white;
             border-radius: 6px;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -1144,14 +1023,14 @@
         }
 
         .time-button:hover {
-            border-color: var(--brand);
-            background: #f0f7ff;
+            border-color: var(--primary-color, #2b439b);
+            background: var(--primary-light, #eef2fb);
         }
 
         .time-button.selected {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
-            border-color: var(--brand);
+            border-color: var(--primary-color, #2b439b);
         }
 
         .action-buttons {
@@ -1162,7 +1041,7 @@
         }
 
         .btn-next-step {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
             padding: 10px 35px;
             border: none;
@@ -1173,11 +1052,11 @@
         }
 
         .btn-next-step:hover {
-            background: #0056d6;
+            background: var(--primary-hover, #21347a);
         }
 
         .selected-slot-display {
-            background: #e6f0ff;
+            background: var(--primary-light, #eef2fb);
             padding: 15px 20px;
             border-radius: 8px;
             color: #1a1a1a;
@@ -1211,8 +1090,8 @@
 
         .form-control:focus {
             outline: none;
-            border-color: var(--brand);
-            box-shadow: 0 0 0 3px rgba(0, 107, 255, 0.1);
+            border-color: var(--primary-color, #2b439b);
+            box-shadow: 0 0 0 3px var(--primary-soft, rgba(43, 67, 155, 0.12));
         }
 
         textarea.form-control {
@@ -1224,11 +1103,11 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-weight: 600;
             font-size: 14px;
             text-decoration: none;
-            border: 2px solid var(--brand);
+            border: 2px solid var(--primary-color, #2b439b);
             padding: 10px 20px;
             border-radius: 6px;
             background: white;
@@ -1237,7 +1116,7 @@
         }
 
         .add-guests-link:hover {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
         }
 
@@ -1249,12 +1128,12 @@
         }
 
         .terms-notice a {
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             text-decoration: none;
         }
 
         .btn-schedule {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
             padding: 14px 40px;
             border: none;
@@ -1266,7 +1145,7 @@
         }
 
         .btn-schedule:hover {
-            background: #0056d6;
+            background: var(--primary-hover, #21347a);
         }
 
         .success-container {
@@ -1373,7 +1252,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-size: 14px;
             font-weight: 600;
             background: none;
@@ -1386,7 +1265,7 @@
         }
 
         .back-arrow:hover {
-            background: #f0f7ff;
+            background: var(--primary-light, #eef2fb);
         }
 
         .modal {
@@ -1441,8 +1320,8 @@
 
         .demo-form-control:focus {
             outline: none;
-            border-color: #13ce96;
-            box-shadow: 0 0 0 3px rgba(19, 206, 150, 0.15);
+            border-color: var(--primary-color, #2b439b);
+            box-shadow: 0 0 0 3px var(--primary-soft, rgba(43, 67, 155, 0.15));
         }
 
         textarea.demo-form-control {

@@ -1,14 +1,14 @@
 <main>
   <style>
     .cust-page {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       color: #334155;
       background: #ffffff;
       overflow-x: hidden;
     }
 
     .green-text {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
     }
 
     /* Hero Section */
@@ -21,7 +21,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #e6f7f2;
+      background: var(--secondary-light, #e8fbf5);
       color: #0d9488;
       font-weight: 700;
       font-size: 13px;
@@ -48,7 +48,7 @@
     }
 
     .cust-btn-primary {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff;
       font-weight: 700;
       font-size: 15px;
@@ -59,15 +59,15 @@
       gap: 10px;
       border: none;
       transition: all 0.3s ease;
-      box-shadow: 0 10px 25px rgba(19, 206, 150, 0.3);
+      box-shadow: 0 10px 25px rgba(43, 67, 155, 0.3);
       text-decoration: none;
     }
 
     .cust-btn-primary:hover {
-      background: #10b981;
+      background: var(--secondary-text, #0f8f69);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(19, 206, 150, 0.4);
+      box-shadow: 0 14px 28px rgba(43, 67, 155, 0.4);
     }
 
     .cust-hero-img-wrap {
@@ -90,7 +90,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       margin-bottom: 10px;
       display: block;
     }
@@ -126,8 +126,8 @@
     }
 
     .cust-card:hover {
-      border-color: #13ce96;
-      box-shadow: 0 12px 30px rgba(19, 206, 150, 0.12);
+      border-color: var(--primary-color, #2b439b);
+      box-shadow: 0 12px 30px rgba(43, 67, 155, 0.12);
       transform: translateY(-4px);
     }
 
@@ -135,8 +135,8 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--secondary-light, #e8fbf5);
+      color: var(--primary-color, #2b439b);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -165,8 +165,8 @@
     }
 
     .cust-req-card {
-      background: #e6f7f2;
-      border: 1px dashed #13ce96;
+      background: var(--secondary-light, #e8fbf5);
+      border: 1px dashed var(--primary-color, #2b439b);
       border-radius: 24px;
       padding: 40px 50px;
       display: flex;
@@ -183,7 +183,7 @@
 
     .cust-req-icon {
       font-size: 40px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       flex-shrink: 0;
     }
 
@@ -207,7 +207,7 @@
     }
 
     .ai-cta-banner {
-      background: linear-gradient(135deg, #091e3a 0%, #0d4b4d 50%, #13ce96 100%);
+      background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
       border-radius: 28px;
       padding: 50px 60px;
       color: #ffffff;
@@ -243,7 +243,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-transform: uppercase;
       display: block;
       margin-bottom: 10px;

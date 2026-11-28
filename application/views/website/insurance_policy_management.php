@@ -7,13 +7,13 @@
         }
 
         .green-text {
-            color: #13ce96 !important;
+            color: var(--primary-color, #2b439b) !important;
         }
 
         /* Hero Section */
         .policy-hero {
             padding: 130px 0 60px;
-            background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+            background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
             position: relative;
             overflow: hidden;
         }
@@ -24,8 +24,8 @@
             gap: 8px;
             padding: 6px 18px;
             border-radius: 50px;
-            background: #e6f7f2;
-            color: #13ce96;
+            background: var(--secondary-light, #e8fbf5);
+            color: var(--primary-color, #2b439b);
             font-size: 13px;
             font-weight: 700;
             letter-spacing: .5px;
@@ -51,36 +51,36 @@
 
         .policy-btn-primary,
         .ai-btn-primary {
-            background: #13ce96;
+            background: var(--primary-color, #2b439b);
             color: #ffffff !important;
             border-radius: 5px;
             padding: 13px 30px;
             font-weight: 700;
             font-size: 15px;
-            border: 2px solid #13ce96;
+            border: 2px solid var(--primary-color, #2b439b);
             display: inline-flex;
             align-items: center;
             gap: 10px;
             transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(19, 206, 150, 0.25);
+            box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
         }
 
         .policy-btn-primary:hover,
         .ai-btn-primary:hover {
-            background: #0fa77b;
-            border-color: #0fa77b;
+            background: var(--primary-hover, #21347a);
+            border-color: var(--primary-hover, #21347a);
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(19, 206, 150, 0.35);
+            box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
         }
 
         .policy-btn-outline {
             background: #ffffff;
-            color: #13ce96 !important;
+            color: var(--primary-color, #2b439b) !important;
             border-radius: 50px;
             padding: 12px 32px;
             font-weight: 700;
             font-size: 15px;
-            border: 1.5px solid #13ce96;
+            border: 1.5px solid var(--primary-color, #2b439b);
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -88,7 +88,7 @@
         }
 
         .policy-btn-outline:hover {
-            background: #e6f7f2;
+            background: var(--secondary-light, #e8fbf5);
             transform: translateY(-2px);
         }
 
@@ -123,8 +123,8 @@
         }
 
         .policy-type-card.general-card {
-            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-            border: 1px solid #d1fae5;
+            background: linear-gradient(135deg, #f0fdf4 0%, var(--secondary-light, #e8fbf5) 100%);
+            border: 1px solid var(--secondary-light, #e8fbf5);
         }
 
         .policy-type-card:hover {
@@ -144,15 +144,15 @@
         }
 
         .policy-card-icon.blue-bg {
-            background: #2563eb;
+            background: var(--primary-color, #2b439b);
             color: #ffffff;
             box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
         }
 
         .policy-card-icon.green-bg {
-            background: #13ce96;
+            background: var(--primary-color, #2b439b);
             color: #ffffff;
-            box-shadow: 0 8px 18px rgba(19, 206, 150, 0.25);
+            box-shadow: 0 8px 18px rgba(43, 67, 155, 0.25);
         }
 
         .policy-type-card h2 {
@@ -186,7 +186,7 @@
         }
 
         .policy-feature-list li i {
-            color: #13ce96;
+            color: var(--primary-color, #2b439b);
             font-size: 18px;
             flex-shrink: 0;
         }
@@ -230,7 +230,7 @@
         }
 
         .ai-cta-banner {
-            background: linear-gradient(135deg, #091e3a 0%, #0d4b4d 50%, #13ce96 100%);
+            background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
             border-radius: 28px;
             padding: 50px 60px;
             color: #ffffff;
@@ -266,7 +266,7 @@
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 1px;
-            color: #13ce96;
+            color: var(--primary-color, #2b439b);
             text-transform: uppercase;
             display: block;
             margin-bottom: 10px;
@@ -387,7 +387,7 @@
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <defs>
                                                     <linearGradient id="bgGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                        <stop offset="0%" stop-color="#e0f2fe" />
+                                                        <stop offset="0%" stop-color="var(--primary-light, #eef2fb)" />
                                                         <stop offset="100%" stop-color="#bae6fd" />
                                                     </linearGradient>
                                                     <linearGradient id="shieldGradBlue" x1="0%" y1="0%" x2="100%"
@@ -411,7 +411,7 @@
                                                     <!-- Father -->
                                                     <circle cx="85" cy="45" r="16" fill="#1e3a8a" />
                                                     <path d="M65 110 C65 75, 75 70, 85 70 C95 70, 105 75, 105 110 Z"
-                                                        fill="#2563eb" />
+                                                        fill="#2b439b" />
 
                                                     <!-- Mother -->
                                                     <circle cx="45" cy="52" r="15" fill="#1e3a8a" />
@@ -476,7 +476,7 @@
                                                     </linearGradient>
                                                     <linearGradient id="shieldGradGreen" x1="0%" y1="0%" x2="100%"
                                                         y2="100%">
-                                                        <stop offset="0%" stop-color="#13ce96" />
+                                                        <stop offset="0%" stop-color="#18cb96" />
                                                         <stop offset="100%" stop-color="#059669" />
                                                     </linearGradient>
                                                     <filter id="shadowGen" x="-10%" y="-10%" width="120%" height="120%">
@@ -496,7 +496,7 @@
                                                         filter="url(#shadowGen)" />
                                                     <path
                                                         d="M18 25 L16.5 23.6 C11.3 18.9 8 15.9 8 12.2 C8 9.2 10.4 6.8 13.4 6.8 C15.1 6.8 16.7 7.6 18 8.9 C19.3 7.6 20.9 6.8 22.6 6.8 C25.6 6.8 28 9.2 28 12.2 C28 15.9 24.7 18.9 19.5 23.6 L18 25 Z"
-                                                        fill="#13ce96" />
+                                                        fill="#18cb96" />
                                                 </g>
 
                                                 <!-- Home Icon -->
@@ -523,7 +523,7 @@
                                                         filter="url(#shadowGen)" />
                                                     <path
                                                         d="M25 17 L19 13.5 L19 8 C19 6.9 18.1 6 17 6 C15.9 6 15 6.9 15 8 L15 13.5 L9 17 L9 19 L15 17.5 L15 22 L13 23.5 L13 25 L17 24 L21 25 L21 23.5 L19 22 L19 17.5 L25 19 Z"
-                                                        fill="#2563eb" />
+                                                        fill="#2b439b" />
                                                 </g>
 
                                                 <!-- Motor / Car Icon -->
@@ -538,7 +538,7 @@
                                                 <!-- Central Main Blue Car & Umbrella Visual -->
                                                 <g transform="translate(68, 85)">
                                                     <!-- Blue Car -->
-                                                    <rect x="15" y="40" width="80" height="35" rx="12" fill="#2563eb" />
+                                                    <rect x="15" y="40" width="80" height="35" rx="12" fill="#2b439b" />
                                                     <path d="M25 40 L35 22 L75 22 L85 40 Z" fill="#1d4ed8" />
                                                     <circle cx="35" cy="75" r="10" fill="#1e293b" />
                                                     <circle cx="35" cy="75" r="4" fill="#94a3b8" />

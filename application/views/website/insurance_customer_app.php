@@ -8,13 +8,13 @@
     }
 
     .green-text {
-      color: #13ce96 !important;
+      color: var(--primary-color, #2b439b) !important;
     }
 
     /* Hero Section */
     .custapp-hero {
       padding: 130px 0 60px;
-      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+      background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
@@ -25,8 +25,8 @@
       gap: 8px;
       padding: 6px 18px;
       border-radius: 50px;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--primary-light, #eef2fb);
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .5px;
@@ -61,7 +61,7 @@
     .custapp-tagline-dash {
       width: 28px;
       height: 2.5px;
-      background: #13ce96;
+      background: var(--secondary-color, #18cb96);
       border-radius: 2px;
       margin-bottom: 12px;
     }
@@ -69,9 +69,9 @@
     .custapp-tagline {
       font-size: 24px;
       font-weight: 700;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       font-style: italic;
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
+      font-family: var(--font-sans);
       line-height: 1.3;
       display: inline-block;
       position: relative;
@@ -113,7 +113,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
@@ -126,7 +126,7 @@
       display: inline-block;
       width: 28px;
       height: 2px;
-      background: #13ce96;
+      background: var(--secondary-color, #18cb96);
       border-radius: 2px;
     }
 
@@ -150,8 +150,8 @@
 
     .custapp-feat-card:hover {
       transform: translateY(-6px);
-      border-color: #13ce96;
-      box-shadow: 0 16px 36px rgba(19, 206, 150, 0.12);
+      border-color: var(--secondary-color, #18cb96);
+      box-shadow: 0 16px 36px var(--primary-soft, rgba(43, 67, 155, 0.12));
     }
 
     .custapp-card-icon {
@@ -172,8 +172,8 @@
 
     /* Card Icon Color Variations */
     .custapp-card-icon.mint {
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--secondary-light, #e8fbf5);
+      color: var(--secondary-text, #0f8f69);
     }
 
     .custapp-card-icon.purple {
@@ -182,7 +182,7 @@
     }
 
     .custapp-card-icon.blue {
-      background: #eff6ff;
+      background: var(--primary-light, #eef2fb);
       color: #3b82f6;
     }
 
@@ -222,15 +222,15 @@
     }
 
     .custapp-highlight-card {
-      background: linear-gradient(90deg, #ecfbf5 0%, #f6fdfa 100%);
-      border: 1px solid #d1fae5;
+      background: linear-gradient(90deg, var(--primary-light, #eef2fb) 0%, var(--secondary-light, #e8fbf5) 100%);
+      border: 1px solid var(--secondary-soft, rgba(24, 203, 150, 0.35));
       border-radius: 24px;
       padding: 28px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      box-shadow: 0 6px 25px rgba(19, 206, 150, 0.05);
+      box-shadow: 0 6px 25px var(--primary-soft, rgba(43, 67, 155, 0.06));
       position: relative;
       overflow: hidden;
     }
@@ -245,8 +245,8 @@
       width: 64px;
       height: 64px;
       border-radius: 20px;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--secondary-light, #e8fbf5);
+      color: var(--primary-color, #2b439b);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -270,7 +270,7 @@
     }
 
     .custapp-doodle-arrow {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       flex-shrink: 0;
     }
 
@@ -281,7 +281,7 @@
     }
 
     .ai-cta-banner {
-      background: linear-gradient(135deg, #091e3a 0%, #0d4b4d 50%, #13ce96 100%);
+      background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
       border-radius: 28px;
       padding: 50px 60px;
       color: #ffffff;
@@ -293,7 +293,7 @@
       display: inline-block;
       width: 28px;
       height: 3px;
-      background: #13ce96;
+      background: var(--secondary-color, #18cb96);
       border-radius: 2px;
       margin-bottom: 20px;
     }
@@ -314,27 +314,27 @@
     }
 
     .ai-btn-primary {
-      background: #13ce96;
-      color: #ffffff !important;
+      background: var(--secondary-color, #18cb96);
+      color: #0f172a !important;
       border-radius: 5px;
       padding: 13px 30px;
       font-weight: 700;
       font-size: 15px;
-      border: 2px solid #13ce96;
+      border: 2px solid var(--secondary-color, #18cb96);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(19, 206, 150, 0.25);
+      box-shadow: 0 8px 20px var(--secondary-soft, rgba(24, 203, 150, 0.25));
       text-decoration: none;
     }
 
     .ai-btn-primary:hover {
-      background: #0fa77b;
-      border-color: #0fa77b;
+      background: #ffffff;
+      border-color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(19, 206, 150, 0.35);
-      color: #ffffff !important;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+      color: var(--primary-color, #2b439b) !important;
     }
 
     .ai-cta-img-wrap {
@@ -350,7 +350,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-transform: uppercase;
       display: block;
       margin-bottom: 10px;
@@ -439,7 +439,7 @@
               <div class="custapp-tagline">
                 Your agency in your customer's pocket.
                 <svg class="custapp-tagline-curve" viewBox="0 0 200 8" fill="none" preserveAspectRatio="none">
-                  <path d="M2,6 C60,2 140,2 198,6" stroke="#13ce96" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M2,6 C60,2 140,2 198,6" stroke="#18cb96" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
               </div>
             </div>
@@ -553,7 +553,7 @@
           </div>
           <div class="custapp-doodle-arrow">
             <svg width="68" height="42" viewBox="0 0 68 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M58 8 C42 16, 22 28, 6 36 M6 36 L18 33 M6 36 L14 23" stroke="#13ce96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M58 8 C42 16, 22 28, 6 36 M6 36 L18 33 M6 36 L14 23" stroke="#18cb96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
         </div>

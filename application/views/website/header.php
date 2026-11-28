@@ -5,10 +5,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title><?php echo $mtitle; ?></title>
+    <?php
+    $safe_mtitle = htmlspecialchars((string)($mtitle ?? ''), ENT_QUOTES, 'UTF-8');
+    $safe_mdescription = htmlspecialchars((string)($mdiscription ?? ''), ENT_QUOTES, 'UTF-8');
+    $safe_mkeyword = htmlspecialchars((string)($mkeyword ?? ''), ENT_QUOTES, 'UTF-8');
+    ?>
+    <title><?php echo $safe_mtitle; ?></title>
 
-    <meta name="description" content="<?php echo $mdiscription; ?>">
-    <meta name="keywords" content="<?php echo $mkeyword; ?>">
+    <meta name="description" content="<?php echo $safe_mdescription; ?>">
+    <meta name="keywords" content="<?php echo $safe_mkeyword; ?>">
 
     <?php
     $current_url = current_url();
@@ -327,22 +332,23 @@
     <meta name="author" content="Insuraa">
     <meta name="robots" content="index, follow">
 
+    <?php $safe_current_url = htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8'); ?>
     <!-- FIX 1: canonical hardcoded home URL na badle vaastvik current page URL -->
-    <link rel="canonical" href="<?php echo $current_url; ?>" />
+    <link rel="canonical" href="<?php echo $safe_current_url; ?>" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <!-- FIX 1: og:url pan hardcoded home na badle vaastvik current page URL -->
-    <meta property="og:url" content="<?php echo $current_url; ?>" />
-    <meta property="og:title" content="<?php echo $mtitle; ?>" />
-    <meta property="og:description" content="<?php echo $mdiscription; ?>" />
+    <meta property="og:url" content="<?php echo $safe_current_url; ?>" />
+    <meta property="og:title" content="<?php echo $safe_mtitle; ?>" />
+    <meta property="og:description" content="<?php echo $safe_mdescription; ?>" />
     <meta property="og:image" content="<?php echo base_url('assets/preview.png'); ?>" />
     <meta property="og:site_name" content="Insuraa" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?php echo $mtitle; ?>">
-    <meta name="twitter:description" content="<?php echo $mdiscription; ?>">
+    <meta name="twitter:title" content="<?php echo $safe_mtitle; ?>">
+    <meta name="twitter:description" content="<?php echo $safe_mdescription; ?>">
     <meta name="twitter:image" content="<?php echo base_url('assets/preview.png'); ?>">
 
     <!-- Business Contact -->
@@ -357,10 +363,6 @@
     <link rel="icon"
         href="<?= !empty($setting['favicon']) ? base_url($setting['favicon']) : base_url('assets/favicon.png'); ?>">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/fontawesome.min.css" />
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/elegant-icons.min.css" />
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/animate.min.css" />
@@ -371,6 +373,8 @@
         href="<?php echo base_url(); ?>assets/website/css/style.css?v=<?php echo rand(100, 100000); ?>" />
     <link rel="stylesheet"
         href="<?php echo base_url(); ?>assets/website/css/responsive.css?v=<?php echo rand(100, 100000); ?>" />
+    <link rel="stylesheet"
+        href="<?php echo base_url(); ?>assets/website/css/navbar-indisell.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/navbar-indisell.css') ?: 1; ?>" />
     <script src="<?php echo base_url(); ?>assets/website/js/plugin/jquery-3.5.0.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <link rel="stylesheet"
@@ -385,28 +389,28 @@
         }
 
         .bg-red-150 {
-            background: #c1f2e366;
+            background: var(--primary-light, #eef2fb);
         }
 
         .testimonial-area-two .swiper-slide-active .testimonial-review {
-            background: #c1f2e366;
+            background: var(--primary-light, #eef2fb);
         }
 
         .features-content h2::before,
         .features-content h2::before {
-            background: #c1f2e366;
+            background: var(--secondary-soft, rgba(24, 203, 150, 0.14));
         }
 
         .testimonial-review {
-            background: #c1f2e366;
+            background: var(--primary-light, #eef2fb);
         }
 
         .features-image .round-object {
-            background: #c1f2e366;
+            background: var(--secondary-soft, rgba(24, 203, 150, 0.14));
         }
 
         .footer-area .footer-shape {
-            background-color: #13ce96;
+            background-color: var(--secondary-color, #18cb96);
         }
 
         .menu>.nav-item>.nav-link:after {
@@ -452,7 +456,7 @@
 
         .btn-red:hover {
             color: #ffffff;
-            background-color: #118663;
+            background-color: var(--primary-hover, #21347a);
         }
 
         .footerp {
@@ -465,6 +469,7 @@
 
         footer ul li a:hover {
             margin-left: 5px;
+            color: var(--secondary-color, #18cb96);
         }
 
         .fright {
@@ -527,7 +532,7 @@
         .btn-check:focus+.btn,
         .btn:focus {
             outline: 0;
-            box-shadow: 0 0 0 .25rem rgb(19 206 150 / 28%);
+            box-shadow: 0 0 0 .25rem var(--primary-soft, rgba(43, 67, 155, 0.2));
         }
 
         .navbar .right-nav a {
@@ -540,15 +545,15 @@
         }
 
         .software-titles li.active {
-            background-color: #13ce96;
+            background-color: var(--primary-color, #2b439b);
             color: #fff;
             border-radius: 6px;
-            box-shadow: 0px 6px 14px 0px rgb(19 206 150 / 10%);
+            box-shadow: 0px 6px 14px 0px var(--primary-soft, rgba(43, 67, 155, 0.14));
         }
 
         .software-item .item-link {
-            background-image: linear-gradient(73.52deg, #45539b 4.35%, #2a439f 59.44%);
-            box-shadow: 0px 6px 15px 0px rgb(157 162 200);
+            background-image: linear-gradient(73.52deg, var(--primary-color, #2b439b) 4.35%, var(--primary-hover, #21347a) 59.44%);
+            box-shadow: 0px 6px 15px 0px var(--primary-soft, rgba(43, 67, 155, 0.25));
         }
 
         .software-area {
@@ -605,7 +610,7 @@
         .seo-content {
             max-width: 100%;
             margin: 0 auto;
-            font-family: "Inter", "Poppins", sans-serif;
+            font-family: var(--font-sans);
             color: #2b2b2b;
             line-height: 1.8;
         }
@@ -636,7 +641,7 @@
         }
 
         .seo-content strong {
-            color: #0ea5e9;
+            color: var(--primary-color, #2b439b);
             /* highlight keywords */
         }
 
@@ -742,13 +747,13 @@
         }
 
         .mega-menu-list li a:hover {
-            color: #29449C;
+            color: var(--primary-color, #2b439b);
             padding-left: 5px;
         }
 
         .mega-menu-list li a .arrow-icon {
             font-size: 9px;
-            color: #367fa9;
+            color: var(--secondary-color, #18cb96);
             margin-right: 10px;
             transition: transform 0.2s ease;
         }
@@ -866,18 +871,18 @@
         }
 
         .btn-demo {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
             padding: 15px 30px;
             border-radius: 8px;
             font-weight: 600;
             font-size: 16px;
-            box-shadow: 0 4px 12px rgba(0, 107, 255, 0.3);
+            box-shadow: 0 4px 12px var(--primary-soft, rgba(43, 67, 155, 0.25));
             border: none;
         }
 
         .btn-demo:hover {
-            background: #0056d6;
+            background: var(--primary-hover, #21347a);
             color: white;
         }
 
@@ -1028,14 +1033,14 @@
         .month-nav-btn {
             background: none;
             border: none;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-size: 18px;
             cursor: pointer;
             padding: 5px 10px;
         }
 
         .month-nav-btn:hover {
-            background: #f0f7ff;
+            background: var(--primary-light, #eef2fb);
             border-radius: 4px;
         }
 
@@ -1104,21 +1109,21 @@
         }
 
         .date-cell.available {
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-weight: 600;
         }
 
         .date-cell.available:hover {
-            background: #e6f0ff;
+            background: var(--primary-light, #eef2fb);
         }
 
         .date-cell.selected {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
         }
 
         .date-cell.today {
-            background: #14ae8533;
+            background: var(--secondary-soft, rgba(24, 203, 150, 0.14));
         }
 
         .timezone-box {
@@ -1171,7 +1176,7 @@
             border: 2px solid #e6e6e6;
             background: white;
             border-radius: 6px;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -1180,14 +1185,14 @@
         }
 
         .time-button:hover {
-            border-color: var(--brand);
-            background: #f0f7ff;
+            border-color: var(--primary-color, #2b439b);
+            background: var(--primary-light, #eef2fb);
         }
 
         .time-button.selected {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
-            border-color: var(--brand);
+            border-color: var(--primary-color, #2b439b);
         }
 
         .action-buttons {
@@ -1198,7 +1203,7 @@
         }
 
         .btn-next-step {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
             padding: 10px 35px;
             border: none;
@@ -1209,11 +1214,11 @@
         }
 
         .btn-next-step:hover {
-            background: #0056d6;
+            background: var(--primary-hover, #21347a);
         }
 
         .selected-slot-display {
-            background: #e6f0ff;
+            background: var(--primary-light, #eef2fb);
             padding: 15px 20px;
             border-radius: 8px;
             color: #1a1a1a;
@@ -1247,8 +1252,8 @@
 
         .form-control:focus {
             outline: none;
-            border-color: var(--brand);
-            box-shadow: 0 0 0 3px rgba(0, 107, 255, 0.1);
+            border-color: var(--primary-color, #2b439b);
+            box-shadow: 0 0 0 3px var(--primary-soft, rgba(43, 67, 155, 0.12));
         }
 
         textarea.form-control {
@@ -1260,11 +1265,11 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-weight: 600;
             font-size: 14px;
             text-decoration: none;
-            border: 2px solid var(--brand);
+            border: 2px solid var(--primary-color, #2b439b);
             padding: 10px 20px;
             border-radius: 6px;
             background: white;
@@ -1273,7 +1278,7 @@
         }
 
         .add-guests-link:hover {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
         }
 
@@ -1285,12 +1290,12 @@
         }
 
         .terms-notice a {
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             text-decoration: none;
         }
 
         .btn-schedule {
-            background: var(--brand);
+            background: var(--primary-color, #2b439b);
             color: white;
             padding: 14px 40px;
             border: none;
@@ -1409,7 +1414,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: var(--brand);
+            color: var(--primary-color, #2b439b);
             font-size: 14px;
             font-weight: 600;
             background: none;
@@ -1422,7 +1427,7 @@
         }
 
         .back-arrow:hover {
-            background: #f0f7ff;
+            background: var(--primary-light, #eef2fb);
         }
 
         .modal {
@@ -1477,8 +1482,8 @@
 
         .demo-form-control:focus {
             outline: none;
-            border-color: #13ce96;
-            box-shadow: 0 0 0 3px rgba(19, 206, 150, 0.15);
+            border-color: var(--primary-color, #2b439b);
+            box-shadow: 0 0 0 3px var(--primary-soft, rgba(43, 67, 155, 0.15));
         }
 
         textarea.demo-form-control {
@@ -1536,545 +1541,6 @@
         .header-container{
             max-width: 1500px;
         }
-
-        /* ===== Global Manrope Font Family ===== */
-        body, input, button, select, textarea {
-            font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-        }
-
-        h1, h2, h3, h4, h5, h6,
-        p, li, label, figure, blockquote, dl, dd,
-        a:not([class*="fa"]):not([class*="icon"]),
-        span:not([class*="fa"]):not([class*="icon"]):not(.hamburger):not(.hamburger-cross) {
-            font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-        }
-
-        /* ===== IndiSell-Style Insuraa Navbar ===== */
-        .ins-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1111;
-            background: #ffffff;
-            transition: box-shadow 0.25s ease;
-        }
-
-        .ins-header.is-scrolled {
-            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
-        }
-
-        /* Top Dark Announcement Bar */
-        .ins-topbar {
-            background: #090d16;
-            color: #cbd5e1;
-            padding: 7px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .ins-topbar-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 13px;
-            line-height: 1.35;
-        }
-
-        .ins-topbar-sparkle {
-            display: inline-flex;
-            align-items: center;
-            color: #fbbf24;
-            flex-shrink: 0;
-        }
-
-        .ins-topbar-text {
-            color: #cbd5e1;
-            font-weight: 500;
-            font-size: 13px;
-        }
-
-        .ins-topbar-text strong {
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        .ins-topbar-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 3px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.06);
-            color: #ffffff !important;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none !important;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .ins-topbar-cta:hover {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 255, 255, 0.42);
-            color: #ffffff !important;
-        }
-
-        /* Main White Navbar */
-        .ins-navbar,
-        .ins-navbar.sticky-nav,
-        .ins-navbar.sticky-nav.navbar_fixed {
-            position: relative !important;
-            top: auto !important;
-            left: auto !important;
-            width: 100%;
-            background: #ffffff !important;
-            border-bottom: 1px solid #eef0f4;
-            box-shadow: none !important;
-            padding: 0 !important;
-            z-index: 20;
-        }
-
-        .ins-nav-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 66px;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .ins-brand {
-            justify-self: start;
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none !important;
-            flex-shrink: 0;
-        }
-
-        .ins-brand img.main_logo {
-            height: 34px;
-            width: auto;
-            max-width: 150px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .ins-nav-list {
-            justify-self: center;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .ins-nav-item {
-            position: relative;
-        }
-
-        .ins-nav-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 15px;
-            border-radius: 999px;
-            font-size: 14.5px;
-            font-weight: 500;
-            line-height: 1.3;
-            color: #334155 !important;
-            text-decoration: none !important;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.18s ease, color 0.18s ease;
-            white-space: nowrap;
-        }
-
-        .ins-nav-link:hover,
-        .ins-nav-link.active,
-        .ins-dropdown-item:hover > .ins-nav-link,
-        .ins-dropdown-item.is-open > .ins-nav-link {
-            background-color: #f6f4ec;
-            color: #0f172a !important;
-            font-weight: 600;
-        }
-
-        .ins-chevron {
-            width: 14px;
-            height: 14px;
-            color: #64748b;
-            transition: transform 0.2s ease, color 0.2s ease;
-            flex-shrink: 0;
-        }
-
-        .ins-dropdown-item:hover > .ins-nav-link .ins-chevron,
-        .ins-dropdown-item.is-open > .ins-nav-link .ins-chevron {
-            transform: rotate(180deg);
-            color: #0f172a;
-        }
-
-        /* Mega Dropdown Card */
-        .ins-mega-menu {
-            position: absolute;
-            top: calc(100% + 12px);
-            left: 50%;
-            width: 640px;
-            max-width: calc(100vw - 32px);
-            background: #ffffff;
-            border: 1px solid #e8ebf0;
-            border-radius: 20px;
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(15, 23, 42, 0.04);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateX(-50%) translateY(8px);
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-            z-index: 1200;
-        }
-
-        .ins-mega-menu::before {
-            content: "";
-            position: absolute;
-            top: -16px;
-            left: 0;
-            right: 0;
-            height: 16px;
-        }
-
-        @media (min-width: 992px) {
-            .ins-dropdown-item:hover > .ins-mega-menu,
-            .ins-dropdown-item:focus-within > .ins-mega-menu,
-            .ins-dropdown-item.is-open > .ins-mega-menu {
-                opacity: 1;
-                visibility: visible;
-                transform: translateX(-50%) translateY(0);
-                pointer-events: auto;
-            }
-        }
-
-        .ins-mega-card-inner {
-            border-radius: 20px;
-            overflow: hidden;
-            background: #ffffff;
-        }
-
-        .ins-mega-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px 24px;
-            padding: 24px 26px 20px;
-        }
-
-        .ins-mega-col-title {
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #64748b;
-            margin: 0 0 12px 10px;
-        }
-
-        .ins-mega-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 13px;
-            padding: 10px;
-            border-radius: 12px;
-            text-decoration: none !important;
-            transition: background-color 0.18s ease;
-        }
-
-        .ins-mega-item + .ins-mega-item {
-            margin-top: 4px;
-        }
-
-        .ins-mega-item:hover {
-            background-color: #f6f7fb;
-        }
-
-        .ins-mega-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: #eef2ff;
-            color: #4b64ff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-
-        .ins-mega-icon svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .ins-mega-item-title {
-            display: block;
-            font-size: 14.5px;
-            font-weight: 700;
-            line-height: 1.3;
-            color: #0f172a;
-            margin-bottom: 3px;
-        }
-
-        .ins-mega-item-desc {
-            display: block;
-            font-size: 12.5px;
-            font-weight: 400;
-            line-height: 1.45;
-            color: #64748b;
-        }
-
-        .ins-mega-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 28px;
-            background: #f7f6f0;
-            border-top: 1px solid #efede6;
-            color: #0f172a !important;
-            font-size: 13.5px;
-            font-weight: 700;
-            text-decoration: none !important;
-            transition: background-color 0.18s ease;
-        }
-
-        .ins-mega-footer:hover {
-            background: #f1efe6;
-            color: #0f172a !important;
-        }
-
-        .ins-mega-footer svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.18s ease;
-        }
-
-        .ins-mega-footer:hover svg {
-            transform: translateX(3px);
-        }
-
-        /* Right Action Buttons */
-        .ins-nav-right {
-            justify-self: end;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .ins-btn-login {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 18px;
-            border-radius: 999px;
-            border: 1px solid #e2e8f0;
-            background: #ffffff;
-            color: #0f172a !important;
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.3;
-            text-decoration: none !important;
-            transition: background-color 0.18s ease, border-color 0.18s ease;
-            white-space: nowrap;
-        }
-
-        .ins-btn-login:hover {
-            background: #f8fafc;
-            border-color: #cbd5e1;
-            color: #0f172a !important;
-        }
-
-        .ins-btn-demo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 7px 8px 7px 18px;
-            border-radius: 999px;
-            background: #4b64ff;
-            color: #ffffff !important;
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.3;
-            text-decoration: none !important;
-            box-shadow: 0 6px 18px rgba(75, 100, 255, 0.30);
-            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .ins-btn-demo:hover {
-            background: #3d56f0;
-            color: #ffffff !important;
-            box-shadow: 0 8px 22px rgba(75, 100, 255, 0.40);
-            transform: translateY(-1px);
-        }
-
-        .ins-btn-demo-arrow {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.22);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease;
-        }
-
-        .ins-btn-demo:hover .ins-btn-demo-arrow {
-            transform: translateX(2px);
-        }
-
-        /* Mobile Toggle & Drawer */
-        .ins-mobile-toggle {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            background: #ffffff;
-            color: #0f172a;
-            cursor: pointer;
-            padding: 0;
-        }
-
-        .ins-mobile-drawer {
-            display: none;
-            background: #ffffff;
-            border-bottom: 1px solid #e8ebf0;
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
-            padding: 14px 20px 20px;
-            max-height: calc(100vh - 104px);
-            overflow-y: auto;
-        }
-
-        .ins-mobile-drawer.is-open {
-            display: block;
-        }
-
-        .ins-mobile-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .ins-mobile-link,
-        .ins-mobile-accordion-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 11px 14px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #0f172a !important;
-            text-decoration: none !important;
-            background: transparent;
-            border: none;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .ins-mobile-link:hover,
-        .ins-mobile-link.active,
-        .ins-mobile-accordion-btn[aria-expanded="true"] {
-            background: #f6f4ec;
-        }
-
-        .ins-mobile-sub {
-            display: none;
-            padding: 6px 8px 8px 12px;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .ins-mobile-sub.is-open {
-            display: flex;
-        }
-
-        .ins-mobile-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid #eef0f4;
-        }
-
-        .ins-mobile-actions .ins-btn-login,
-        .ins-mobile-actions .ins-btn-demo {
-            width: 100%;
-            padding-top: 10px;
-            padding-bottom: 10px;
-        }
-
-        @media (max-width: 1150px) and (min-width: 992px) {
-            .ins-nav-container {
-                display: flex;
-                justify-content: space-between;
-                gap: 12px;
-                padding: 0 16px;
-            }
-
-            .ins-nav-link {
-                padding: 7px 11px;
-                font-size: 13.5px;
-            }
-
-            .ins-btn-login,
-            .ins-btn-demo {
-                font-size: 13px;
-            }
-        }
-
-        @media (max-width: 991px) {
-            .ins-nav-list,
-            .ins-nav-right {
-                display: none;
-            }
-
-            .ins-mobile-toggle {
-                display: inline-flex;
-            }
-
-            .ins-nav-container {
-                display: flex;
-                justify-content: space-between;
-                padding: 0 16px;
-                height: 62px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .ins-topbar {
-                padding: 6px 12px;
-            }
-
-            .ins-topbar-inner {
-                gap: 8px;
-                font-size: 12px;
-            }
-
-            .ins-topbar-desc {
-                display: none;
-            }
-        }
     </style>
 
 
@@ -2115,341 +1581,7 @@
     </div>
 
     <!-- Header Area -->
-    <?php
-    $segment = $this->uri->segment(1);
-    $solution_segments = [
-        'insurance-software',
-        'who-is-insuraa-for',
-        'insurance-agent-app',
-        'insurance-customer-app',
-        'ai-policy-extraction'
-    ];
-    $is_solution_active = in_array($segment, $solution_segments, true);
-    ?>
-    <header class="header-area ins-header" id="insHeader">
-        <!-- Top Announcement Bar -->
-        <div class="ins-topbar">
-            <div class="ins-topbar-inner">
-                <span class="ins-topbar-sparkle" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L14.2 8.4L20.6 10.6L14.2 12.8L12 19.2L9.8 12.8L3.4 10.6L9.8 8.4L12 2Z" />
-                    </svg>
-                </span>
-                <span class="ins-topbar-text">
-                    <strong>AI-Powered Insurance CRM</strong>
-                    <span class="ins-topbar-desc"> — book a free 20-minute walkthrough for your agency</span>
-                </span>
-                <a href="javascript:void(0);" class="ins-topbar-cta" data-bs-toggle="modal" data-bs-target="#demoContactModal">
-                    Book a demo
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14" />
-                        <path d="m12 5 7 7-7 7" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <!-- Main Navbar -->
-        <nav class="ins-navbar sticky-nav" aria-label="Main navigation">
-            <div class="ins-nav-container">
-                <a class="ins-brand header_logo" href="<?php echo base_url(); ?>">
-                    <img class="main_logo"
-                        src="<?= !empty($setting['header_logo']) ? base_url($setting['header_logo']) : base_url('assets/insuraa.png'); ?>"
-                        alt="Insuraa">
-                </a>
-
-                <ul class="ins-nav-list">
-                        <li class="ins-nav-item">
-                            <a href="<?php echo base_url('features'); ?>"
-                                class="ins-nav-link <?php echo ($segment == 'features') ? 'active' : ''; ?>">Features</a>
-                        </li>
-
-                        <li class="ins-nav-item ins-dropdown-item" id="insSolutionsDropdown">
-                            <button type="button"
-                                class="ins-nav-link <?php echo $is_solution_active ? 'active' : ''; ?>"
-                                id="insSolutionsToggle"
-                                aria-expanded="false"
-                                aria-haspopup="true">
-                                <span>Solutions</span>
-                                <svg class="ins-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m6 9 6 6 6-6" />
-                                </svg>
-                            </button>
-
-                            <div class="ins-mega-menu" role="menu" aria-labelledby="insSolutionsToggle">
-                                <div class="ins-mega-card-inner">
-                                    <div class="ins-mega-grid">
-                                        <div>
-                                            <div class="ins-mega-col-title">FOR TEAMS &amp; FIRMS</div>
-                                            <a href="<?php echo base_url('insurance-software'); ?>" class="ins-mega-item" role="menuitem">
-                                                <span class="ins-mega-icon" aria-hidden="true">
-                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                        <path d="M3 21h18" />
-                                                        <path d="M5 21V7l8-4v18" />
-                                                        <path d="M19 21V11l-6-4" />
-                                                        <path d="M9 9v.01" />
-                                                        <path d="M9 12v.01" />
-                                                        <path d="M9 15v.01" />
-                                                    </svg>
-                                                </span>
-                                                <span>
-                                                    <span class="ins-mega-item-title">Insurance agencies</span>
-                                                    <span class="ins-mega-item-desc">Manage clients, policies, renewals &amp; agency operations.</span>
-                                                </span>
-                                            </a>
-
-                                            <a href="<?php echo base_url('who-is-insuraa-for'); ?>" class="ins-mega-item" role="menuitem">
-                                                <span class="ins-mega-icon" aria-hidden="true">
-                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                                                        <circle cx="9" cy="7" r="4" />
-                                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                                                    </svg>
-                                                </span>
-                                                <span>
-                                                    <span class="ins-mega-item-title">IMFs</span>
-                                                    <span class="ins-mega-item-desc">Built for Insurance Marketing Firms &amp; advisor networks.</span>
-                                                </span>
-                                            </a>
-                                        </div>
-
-                                        <div>
-                                            <div class="ins-mega-col-title">APPS &amp; AI AUTOMATION</div>
-                                            <a href="<?php echo base_url('insurance-agent-app'); ?>" class="ins-mega-item" role="menuitem">
-                                                <span class="ins-mega-icon" aria-hidden="true">
-                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                        <rect x="7" y="2" width="10" height="20" rx="2" />
-                                                        <path d="M11 18h2" />
-                                                    </svg>
-                                                </span>
-                                                <span>
-                                                    <span class="ins-mega-item-title">Mobile apps</span>
-                                                    <span class="ins-mega-item-desc">Connected Agent &amp; Customer apps on iOS and Android.</span>
-                                                </span>
-                                            </a>
-
-                                            <a href="<?php echo base_url('ai-policy-extraction'); ?>" class="ins-mega-item" role="menuitem">
-                                                <span class="ins-mega-icon" aria-hidden="true">
-                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                        <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z" />
-                                                        <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
-                                                    </svg>
-                                                </span>
-                                                <span>
-                                                    <span class="ins-mega-item-title">AI policy extraction</span>
-                                                    <span class="ins-mega-item-desc">Upload policy PDFs and auto-extract details instantly.</span>
-                                                </span>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <a href="<?php echo base_url('who-is-insuraa-for'); ?>" class="ins-mega-footer">
-                                        <span>Explore all Insuraa solutions</span>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M5 12h14" />
-                                            <path d="m12 5 7 7-7 7" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="ins-nav-item">
-                            <a href="<?php echo base_url('pricing'); ?>"
-                                class="ins-nav-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>">Pricing</a>
-                        </li>
-
-                        <li class="ins-nav-item">
-                            <a href="<?php echo base_url('blog'); ?>"
-                                class="ins-nav-link <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>">Blog</a>
-                        </li>
-
-                        <li class="ins-nav-item">
-                            <a href="<?php echo base_url('contact-us'); ?>"
-                                class="ins-nav-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">Contact Us</a>
-                        </li>
-                    </ul>
-
-                <div class="ins-nav-right">
-                    <a href="<?php echo base_url('distribution-partner'); ?>" class="ins-btn-login">Partner With Us</a>
-                    <a href="javascript:void(0);" class="ins-btn-demo" data-bs-toggle="modal" data-bs-target="#demoContactModal">
-                        <span>Book Free Demo</span>
-                        <span class="ins-btn-demo-arrow" aria-hidden="true">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14" />
-                                <path d="m12 5 7 7-7 7" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-
-                <button type="button" class="ins-mobile-toggle" id="insMobileToggle" aria-label="Toggle navigation" aria-expanded="false">
-                    <svg id="insIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <path d="M4 7h16M4 12h16M4 17h16" />
-                    </svg>
-                    <svg id="insIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
-                        <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Mobile Drawer -->
-            <div class="ins-mobile-drawer" id="insMobileDrawer">
-                <ul class="ins-mobile-list">
-                    <li>
-                        <a href="<?php echo base_url('features'); ?>"
-                            class="ins-mobile-link <?php echo ($segment == 'features') ? 'active' : ''; ?>">Features</a>
-                    </li>
-                    <li>
-                        <button type="button" class="ins-mobile-accordion-btn" id="insMobileSolutionsBtn" aria-expanded="false">
-                            <span>Solutions</span>
-                            <svg class="ins-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="m6 9 6 6 6-6" />
-                            </svg>
-                        </button>
-                        <div class="ins-mobile-sub" id="insMobileSolutionsSub">
-                            <a href="<?php echo base_url('insurance-software'); ?>" class="ins-mega-item">
-                                <span class="ins-mega-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
-                                    </svg>
-                                </span>
-                                <span>
-                                    <span class="ins-mega-item-title">Insurance agencies</span>
-                                    <span class="ins-mega-item-desc">Policies, renewals &amp; agency management</span>
-                                </span>
-                            </a>
-                            <a href="<?php echo base_url('who-is-insuraa-for'); ?>" class="ins-mega-item">
-                                <span class="ins-mega-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                                        <circle cx="9" cy="7" r="4" />
-                                    </svg>
-                                </span>
-                                <span>
-                                    <span class="ins-mega-item-title">IMFs</span>
-                                    <span class="ins-mega-item-desc">Insurance Marketing Firms &amp; networks</span>
-                                </span>
-                            </a>
-                            <a href="<?php echo base_url('insurance-agent-app'); ?>" class="ins-mega-item">
-                                <span class="ins-mega-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="7" y="2" width="10" height="20" rx="2" />
-                                        <path d="M11 18h2" />
-                                    </svg>
-                                </span>
-                                <span>
-                                    <span class="ins-mega-item-title">Mobile apps</span>
-                                    <span class="ins-mega-item-desc">Agent &amp; Customer mobile apps</span>
-                                </span>
-                            </a>
-                            <a href="<?php echo base_url('ai-policy-extraction'); ?>" class="ins-mega-item">
-                                <span class="ins-mega-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z" />
-                                    </svg>
-                                </span>
-                                <span>
-                                    <span class="ins-mega-item-title">AI policy extraction</span>
-                                    <span class="ins-mega-item-desc">Auto-extract policy data with AI</span>
-                                </span>
-                            </a>
-                        </div>
-                    </li>
-                    <li>
-                        <a href="<?php echo base_url('pricing'); ?>"
-                            class="ins-mobile-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>">Pricing</a>
-                    </li>
-                    <li>
-                        <a href="<?php echo base_url('blog'); ?>"
-                            class="ins-mobile-link <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>">Blog</a>
-                    </li>
-                    <li>
-                        <a href="<?php echo base_url('contact-us'); ?>"
-                            class="ins-mobile-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">Contact Us</a>
-                    </li>
-                </ul>
-
-                <div class="ins-mobile-actions">
-                    <a href="<?php echo base_url('distribution-partner'); ?>" class="ins-btn-login">Partner With Us</a>
-                    <a href="javascript:void(0);" class="ins-btn-demo" data-bs-toggle="modal" data-bs-target="#demoContactModal">
-                        <span>Book Free Demo</span>
-                        <span class="ins-btn-demo-arrow" aria-hidden="true">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14" />
-                                <path d="m12 5 7 7-7 7" />
-                            </svg>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <script>
-        (function () {
-            var header = document.getElementById('insHeader');
-            var solutionsWrap = document.getElementById('insSolutionsDropdown');
-            var solutionsToggle = document.getElementById('insSolutionsToggle');
-            var mobileToggle = document.getElementById('insMobileToggle');
-            var mobileDrawer = document.getElementById('insMobileDrawer');
-            var iconOpen = document.getElementById('insIconOpen');
-            var iconClose = document.getElementById('insIconClose');
-            var mobileSolBtn = document.getElementById('insMobileSolutionsBtn');
-            var mobileSolSub = document.getElementById('insMobileSolutionsSub');
-
-            window.addEventListener('scroll', function () {
-                if (header) {
-                    header.classList.toggle('is-scrolled', window.scrollY > 8);
-                }
-            }, { passive: true });
-
-            if (solutionsToggle && solutionsWrap) {
-                solutionsToggle.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var isOpen = solutionsWrap.classList.toggle('is-open');
-                    solutionsToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                });
-
-                document.addEventListener('click', function (e) {
-                    if (!solutionsWrap.contains(e.target)) {
-                        solutionsWrap.classList.remove('is-open');
-                        solutionsToggle.setAttribute('aria-expanded', 'false');
-                    }
-                });
-
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') {
-                        solutionsWrap.classList.remove('is-open');
-                        solutionsToggle.setAttribute('aria-expanded', 'false');
-                    }
-                });
-            }
-
-            if (mobileToggle && mobileDrawer) {
-                mobileToggle.addEventListener('click', function () {
-                    var open = mobileDrawer.classList.toggle('is-open');
-                    mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    if (iconOpen && iconClose) {
-                        iconOpen.style.display = open ? 'none' : 'block';
-                        iconClose.style.display = open ? 'block' : 'none';
-                    }
-                });
-            }
-
-            if (mobileSolBtn && mobileSolSub) {
-                mobileSolBtn.addEventListener('click', function () {
-                    var open = mobileSolSub.classList.toggle('is-open');
-                    mobileSolBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    var chev = mobileSolBtn.querySelector('.ins-chevron');
-                    if (chev) {
-                        chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-                    }
-                });
-            }
-        })();
-    </script>
+    <?php $this->load->view('website/_navbar'); ?>
 
     <div id="bookingModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -2919,7 +2051,7 @@
                 stopOnFocus: true,
                 style: {
                     background: type === 'success'
-                        ? "linear-gradient(to right, #13ce96, #0f9c73)"
+                        ? "linear-gradient(to right, #2b439b, #18cb96)"
                         : "linear-gradient(to right, #ff5f6d, #ffc371)",
                 }
             }).showToast();

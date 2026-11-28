@@ -1,7 +1,7 @@
 <style>
     .dp {
-        --g: #13ce96;
-        --g2: #0fa77b;
+        --g: var(--secondary-color, #18cb96);
+        --g2: var(--primary-color, #2b439b);
         --ink: #0f172a;
         --mute: #64748b;
         --line: #e2e8f0;
@@ -24,7 +24,7 @@
 
     .dp .pill {
         display: inline-block;
-        background: #13ce9618;
+        background: rgba(24, 203, 150, 0.1);
         color: var(--g2);
         font-size: 11px;
         font-weight: 700;
@@ -170,7 +170,7 @@
 
     .dp-card:hover {
         transform: translateY(-5px);
-        border-color: #13ce9666;
+        border-color: rgba(24, 203, 150, 0.4);
     }
 
     .dp-card h3 {
@@ -467,7 +467,7 @@
     }
 
     .dp-chips span {
-        background: #13ce9618;
+        background: rgba(24, 203, 150, 0.1);
         color: var(--g2);
         font-weight: 700;
         font-size: 13px;
@@ -694,8 +694,8 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(19, 206, 150, 0.1);
-        color: #0fa77b;
+        background: rgba(43, 67, 155, 0.1);
+        color: var(--primary-hover, #21347a);
         font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.8px;
@@ -703,7 +703,7 @@
         padding: 8px 20px;
         border-radius: 50px;
         margin-bottom: 18px;
-        border: 1px solid rgba(19, 206, 150, 0.25);
+        border: 1px solid rgba(43, 67, 155, 0.25);
     }
 
     .dp-reasons-grid {
@@ -736,15 +736,15 @@
         left: 0;
         width: 4px;
         height: 100%;
-        background: #13ce96;
+        background: var(--primary-color, #2b439b);
         opacity: 0;
         transition: opacity 0.3s ease;
     }
 
     .dp-reason-card:hover {
         transform: translateY(-4px);
-        border-color: rgba(19, 206, 150, 0.4);
-        box-shadow: 0 20px 40px -15px rgba(19, 206, 150, 0.18);
+        border-color: rgba(43, 67, 155, 0.4);
+        box-shadow: 0 20px 40px -15px rgba(43, 67, 155, 0.18);
     }
 
     .dp-reason-card:hover::before {
@@ -754,7 +754,7 @@
     .dp-reason-card.featured {
         grid-column: span 2;
         background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-        border: 1.5px solid rgba(19, 206, 150, 0.35);
+        border: 1.5px solid rgba(43, 67, 155, 0.35);
         padding: 30px 34px;
     }
 
@@ -766,8 +766,8 @@
         width: 52px;
         height: 52px;
         border-radius: 14px;
-        background: rgba(19, 206, 150, 0.12);
-        color: #13ce96;
+        background: rgba(43, 67, 155, 0.12);
+        color: var(--primary-color, #2b439b);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -777,7 +777,7 @@
     }
 
     .dp-reason-card:hover .dp-reason-icon {
-        background: #13ce96;
+        background: var(--primary-color, #2b439b);
         color: #ffffff;
         transform: scale(1.05);
     }
@@ -808,7 +808,7 @@
         font-weight: 800;
         letter-spacing: 0.5px;
         text-transform: uppercase;
-        background: #13ce96;
+        background: var(--primary-color, #2b439b);
         color: #ffffff;
         padding: 3px 10px;
         border-radius: 20px;
@@ -862,8 +862,8 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(19, 206, 150, 0.1);
-        color: #0fa77b;
+        background: rgba(43, 67, 155, 0.1);
+        color: var(--primary-hover, #21347a);
         font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.8px;
@@ -871,7 +871,7 @@
         padding: 8px 20px;
         border-radius: 50px;
         margin-bottom: 20px;
-        border: 1px solid rgba(19, 206, 150, 0.25);
+        border: 1px solid rgba(43, 67, 155, 0.25);
     }
 
     .dp-net-title {
@@ -883,7 +883,7 @@
     }
 
     .dp-net-title span {
-        color: #13ce96;
+        color: var(--primary-color, #2b439b);
     }
 
     .dp-net-list {
@@ -909,8 +909,8 @@
 
     .dp-net-item:hover {
         background: #ffffff;
-        border-color: rgba(19, 206, 150, 0.4);
-        box-shadow: 0 8px 20px -8px rgba(19, 206, 150, 0.2);
+        border-color: rgba(43, 67, 155, 0.4);
+        box-shadow: 0 8px 20px -8px rgba(43, 67, 155, 0.2);
         transform: translateX(4px);
     }
 
@@ -918,7 +918,7 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #13ce96;
+        background: var(--primary-color, #2b439b);
         color: #ffffff;
         display: flex;
         align-items: center;
@@ -929,11 +929,11 @@
     }
 
     .dp-net-highlight {
-        background: linear-gradient(135deg, #0fa77b 0%, #13ce96 100%);
+        background: linear-gradient(135deg, var(--primary-hover, #21347a) 0%, var(--primary-color, #2b439b) 100%);
         color: #ffffff;
         padding: 22px 26px;
         border-radius: 16px;
-        box-shadow: 0 14px 30px -10px rgba(19, 206, 150, 0.4);
+        box-shadow: 0 14px 30px -10px rgba(43, 67, 155, 0.4);
     }
 
     .dp-net-highlight p {
@@ -946,7 +946,7 @@
     /* Right Side Visual Graphic Card */
     .dp-net-graphic-card {
         background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%);
-        border: 1.5px solid rgba(19, 206, 150, 0.25);
+        border: 1.5px solid rgba(43, 67, 155, 0.25);
         border-radius: 24px;
         padding: 30px;
         box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
@@ -990,16 +990,16 @@
 
     .dp-pipeline-step:hover {
         transform: translateY(-5px);
-        border-color: #13ce96;
-        box-shadow: 0 16px 30px -10px rgba(19, 206, 150, 0.25);
+        border-color: var(--primary-color, #2b439b);
+        box-shadow: 0 16px 30px -10px rgba(43, 67, 155, 0.25);
     }
 
     .dp-pipeline-num {
         width: 28px;
         height: 28px;
         border-radius: 50%;
-        background: rgba(19, 206, 150, 0.12);
-        color: #0fa77b;
+        background: rgba(43, 67, 155, 0.12);
+        color: var(--primary-hover, #21347a);
         font-size: 13px;
         font-weight: 800;
         display: flex;
@@ -1012,8 +1012,8 @@
         width: 48px;
         height: 48px;
         border-radius: 12px;
-        background: rgba(19, 206, 150, 0.1);
-        color: #13ce96;
+        background: rgba(43, 67, 155, 0.1);
+        color: var(--primary-color, #2b439b);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1023,7 +1023,7 @@
     }
 
     .dp-pipeline-step:hover .dp-pipeline-icon {
-        background: #13ce96;
+        background: var(--primary-color, #2b439b);
         color: #ffffff;
     }
 
@@ -1035,18 +1035,18 @@
     }
 
     .dp-pipeline-step.final {
-        /* background: linear-gradient(135deg, #0fa77b 0%, #13ce96 100%); */
+        /* background: linear-gradient(135deg, var(--primary-hover, #21347a) 0%, var(--primary-color, #2b439b) 100%); */
         border: 1px solid #e2e8f0;
     }
 
     .dp-pipeline-step.final .dp-pipeline-num {
         background: rgb(16 180 132 / 12%);
-        color: #13ce96;
+        color: var(--primary-color, #2b439b);
     }
 
     .dp-pipeline-step.final .dp-pipeline-icon {
         background: rgb(16 180 132 / 12%);
-        color: #13ce96;
+        color: var(--primary-color, #2b439b);
     }
 
     .dp-pipeline-step.final .dp-pipeline-label {
@@ -1063,7 +1063,7 @@
         background: #ffffff;
         border: 1px solid #cbd5e1;
         border-radius: 50%;
-        color: #13ce96;
+        color: var(--primary-color, #2b439b);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1111,13 +1111,13 @@
 
     .dp-city {
         background: linear-gradient(135deg, #e6fcf5 0%, #f0fdf4 40%, #f3e8ff52 100%);
-        border: 1.5px solid rgba(19, 206, 150, 0.35);
+        border: 1.5px solid rgba(43, 67, 155, 0.35);
         border-radius: 32px;
         padding: 64px 40px;
         text-align: center;
         color: #0f172a;
         box-shadow:
-            0 30px 70px -15px rgba(19, 206, 150, 0.25),
+            0 30px 70px -15px rgba(43, 67, 155, 0.25),
             0 15px 35px -10px rgba(124, 58, 237, 0.18);
         position: relative;
         overflow: hidden;
@@ -1157,7 +1157,7 @@
         transform: translateY(-4px);
         box-shadow:
             0 35px 80px -15px rgba(149, 88, 236, 0.28),
-            0 20px 45px -10px rgba(19, 206, 150, 0.25);
+            0 20px 45px -10px rgba(43, 67, 155, 0.25);
     }
 
     .dp-city-pill {
@@ -1190,7 +1190,7 @@
     }
 
     .dp-city h2 .gradient-text {
-        background: linear-gradient(135deg, #13ce96 0%, #2e429a 100%);
+        background: linear-gradient(135deg, var(--primary-color, #2b439b) 0%, var(--primary-color, #2b439b) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -1215,14 +1215,14 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        background: linear-gradient(135deg, #13ce96 0%, #0fa77b 100%);
+        background: linear-gradient(135deg, var(--primary-color, #2b439b) 0%, var(--primary-hover, #21347a) 100%);
         color: #ffffff !important;
         font-size: 16px;
         font-weight: 700;
         padding: 16px 36px;
         border-radius: 14px;
         text-decoration: none !important;
-        box-shadow: 0 12px 30px -8px rgba(19, 206, 150, 0.45);
+        box-shadow: 0 12px 30px -8px rgba(43, 67, 155, 0.45);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: none;
         position: relative;
@@ -1231,8 +1231,8 @@
 
     .dp-city-btn:hover {
         transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 18px 38px -8px rgba(19, 206, 150, 0.6);
-        background: linear-gradient(135deg, #0fa77b 0%, #13ce96 100%);
+        box-shadow: 0 18px 38px -8px rgba(43, 67, 155, 0.6);
+        background: linear-gradient(135deg, var(--primary-hover, #21347a) 0%, var(--primary-color, #2b439b) 100%);
     }
 
     @media (max-width: 991px) {
@@ -1256,15 +1256,15 @@
     }
 
     .dp-final {
-            background: linear-gradient(135deg, #13ce9614 0%, #13ce96ad 50%, #044e3a08 100%);
+            background: linear-gradient(135deg, rgba(24, 203, 150, 0.08) 0%, rgba(24, 203, 150, 0.65) 50%, rgba(43, 67, 155, 0.04) 100%);
         border-radius: 32px;
         padding: 80px 48px;
         text-align: center;
         color: #ffffff;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.4), 0 15px 40px -15px rgba(19, 206, 150, 0.3);
-        border: 1.5px solid rgba(19, 206, 150, 0.25);
+        box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.4), 0 15px 40px -15px rgba(43, 67, 155, 0.3);
+        border: 1.5px solid rgba(43, 67, 155, 0.25);
     }
 
     /* Ambient Glow Behind Text */
@@ -1276,7 +1276,7 @@
         top: -100px;
         left: 50%;
         transform: translateX(-50%);
-        background: radial-gradient(circle, rgba(19, 206, 150, 0.35) 0%, rgba(15, 167, 123, 0.1) 50%, transparent 70%);
+        background: radial-gradient(circle, rgba(43, 67, 155, 0.35) 0%, rgba(15, 167, 123, 0.1) 50%, transparent 70%);
         filter: blur(60px);
         pointer-events: none;
         z-index: 0;
@@ -1308,8 +1308,8 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(19, 206, 150, 0.15);
-        color: #13ce96;
+        background: rgba(43, 67, 155, 0.15);
+        color: var(--primary-color, #2b439b);
         font-size: 12.5px;
         font-weight: 700;
         letter-spacing: 1px;
@@ -1317,7 +1317,7 @@
         padding: 8px 22px;
         border-radius: 50px;
         margin-bottom: 24px;
-        border: 1px solid rgba(19, 206, 150, 0.3);
+        border: 1px solid rgba(43, 67, 155, 0.3);
     }
 
     .dp-final h2 {
@@ -1330,7 +1330,7 @@
     }
 
     .dp-final h2 .gradient-text {
-        background: linear-gradient(135deg, #13ce96 0%, #34d399 50%, #60a5fa 100%);
+        background: linear-gradient(135deg, var(--primary-color, #2b439b) 0%, var(--secondary-color, #18cb96) 50%, #60a5fa 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -1363,29 +1363,29 @@
     }
 
     .dp-final-tags i {
-        color: #13ce96;
+        color: var(--primary-color, #2b439b);
     }
 
     .dp-final-btn {
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        background: linear-gradient(135deg, #13ce96 0%, #0fa77b 100%);
+        background: linear-gradient(135deg, var(--primary-color, #2b439b) 0%, var(--primary-hover, #21347a) 100%);
         color: #ffffff !important;
         font-size: 17px;
         font-weight: 700;
         padding: 18px 42px;
         border-radius: 14px;
         text-decoration: none !important;
-        box-shadow: 0 14px 35px -8px rgba(19, 206, 150, 0.5);
+        box-shadow: 0 14px 35px -8px rgba(43, 67, 155, 0.5);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: none;
     }
 
     .dp-final-btn:hover {
         transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 20px 45px -8px rgba(19, 206, 150, 0.7);
-        background: linear-gradient(135deg, #0fa77b 0%, #13ce96 100%);
+        box-shadow: 0 20px 45px -8px rgba(43, 67, 155, 0.7);
+        background: linear-gradient(135deg, var(--primary-hover, #21347a) 0%, var(--primary-color, #2b439b) 100%);
     }
 
     .dp-final-btn i {
@@ -1782,12 +1782,12 @@
                         <svg viewBox="0 0 500 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="gradBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#13ce96" stop-opacity="0.1" />
-                                    <stop offset="100%" stop-color="#0fa77b" stop-opacity="0.2" />
+                                    <stop offset="0%" stop-color="#18cb96" stop-opacity="0.1" />
+                                    <stop offset="100%" stop-color="#2b439b" stop-opacity="0.2" />
                                 </linearGradient>
                                 <linearGradient id="gradNode" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#13ce96" />
-                                    <stop offset="100%" stop-color="#0fa77b" />
+                                    <stop offset="0%" stop-color="#18cb96" />
+                                    <stop offset="100%" stop-color="#2b439b" />
                                 </linearGradient>
                                 <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
                                     <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a"
@@ -1796,46 +1796,46 @@
                             </defs>
 
                             <!-- Background card shapes -->
-                            <rect x="10" y="10" width="480" height="320" rx="20" fill="url(#gradBg)" stroke="#13ce96"
+                            <rect x="10" y="10" width="480" height="320" rx="20" fill="url(#gradBg)" stroke="#18cb96"
                                 stroke-opacity="0.3" stroke-width="1.5" />
 
                             <!-- Connecting Lines -->
-                            <path d="M140,90 L250,170 M140,170 L250,170 M140,250 L250,170" stroke="#13ce96"
+                            <path d="M140,90 L250,170 M140,170 L250,170 M140,250 L250,170" stroke="#18cb96"
                                 stroke-width="2.5" stroke-dasharray="6,4" stroke-opacity="0.7" />
-                            <path d="M250,170 L370,170" stroke="#0fa77b" stroke-width="3" />
+                            <path d="M250,170 L370,170" stroke="#2b439b" stroke-width="3" />
 
                             <!-- Left Network Nodes -->
                             <g filter="url(#shadow)">
                                 <rect x="30" y="65" width="130" height="48" rx="12" fill="#ffffff" />
-                                <circle cx="54" cy="89" r="14" fill="#13ce96" fill-opacity="0.15" />
+                                <circle cx="54" cy="89" r="14" fill="#18cb96" fill-opacity="0.15" />
                                 <text x="54" y="93" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"
-                                    fill="#13ce96">🤝</text>
+                                    fill="#18cb96">🤝</text>
                                 <text x="76" y="93" font-family="Inter, sans-serif" font-size="12" font-weight="700"
                                     fill="#0f172a">Agents</text>
                             </g>
 
                             <g filter="url(#shadow)">
                                 <rect x="30" y="146" width="130" height="48" rx="12" fill="#ffffff" />
-                                <circle cx="54" cy="170" r="14" fill="#13ce96" fill-opacity="0.15" />
+                                <circle cx="54" cy="170" r="14" fill="#18cb96" fill-opacity="0.15" />
                                 <text x="54" y="174" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"
-                                    fill="#13ce96">🏢</text>
+                                    fill="#18cb96">🏢</text>
                                 <text x="76" y="174" font-family="Inter, sans-serif" font-size="12" font-weight="700"
                                     fill="#0f172a">Agencies</text>
                             </g>
 
                             <g filter="url(#shadow)">
                                 <rect x="30" y="226" width="130" height="48" rx="12" fill="#ffffff" />
-                                <circle cx="54" cy="250" r="14" fill="#13ce96" fill-opacity="0.15" />
+                                <circle cx="54" cy="250" r="14" fill="#18cb96" fill-opacity="0.15" />
                                 <text x="54" y="254" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"
-                                    fill="#13ce96">💼</text>
+                                    fill="#18cb96">💼</text>
                                 <text x="76" y="254" font-family="Inter, sans-serif" font-size="12" font-weight="700"
                                     fill="#0f172a">Brokers</text>
                             </g>
 
                             <!-- Center Node: Insuraa Logo -->
                             <g filter="url(#shadow)">
-                                <circle cx="250" cy="170" r="54" fill="#ffffff" stroke="#13ce96" stroke-width="3" />
-                                <circle cx="250" cy="170" r="48" fill="rgba(19, 206, 150, 0.05)" />
+                                <circle cx="250" cy="170" r="54" fill="#ffffff" stroke="#18cb96" stroke-width="3" />
+                                <circle cx="250" cy="170" r="48" fill="rgba(43, 67, 155, 0.05)" />
                                 <image href="<?php echo base_url('assets/insuraa.png'); ?>"
                                     xlink:href="<?php echo base_url('assets/insuraa.png'); ?>" x="205" y="140"
                                     width="90" height="60" preserveAspectRatio="xMidYMid meet" />
@@ -1843,15 +1843,15 @@
 
                             <!-- Right Output Node: Recurring Revenue -->
                             <g filter="url(#shadow)">
-                                <rect x="330" y="140" width="135" height="60" rx="16" fill="#ffffff" stroke="#13ce96"
+                                <rect x="330" y="140" width="135" height="60" rx="16" fill="#ffffff" stroke="#18cb96"
                                     stroke-width="2" />
-                                <circle cx="358" cy="170" r="16" fill="#13ce96" />
+                                <circle cx="358" cy="170" r="16" fill="#18cb96" />
                                 <text x="358" y="175" font-family="Inter, sans-serif" font-size="14" font-weight="800"
                                     text-anchor="middle" fill="#ffffff">₹</text>
                                 <text x="382" y="165" font-family="Inter, sans-serif" font-size="11" font-weight="800"
                                     fill="#0f172a">RECURRING</text>
                                 <text x="382" y="179" font-family="Inter, sans-serif" font-size="11" font-weight="800"
-                                    fill="#13ce96">REVENUE</text>
+                                    fill="#18cb96">REVENUE</text>
                             </g>
                         </svg>
                     </div>
@@ -2101,7 +2101,7 @@
    function dpToast(message, type) {
     Toastify({
         text: message, duration: 3000, gravity: "top", position: "right", stopOnFocus: true,
-        style: { background: type === 'error' ? "linear-gradient(to right, #ff5f6d, #ffc371)" : "linear-gradient(to right, #13ce96, #0f9c73)" }
+        style: { background: type === 'error' ? "linear-gradient(to right, #ff5f6d, #ffc371)" : "linear-gradient(to right, #2b439b, #18cb96)" }
     }).showToast();
 }
     $(document).on('submit', '#dpPartnerForm', function (e) {

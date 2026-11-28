@@ -7,13 +7,13 @@
     }
 
     .green-text {
-      color: #13ce96 !important;
+      color: var(--primary-color, #2b439b) !important;
     }
 
     /* Hero Section */
     .crm-hero {
       padding: 130px 0 60px;
-      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+      background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
@@ -24,8 +24,8 @@
       gap: 8px;
       padding: 6px 18px;
       border-radius: 50px;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--secondary-light, #e8fbf5);
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .5px;
@@ -52,31 +52,31 @@
     .crm-tagline {
       font-size: 16px;
       font-weight: 700;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       margin: 0;
     }
 
     .crm-btn-primary {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff !important;
       border-radius: 5px;
       padding: 13px 30px;
       font-weight: 700;
       font-size: 15px;
-      border: 2px solid #13ce96;
+      border: 2px solid var(--primary-color, #2b439b);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(19, 206, 150, 0.25);
+      box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
       margin-top: 24px;
     }
 
     .crm-btn-primary:hover {
-      background: #0fa77b;
-      border-color: #0fa77b;
+      background: var(--primary-hover, #21347a);
+      border-color: var(--primary-hover, #21347a);
       transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(19, 206, 150, 0.35);
+      box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
     }
 
     .crm-hero-img-wrap {
@@ -103,7 +103,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-transform: uppercase;
       display: block;
       margin-bottom: 10px;
@@ -136,8 +136,8 @@
     }
 
     .crm-feat-card:hover {
-      border-color: #13ce96;
-      box-shadow: 0 12px 30px rgba(19, 206, 150, 0.12);
+      border-color: var(--primary-color, #2b439b);
+      box-shadow: 0 12px 30px rgba(43, 67, 155, 0.12);
       transform: translateY(-4px);
     }
 
@@ -153,11 +153,11 @@
       flex-shrink: 0;
     }
 
-    .crm-feat-icon.blue { background: #dbeafe; color: #2563eb; }
+    .crm-feat-icon.blue { background: var(--primary-light, #eef2fb); color: var(--primary-color, #2b439b); }
     .crm-feat-icon.green { background: #dcfce7; color: #16a34a; }
     .crm-feat-icon.purple { background: #f3e8ff; color: #9333ea; }
     .crm-feat-icon.orange { background: #ffedd5; color: #ea580c; }
-    .crm-feat-icon.sky { background: #e0f2fe; color: #0284c7; }
+    .crm-feat-icon.sky { background: var(--primary-light, #eef2fb); color: #0284c7; }
     .crm-feat-icon.cyan { background: #cffafe; color: #0891b2; }
     .crm-feat-icon.pink { background: #ffe4e6; color: #e11d48; }
 
@@ -179,7 +179,7 @@
     /* Experience Highlight Section */
     .crm-experience-sec {
       padding: 50px 0 90px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%);
+      background: linear-gradient(180deg, #ffffff 0%, var(--secondary-light, #e8fbf5) 100%);
     }
 
     .crm-experience-sec h2 {
@@ -213,7 +213,7 @@
     }
 
     .crm-checklist li i {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       font-size: 18px;
       flex-shrink: 0;
     }
@@ -244,7 +244,7 @@
     }
 
     .crm-add-btn {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff;
       border: none;
       border-radius: 50px;
@@ -322,8 +322,8 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: #dbeafe;
-      color: #2563eb;
+      background: var(--primary-light, #eef2fb);
+      color: var(--primary-color, #2b439b);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -351,7 +351,7 @@
     }
 
     .ai-cta-banner {
-      background: linear-gradient(135deg, #091e3a 0%, #0d4b4d 50%, #13ce96 100%);
+      background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
       border-radius: 28px;
       padding: 50px 60px;
       color: #ffffff;
@@ -375,25 +375,25 @@
     }
 
     .ai-btn-primary {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff !important;
       border-radius: 5px;
       padding: 13px 30px;
       font-weight: 700;
       font-size: 15px;
-      border: 2px solid #13ce96;
+      border: 2px solid var(--primary-color, #2b439b);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(19, 206, 150, 0.25);
+      box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
     }
 
     .ai-btn-primary:hover {
-      background: #0fa77b;
-      border-color: #0fa77b;
+      background: var(--primary-hover, #21347a);
+      border-color: var(--primary-hover, #21347a);
       transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(19, 206, 150, 0.35);
+      box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
     }
 
     .ai-cta-img-wrap {
@@ -409,7 +409,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-transform: uppercase;
       display: block;
       margin-bottom: 10px;
@@ -621,7 +621,7 @@
                   <tr class="crm-customer-row">
                     <td class="crm-customer-cell">
                       <div class="crm-user-info">
-                        <div class="crm-avatar" style="background: #10b981;">AS</div>
+                        <div class="crm-avatar" style="background: var(--primary-color, #2b439b);">AS</div>
                         <div>
                           <strong style="color: #1e293b; display: block; font-size: 13px;">Amit Singh</strong>
                           <span style="font-size: 11px; color: #94a3b8;">CUST003</span>

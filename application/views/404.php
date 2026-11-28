@@ -1,5 +1,11 @@
-<link href="https://fonts.googleapis.com/css?family=Montserrat:400" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css?family=Chango" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title><?php echo isset($mtitle) ? htmlspecialchars($mtitle, ENT_QUOTES, 'UTF-8') : '404 Page Not Found - Insuraa'; ?></title>
+<link href="<?php echo base_url(); ?>assets/website/css/manrope-font.css" rel="stylesheet">
 
 <style type="text/css">
 * {
@@ -10,11 +16,14 @@
 body {
   padding: 0;
   margin: 0;
+  font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
+  -webkit-font-smoothing: antialiased;
 }
 
 #notfound {
   position: relative;
-  height: 500px;
+  height: 100vh;
+  min-height: 500px;
 }
 
 #notfound .notfound {
@@ -52,9 +61,10 @@ body {
 }
 
 .notfound .notfound-404 h1 {
-  font-family: 'Chango', cursive;
+  font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
+  font-weight: 800;
   color: #fff;
-  font-size: 118px;
+  font-size: 92px;
   margin: 0px;
   position: absolute;
   left: 50%;
@@ -68,29 +78,29 @@ body {
 }
 
 .notfound h2 {
-  font-family: 'Chango', cursive;
-  font-size: 68px;
+  font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
+  font-size: 56px;
   color: #f44336;
-  font-weight: 400;
+  font-weight: 800;
   text-transform: uppercase;
   margin: 0px;
   line-height: 1.1;
 }
 
 .notfound p {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 500;
   color: #f44336;
   margin-top: 5px;
   font-weight: bold;
 }
 
 .notfound a {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
   color: #f44336;
-  font-weight: 400;
-  text-decoration: none;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 @media only screen and (max-width: 480px) {
@@ -111,7 +121,8 @@ body {
   }
 }
 </style>
-
+</head>
+<body>
 <div id="notfound">
 <div class="notfound">
 	<div>
@@ -121,6 +132,8 @@ body {
 		<h2>Error<br>404</h2>
 	</div>
 	<p>The page you are looking for might have been removed had its name changed or is temporarily unavailable.</p>
+	<p><a href="<?php echo base_url(); ?>">Go to Homepage</a></p>
 </div>
 </div>
-
+</body>
+</html>

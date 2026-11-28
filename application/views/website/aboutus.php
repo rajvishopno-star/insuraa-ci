@@ -30,7 +30,7 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #13ce96;
+  color: var(--primary-color, #2b439b);
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
@@ -44,7 +44,7 @@
   display: inline-block;
   width: 24px;
   height: 2px;
-  background: #13ce96;
+  background: var(--secondary-color, #18cb96);
   border-radius: 2px;
 }
 
@@ -79,8 +79,8 @@
 
 .why-who-card:hover {
   transform: translateY(-6px);
-  border-color: #13ce96;
-  box-shadow: 0 16px 36px rgba(19, 206, 150, 0.12);
+  border-color: var(--secondary-color, #18cb96);
+  box-shadow: 0 16px 36px var(--primary-soft, rgba(43, 67, 155, 0.12));
 }
 
 .card-pill {
@@ -94,13 +94,13 @@
 }
 
 .card-pill.green {
-  background: #e6f7f2;
-  color: #13ce96;
+  background: var(--secondary-light, #e8fbf5);
+  color: var(--secondary-text, #0f8f69);
 }
 
 .card-pill.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--primary-light, #eef2fb);
+  color: var(--primary-color, #2b439b);
 }
 
 .card-icon-wrap {
@@ -115,23 +115,23 @@
 }
 
 .card-icon-wrap.green {
-  background: #e6f7f2;
-  color: #13ce96;
+  background: var(--secondary-light, #e8fbf5);
+  color: var(--secondary-text, #0f8f69);
 }
 
 .card-icon-wrap.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--primary-light, #eef2fb);
+  color: var(--primary-color, #2b439b);
 }
 
 .why-who-card:hover .card-icon-wrap.green {
-  background: #13ce96;
+  background: var(--secondary-color, #18cb96);
   color: #ffffff;
   transform: scale(1.08);
 }
 
 .why-who-card:hover .card-icon-wrap.blue {
-  background: #2563eb;
+  background: var(--primary-color, #2b439b);
   color: #ffffff;
   transform: scale(1.08);
 }
@@ -148,7 +148,7 @@
 .why-who-card p.card-subtitle {
   font-size: 14px;
   font-weight: 600;
-  color: #13ce96;
+  color: var(--primary-color, #2b439b);
   margin-bottom: 14px;
 }
 
@@ -178,8 +178,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #e6f7f2;
-  color: #13ce96;
+  background: var(--secondary-light, #e8fbf5);
+  color: var(--secondary-text, #0f8f69);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -190,8 +190,8 @@
 }
 
 .feature-check.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--primary-light, #eef2fb);
+  color: var(--primary-color, #2b439b);
 }
 
 .feature-text {
@@ -222,7 +222,7 @@
 .card-inline-readmore {
   font-size: 13.5px;
   font-weight: 700;
-  color: #13ce96;
+  color: var(--primary-color, #2b439b);
   text-decoration: none !important;
   display: inline-flex;
   align-items: center;
@@ -232,12 +232,12 @@
 }
 
 .card-inline-readmore:hover {
-  color: #0eb583;
+  color: var(--secondary-text, #0f8f69);
   gap: 10px;
 }
 
 .why-who-readmore-btn {
-  background: #13ce96;
+  background: var(--primary-color, #2b439b);
   color: #ffffff;
   padding: 13px 40px;
   font-size: 15px;

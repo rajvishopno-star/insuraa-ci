@@ -122,20 +122,26 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="<?php echo base_url(); ?>assets/website/css/manrope-font.css" rel="stylesheet">
 
 
 
 <style>
 :root {
-    --primary: #2f45c5;
-    --accent: #00ba86;
+    --primary-color: #2b439b;
+    --secondary-color: #18cb96;
+    --primary: var(--primary-color);
+    --accent: var(--secondary-color);
     --dark: #0f172a;
     --light-bg: #f8faff;
 }
 
+body, input, button, select, textarea {
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.011em;
+}
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: #fff;
     color: var(--dark);
 }
@@ -304,8 +310,8 @@ transition: 0.3s;
 }
 .contact-box:hover {
 background: #fff;
-box-shadow: 0 10px 25px rgba(47, 69, 197, 0.1);
-border-color: #2f45c5;
+box-shadow: 0 10px 25px rgba(43, 67, 155, 0.1);
+border-color: var(--primary-color);
 }
 .c-icon {
 width: 54px;
@@ -385,7 +391,7 @@ border: 1px dashed #cbd5e1;
     border-color: var(--primary);
 }
 .feature-box-blue.new-feature {
-    border: 1px dashed #2f45c5aa;
+    border: 1px dashed rgba(43, 67, 155, 0.65);
     position: relative;
 }
 .feature-box-blue.new-feature::after {
@@ -948,7 +954,7 @@ src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
 
             <div class="col-lg-6">
                 <div class="ps-lg-4">
-                    <h2 class="display-6 fw-bold mb-3">Book Your <span style="color: #2f45c5;">Free Demo</span> Today</h2>
+                    <h2 class="display-6 fw-bold mb-3">Book Your <span style="color: var(--primary-color, #2b439b);">Free Demo</span> Today</h2>
                     <p class="text-muted mb-5 fs-5">Connect with our experts to understand how Insuraa can transform your insurance business.</p>
 
                     <div class="contact-items mb-5">

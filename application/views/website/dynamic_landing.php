@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
     :root {
-        --primary: #1f2937;
-        --secondary: #20c997;
-        --lightbg: #f4f7fb;
+        --primary: var(--primary-color, #2b439b);
+        --secondary: var(--secondary-color, #18cb96);
+        --lightbg: var(--primary-light, #eef2fb);
         --faqbg: #e8eff5;
         --textgray: #5a6b7c;
         --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
@@ -17,9 +17,13 @@
     }
 
     .dynamic-landing-wrap {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-sans);
         color: #4b5563;
         background-color: #ffffff;
+    }
+
+    .dynamic-landing-wrap *:not(i):not([class*="fa-"]):not([class*="icon"]) {
+        font-family: var(--font-sans);
     }
 
     .dynamic-landing-wrap .text-primary {
@@ -172,7 +176,7 @@
         right: 5rem;
         width: 8rem;
         height: 8rem;
-        background-color: #dbeafe;
+        background-color: var(--primary-light, #eef2fb);
         border-radius: 50%;
         mix-blend-mode: multiply;
         filter: blur(24px);
@@ -962,7 +966,7 @@ function showToast(message, type = 'success') {
 
         style: {
             background: type === 'success'
-                ? "linear-gradient(to right, #13ce96, #0f9c73)"
+                ? "linear-gradient(to right, #2b439b, #18cb96)"
                 : "linear-gradient(to right, #ff5f6d, #ffc371)"
         }
 

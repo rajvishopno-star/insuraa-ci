@@ -475,7 +475,7 @@
                     <div class="blog-breadcrumb">
                         <a href="<?php echo base_url(); ?>">Home</a>
                         <span>/</span>
-                        <a href="<?php echo base_url('blogs'); ?>">Blog</a>
+                        <a href="<?php echo base_url('blog'); ?>">Blog</a>
                         <span>/</span>
                         <?php echo $blog['category']; ?>
                     </div>

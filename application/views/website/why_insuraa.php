@@ -1,7 +1,7 @@
 <main>
   <style>
     .why-page {
-      font-family: "Inter", "Poppins", sans-serif;
+      font-family: var(--font-sans);
       color: #1e293b;
       background: #ffffff;
       overflow-x: hidden;
@@ -12,7 +12,7 @@
     ---------------------------------------------------- */
     .why-hero-sec {
       padding: 130px 0 60px;
-      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+      background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
@@ -23,8 +23,8 @@
       gap: 8px;
       padding: 7px 18px;
       border-radius: 50px;
-      background: #e6f7f2;
-      color: #00c988;
+      background: var(--primary-light, #eef2fb);
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .8px;
@@ -35,7 +35,7 @@
     .why-badge svg {
       width: 14px;
       height: 14px;
-      fill: #00c988;
+      fill: var(--secondary-color, #18cb96);
     }
 
     .why-hero-title {
@@ -48,7 +48,7 @@
     }
 
     .why-hero-title .brand-green {
-      color: #00c988;
+      color: var(--primary-color, #2b439b);
       display: inline-block;
     }
 
@@ -190,20 +190,20 @@
     }
 
     .why-cta-banner {
-      background: linear-gradient(115deg, #092644 0%, #064047 38%, #03725b 75%, #00b074 100%);
+      background: linear-gradient(115deg, #091e3a 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
       border-radius: 28px;
       padding: 50px 54px;
       color: #ffffff;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 20px 45px rgba(0, 176, 116, 0.16);
+      box-shadow: 0 20px 45px var(--primary-soft, rgba(43, 67, 155, 0.2));
     }
 
     .why-cta-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: #2ee59d;
+      color: var(--secondary-color, #18cb96);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1px;
@@ -215,7 +215,7 @@
       display: inline-block;
       width: 14px;
       height: 2px;
-      background: #2ee59d;
+      background: var(--secondary-color, #18cb96);
     }
 
     .why-cta-eyebrow .eyebrow-arrow {
@@ -231,7 +231,7 @@
     }
 
     .why-cta-title .green-highlight {
-      color: #2ee59d;
+      color: var(--secondary-color, #18cb96);
     }
 
     .why-cta-desc {
@@ -243,8 +243,8 @@
     }
 
     .why-cta-btn {
-      background: #00c988;
-      color: #ffffff !important;
+      background: var(--secondary-color, #18cb96);
+      color: #0f172a !important;
       font-weight: 700;
       font-size: 15px;
       padding: 13px 32px;
@@ -254,7 +254,7 @@
       align-items: center;
       gap: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 10px 25px rgba(0, 201, 136, 0.35);
+      box-shadow: 0 10px 25px var(--secondary-soft, rgba(24, 203, 150, 0.35));
       text-decoration: none;
     }
 

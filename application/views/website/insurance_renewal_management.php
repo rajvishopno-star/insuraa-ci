@@ -7,13 +7,13 @@
     }
 
     .green-text {
-      color: #13ce96 !important;
+      color: var(--primary-color, #2b439b) !important;
     }
 
     /* Hero Section */
     .renewal-hero {
       padding: 130px 0 60px;
-      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+      background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
@@ -24,8 +24,8 @@
       gap: 8px;
       padding: 6px 18px;
       border-radius: 50px;
-      background: #e6f7f2;
-      color: #13ce96;
+      background: var(--secondary-light, #e8fbf5);
+      color: var(--primary-color, #2b439b);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .5px;
@@ -50,25 +50,25 @@
     }
 
     .renewal-btn-primary, .ai-btn-primary {
-      background: #13ce96;
+      background: var(--primary-color, #2b439b);
       color: #ffffff !important;
       border-radius: 5px;
       padding: 13px 30px;
       font-weight: 700;
       font-size: 15px;
-      border: 2px solid #13ce96;
+      border: 2px solid var(--primary-color, #2b439b);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(19, 206, 150, 0.25);
+      box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
     }
 
     .renewal-btn-primary:hover, .ai-btn-primary:hover {
-      background: #0fa77b;
-      border-color: #0fa77b;
+      background: var(--primary-hover, #21347a);
+      border-color: var(--primary-hover, #21347a);
       transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(19, 206, 150, 0.35);
+      box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
     }
 
     .renewal-hero-img-wrap {
@@ -114,7 +114,7 @@
 
     .status-card.card-later {
       background: #f0f9ff;
-      border: 1px solid #e0f2fe;
+      border: 1px solid var(--primary-light, #eef2fb);
     }
 
     .status-card.card-expired {
@@ -135,7 +135,7 @@
 
     .urgent-icon { background: #fee2e2; color: #ef4444; }
     .upcoming-icon { background: #fef3c7; color: #f59e0b; }
-    .later-icon { background: #e0f2fe; color: #3b82f6; }
+    .later-icon { background: var(--primary-light, #eef2fb); color: #3b82f6; }
     .expired-icon { background: #e2e8f0; color: #64748b; }
 
     .status-card h3 {
@@ -169,7 +169,7 @@
     /* Premium Calendar Section */
     .calendar-feature-sec {
       padding: 70px 0 90px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%);
+      background: linear-gradient(180deg, #ffffff 0%, var(--secondary-light, #e8fbf5) 100%);
     }
 
     .calendar-feature-sec h2 {
@@ -197,7 +197,7 @@
     }
 
     .feature-checklist li i {
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       font-size: 18px;
       flex-shrink: 0;
     }
@@ -277,7 +277,7 @@
       position: relative;
     }
 
-    .date-active-green { background: #13ce96; color: #ffffff; font-weight: 700; }
+    .date-active-green { background: var(--primary-color, #2b439b); color: #ffffff; font-weight: 700; }
     .date-active-red { background: #ef4444; color: #ffffff; font-weight: 700; }
     .date-active-yellow { background: #f59e0b; color: #ffffff; font-weight: 700; }
     .date-active-blue { background: #3b82f6; color: #ffffff; font-weight: 700; }
@@ -318,7 +318,7 @@
       flex-shrink: 0;
     }
 
-    .legend-dot.green { background: #13ce96; }
+    .legend-dot.green { background: var(--primary-color, #2b439b); }
     .legend-dot.yellow { background: #f59e0b; }
     .legend-dot.blue { background: #3b82f6; }
     .legend-dot.red { background: #ef4444; }
@@ -351,14 +351,14 @@
 
     .collected-badge-card i {
       font-size: 24px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       flex-shrink: 0;
     }
 
     .collected-info p { margin: 0; }
     .collected-title { font-size: 12px; font-weight: 700; color: #1e293b; white-space: nowrap; }
     .collected-sub { font-size: 11px; color: #64748b; white-space: nowrap; }
-    .collected-amount { font-size: 15px; font-weight: 800; color: #13ce96; margin-top: 2px !important; white-space: nowrap; }
+    .collected-amount { font-size: 15px; font-weight: 800; color: var(--primary-color, #2b439b); margin-top: 2px !important; white-space: nowrap; }
 
     /* CTA Banner Section - Exact match with ai_policy_extraction.php */
     .ai-cta-sec {
@@ -367,7 +367,7 @@
     }
 
     .ai-cta-banner {
-      background: linear-gradient(135deg, #091e3a 0%, #0d4b4d 50%, #13ce96 100%);
+      background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
       border-radius: 28px;
       padding: 50px 60px;
       color: #ffffff;
@@ -403,7 +403,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1px;
-      color: #13ce96;
+      color: var(--primary-color, #2b439b);
       text-transform: uppercase;
       display: block;
       margin-bottom: 10px;

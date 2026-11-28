@@ -8,6 +8,7 @@
 <meta name="description" content="<?php echo $mdiscription; ?>">
 <meta name="keywords" content="<?php echo $mkeyword; ?>">
 <meta name="author" content="insuraa.in">
+<meta name="robots" content="noindex, nofollow">
 
 <meta name='subject' content='Insurance Software'>
 <meta name='copyright' content="Insuraa">

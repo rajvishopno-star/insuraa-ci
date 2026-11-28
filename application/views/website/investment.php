@@ -4,12 +4,12 @@
     background-color: #fff;
 }
 .product-tab-pointer-text .fa-check-circle {
-    color: #13cd95;
+    color: var(--secondary-color, #18cb96);
     font-size: 18px;
     margin-right: 7px;
 }
 .product-integrations-left  .fa-check-circle {
-    color: #13cd95;
+    color: var(--secondary-color, #18cb96);
     font-size: 18px;
     margin-right: 7px;
 }
@@ -18,8 +18,8 @@
 }
 .product-banner-area {
     padding-top: 175px;
-    background-color: #f1f9fe;
-    background-image: linear-gradient(180deg, #13ce96, #2a459d);
+    background-color: var(--primary-light, #eef2fb);
+    background-image: linear-gradient(180deg, var(--secondary-color, #18cb96), var(--primary-color, #2b439b));
 }
 .product-box-copy.top {
     margin-top: 30px;
@@ -28,7 +28,7 @@
     padding: 50px;
 }
 .product-dotted-line {
-    border-color: rgb(19 206 150 / 37%);
+    border-color: var(--secondary-soft, rgba(24, 203, 150, 0.35));
 }
 .product-box-copy .box-title {
     font-size: 30px;

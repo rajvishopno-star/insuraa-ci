@@ -25,18 +25,18 @@
     }
     .tab-buttons {
         display: flex;
-        border-bottom: 2px solid #13ce96;
+        border-bottom: 2px solid var(--primary-color, #2b439b);
     }
     .tab-buttons button {
         flex: 1;
         padding: 10px;
         border: none;
         cursor: pointer;
-        background: #f4fdfa;
+        background: var(--primary-light, #eef2fb);
         font-size: 16px;
     }
     .tab-buttons button.active {
-        background: #13ce96;
+        background: var(--primary-color, #2b439b);
         color: #fff;
     }
     .tab-content {
