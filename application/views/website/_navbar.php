@@ -49,7 +49,7 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
             <a class="ins-brand header_logo" href="<?php echo base_url(); ?>" aria-label="Insuraa home">
                 <img class="main_logo"
                     src="<?= !empty($setting['header_logo']) ? base_url($setting['header_logo']) : base_url('assets/insuraa.png'); ?>"
-                    alt="Insuraa">
+                    alt="Insuraa" width="118" height="34">
             </a>
 
             <nav class="ins-nav" aria-label="Main">

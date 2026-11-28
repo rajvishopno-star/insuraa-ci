@@ -112,7 +112,7 @@
     })
       .setPin('#fixedWrapper')
       .setTween(wipeAnimation)
-      .addIndicators()
+      // .addIndicators() // debug-only overlay; plugin no longer loaded
       .addTo(controller);
 
     var horizontal = new ScrollMagic.Scene({

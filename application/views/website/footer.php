@@ -86,6 +86,16 @@ if (!empty($faqs) && is_array($faqs)) {
     }
   }
 
+  .ins-footer-trust-item a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ins-footer-trust-item a:hover,
+  .ins-footer-trust-item a:focus-visible {
+    text-decoration: underline;
+  }
+
   .ins-footer-trust-item {
     display: flex;
     align-items: center;
@@ -794,7 +804,11 @@ if (!empty($faqs) && is_array($faqs)) {
           FAQ
         </span>
         <h2 class="ins-faq-title">
-          The questions every demo <b>starts with.</b>
+          <?php if (isset($page) && $page === 'Home'): ?>
+            Frequently asked questions <b>about Insuraa.</b>
+          <?php else: ?>
+            The questions every demo <b>starts with.</b>
+          <?php endif; ?>
         </h2>
         <p class="ins-faq-desc">
           Short answers here. Need full details on policy imports, WhatsApp renewals, permissions, or plans? Our team is happy to walk you through.
@@ -903,7 +917,7 @@ if (!empty($faqs) && is_array($faqs)) {
               <path d="M9 12l2 2 4-4"></path>
             </svg>
           </span>
-          Cloud-encrypted &amp; secure daily backups
+          <a href="<?php echo base_url('data-security-policy'); ?>">Data encrypted with SSL/TLS &amp; AES-256</a>
         </span>
         <span class="ins-footer-trust-item">
           <span class="ins-footer-trust-icon" aria-hidden="true">
@@ -929,11 +943,11 @@ if (!empty($faqs) && is_array($faqs)) {
     <div class="ins-footer-main">
       <div>
         <a class="ins-footer-logo-link" href="<?php echo base_url(); ?>" aria-label="Insuraa home">
-          <img src="<?php echo htmlspecialchars($footer_logo_src, ENT_QUOTES, 'UTF-8'); ?>" alt="Insuraa Logo">
+          <img src="<?php echo htmlspecialchars($footer_logo_src, ENT_QUOTES, 'UTF-8'); ?>" alt="Insuraa" width="136" height="34" loading="lazy" decoding="async">
         </a>
 
         <p class="ins-footer-desc">
-          Insuraa is an AI-powered, all-in-one Insurance Management Software that helps insurance agencies manage policies, customers, renewals, agents, automation and business growth from one platform.
+          Insuraa is insurance management software for agents, sub-agents and agencies in India. Built by Digitalks Techno LLP, Surat.
         </p>
 
         <?php if (!empty($primary_email) || !empty($primary_mobile) || !empty($setting['address'])): ?>
@@ -1066,9 +1080,8 @@ if (!empty($faqs) && is_array($faqs)) {
         </span>
 
         <span class="ins-footer-copyright">
-          Copyright <?php echo date('Y'); ?>, All Rights Reserved by
-          <a href="https://insuraa.in/" target="_blank" rel="noopener noreferrer">Insuraa</a>.
-          Powered by <a href="https://digitalkstechno.com/" target="_blank" rel="noopener noreferrer">Digitalks Techno LLP.</a>
+          &copy; <?php echo date('Y'); ?> Digitalks Techno LLP. Insuraa is a product of
+          <a href="https://digitalkstechno.com/" target="_blank" rel="noopener noreferrer">Digitalks Techno LLP</a>.
         </span>
       </div>
     </div>
@@ -1084,7 +1097,7 @@ if (!empty($faqs) && is_array($faqs)) {
 <script src="<?php echo base_url(); ?>assets/website/js/plugin/TweenMax.min.js"></script>
 <script src="<?php echo base_url(); ?>assets/website/js/plugin/ScrollMagic.js"></script>
 <script src="<?php echo base_url(); ?>assets/website/js/plugin/animation.gsap.js"></script>
-<script src="<?php echo base_url(); ?>assets/website/js/plugin/debug.addIndicators.min.js"></script>
+<?php /* debug.addIndicators.min.js removed: ScrollMagic's development-only debug overlay (docs/seo 16.3). */ ?>
 <script src="<?php echo base_url(); ?>assets/website/js/plugin/squareCountDownClock.js"></script>
 <script src="<?php echo base_url(); ?>assets/website/js/plugin/wow.min.js"></script>
 <script src="<?php echo base_url(); ?>assets/website/js/plugin/jquery.nice-select.min.js"></script>

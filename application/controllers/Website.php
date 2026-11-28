@@ -30,7 +30,7 @@ class Website extends Web_Controller
         $this->output->set_status_header(404);
         $data = $this->data;
         $data['title'] = '404';
-        $data['mtitle'] = '404 Page Not Found - Insuraa';
+        $data['mtitle'] = 'Page not found | Insuraa';
         $this->load->view('404', $data);
     }
 
@@ -153,31 +153,79 @@ class Website extends Web_Controller
 
     public function index()
     {
+        // The homepage has exactly one URL: "/". Requests that reach this
+        // method through /website, /website/index or /index.php/... are
+        // permanent duplicates, so send them to the canonical homepage.
+        if ($this->uri->uri_string() !== '') {
+            redirect(base_url(), 'location', 301);
+            return;
+        }
 
-        $this->data['mtitle'] = "Insurance Management Software in India | Insurance CRM, Policy Tracking, Renewal Reminder, Commission, Investment & Loan Management System for Agents & Brokers – Insuraa";
-        $this->data['mdiscription'] = "Insuraa is a powerful cloud-based Insurance Management Software in India for insurance agents, brokers and companies. Manage insurance CRM, policy tracking, renewals, commissions, investments and loan data with automated reminders, reports and secure cloud access.";
-        $this->data['mkeyword'] = "insurance management software india,best insurance crm software,insurance policy management system,insurance agent software india,insurance broker management software,insurance renewal reminder software,insurance commission management software,insurance crm with policy tracking,cloud based insurance software india
-        digital insurance platform india,investment management software india,loan management software india,financial advisor crm software,policy renewal tracking system,insurance agency management system";
+        // Title, description and H1 follow docs/seo (Blueprint 7.1 / 10.5).
+        $this->data['mtitle'] = "Insurance Management Software for Indian Agents & Agencies | Insuraa";
+        $this->data['mdiscription'] = "Manage Life and General insurance policies, renewals, customers, sub-agents and commissions in one place. AI policy extraction and WhatsApp reminders. Book a free demo.";
+        $this->data['og_image'] = base_url('assets/website/imgs/insuraa-og-1200x630.jpg');
+        $this->data['og_image_width'] = 1200;
+        $this->data['og_image_height'] = 630;
 
-
-        $this->load->model('dynamic_route_model');
         $this->load->model('customer_mobile_app_model');
         $this->load->model('agent_mobile_app_model');
-        $this->load->model('faq_model');
-       	$this->load->model('video_loop_model');
-
-
+        $this->load->model('video_loop_model');
 
         $this->data['sliders'] = $this->home_slider_model->get_all();
         $this->data['customer_mobile_app'] = $this->customer_mobile_app_model->get_record();
         $this->data['agent_mobile_app'] = $this->agent_mobile_app_model->get_record();
-        $this->data['routes'] = $this->dynamic_route_model->get_page_type();
-        $this->data['faqs'] = $this->faq_model->get_all_ordered();
         $this->data['video_loops'] = $this->video_loop_model->get_active();
 
+        // One source for the homepage FAQs: the visible FAQ (footer.php) and
+        // the FAQPage JSON-LD (header.php) both render from this array, so
+        // they cannot drift apart. Answers describe shipped features only.
+        $this->data['faqs'] = $this->home_faqs();
 
         $this->data['page'] = 'Home';
         $this->web_template('website/index', $this->data);
+    }
+
+    /**
+     * Homepage FAQs (docs/seo Blueprint 7.1). Plain text only: the same
+     * strings are used for the visible answers and for FAQPage JSON-LD.
+     */
+    private function home_faqs()
+    {
+        return [
+            [
+                'question' => 'What is Insuraa?',
+                'answer'   => 'Insuraa is insurance management software for insurance agents, sub-agents and agencies in India. It keeps policies, customers, renewals, commissions and reports in one web platform, with Android and iOS apps for agents and a mobile app for their customers. Insuraa is built by Digitalks Techno LLP in Surat.',
+            ],
+            [
+                'question' => 'Which insurance types does Insuraa support?',
+                'answer'   => 'Life insurance and General insurance, including Health, Motor, Fire, Marine and Travel policies. Each policy is stored with its documents, premium, installments and renewal history.',
+            ],
+            [
+                'question' => 'How does AI policy extraction work?',
+                'answer'   => 'Upload a policy document as a PDF or image. Insuraa reads it and fills in details such as the policy holder, policy number, policy type, insurer, start and end dates and premium amount, so you do not have to type them. You review the details and save.',
+            ],
+            [
+                'question' => 'Can Insuraa remind customers about renewals?',
+                'answer'   => 'Yes. Renewals are grouped into 0 to 7 days, 8 to 15 days, 16 days and more, and expired policies. When you connect the WhatsApp API, Insuraa can send renewal reminders, birthday and anniversary wishes and policy updates to your customers.',
+            ],
+            [
+                'question' => 'Can I manage sub-agents and control what they see?',
+                'answer'   => 'Yes. Admins create agents and sub-agents and set role-based permissions that decide what each person can view, create, edit or delete.',
+            ],
+            [
+                'question' => 'Does Insuraa track commissions?',
+                'answer'   => 'Yes. Commission reports show the commission earned by the agency and by each agent or sub-agent.',
+            ],
+            [
+                'question' => 'How much does Insuraa cost?',
+                'answer'   => 'The Basic plan costs ₹4,999 and covers up to 100 customers. The Business plan costs ₹9,999 and covers up to 1,000 customers. The Advanced plan is priced to your requirements. The pricing page lists what each plan includes.',
+            ],
+            [
+                'question' => 'Can Insuraa be customised for my agency?',
+                'answer'   => 'Yes. On top of the standard platform, Insuraa builds custom workflows, report formats, integrations with your existing tools, dedicated modules and agent app features.',
+            ],
+        ];
     }
 
     // private function check_dynamic_route($slug)
@@ -934,6 +982,15 @@ class Website extends Web_Controller
 
         $this->load->model('dynamic_route_model');
         $record = $this->dynamic_route_model->get_by_route($slug);
+
+        // MySQL matches route_name case-insensitively, so /Insurance-CRM-Software
+        // used to render a 200 duplicate of /insurance-crm-software. Send any
+        // mixed-case request to the stored lowercase URL in one 301.
+        if ($record && !empty($record['route_name']) && $slug !== $record['route_name']
+            && strtolower($slug) === strtolower($record['route_name'])) {
+            redirect(base_url($record['route_name']), 'location', 301);
+            return;
+        }
 
         if ($record) {
             // Set metadata variables expected by seo_header

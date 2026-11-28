@@ -1,4281 +1,903 @@
-<style>
-    .hero-feature-ui {
-        padding: 90px 0;
-        background: #f8fbff;
-    }
+<?php
+/**
+ * Insuraa homepage.
+ *
+ * Layout: section-by-section translation of the static-html reference
+ * (indisell.io layout) into Insuraa content and brand. Styles: assets/website/css/home.css.
+ * SEO/AEO order and copy rules: docs/seo (Blueprint 7.1).
+ * Copy rules: describe shipped features only. No customer counts, ratings,
+ * testimonials or outcome statistics unless verified by the product owner.
+ * Every product mock is decorative (aria-hidden) and labelled "Sample".
+ * The FAQ, pre-footer CTA and footer are rendered by footer.php.
+ */
+$h = function ($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
 
-    .hero-feature-image {
-        position: relative;
-        text-align: center;
-    }
+$demo_href = base_url('book-demo'); // crawlable fallback; Bootstrap opens the modal instead
 
-    .image-bg {
-        width: 430px;
-        height: 430px;
-        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-        border-radius: 50%;
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        opacity: .12;
-    }
+/* Inline SVG icons (stroke icons, 24px grid). */
+$icons = [
+    'arrow'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'spark'    => '<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    'users'    => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'file'     => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    'refresh'  => '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5M12 7v5l3 2"/>',
+    'rupee'    => '<path d="M6 4h12M6 9h12M9 4c4 0 6 2 6 5s-2 5-6 5H6l8 7"/>',
+    'chat'     => '<path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+    'chart'    => '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    'phone'    => '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    'tools'    => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    'x'        => '<path d="M18 6 6 18M6 6l12 12"/>',
+    'shield'   => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    'lock'     => '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    'download' => '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+    'pin'      => '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    'heart'    => '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+    'car'      => '<path d="M5 17h14M6 17v2M18 17v2M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/>',
+    'building' => '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>',
+    'user'     => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    'network'  => '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 5.5M12 11.5l5.5 5.5"/>',
+];
+$icon = function ($name, $size = 20, $stroke = 1.9) use ($icons) {
+    return '<svg width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . $stroke . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $icons[$name] . '</svg>';
+};
+$arrow = $icon('arrow', 16, 2.4);
 
-    .main-image {
-        position: relative;
-        z-index: 2;
-        max-width: 95%;
+/* ---------- Client logos (admin: Home slider) ---------- */
+$client_logos = [];
+if (!empty($sliders) && is_array($sliders)) {
+    foreach ($sliders as $slider) {
+        if (empty($slider['logo'])) {
+            continue;
+        }
+        $name = trim(preg_replace('/\s+/', ' ', strip_tags((string) ($slider['title'] ?? $slider['description'] ?? ''))));
+        if ($name === '' && !empty($slider['link'])) {
+            $host = parse_url($slider['link'], PHP_URL_HOST);
+            $name = $host ? preg_replace('/^www\./', '', $host) : '';
+        }
+        if (function_exists('mb_strimwidth')) {
+            $name = mb_strimwidth($name, 0, 70, '…', 'UTF-8');
+        }
+        $client_logos[] = [
+            'src'  => base_url($slider['logo']),
+            'link' => (!empty($slider['link']) && filter_var($slider['link'], FILTER_VALIDATE_URL)) ? $slider['link'] : '',
+            'alt'  => $name !== '' ? $name . ' logo' : 'Insuraa client logo',
+        ];
     }
+}
+$marquee_seconds = max(30, count($client_logos) * 4);
 
-    .floating-card {
-        position: absolute;
-        bottom: 40px;
-        right: 20px;
-        background: #fff;
-        padding: 18px 24px;
-        border-radius: 15px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, .12);
-        z-index: 5;
-    }
+/* ---------- App store links (admin: Agent / Customer mobile app) ---------- */
+$agent_appstore = !empty($agent_mobile_app['appstore']) ? $agent_mobile_app['appstore'] : 'https://apps.apple.com/in/app/insuraa-agent/id6759244708';
+$agent_playstore = !empty($agent_mobile_app['playstore']) ? $agent_mobile_app['playstore'] : 'https://play.google.com/store/apps/details?id=com.insuraa.agentapp';
+$customer_appstore = $customer_mobile_app['appstore'] ?? '';
+$customer_playstore = $customer_mobile_app['playstore'] ?? '';
 
-    .floating-card h4 {
-        margin: 0;
-        color: var(--primary-color);
-        font-size: 30px;
-        font-weight: 700;
-    }
-
-    .feature-badge {
-        display: inline-block;
-        background: var(--secondary-soft);
-        color: var(--primary-color);
-        padding: 8px 18px;
-        border-radius: 30px;
-        font-weight: 600;
-        margin-bottom: 18px;
-    }
-
-    .hero-feature-ui h2 {
-        font-size: 48px;
-        font-weight: 700;
-        line-height: 1.25;
-        margin-bottom: 20px;
-    }
-
-    .hero-feature-ui h2 span {
-        color: var(--secondary-text);
-    }
-
-    .hero-feature-ui p {
-        color: #666;
-        font-size: 17px;
-        line-height: 30px;
-        margin-bottom: 30px;
-    }
-
-    .feature-list {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-        margin-bottom: 35px;
-    }
-
-    .feature-list div {
-        background: #fff;
-        padding: 15px;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
-        font-weight: 600;
-        transition: .3s;
-    }
-
-    .feature-list div:hover {
-        transform: translateY(-5px);
-    }
-
-    .explore {
-        color: white;
-        background-color: var(--primary-color);
-        border: none
-    }
-
-    .explore:hover {
-        background-color: var(--primary-hover);
-        color: white;
-    }
-
-    .hero-benefits {
-        /* max-width: 1100px; */
-        /* margin: 40px auto 19px; */
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
-
-    .hero-benefits .benefit {
-        background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 12px;
-        display: flex;
-        gap: 16px;
-        align-items: center;
-        transition: transform .25s, box-shadow .25s, border-color .25s;
-    }
-
-    .hero-benefits .benefit:hover {
-        transform: translateY(-4px);
-        border-color: #bfdbfe;
-        box-shadow: 0 16px 32px -16px rgba(15, 23, 42, .25);
-    }
-
-    .hero-benefits .icon {
-        flex: none;
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-    }
-
-    .hero-benefits .icon svg {
-        width: 24px;
-        height: 24px
-    }
-
-    .hero-benefits .icon.blue {
-        background: #dbeafe;
-        color: #2563eb
-    }
-
-    .hero-benefits .icon.amber {
-        background: #fef3c7;
-        color: #d97706
-    }
-
-    .hero-benefits .icon.purple {
-        background: #ede9fe;
-        color: #7c3aed
-    }
-
-    .hero-benefits span {
-        display: block;
-        margin-bottom: 4px;
-        font-size: 14px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .hero-benefits p {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.5;
-        color: #475569;
-    }
-
-    @media(max-width:900px) {
-        .hero-benefits {
-            grid-template-columns: 1fr
+/* ---------- Instagram reels (admin: Video loop) ---------- */
+$reels = [];
+if (!empty($video_loops) && is_array($video_loops)) {
+    foreach ($video_loops as $v) {
+        $url = trim((string) ($v['instagram_url'] ?? ''));
+        if ($url !== '' && preg_match('#^https://(www\.)?instagram\.com/#i', $url)) {
+            $reels[] = rtrim(strtok($url, '?'), '/') . '/embed/';
         }
     }
-
-    @media(max-width:425px) {
-
-        .image-bg {
-            width: 230px;
-            height: 230px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            opacity: .12;
-        }
-
-        .hero-feature-ui h2 {
-            font-size: 35px;
-            font-weight: 700;
-            line-height: 1.25;
-            margin-bottom: 20px;
-        }
-    }
-
-    .feature-cards {
-        /* max-width: 1100px; */
-        margin: 30px auto;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-    }
-
-    .fcard {
-        background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 15px;
-        transition: transform .25s, box-shadow .25s, border-color .25s;
-    }
-
-    .fcard:hover {
-        transform: translateY(-6px);
-        border-color: var(--secondary-color);
-        box-shadow: 0 22px 40px -20px var(--primary-soft);
-    }
-
-    .ficon {
-        width: 40px;
-        height: 40px;
-        border-radius: 16px;
-        display: grid;
-        place-items: center;
-        margin-bottom: 20px;
-    }
-
-    .ficon svg {
-        width: 28px;
-        height: 28px
-    }
-
-    .ficon.blue {
-        background: #dbeafe;
-        color: #2563eb
-    }
-
-    .ficon.amber {
-        background: #fef3c7;
-        color: #d97706
-    }
-
-    .ficon.green {
-        background: #d1fae5;
-        color: #059669
-    }
-
-    .ficon.purple {
-        background: #ede9fe;
-        color: #7c3aed
-    }
-
-    .fcard h3 {
-        margin: 0 0 6px;
-        font-size: 16px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .fcard .tagline {
-        display: block;
-        margin-bottom: 10px;
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    .tagline.blue {
-        color: #2563eb
-    }
-
-    .tagline.amber {
-        color: #d97706
-    }
-
-    .tagline.green {
-        color: #059669
-    }
-
-    .tagline.purple {
-        color: #7c3aed
-    }
-
-    .fcard p {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.65;
-        color: #475569;
-    }
-
-
-    .flow-item ul {
-        list-style: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    .flow-item ul li {
-        position: relative;
-        display: block;
-        padding-left: 18px;
-        /* dot mate jagya */
-        font-weight: 600;
-        color: black;
-    }
-
-    .flow-item ul li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--secondary-color);
-        /* black dot */
-    }
-
-    @media(max-width:768px) {
-        .feature-cards {
-            grid-template-columns: 1fr
-        }
-
-        .fcard {
-            padding: 24px
-        }
-    }
-</style>
-
-<style>
-    .who-use-section {
-        padding: 85px 0;
-        background: #ffffff;
-        font-family: inherit;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .who-use-wrap {
-        position: relative;
-    }
-
-    /* Heading */
-    .who-use-head {
-        text-align: center;
-        max-width: 740px;
-        margin: 0 auto 50px;
-    }
-
-    .who-use-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        padding: 6px 20px;
-        border-radius: 50px;
-        background: var(--secondary-soft);
-        color: var(--primary-color);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: .5px;
-        text-transform: uppercase;
-        margin-bottom: 20px;
-    }
-
-    .who-use-tag::before,
-    .who-use-tag::after {
-        content: "";
-        width: 24px;
-        height: 1.5px;
-        background: var(--secondary-color);
-        display: inline-block;
-    }
-
-    .who-use-head h2 {
-        font-size: 42px;
-        line-height: 1.25;
-        font-weight: 800;
-        color: #111827;
-        margin: 0 0 16px;
-    }
-
-    .who-use-head h2 span.blue-text {
-        color: var(--primary-color);
-    }
-
-    .who-use-head p {
-        font-size: 15.5px;
-        line-height: 1.65;
-        color: #6b7280;
-        margin: 0;
-    }
-
-    /* Layout */
-    .who-use-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 48px;
-        align-items: start;
-    }
-
-    /* Image */
-    .who-use-image {
-        position: sticky;
-        top: 100px;
-        align-self: start;
-        text-align: center;
-    }
-
-    .who-use-image img {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        max-width: 540px;
-        height: auto;
-        display: block;
-        margin: 0 auto;
-    }
-
-    /* Cards - Scrollable side content without visible scrollbar */
-    .who-use-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        max-height: 400px;
-        overflow-y: auto;
-        padding: 8px 6px 8px 2px;
-        scrollbar-width: none;
-        /* Firefox */
-        -ms-overflow-style: none;
-        /* IE and Edge */
-    }
-
-    .who-use-list::-webkit-scrollbar {
-        display: none;
-        /* Chrome, Safari and Opera */
-        width: 0;
-        height: 0;
-    }
-
-    .who-card {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 18px 22px;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        text-decoration: none !important;
-    }
-
-    .who-card:hover {
-        border-color: var(--primary-color);
-        box-shadow: 0 10px 30px var(--primary-soft);
-        transform: translateY(-2px);
-    }
-
-    .who-card-left {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-    }
-
-    .who-icon {
-        flex: 0 0 52px;
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .who-icon.blue {
-        background: #e0edff;
-        color: #2563eb;
-    }
-
-    .who-icon.green {
-        background: #dcfce7;
-        color: #16a34a;
-    }
-
-    .who-icon.purple {
-        background: #f3e8ff;
-        color: #9333ea;
-    }
-
-    .who-icon.orange {
-        background: #ffedd5;
-        color: #ea580c;
-    }
-
-    .who-icon.sky {
-        background: #e0f2fe;
-        color: #0284c7;
-    }
-
-    .who-icon svg {
-        width: 24px;
-        height: 24px;
-        stroke: currentColor;
-        fill: none;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-
-    .who-card-content h3 {
-        font-size: 17px;
-        font-weight: 700;
-        color: #1e293b;
-        margin: 0 0 4px;
-    }
-
-    .who-card-content p {
-        font-size: 13.5px;
-        line-height: 1.5;
-        color: #64748b;
-        margin: 0;
-    }
-
-    .who-card-arrow {
-        flex: 0 0 36px;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #64748b;
-        transition: all 0.25s ease;
-    }
-
-    .who-card-arrow svg {
-        width: 18px;
-        height: 18px;
-        stroke: currentColor;
-        fill: none;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-
-    .who-card:hover .who-card-arrow {
-        background: var(--primary-color);
-        border-color: var(--primary-color);
-        color: #ffffff;
-        transform: translateX(3px);
-    }
-      .readmore {
-        padding: 7px 20px;
-        background-color: #222;
-        margin-top: 20px;
-        font-size: 14px;
-        width:auto;
-    }
-
-
-    /* ================= INDISSELL-STYLE INSURAA HERO SECTION ================= */
-    .ins-hero-mesh {
-        position: relative;
-        overflow: hidden;
-        padding: 138px 0 82px;
-        background:
-            radial-gradient(55% 70% at 88% 0%, rgba(43, 67, 155, 0.13), transparent 62%),
-            radial-gradient(40% 50% at 8% 100%, rgba(24, 203, 150, 0.10), transparent 60%),
-            linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
-        font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
-    }
-
-    .ins-hero-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    @media (min-width: 640px) {
-        .ins-hero-container {
-            padding: 0 32px;
-        }
-    }
-
-    .ins-hero-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        align-items: center;
-        gap: 48px;
-    }
-
-    @media (min-width: 992px) {
-        .ins-hero-grid {
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 36px;
-        }
-    }
-
-    .ins-hero-left {
-        position: relative;
-        z-index: 10;
-    }
-
-    .ins-hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: var(--primary-color, #2b439b);
-        margin-bottom: 18px;
-    }
-
-    .ins-hero-eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 9999px;
-        background-color: var(--secondary-color, #18cb96);
-        flex-shrink: 0;
-    }
-
-    .ins-hero-title {
-        font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
-        font-size: 38px;
-        font-weight: 700;
-        line-height: 1.08;
-        letter-spacing: -0.035em;
-        color: #0f172a;
-        margin: 0 0 22px;
-        max-width: 580px;
-    }
-
-    @media (min-width: 640px) {
-        .ins-hero-title {
-            font-size: 50px;
-        }
-    }
-
-    @media (min-width: 1200px) {
-        .ins-hero-title {
-            font-size: 56px;
-        }
-    }
-
-    .ins-hero-title span {
-        color: var(--primary-color, #2b439b);
-    }
-
-    .ins-hero-copy {
-        font-size: 16.5px;
-        line-height: 1.65;
-        color: #475569;
-        max-width: 540px;
-        margin: 0 0 28px;
-        font-weight: 300;
-    }
-
-    @media (min-width: 640px) {
-        .ins-hero-copy {
-            font-size: 20px;
-        }
-    }
-
-    .ins-hero-cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 16px;
-    }
-
-    .ins-hero-btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        height: 50px;
-        padding: 0 24px;
-        border-radius: 9999px;
-        background-color: var(--primary-color, #2b439b);
-        color: #ffffff !important;
-        font-size: 15.5px;
-        font-weight: 700;
-        text-decoration: none !important;
-        border: 1.5px solid var(--primary-color, #2b439b);
-        box-shadow: 0 18px 36px -16px rgba(43, 67, 155, 0.55);
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .ins-hero-btn-primary:hover {
-        background-color: var(--primary-hover, #21347a);
-        border-color: var(--primary-hover, #21347a);
-        color: #ffffff !important;
-        transform: translateY(-2px);
-    }
-
-    .ins-hero-btn-arrow {
-        display: grid;
-        width: 24px;
-        height: 24px;
-        place-items: center;
-        border-radius: 9999px;
-        background: rgba(24, 203, 150, 0.24);
-        color: var(--secondary-color, #18cb96);
-        transition: transform 0.15s ease;
-    }
-
-    .ins-hero-btn-primary:hover .ins-hero-btn-arrow {
-        transform: translateX(2px);
-    }
-
-    .ins-hero-btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 50px;
-        padding: 0 24px;
-        border-radius: 9999px;
-        background-color: #ffffff;
-        color: #0f172a !important;
-        font-size: 15.5px;
-        font-weight: 700;
-        text-decoration: none !important;
-        border: 1.5px solid rgba(15, 23, 42, 0.16);
-        box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18);
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .ins-hero-btn-secondary:hover {
-        border-color: var(--primary-color, #2b439b);
-        background-color: var(--primary-light, #eef2fb);
-        color: var(--primary-color, #2b439b) !important;
-        transform: translateY(-2px);
-    }
-
-    .ins-hero-social-proof {
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #64748b;
-        margin: 0 0 26px;
-    }
-
-    .ins-hero-social-proof strong {
-        color: var(--primary-color, #2b439b);
-        font-weight: 800;
-    }
-
-    .ins-hero-trust-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px 20px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #334155;
-    }
-
-    .ins-hero-trust-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .ins-hero-trust-check {
-        display: grid;
-        width: 19px;
-        height: 19px;
-        place-items: center;
-        border-radius: 9999px;
-        background: var(--secondary-soft, rgba(24, 203, 150, 0.16));
-        color: var(--secondary-text, #0f8f69);
-        flex-shrink: 0;
-    }
-
-    /* Right Mockup Stage (Indisell Layered Card + Phone + Floating Pills) */
-    .ins-hero-right {
-        position: relative;
-        width: 100%;
-        max-width: 560px;
-        margin: 0 auto;
-        padding: 18px 0 24px;
-    }
-
-    .ins-hero-orbit-outer {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 520px;
-        height: 520px;
-        transform: translate(-50%, -50%);
-        border-radius: 9999px;
-        border: 1px solid rgba(43, 67, 155, 0.10);
-        pointer-events: none;
-    }
-
-    .ins-hero-orbit-inner {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 390px;
-        height: 390px;
-        transform: translate(-50%, -50%);
-        border-radius: 9999px;
-        background: rgba(43, 67, 155, 0.05);
-        pointer-events: none;
-    }
-
-    .ins-hero-stage {
-        position: relative;
-        width: 100%;
-        min-height: 495px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    @media (min-width: 576px) {
-        .ins-hero-stage {
-            justify-content: flex-end;
-        }
-    }
-
-    /* Left Dashboard Overview Card */
-    .ins-mock-stats-card {
-        display: none;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 268px;
-        background: #ffffff;
-        border: 1px solid #e7e5df;
-        border-radius: 22px;
-        padding: 16px;
-        box-shadow: 0 30px 70px -40px rgba(16, 24, 40, 0.45);
-        z-index: 5;
-    }
-
-    @media (min-width: 576px) {
-        .ins-mock-stats-card {
-            display: block;
-        }
-    }
-
-    .ins-mock-stats-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-    }
-
-    .ins-mock-stats-title {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #64748b;
-    }
-
-    .ins-mock-stats-pill {
-        border-radius: 9999px;
-        background: #f5f3ee;
-        padding: 3px 8px;
-        font-size: 9px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #64748b;
-    }
-
-    .ins-mock-kpis {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 7px;
-    }
-
-    .ins-mock-kpi {
-        background: #f7f6f2;
-        border-radius: 12px;
-        padding: 8px 9px;
-    }
-
-    .ins-mock-kpi-label {
-        font-size: 9.5px;
-        font-weight: 600;
-        color: #64748b;
-        white-space: nowrap;
-    }
-
-    .ins-mock-kpi-val {
-        font-size: 15px;
-        font-weight: 800;
-        color: #0f172a;
-        margin-top: 2px;
-    }
-
-    .ins-mock-kpi-val.is-primary {
-        color: var(--primary-color, #2b439b);
-    }
-
-    .ins-mock-kpi-val.is-secondary {
-        color: var(--secondary-text, #0f8f69);
-    }
-
-    .ins-mock-bars {
-        display: flex;
-        align-items: flex-end;
-        gap: 6px;
-        height: 62px;
-        margin-top: 12px;
-    }
-
-    .ins-mock-bar {
-        flex: 1;
-        border-radius: 5px 5px 0 0;
-        background: var(--primary-light, #eef2fb);
-    }
-
-    .ins-mock-bar.is-solid {
-        background: var(--primary-color, #2b439b);
-    }
-
-    .ins-mock-bar.is-mint {
-        background: var(--secondary-color, #18cb96);
-    }
-
-    .ins-mock-rows {
-        display: grid;
-        gap: 6px;
-        margin-top: 12px;
-    }
-
-    .ins-mock-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border: 1px solid #eceae4;
-        border-radius: 9px;
-        padding: 6px 10px;
-        font-size: 10px;
-    }
-
-    .ins-mock-row-id {
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .ins-mock-row-tag {
-        border-radius: 6px;
-        background: var(--primary-light, #eef2fb);
-        color: var(--primary-color, #2b439b);
-        padding: 2px 6px;
-        font-weight: 700;
-        font-size: 9.5px;
-    }
-
-    .ins-mock-row-status {
-        font-weight: 700;
-        color: var(--secondary-text, #0f8f69);
-    }
-
-    .ins-mock-row-meta {
-        color: #64748b;
-        font-weight: 600;
-    }
-
-    /* Right Phone Mockup */
-    .ins-mock-phone-glow {
-        display: none;
-        position: absolute;
-        right: 36px;
-        bottom: -20px;
-        width: 240px;
-        height: 40px;
-        border-radius: 50%;
-        background: rgba(15, 23, 42, 0.22);
-        filter: blur(22px);
-        pointer-events: none;
-    }
-
-    @media (min-width: 576px) {
-        .ins-mock-phone-glow {
-            display: block;
-        }
-    }
-
-    .ins-mock-phone {
-        position: relative;
-        z-index: 10;
-        width: 292px;
-        border-radius: 44px;
-        border: 6px solid #0f172a;
-        background: #0f172a;
-        padding: 3px;
-        box-shadow: 0 50px 100px -40px rgba(16, 24, 40, 0.6);
-    }
-
-    .ins-mock-notch {
-        position: absolute;
-        left: 50%;
-        top: 10px;
-        transform: translateX(-50%);
-        width: 88px;
-        height: 20px;
-        border-radius: 9999px;
-        background: #0f172a;
-        z-index: 20;
-    }
-
-    .ins-mock-screen {
-        border-radius: 36px;
-        background: #ffffff;
-        overflow: hidden;
-    }
-
-    .ins-mock-statusbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 13px 22px 4px;
-        font-size: 10px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .ins-mock-signal {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .ins-mock-signal-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 9999px;
-        background: rgba(15, 23, 42, 0.72);
-    }
-
-    .ins-mock-signal-bar {
-        width: 14px;
-        height: 7px;
-        border-radius: 2px;
-        background: rgba(15, 23, 42, 0.72);
-    }
-
-    .ins-mock-appbar {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 15px 9px;
-    }
-
-    .ins-mock-appicon {
-        display: grid;
-        width: 26px;
-        height: 26px;
-        place-items: center;
-        border-radius: 8px;
-        background: var(--primary-color, #2b439b);
-        color: var(--secondary-color, #18cb96);
-        font-size: 11px;
-        font-weight: 800;
-    }
-
-    .ins-mock-appname {
-        font-size: 12px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .ins-mock-verified {
-        margin-left: auto;
-        border-radius: 9999px;
-        background: var(--secondary-light, #e8fbf5);
-        color: var(--secondary-text, #0f8f69);
-        padding: 3px 8px;
-        font-size: 9.5px;
-        font-weight: 700;
-    }
-
-    .ins-mock-banner {
-        background: var(--primary-light, #eef2fb);
-        color: var(--primary-color, #2b439b);
-        text-align: center;
-        font-size: 10px;
-        font-weight: 700;
-        padding: 6px 10px;
-    }
-
-    .ins-mock-body {
-        padding: 10px 12px 12px;
-        display: grid;
-        gap: 8px;
-    }
-
-    .ins-mock-policy-card {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        border: 1px solid #eceae4;
-        border-radius: 13px;
-        padding: 8px 10px;
-    }
-
-    .ins-mock-policy-ico {
-        display: grid;
-        width: 34px;
-        height: 34px;
-        place-items: center;
-        border-radius: 9px;
-        background: var(--secondary-light, #e8fbf5);
-        color: var(--secondary-text, #0f8f69);
-        flex-shrink: 0;
-    }
-
-    .ins-mock-policy-title {
-        font-size: 11.5px;
-        font-weight: 700;
-        color: #0f172a;
-        line-height: 1.25;
-    }
-
-    .ins-mock-policy-sub {
-        font-size: 9.5px;
-        color: #64748b;
-    }
-
-    .ins-mock-policy-price {
-        margin-left: auto;
-        text-align: right;
-        font-size: 11px;
-        font-weight: 800;
-        color: #0f172a;
-    }
-
-    .ins-mock-policy-price span {
-        display: block;
-        font-size: 8.5px;
-        font-weight: 600;
-        color: var(--secondary-text, #0f8f69);
-    }
-
-    .ins-mock-client-box {
-        border: 1px solid rgba(43, 67, 155, 0.25);
-        border-radius: 13px;
-        padding: 8px 10px;
-    }
-
-    .ins-mock-client-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 9px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #64748b;
-        margin-bottom: 3px;
-    }
-
-    .ins-mock-client-tag {
-        border-radius: 9999px;
-        background: var(--primary-light, #eef2fb);
-        color: var(--primary-color, #2b439b);
-        padding: 1px 6px;
-        font-size: 8.5px;
-        text-transform: none;
-    }
-
-    .ins-mock-client-name {
-        font-size: 11.5px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .ins-mock-client-meta {
-        font-size: 9.5px;
-        color: #64748b;
-    }
-
-    .ins-mock-actions-box {
-        border: 1px solid #eceae4;
-        border-radius: 13px;
-        padding: 8px;
-    }
-
-    .ins-mock-actions-label {
-        font-size: 9px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #64748b;
-        padding: 0 3px 5px;
-    }
-
-    .ins-mock-act-list {
-        display: grid;
-        gap: 5px;
-    }
-
-    .ins-mock-act {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid #eceae4;
-        border-radius: 10px;
-        padding: 6px 9px;
-        font-size: 10.5px;
-        font-weight: 600;
-        color: #334155;
-    }
-
-    .ins-mock-act.is-selected {
-        border: 1.5px solid var(--primary-color, #2b439b);
-        background: var(--primary-light, #eef2fb);
-        color: #0f172a;
-        font-weight: 700;
-    }
-
-    .ins-mock-act-badge {
-        border-radius: 9999px;
-        background: var(--secondary-color, #18cb96);
-        color: #0f172a;
-        padding: 1px 6px;
-        font-size: 8.5px;
-        font-weight: 800;
-    }
-
-    .ins-mock-act-right {
-        margin-left: auto;
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--primary-color, #2b439b);
-    }
-
-    .ins-mock-cta-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-radius: 14px;
-        background: var(--primary-color, #2b439b);
-        color: #ffffff;
-        padding: 10px 14px;
-        font-size: 11.5px;
-        font-weight: 700;
-        animation: insHeroPulse 2.4s ease-out infinite;
-    }
-
-    .ins-mock-footnote {
-        text-align: center;
-        font-size: 9px;
-        color: #64748b;
-        margin: 0;
-        padding-bottom: 2px;
-    }
-
-    /* Floating Status Pills */
-    .ins-float-pill {
-        display: none;
-        position: absolute;
-        z-index: 20;
-        align-items: center;
-        gap: 9px;
-        background: #ffffff;
-        border: 1px solid #e7e5df;
-        border-radius: 9999px;
-        padding: 6px 14px 6px 6px;
-        font-size: 12px;
-        font-weight: 600;
-        color: #0f172a;
-        box-shadow: 0 18px 40px -18px rgba(16, 24, 40, 0.4);
-        animation: insHeroFloaty 6s ease-in-out infinite;
-        white-space: nowrap;
-    }
-
-    @media (min-width: 576px) {
-        .ins-float-pill {
-            display: inline-flex;
-        }
-    }
-
-    .ins-float-pill-ico {
-        display: grid;
-        width: 28px;
-        height: 28px;
-        place-items: center;
-        border-radius: 9999px;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .ins-float-pill--top {
-        top: 6px;
-        left: 14%;
-        animation-delay: 0s;
-    }
-
-    .ins-float-pill--bottom-left {
-        bottom: 42px;
-        left: 0;
-        animation-delay: 1.8s;
-    }
-
-    .ins-float-pill--bottom-right {
-        bottom: -14px;
-        right: 6px;
-        animation-delay: 3.2s;
-    }
-
-    @keyframes insHeroFloaty {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-8px); }
-    }
-
-    @keyframes insHeroPulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(43, 67, 155, 0.45); }
-        70% { box-shadow: 0 0 0 10px rgba(43, 67, 155, 0); }
-    }
-
-    @media (max-width: 991px) {
-        .ins-hero-mesh {
-            padding: 124px 0 64px;
-        }
-        .ins-hero-title {
-            max-width: none;
-        }
-    }
-
-    @media (max-width: 575px) {
-        .ins-hero-mesh {
-            padding: 116px 0 48px;
-        }
-        .ins-hero-stage {
-            min-height: auto;
-        }
-        .ins-hero-cta-row a {
-            width: 100%;
-        }
-    }
-
-    @media (max-width: 991px) {
-        .who-use-section {
-            padding: 60px 0;
-        }
-
-        .who-use-head h2 {
-            font-size: 32px;
-        }
-
-        .who-use-grid {
-            grid-template-columns: 1fr;
-            gap: 36px;
-        }
-
-        .who-use-image {
-            position: static;
-        }
-
-        .who-use-image img {
-            max-width: 100%;
-        }
-
-        .who-use-list {
-            max-height: none;
-            overflow-y: visible;
-            padding-right: 0;
-        }
-    }
-
-    @media (max-width: 575px) {
-        .who-use-head h2 {
-            font-size: 26px;
-        }
-
-        .who-use-head p {
-            font-size: 15px;
-        }
-
-        .who-card {
-            padding: 16px;
-            gap: 12px;
-        }
-
-        .who-card-left {
-            gap: 14px;
-        }
-    }
-</style>
-<main>
-
-    <section class="ins-hero-mesh">
-        <div class="ins-hero-container">
-            <div class="ins-hero-grid">
-                <!-- Left Column: Content from Image 2 in Indisell Hero Design -->
-                <div class="ins-hero-left">
-                    <span class="ins-hero-eyebrow">
-                        <span class="ins-hero-eyebrow-dot" aria-hidden="true"></span>
-                        Built for Indian Insurance Agencies
-                    </span>
-
-                    <h1 class="ins-hero-title">
+}
+
+/* ---------- Platform tabs ---------- */
+$tabs = [
+    [
+        'id' => 'capture', 'tab' => 'Capture', 'icon' => 'spark',
+        'title' => 'AI policy extraction',
+        'text' => 'Upload an insurer\'s policy document as a PDF or image. Insuraa reads it and fills in the policy details, so you check them instead of typing them.',
+        'url' => 'ai-policy-extraction', 'explore' => 'Explore AI extraction',
+        'points' => [
+            ['PDF or image upload', 'Policy schedules straight from the insurer, or a photo of one.'],
+            ['Eleven fields read', 'Holder, contact, policy number, type, insurer, dates and premium.'],
+            ['You review, then save', 'Check the filled-in details against the document before saving.'],
+            ['Linked to the customer', 'The policy joins the customer profile, renewals and reports.'],
+        ],
+    ],
+    [
+        'id' => 'manage', 'tab' => 'Manage', 'icon' => 'users',
+        'title' => 'Insurance CRM and policy management',
+        'text' => 'One profile per customer with every policy, document, renewal date and follow-up, across Life, Health, Motor, Fire, Marine and Travel.',
+        'url' => 'insurance-crm-software', 'explore' => 'Explore the insurance CRM',
+        'points' => [
+            ['One customer, one view', 'Contact details, policies, documents and history together.'],
+            ['Every line of business', 'Life and General policies with premiums and installments.'],
+            ['Documents stored', 'Policy copies and customer documents kept with the record.'],
+            ['Follow-ups', 'Next actions and past interactions on the customer profile.'],
+        ],
+    ],
+    [
+        'id' => 'renew', 'tab' => 'Renew', 'icon' => 'refresh',
+        'title' => 'Renewal management',
+        'text' => 'Renewals grouped by how soon they are due, a premium calendar for installments, and reminders on WhatsApp once the WhatsApp API is connected.',
+        'url' => 'insurance-renewal-management-software', 'explore' => 'Explore renewal management',
+        'points' => [
+            ['Renewal buckets', 'Due in 0–7 days, 8–15 days and 16+ days.'],
+            ['Expired policies', 'A separate list of policies that have already lapsed.'],
+            ['Premium calendar', 'Premium due dates, collection status and overdue premiums.'],
+            ['WhatsApp reminders', 'Renewal reminders, birthday and anniversary wishes.'],
+        ],
+    ],
+    [
+        'id' => 'team', 'tab' => 'Team', 'icon' => 'network',
+        'title' => 'Agents, sub-agents and commission',
+        'text' => 'Add agents and sub-agents, decide what each person can view, create, edit or delete, and see the commission earned by the agency and by each agent.',
+        'url' => 'insurance-agency-management-software', 'explore' => 'Explore agency management',
+        'points' => [
+            ['Agents and sub-agents', 'Your whole network in one account.'],
+            ['Role-based permissions', 'View, create, edit and delete rights per role.'],
+            ['Commission reports', 'Earned by the agency and by each agent or sub-agent.'],
+            ['Agent mobile app', 'Customers, renewals, leads and commission on Android and iOS.'],
+        ],
+    ],
+    [
+        'id' => 'report', 'tab' => 'Report', 'icon' => 'chart',
+        'title' => 'Reports and dashboard',
+        'text' => 'See the state of the agency on one dashboard, and open the reports you need for policies, premiums, renewals and commission.',
+        'url' => 'insurance-reporting-analytics-software', 'explore' => 'Explore reports',
+        'points' => [
+            ['Policy register', 'Every policy in one filterable list.'],
+            ['Upcoming installments', 'Premiums falling due across the book.'],
+            ['New vs renewal business', 'See where the agency\'s premium comes from.'],
+            ['Agent commission report', 'Commission by agent and sub-agent.'],
+        ],
+    ],
+];
+
+/* ---------- Audience tiles ---------- */
+$audiences = [
+    ['user', '', 'Independent agents and advisors', 'Keep every customer, policy and renewal date in one place instead of spreadsheets and diaries, and work from your phone.', 'insurance-agent-software', 'Insurance agent software'],
+    ['building', 'mint', 'Agency owners', 'See policies, renewals, premiums and commission across the whole agency, with role-based access for your staff.', 'insurance-agency-management-software', 'Agency management software'],
+    ['phone', 'violet', 'Agents in the field', 'Customer and policy details, upcoming renewals, leads and commission in the Insuraa Agent app for Android and iOS.', 'insurance-agent', 'Insuraa Agent app'],
+    ['heart', 'red', 'Life and LIC agents', 'Track life policies, premium due dates and installments, with reminders before each premium falls due.', 'life-insurance-crm-software', 'Life insurance CRM'],
+    ['car', 'amber', 'Motor insurance agents', 'Car and two-wheeler policies renew every year. Renewal buckets show which ones are due this week.', 'motor-insurance-crm-software', 'Motor insurance CRM'],
+    ['shield', '', 'General insurance agencies', 'Health, Motor, Fire, Marine and Travel policies managed together, each with documents and renewal history.', 'general-insurance-agency-software', 'General insurance agency software'],
+];
+
+/* ---------- Pricing (mirrors views/website/pricing.php) ---------- */
+$plans = [
+    [
+        'name' => 'Basic', 'for' => 'For individual agents getting organised', 'price' => '₹4,999',
+        'note' => 'Up to 100 customers', 'cta' => 'Get started with Basic', 'url' => 'contact-us?plan=1',
+        'items' => ['Customer management and documents', 'Public profile', 'Basic dashboard and analytics', 'Data export', 'Secure cloud storage', 'Email support'],
+    ],
+    [
+        'name' => 'Business', 'for' => 'For growing agencies with a team', 'price' => '₹9,999',
+        'note' => 'Up to 1,000 customers', 'cta' => 'Get started with Business', 'url' => 'contact-us?plan=2', 'featured' => true,
+        'items' => ['Everything in Basic', 'Customer leads', 'Advanced analytics', 'Team collaboration', 'Automated follow-ups', 'Promotion by Insuraa', 'Priority support'],
+    ],
+    [
+        'name' => 'Advanced', 'for' => 'For agencies that need their own workflows', 'price' => 'Custom',
+        'note' => 'Priced to your requirements', 'cta' => 'Talk to us about Advanced', 'url' => 'contact-us?plan=3',
+        'items' => ['Everything in Business', 'Customised software and app', 'Custom API integration', 'Personalised reports', 'Custom branding', 'Dedicated account manager'],
+    ],
+];
+
+/* ---------- Go deeper (one page per capability) ---------- */
+$deeper = [
+    ['users', 'Insurance CRM', 'One profile per customer', 'insurance-crm-software'],
+    ['file', 'Policy management', 'Life and General policies', 'policy-management-software'],
+    ['refresh', 'Renewal management', 'Buckets and premium calendar', 'insurance-renewal-management-software'],
+    ['rupee', 'Commission management', 'By agency, agent and sub-agent', 'insurance-commission-management-software'],
+    ['chat', 'WhatsApp automation', 'Reminders through the WhatsApp API', 'insurance-whatsapp-integration-software'],
+    ['chart', 'Reports and dashboard', 'Registers, premiums, commission', 'insurance-reporting-analytics-software'],
+    ['spark', 'AI policy extraction', 'Policy PDF to policy record', 'ai-policy-extraction'],
+    ['tools', 'Customisation', 'Workflows, reports, integrations', 'insurance-customization'],
+];
+?>
+<main id="main-content" class="ih">
+
+    <!-- ======================================================= 1. HERO -->
+    <section class="ih-hero" aria-labelledby="ih-hero-title">
+        <div class="ih-container">
+            <div class="ih-hero-grid">
+                <div>
+                    <p class="ih-eyebrow">Built for Indian insurance agents and agencies</p>
+                    <h1 id="ih-hero-title" class="ih-display ih-hero-title">
                         Insurance Management Software for <span>Agents and Agencies</span> in India
                     </h1>
-
-                    <p class="ins-hero-copy">
-                        Keep every Life and General insurance policy, customer, renewal, sub-agent and commission in one place. Upload a policy document and let AI fill in the details. Send renewal reminders on WhatsApp.
+                    <p class="ih-hero-copy">
+                        Keep every Life and General insurance policy, customer, renewal, sub-agent and commission in one
+                        place. Upload a policy document and let AI fill in the details. Send renewal reminders on WhatsApp.
                     </p>
-
-                    <div class="ins-hero-cta-row">
-                        <a href="javascript:void(0);"
-                            class="ins-hero-btn-primary"
-                            data-bs-toggle="modal"
-                            data-bs-target="#demoContactModal">
-                            <span>Book free demo</span>
-                            <span class="ins-hero-btn-arrow" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
+                    <div class="ih-actions">
+                        <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+                            Book a free demo <span class="ih-btn-arrow"><?php echo $arrow; ?></span>
                         </a>
-
-                        <a href="<?php echo base_url('pricing'); ?>" class="ins-hero-btn-secondary">
-                            See pricing
-                        </a>
+                        <a class="ih-btn ih-btn--ghost" href="<?php echo base_url('pricing'); ?>">See pricing</a>
                     </div>
-
-                    <p class="ins-hero-social-proof">
-                        Used by <strong>100+</strong> insurance agencies and advisors across India
-                    </p>
-
-                    <div class="ins-hero-trust-row">
-                        <span class="ins-hero-trust-item">
-                            <span class="ins-hero-trust-check" aria-hidden="true">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            AI Policy Extraction
-                        </span>
-                        <span class="ins-hero-trust-item">
-                            <span class="ins-hero-trust-check" aria-hidden="true">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            WhatsApp Renewals
-                        </span>
-                        <span class="ins-hero-trust-item">
-                            <span class="ins-hero-trust-check" aria-hidden="true">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            Commission &amp; Sub-Agents
-                        </span>
-                    </div>
+                    <ul class="ih-tick-row" aria-label="Highlights">
+                        <li>AI policy extraction</li>
+                        <li>Renewal buckets and premium calendar</li>
+                        <li>Agent and customer apps</li>
+                    </ul>
+                    <p class="ih-hero-note">Web app with Android and iOS apps. Built by <b>Digitalks Techno LLP</b>, Surat.</p>
                 </div>
 
-                <!-- Right Column: Indisell-Replicated Layered Card + Phone + Floating Pills -->
-                <div class="ins-hero-right" aria-hidden="true">
-                    <div class="ins-hero-orbit-outer"></div>
-                    <div class="ins-hero-orbit-inner"></div>
+                <!-- Illustrative product view (sample data). Decorative: the same facts are in the text. -->
+                <div class="ih-stage" aria-hidden="true">
+                    <div class="ih-orbit ih-orbit--outer"></div>
+                    <div class="ih-orbit ih-orbit--inner"></div>
 
-                    <div class="ins-hero-stage">
-                        <!-- Floating Stats Dashboard Card -->
-                        <div class="ins-mock-stats-card">
-                            <div class="ins-mock-stats-head">
-                                <span class="ins-mock-stats-title">Today · IST</span>
-                                <span class="ins-mock-stats-pill">Live CRM</span>
-                            </div>
-
-                            <div class="ins-mock-kpis">
-                                <div class="ins-mock-kpi">
-                                    <div class="ins-mock-kpi-label">Policies</div>
-                                    <div class="ins-mock-kpi-val">1,248</div>
-                                </div>
-                                <div class="ins-mock-kpi">
-                                    <div class="ins-mock-kpi-label">Renewed</div>
-                                    <div class="ins-mock-kpi-val is-primary">92%</div>
-                                </div>
-                                <div class="ins-mock-kpi">
-                                    <div class="ins-mock-kpi-label">AI scans</div>
-                                    <div class="ins-mock-kpi-val is-secondary">48</div>
-                                </div>
-                            </div>
-
-                            <div class="ins-mock-bars">
-                                <span class="ins-mock-bar" style="height:40%"></span>
-                                <span class="ins-mock-bar" style="height:54%"></span>
-                                <span class="ins-mock-bar is-solid" style="height:48%"></span>
-                                <span class="ins-mock-bar" style="height:64%"></span>
-                                <span class="ins-mock-bar" style="height:58%"></span>
-                                <span class="ins-mock-bar is-solid" style="height:76%"></span>
-                                <span class="ins-mock-bar" style="height:68%"></span>
-                                <span class="ins-mock-bar" style="height:86%"></span>
-                                <span class="ins-mock-bar is-mint" style="height:78%"></span>
-                                <span class="ins-mock-bar" style="height:94%"></span>
-                            </div>
-
-                            <div class="ins-mock-rows">
-                                <div class="ins-mock-row">
-                                    <span class="ins-mock-row-id">#POL-4082</span>
-                                    <span class="ins-mock-row-tag">Life</span>
-                                    <span class="ins-mock-row-status">AI Synced</span>
-                                    <span class="ins-mock-row-meta">Active</span>
-                                </div>
-                                <div class="ins-mock-row">
-                                    <span class="ins-mock-row-id">#POL-4081</span>
-                                    <span class="ins-mock-row-tag">Health</span>
-                                    <span class="ins-mock-row-status">Due · 3d</span>
-                                    <span class="ins-mock-row-meta">Alerted</span>
-                                </div>
-                                <div class="ins-mock-row">
-                                    <span class="ins-mock-row-id">#POL-4079</span>
-                                    <span class="ins-mock-row-tag">Motor</span>
-                                    <span class="ins-mock-row-status">Renewed</span>
-                                    <span class="ins-mock-row-meta">₹24.8k</span>
-                                </div>
-                            </div>
+                    <div class="ih-statcard">
+                        <div class="ih-statcard-head"><span>Today · Agency</span><span class="ih-sample">Sample</span></div>
+                        <div class="ih-statkpis">
+                            <div><small>Policies</small><strong>1,316</strong></div>
+                            <div><small>Due 0–7 days</small><strong class="is-red">12</strong></div>
+                            <div><small>Renewed</small><strong class="is-brand">38</strong></div>
                         </div>
+                        <div class="ih-bars"><i style="height:38%"></i><i style="height:52%"></i><i class="is-on" style="height:46%"></i><i style="height:60%"></i><i style="height:55%"></i><i class="is-on" style="height:74%"></i><i style="height:66%"></i><i class="is-on" style="height:84%"></i><i class="is-mint" style="height:78%"></i><i class="is-on" style="height:92%"></i></div>
+                        <div class="ih-statrows">
+                            <div class="ih-statrow"><b>Health · A. Shah</b><span class="ih-tag ih-tag--amber">3 days</span><span class="ih-tag ih-tag--mint">Reminded</span></div>
+                            <div class="ih-statrow"><b>Motor · P. Mehta</b><span class="ih-tag">New</span><span class="ih-tag ih-tag--mint">From PDF</span></div>
+                            <div class="ih-statrow"><b>Life · R. Patel</b><span class="ih-tag">Life</span><span class="ih-tag">Sub-agent</span></div>
+                        </div>
+                    </div>
 
-                        <div class="ins-mock-phone-glow"></div>
-
-                        <!-- Smartphone Mockup -->
-                        <div class="ins-mock-phone">
-                            <div class="ins-mock-notch"></div>
-                            <div class="ins-mock-screen">
-                                <div class="ins-mock-statusbar">
-                                    <span>9:41</span>
-                                    <span class="ins-mock-signal">
-                                        <span class="ins-mock-signal-dot"></span>
-                                        <span class="ins-mock-signal-dot"></span>
-                                        <span class="ins-mock-signal-bar"></span>
-                                    </span>
-                                </div>
-
-                                <div class="ins-mock-appbar">
-                                    <span class="ins-mock-appicon">&raquo;</span>
-                                    <span class="ins-mock-appname">Insuraa CRM</span>
-                                    <span class="ins-mock-verified">✓ AI Verified</span>
-                                </div>
-
-                                <div class="ins-mock-banner">
-                                    Policy PDF extracted in 2 sec · Zero manual typing
-                                </div>
-
-                                <div class="ins-mock-body">
-                                    <div class="ins-mock-policy-card">
-                                        <span class="ins-mock-policy-ico">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                                <polyline points="14 2 14 8 20 8"></polyline>
-                                                <line x1="8" y1="13" x2="16" y2="13"></line>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <div class="ins-mock-policy-title">Jeevan Anand · Life</div>
-                                            <div class="ins-mock-policy-sub">Policy #LI-88412</div>
-                                        </div>
-                                        <div class="ins-mock-policy-price">
-                                            ₹42,500
-                                            <span>Yearly</span>
-                                        </div>
+                    <div class="ih-phone">
+                        <div class="ih-screen">
+                            <div class="ih-notch"></div>
+                            <div class="ih-statusbar"><span>9:41</span><span><i></i><i></i><i></i></span></div>
+                            <div class="ih-appbar">
+                                <span class="ih-appbar-mark">In</span>
+                                <span><b>Insuraa Agent</b><small>Good morning, Rakesh</small></span>
+                                <span class="ih-appbar-badge">AI</span>
+                            </div>
+                            <div class="ih-pbody">
+                                <div class="ih-pcard ih-pcard--focus">
+                                    <div class="ih-pcard-label"><span>Policy added from PDF</span><span class="ih-tag ih-tag--mint">Auto-filled</span></div>
+                                    <div class="ih-pcard-title">Health · Family floater</div>
+                                    <div class="ih-pkv">
+                                        <div><span>Policy holder</span><b>A. Shah</b></div>
+                                        <div><span>Policy no.</span><b>HL-204871</b></div>
+                                        <div><span>Ends on</span><b>13 Jan 2027</b></div>
+                                        <div><span>Premium</span><b>₹18,450</b></div>
                                     </div>
-
-                                    <div class="ins-mock-client-box">
-                                        <div class="ins-mock-client-top">
-                                            <span>Policyholder</span>
-                                            <span class="ins-mock-client-tag">Auto-filled</span>
-                                        </div>
-                                        <div class="ins-mock-client-name">Aarav Shah · Family Floater</div>
-                                        <div class="ins-mock-client-meta">Renewal: 18 Dec · Sub-agent mapped</div>
+                                </div>
+                                <div class="ih-pcard">
+                                    <div class="ih-pcard-label"><span>Renewals due</span><span>This week</span></div>
+                                    <div class="ih-plist">
+                                        <div><b>P. Mehta · Motor</b><span class="ih-tag ih-tag--red">2 days</span></div>
+                                        <div><b>A. Shah · Health</b><span class="ih-tag ih-tag--amber">3 days</span></div>
+                                        <div><b>K. Desai · Life</b><span class="ih-tag ih-tag--amber">6 days</span></div>
                                     </div>
-
-                                    <div class="ins-mock-actions-box">
-                                        <div class="ins-mock-actions-label">Automation</div>
-                                        <div class="ins-mock-act-list">
-                                            <div class="ins-mock-act is-selected">
-                                                <span>WhatsApp Reminder</span>
-                                                <span class="ins-mock-act-badge">Auto</span>
-                                                <span class="ins-mock-act-right">Scheduled</span>
-                                            </div>
-                                            <div class="ins-mock-act">
-                                                <span>Sub-Agent Commission</span>
-                                                <span class="ins-mock-act-right">₹6,375</span>
-                                            </div>
-                                            <div class="ins-mock-act">
-                                                <span>Customer Portal</span>
-                                                <span class="ins-mock-act-right">Live</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="ins-mock-cta-bar">
-                                        <span>Send Renewal Reminder</span>
-                                        <span>WhatsApp &rarr;</span>
-                                    </div>
-
-                                    <p class="ins-mock-footnote">Cloud encrypted · Powered by <b>Insuraa</b></p>
+                                </div>
+                                <div class="ih-pcard">
+                                    <div class="ih-pcard-label"><span>My commission</span><span>This month</span></div>
+                                    <div class="ih-plist"><div><b>₹24,600</b><span class="ih-pcard-sub">across 31 policies</span></div></div>
                                 </div>
                             </div>
+                            <div class="ih-pcta"><span>Send renewal reminder</span><span>WhatsApp →</span></div>
+                            <p class="ih-pfoot">Sample data · <b>Insuraa</b></p>
                         </div>
+                    </div>
 
-                        <!-- Floating Pills -->
-                        <div class="ins-float-pill ins-float-pill--top">
-                            <span class="ins-float-pill-ico" style="background: var(--primary-color, #2b439b);">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"></path>
-                                </svg>
-                            </span>
-                            <span><b>AI extraction</b> · after PDF upload</span>
-                        </div>
-
-                        <div class="ins-float-pill ins-float-pill--bottom-left">
-                            <span class="ins-float-pill-ico" style="background: var(--secondary-hover, #12a87c);">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
-                                </svg>
-                            </span>
-                            <span><b>WhatsApp alerts</b> · auto-scheduled</span>
-                        </div>
-
-                        <div class="ins-float-pill ins-float-pill--bottom-right">
-                            <span class="ins-float-pill-ico" style="background: var(--primary-color, #2b439b);">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                            </span>
-                            <span><b>Less typing.</b> Every policy synced.</span>
-                        </div>
+                    <div class="ih-pill ih-pill--a">
+                        <span class="ih-pill-ico" style="background:#2b439b"><?php echo $icon('spark', 14, 2.2); ?></span>
+                        <span><b>Policy PDF read</b> · details filled in</span>
+                    </div>
+                    <div class="ih-pill ih-pill--b">
+                        <span class="ih-pill-ico" style="background:#c0262d"><?php echo $icon('refresh', 14, 2.2); ?></span>
+                        <span><b>Due in 0–7 days</b> · 12 renewals</span>
+                    </div>
+                    <div class="ih-pill ih-pill--c">
+                        <span class="ih-pill-ico" style="background:#1fa855"><?php echo $icon('chat', 14, 2.2); ?></span>
+                        <span><b>Reminder sent</b> · WhatsApp API</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-
-    <!-- Businesses (Indisell-Replicated Marquee Bar with Dynamic Admin Logos) -->
-    <?php
-    $dynamic_brand_logo = !empty($setting['header_logo'])
-        ? base_url($setting['header_logo'])
-        : base_url('assets/insuraa.png');
-
-    $client_marquee_items = [];
-    if (!empty($sliders) && is_array($sliders)) {
-        foreach ($sliders as $slider) {
-            if (!empty($slider['logo'])) {
-                $client_marquee_items[] = $slider;
-            }
-        }
-    }
-    // Ensure continuous seamless loop width even when few logos are configured
-    $client_loop_items = $client_marquee_items;
-    if (!empty($client_loop_items)) {
-        while (count($client_loop_items) < 10) {
-            $client_loop_items = array_merge($client_loop_items, $client_marquee_items);
-        }
-    }
-    $marquee_duration = !empty($client_loop_items) ? max(36, (int) round(count($client_loop_items) * 1.45)) : 40;
-    ?>
-    <style>
-        .ins-client-area {
-            position: relative;
-            z-index: 30;
-            margin-top: 0 !important;
-            padding: 6px 20px 28px;
-            background: #ffffff;
-            font-family: var(--font-sans, "Manrope", "Manrope Fallback", sans-serif);
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-area {
-                padding: 8px 32px 32px;
-            }
-        }
-
-        .ins-client-card {
-            max-width: 1200px;
-            margin: -25px auto;
-            transform: translateY(-8px);
-            overflow: hidden;
-            border-radius: 22px;
-            border: 1px solid #e6e3d9;
-            background: #ffffff;
-            box-shadow: 0 24px 60px -40px rgba(16, 24, 40, 0.35);
-        }
-
-        .ins-client-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            align-items: center;
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-grid {
-                grid-template-columns: 245px 1fr;
-            }
-        }
-
-        .ins-client-label {
-            padding: 18px 22px;
-            border-bottom: 1px solid #e6e3d9;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-label {
-                padding: 18px 24px;
-                border-bottom: 0;
-                border-right: 1px solid #e6e3d9;
-            }
-        }
-
-      
-        .ins-client-headline {
-            font-size: 14.5px;
-            font-weight: 500;
-            line-height: 1.40;
-            color: #0f172a;
-            margin: 0;
-        }
-
-        .ins-client-brand-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
-
-        .ins-client-brand-logo {
-            height: 20px;
-            width: auto;
-            max-width: 96px;
-            object-fit: contain;
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .ins-client-rating {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: #64748b;
-            line-height: 1.2;
-        }
-
-        .ins-client-stars {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            color: #efba34;
-            font-size: 11px;
-        }
-
-        .ins-client-rating strong {
-            color: #0f172a;
-            font-weight: 700;
-        }
-
-        .ins-client-mq-pause {
-            position: relative;
-            overflow: hidden;
-            padding: 18px 0;
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-mq-pause {
-                padding: 20px 0;
-            }
-        }
-
-        .ins-client-fade-left,
-        .ins-client-fade-right {
-            pointer-events: none;
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            z-index: 10;
-            width: 44px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-fade-left,
-            .ins-client-fade-right {
-                width: 64px;
-            }
-        }
-
-        .ins-client-fade-left {
-            left: 0;
-            background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-        }
-
-        .ins-client-fade-right {
-            right: 0;
-            background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-        }
-
-        .ins-client-mq-track {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: max-content;
-            animation: insClientMqScroll <?php echo $marquee_duration; ?>s linear infinite;
-            will-change: transform;
-        }
-
-        .ins-client-mq-pause:hover .ins-client-mq-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes insClientMqScroll {
-            0% {
-                transform: translate3d(0, 0, 0);
-            }
-            100% {
-                transform: translate3d(-50%, 0, 0);
-            }
-        }
-
-        .ins-client-pill-wrap {
-            flex-shrink: 0;
-            display: inline-flex;
-        }
-
-        .ins-client-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 44px;
-            padding: 7px 16px;
-            border-radius: 9999px;
-            border: 1px solid #e6e3d9;
-            background: #ffffff;
-            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-            text-decoration: none;
-            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-pill {
-                height: 46px;
-                padding: 8px 18px;
-            }
-        }
-
-        a.ins-client-pill:hover {
-            border-color: var(--primary-color, #2b439b);
-            transform: translateY(-1px);
-            box-shadow: 0 8px 20px -12px rgba(43, 67, 155, 0.35);
-        }
-
-        .ins-client-pill img {
-            height: 24px;
-            width: auto;
-            max-width: 118px;
-            display: block;
-            object-fit: contain;
-        }
-
-        @media (min-width: 640px) {
-            .ins-client-pill img {
-                height: 28px;
-                max-width: 132px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .ins-client-mq-track {
-                animation: none !important;
-                flex-wrap: wrap;
-                width: 100%;
-                padding: 0 20px;
-                justify-content: center;
-            }
-            .ins-client-pill-wrap[aria-hidden="true"] {
-                display: none;
-            }
-        }
-    </style>
-
-    <section class="client-area ins-client-area">
-        <div class="ins-client-card">
-            <div class="ins-client-grid">
-                <div class="ins-client-label">
-                    <p class="ins-client-headline">
-                    Trusted by 100+ Insurance Professionals Across India   </p>
-                    
-                </div>
-
-                <div class="ins-client-mq-pause" aria-label="Trusted Insurance Businesses">
-                    <div class="ins-client-fade-left" aria-hidden="true"></div>
-                    <div class="ins-client-fade-right" aria-hidden="true"></div>
-                    <div class="ins-client-mq-track">
-                        <?php if (!empty($client_loop_items)): ?>
-                            <?php foreach ([false, true] as $is_duplicate_pass): ?>
-                                <?php foreach ($client_loop_items as $slider): ?>
-                                    <span class="ins-client-pill-wrap" aria-hidden="<?php echo $is_duplicate_pass ? 'true' : 'false'; ?>">
-                                        <?php if (!empty($slider['link'])): ?>
-                                            <a class="ins-client-pill"
-                                                href="<?php echo htmlspecialchars($slider['link'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                <?php echo $is_duplicate_pass ? 'tabindex="-1"' : ''; ?>>
-                                                <img src="<?php echo htmlspecialchars(base_url($slider['logo']), ENT_QUOTES, 'UTF-8'); ?>"
-                                                    alt="<?php echo $is_duplicate_pass ? '' : 'Client Logo'; ?>"
-                                                    loading="lazy">
+    <!-- ======================================================= 2. CLIENT LOGOS -->
+    <?php if (!empty($client_logos)): ?>
+        <section class="ih-logos" aria-labelledby="ih-logos-title">
+            <div class="ih-container">
+                <div class="ih-logos-card">
+                    <div class="ih-logos-label">
+                        <p id="ih-logos-title">Insurance agencies and advisors using Insuraa</p>
+                        <a class="ih-link" href="<?php echo base_url('happy-clients'); ?>">See our customers <?php echo $arrow; ?></a>
+                    </div>
+                    <div class="ih-marquee" style="--ih-marquee-duration: <?php echo (int) $marquee_seconds; ?>s">
+                        <ul class="ih-marquee-track">
+                            <?php foreach ([false, true] as $is_dup): ?>
+                                <?php foreach ($client_logos as $logo): ?>
+                                    <li<?php echo $is_dup ? ' class="ih-dup" aria-hidden="true"' : ''; ?>>
+                                        <?php if ($logo['link'] !== ''): ?>
+                                            <a class="ih-logo-pill" href="<?php echo $h($logo['link']); ?>" target="_blank" rel="noopener"<?php echo $is_dup ? ' tabindex="-1"' : ''; ?>>
+                                                <img src="<?php echo $h($logo['src']); ?>" alt="<?php echo $is_dup ? '' : $h($logo['alt']); ?>" width="120" height="38" loading="lazy" decoding="async">
                                             </a>
                                         <?php else: ?>
-                                            <span class="ins-client-pill">
-                                                <img src="<?php echo htmlspecialchars(base_url($slider['logo']), ENT_QUOTES, 'UTF-8'); ?>"
-                                                    alt="<?php echo $is_duplicate_pass ? '' : 'Client Logo'; ?>"
-                                                    loading="lazy">
+                                            <span class="ih-logo-pill">
+                                                <img src="<?php echo $h($logo['src']); ?>" alt="<?php echo $is_dup ? '' : $h($logo['alt']); ?>" width="120" height="38" loading="lazy" decoding="async">
                                             </span>
                                         <?php endif; ?>
-                                    </span>
+                                    </li>
                                 <?php endforeach; ?>
                             <?php endforeach; ?>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- end -->
-
-    <style>
-        /* ===== Indisell-Replicated Core Six Features Section (Above About Us) ===== */
-        .ins-sixfeat-sec {
-            padding: 40px 0;
-            background-color: #ffffff;
-            font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-sec {
-                padding: 64px 0;
-            }
-        }
-
-        .ins-sixfeat-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-container {
-                padding: 0 32px;
-            }
-        }
-
-        .ins-sixfeat-header {
-            max-width: 48rem;
-            margin: 0 auto 32px;
-            text-align: center;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-header {
-                margin-bottom: 56px;
-            }
-        }
-
-        .ins-sixfeat-eyebrow-wrap {
-            margin-bottom: 16px;
-        }
-
-        .ins-sixfeat-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--primary-color, #2b439b);
-        }
-
-        .ins-sixfeat-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 9999px;
-            background-color: var(--secondary-color, #18cb96);
-            flex: none;
-        }
-
-        .ins-sixfeat-title {
-            margin: 0;
-            font-size: 30px;
-            font-weight: 500;
-            line-height: 1.04;
-            letter-spacing: -0.035em;
-            text-wrap: balance;
-            color: #0f172a;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-title {
-                font-size: 44px;
-            }
-        }
-
-        @media (min-width: 992px) {
-            .ins-sixfeat-title {
-                font-size: 48px;
-            }
-        }
-
-        .ins-sixfeat-title b,
-        .ins-sixfeat-title strong {
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .ins-sixfeat-sub {
-            margin: 16px auto 0;
-            max-width: 42rem;
-            font-size: 15.5px;
-            font-weight: 400;
-            line-height: 1.625;
-            color: #64748b;
-            text-wrap: pretty;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-sub {
-                margin-top: 20px;
-                font-size: 18px;
-            }
-        }
-
-        .ins-sixfeat-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-            }
-        }
-
-        @media (min-width: 992px) {
-            .ins-sixfeat-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
-
-        .ins-sixfeat-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            height: 100%;
-            border-radius: 20px;
-            border: 1px solid #e6e3d9;
-            background-color: #f6f5f0;
-            padding: 16px;
-            text-decoration: none !important;
-            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-card {
-                flex-direction: column;
-                border-radius: 24px;
-                padding: 24px;
-            }
-        }
-
-        .ins-sixfeat-card:hover {
-            transform: translateY(-4px);
-            background-color: #ffffff;
-            border-color: rgba(43, 67, 155, 0.22);
-            box-shadow: 0 24px 50px -28px rgba(16, 24, 40, 0.35);
-        }
-
-        .ins-sixfeat-icon {
-            display: grid;
-            width: 36px;
-            height: 36px;
-            flex: none;
-            place-items: center;
-            border-radius: 16px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-icon {
-                width: 44px;
-                height: 44px;
-            }
-        }
-
-        .ins-sixfeat-body {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .ins-sixfeat-card-title {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1.375;
-            color: #0f172a;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-card-title {
-                margin-top: 20px;
-                font-size: 16.5px;
-            }
-        }
-
-        .ins-sixfeat-card-desc {
-            margin: 4px 0 0;
-            flex: 1;
-            font-size: 13px;
-            font-weight: 400;
-            line-height: 1.625;
-            color: #64748b;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-card-desc {
-                margin-top: 8px;
-                font-size: 14px;
-            }
-        }
-
-        .ins-sixfeat-more {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-more {
-                display: inline-flex;
-                margin-top: 20px;
-                font-size: 13.5px;
-            }
-        }
-
-        .ins-sixfeat-more svg {
-            width: 14px;
-            height: 14px;
-            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .ins-sixfeat-card:hover .ins-sixfeat-more svg {
-            transform: translateX(2px);
-        }
-
-        .ins-sixfeat-footer {
-            margin-top: 32px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-sixfeat-footer {
-                margin-top: 40px;
-            }
-        }
-
-        .ins-sixfeat-footer-note {
-            margin: 0;
-            text-align: center;
-            font-size: 15px;
-            color: #344054;
-        }
-
-        .ins-sixfeat-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .ins-sixfeat-btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            height: 48px;
-            padding: 0 24px;
-            border-radius: 9999px;
-            background-color: var(--primary-color, #2b439b);
-            color: #ffffff !important;
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none !important;
-            white-space: nowrap;
-            box-shadow: 0 12px 28px -12px var(--primary-soft, rgba(43, 67, 155, 0.65));
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .ins-sixfeat-btn-primary:hover {
-            background-color: var(--primary-hover, #21347a);
-            color: #ffffff !important;
-            transform: translateY(-2px);
-        }
-
-        .ins-sixfeat-btn-arrow {
-            display: grid;
-            width: 24px;
-            height: 24px;
-            flex: none;
-            place-items: center;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.2);
-            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .ins-sixfeat-btn-primary:hover .ins-sixfeat-btn-arrow {
-            transform: translateX(2px);
-        }
-
-        .ins-sixfeat-btn-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            height: 48px;
-            padding: 0 24px;
-            border-radius: 9999px;
-            border: 1px solid rgba(15, 20, 36, 0.15);
-            background-color: #ffffff;
-            color: #0f172a !important;
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none !important;
-            white-space: nowrap;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .ins-sixfeat-btn-outline:hover {
-            border-color: #0f172a;
-            color: #0f172a !important;
-            transform: translateY(-2px);
-        }
-    </style>
-
-    <!-- Core Six Features Section (Indisell 6-Card Reference Placed Immediately Above About Us) -->
-    <section id="core-features" class="ins-sixfeat-sec">
-        <div class="ins-sixfeat-container">
-            <div class="ins-sixfeat-header">
-                <div class="ins-sixfeat-eyebrow-wrap">
-                    <span class="ins-sixfeat-eyebrow">
-                        <span class="ins-sixfeat-dot" aria-hidden="true"></span>
-                        Core Platform Features
-                    </span>
-                </div>
-                <h2 class="ins-sixfeat-title">
-                    Everything your insurance business runs on, <b>built in one place.</b>
-                </h2>
-                <p class="ins-sixfeat-sub">
-                    Manage Life and General policies, customer portfolios, urgent renewals, sub-agent commissions, WhatsApp alerts, and reports without switching tools.
-                </p>
-            </div>
-
-            <div class="ins-sixfeat-grid">
-                <div>
-                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-crm'); ?>">
-                        <span class="ins-sixfeat-icon" style="color: #2b439b; background: rgba(43, 67, 155, 0.09);" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </span>
-                        <span class="ins-sixfeat-body">
-                            <h3 class="ins-sixfeat-card-title">Insurance CRM</h3>
-                            <p class="ins-sixfeat-card-desc">Every policy, document and renewal for a customer in one view Manage customers, leads, policy details and documents in one place.</p>
-                            <span class="ins-sixfeat-more">
-                                Learn more
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-
-                <div>
-                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-policy-management'); ?>">
-                        <span class="ins-sixfeat-icon" style="color: #0f8f69; background: rgba(24, 203, 150, 0.14);" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                        </span>
-                        <span class="ins-sixfeat-body">
-                            <h3 class="ins-sixfeat-card-title">Policy management</h3>
-                            <p class="ins-sixfeat-card-desc">Life, Health, Motor, Fire, Marine, Travel insurance policies with complete policy details, premiums and customer records.</p>
-                            <span class="ins-sixfeat-more">
-                                Learn more
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-
-                <div>
-                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-renewal-management'); ?>">
-                        <span class="ins-sixfeat-icon" style="color: #ea580c; background: rgba(234, 88, 12, 0.09);" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9"></circle>
-                                <polyline points="12 7 12 12 15 14"></polyline>
-                            </svg>
-                        </span>
-                        <span class="ins-sixfeat-body">
-                            <h3 class="ins-sixfeat-card-title">Renewals</h3>
-                            <p class="ins-sixfeat-card-desc">Track upcoming, overdue and expired policies with smart renewal reminders to avoid missed renewals and maintain customer relationships.</p>
-                            <span class="ins-sixfeat-more">
-                                Learn more
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-
-                <div>
-                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-agent'); ?>">
-                        <span class="ins-sixfeat-icon" style="color: #7c3aed; background: rgba(124, 58, 237, 0.09);" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                <path d="M9 12l2 2 4-4"></path>
-                            </svg>
-                        </span>
-                        <span class="ins-sixfeat-body">
-                            <h3 class="ins-sixfeat-card-title">Commission reports</h3>
-                            <p class="ins-sixfeat-card-desc">Monitor policy-wise, agent-wise and agency-wise commissions. Get a clear overview of earnings and business performance.</p>
-                            <span class="ins-sixfeat-more">
-                                Learn more
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-
-                <div>
-                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-whatsapp-automation'); ?>">
-                        <span class="ins-sixfeat-icon" style="color: #12b76a; background: rgba(18, 183, 106, 0.1);" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
-                                <path d="M8.5 10.5c1 2.5 2.5 4 5 5"></path>
-                            </svg>
-                        </span>
-                        <span class="ins-sixfeat-body">
-                            <h3 class="ins-sixfeat-card-title">WhatsApp automation</h3>
-                            <p class="ins-sixfeat-card-desc">Automate policy renewal reminders, payment notifications, birthday wishes and anniversary messages to stay connected with customers.</p>
-                            <span class="ins-sixfeat-more">
-                                Learn more
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-
-                <div>
-                    <a class="ins-sixfeat-card" href="<?php echo base_url('insurance-reports'); ?>">
-                        <span class="ins-sixfeat-icon" style="color: #0891b2; background: rgba(8, 145, 178, 0.09);" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 21H4a1 1 0 0 1-1-1V3"></path>
-                                <path d="M7 14l4-4 3 3 5-6"></path>
-                            </svg>
-                        </span>
-                        <span class="ins-sixfeat-body">
-                            <h3 class="ins-sixfeat-card-title">Reports</h3>
-                            <p class="ins-sixfeat-card-desc">Analyze policy registrations, premium collections, new and renewal business, and overall insurance performance with detailed reports.</p>
-                            <span class="ins-sixfeat-more">
-                                Learn more
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                                </svg>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="ins-sixfeat-footer">
-                <p class="ins-sixfeat-footer-note">See how every policy, renewal reminder, and commission report stays synced automatically.</p>
-                <div class="ins-sixfeat-actions">
-                    <a class="ins-sixfeat-btn-primary" href="<?php echo base_url('features'); ?>">
-                        <span>Explore all features</span>
-                        <span class="ins-sixfeat-btn-arrow" aria-hidden="true">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M13 6l6 6-6 6"></path>
-                            </svg>
-                        </span>
-                    </a>
-                    <a class="ins-sixfeat-btn-outline" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">
-                        <span>Book a demo</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- About -->
-    <section class="features section-padding" id="aboutus">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="features-image">
-                        <img src="<?php echo base_url('assets/website/imgs/img11.png'); ?>" alt="Features Image" />
-
-                        <img src="<?php echo base_url(); ?>assets/website/images/features/features-object-2.svg"
-                            alt="Features Object" class="features-object2" />
-                        <img class="features-object3 object-element" data-paroller-factor="0.05"
-                            data-paroller-type="foreground" data-paroller-direction="horizontal"
-                            data-paroller-transition="transform .2s linear"
-                            src="<?php echo base_url(); ?>assets/website/images/features/features-object-3.svg"
-                            alt="Features Object" />
-                        <img src="<?php echo base_url(); ?>assets/website/images/features/features-object-4.svg"
-                            alt="Features Object" class="features-object4 object-element" data-paroller-factor="0.05"
-                            data-paroller-type="foreground" data-paroller-transition="transform .2s linear" />
-                        <img src="<?php echo base_url(); ?>assets/website/images/features/features-object-5.svg"
-                            alt="Features Object" class="features-object5 object-element"
-                            data-paroller-type="foreground" data-paroller-factor="0.1"
-                            data-paroller-transition="transform .2s linear" />
-                        <div class="round-object"></div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="features-content">
-                        <h2>About Insuraa</h2>
-                        <h5>
-                            All-in-One Insurance Agency Management Software
-                        </h5>
-                        <p>
-                            Insuraa is an all-in-one <b>Insurance Agency Management Software</b> built to help insurance
-                            agencies, insurance agents, sub-agents and wealth management teams manage their complete
-                            business from one platform.
-                            From <b>Life & General Insurance Policy Management</b> to customers, renewals, premium
-                            calendars, agents, sub-agents, commissions, reports and business dashboards — Insuraa brings
-                            everything together in one powerful platform.
-                        </p><br>
-                        <p>
-                            Insuraa also connects with <b>WhatsApp API</b> to automate customer communication such as
-                            renewal reminders, birthday messages, anniversary messages and other important
-                            notifications.
-                            <b>Developed and powered by Digitalks Techno LLP.</b> Insuraa is built to enhance
-                            productivity, compliance, and business growth for financial professionals across India.
-                        </p><br>
-                        
-                    </div>
-                </div>
-                <p>
-                            <b>More Than Ready-Made Software</b>
-                            Every insurance business works differently. That's why Insuraa goes beyond standard SaaS
-                            software by offering <b>customization</b> for your specific business requirements —
-                            including custom workflows, reports, integrations, modules and features.
-                            Manage your insurance business your way — with Insuraa.
-                        </p>
-                        <a href="<?php echo base_url('about-us'); ?>" class=" btn-red readmore">Explore About us </a>
-
-            </div>
-        </div>
-    </section>
-    <!-- end -->
-
-    <!-- Pricing  -->
-    <section class="pricing-area-two pt-50 pb-50" id="pricing" style="display:none;">
-        <div class="container">
-            <div class="section-title-center">
-                <h2 class="wow fadeInUp">Choose Your Plan</h2>
-            </div>
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                    <div class="row align-items-end gy-4 gy-lg-0">
-                        <div class="col-lg-4 col-md-6 order-lg-1 pe-28">
-                            <div class="pricing-item-3 wow fadeInUp" data-wow-delay="0.1s">
-                                <h5>Basic</h5>
-                                <div class="price-body">
-                                    <div class="price">₹4,999</div>
-                                    <ul>
-                                        <li class="checked"><span><i class="icon_check"></i></span>100 Customers Add
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Manage Customers
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Customers Documents
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Public Profile</li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Email Support</li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Basic Analytics
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Data Export</li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Secure Cloud
-                                            Storage
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Basic Dashboard
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Regular Updates
-                                        </li>
-                                    </ul>
-                                    <a href="<?php echo base_url('contact-us?plan=1'); ?>" class="btn">Buy Plan</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 order-lg-2 order-3 px-sm-0 px-3 mx-auto">
-                            <div class="pricing-item-3 wow fadeInUp middle" data-wow-delay="0.3s">
-                                <h5>Business</h5>
-                                <div class="price-body">
-                                    <div class="price">₹9,999</div>
-                                    <ul>
-                                        <li class="checked"><span><i class="icon_check"></i></span>All Basic Features
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>1000 Customers Add
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Customers Leads
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Promote by Insuraa
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Advanced Analytics
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Team Collaboration
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>CRM Integration
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Priority Support
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Marketing Tools
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Automated
-                                            Follow-ups
-                                        </li>
-                                    </ul>
-                                    <a href="<?php echo base_url('contact-us?plan=2'); ?>" class="btn">Buy Plan</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 order-lg-3 order-2 ps-28">
-                            <div class="pricing-item-3 wow fadeInUp" data-wow-delay="0.5s">
-                                <h5>Advanced</h5>
-                                <div class="price-body">
-                                    <div class="price">Customize</div>
-                                    <ul>
-                                        <li class="checked"><span><i class="icon_check"></i></span>All Business
-                                            Features
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Customized Software
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Customized App</li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>AI-Powered Insights
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Multi-User Access
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Dedicated Account
-                                            Manager</li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Custom API
-                                            Integration</li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Personalized
-                                            Reports
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Custom Branding
-                                        </li>
-                                        <li class="checked"><span><i class="icon_check"></i></span>Advanced Security
-                                            Features</li>
-                                    </ul>
-                                    <a href="<?php echo base_url('contact-us?plan=3'); ?>" class="btn">Buy Plan</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- end -->
-
-    <!-- features Area -->
-
-
-
-    <section class="hero-feature-ui py-100">
-        <div class="container">
-            <div class="row align-items-center">
-
-                <!-- LEFT CONTENT -->
-                <div class="col-lg-6">
-
-                    <span class="feature-badge">
-                        Insurance CRM Software
-                    </span>
-
-                    <h2>
-                        One Platform
-                        <span>Your Entire Insurance </span>
-                        Business
-                    </h2>
-
-                    <p>
-                        Manage policies, customers, agents, renewals and business operations with <b>Insuraa</b> —
-                        powered by AI, WhatsApp automation and customizable technology.
-                    </p>
-
-
-                    <a href="<?php echo base_url('insurance-software'); ?>" class="btn explore mt-4">
-                        Book Your Free Demo →
-                    </a>
-
-                </div>
-
-                <!-- RIGHT IMAGE -->
-                <div class="col-lg-6">
-                    <div class="hero-feature-image">
-
-                        <div class="image-bg"></div>
-
-                        <img src="<?php echo base_url(); ?>assets/website/imgs/i56.png" class="img-fluid main-image"
-                            alt="Insurance CRM">
-
-                        <div class="floating-card">
-                            <h4>220+</h4>
-                            <span>Trusted Businesses</span>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="feature-cards">
-
-                    <div class="fcard">
-                        <div class="ficon blue">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z" />
-                                <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
-                            </svg>
-                        </div>
-                        <h3>AI-Powered Policy Management</h3>
-                        <strong class="tagline blue">Upload. Extract. Manage.</strong>
-                        <p>AI automatically extracts policy information from uploaded documents.</p>
-                    </div>
-
-                    <div class="fcard">
-                        <div class="ficon amber">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                                <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-                            </svg>
-                        </div>
-                        <h3>Smart Renewal Management</h3>
-                        <strong class="tagline amber">Never Miss a Renewal.</strong>
-                        <p>Track upcoming, urgent and expired policies with automated reminders.</p>
-                    </div>
-
-                    <div class="fcard">
-                        <div class="ficon green">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="6" y="2" width="12" height="20" rx="3" />
-                                <path d="M11 18h2" />
-                            </svg>
-                        </div>
-                        <h3>Connected Business Apps</h3>
-                        <strong class="tagline green">Web + Agent + Customer Apps.</strong>
-                        <p>Give your team and customers a seamless digital experience.</p>
-                    </div>
-
-                    <div class="fcard">
-                        <div class="ficon purple">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="3" />
-                                <path
-                                    d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-                            </svg>
-                        </div>
-                        <h3>Customizable Insurance Software</h3>
-                        <strong class="tagline purple">Your Workflow. Your Software.</strong>
-                        <p>Customize workflows, reports, integrations and features around your business.</p>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-   
-
-    <!-- Features crm -->
-    <section class="features-area-two section-padding">
-        <div class="container">
-            <div class="row align-items-center">
-
-                <div class="col-md-6 col-lg-7 order-1">
-                    <div class="features-image">
-                        <img src="<?php echo base_url(); ?>assets/website/imgs/crmm.png" alt="Features Image" />
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-5 order-2">
-                    <div class="features-content">
-                        <h2 class="mt-n4">Powerful Insurance CRM & Lead Management Software</h2>
-
-                        <p>
-                            Manage leads, automate follow-ups, and build strong customer relationships using our
-                            Insurance CRM Software and CRM Policy Management tools.
-                        </p>
-
-                        <div class="features-counter">
-                            <span>Trusted By</span>
-                            <br />
-                            <strong><span class="counter">500</span>+</strong>
-                            <br />
-                            <p>Businesses & Financial Professionals Across India</p>
-                        </div>
-
-                        <a href="<?php echo base_url('crm-software'); ?>" class="btn btn-red readmore2">Read
-                            More...</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!-- end -->
-
-    
-
-
-    <?php
-
-
-    $app_images = [];
-    if (!empty($customer_mobile_app['images'])) {
-        $decoded = json_decode($customer_mobile_app['images'], true);
-        if (is_array($decoded))
-            $app_images = $decoded;
-    }
-    ?>
-    <?php if (!empty($customer_mobile_app) && !empty($app_images)): ?>
-        <section class="mobile-app-area">
-            <div class="container">
-                <div class="row align-items-center gy-4 gy-lg-0">
-
-                    <div class="col-md-6 mx-auto wow fadeInLeft">
-                        <div id="appCarousel" class="carousel slide app-carousel" data-bs-ride="carousel"
-                            data-bs-interval="3500">
-
-                            <div class="carousel-indicators">
-                                <?php foreach ($app_images as $i => $img): ?>
-                                    <button type="button" data-bs-target="#appCarousel" data-bs-slide-to="<?php echo $i; ?>"
-                                        class="<?php echo $i === 0 ? 'active' : ''; ?>"></button>
-                                <?php endforeach; ?>
-                            </div>
-
-                            <div class="carousel-inner">
-                                <?php foreach ($app_images as $i => $img): ?>
-                                    <div class="carousel-item <?php echo $i === 0 ? 'active' : ''; ?>">
-                                        <img src="<?php echo base_url($img); ?>" class="d-block w-100">
-                                    </div>
-                                <?php endforeach; ?>
-                            </div>
-
-                            <button class="carousel-control-prev custom-arrow" type="button" data-bs-target="#appCarousel"
-                                data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon"></span>
-                            </button>
-
-                            <button class="carousel-control-next custom-arrow" type="button" data-bs-target="#appCarousel"
-                                data-bs-slide="next">
-                                <span class="carousel-control-next-icon"></span>
-                            </button>
-
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6 ps-lg-5 wow fadeInRight">
-                        <h3>
-                            <?php echo htmlspecialchars($customer_mobile_app['title'] ?? ''); ?>
-                        </h3>
-                        <h5><span class="insurence-1">
-                                <?php echo htmlspecialchars($customer_mobile_app['subtitle'] ?? ''); ?>
-                            </span></h5>
-
-                        <?php echo $customer_mobile_app['description'] ?? ''; ?>
-
-                        <br>
-                        <?php if (!empty($customer_mobile_app['appstore'])): ?>
-                            <a href="<?php echo htmlspecialchars($customer_mobile_app['appstore']); ?>" target="_blank"
-                                class="app-store-link wow fadeInRight" data-wow-delay="0.4s">
-                                <i class="fab fa-apple"></i>
-                                <p><span>Available on the</span>Apple Store</p>
-                            </a>
-                        <?php endif; ?>
-
-                        <?php if (!empty($customer_mobile_app['playstore'])): ?>
-                            <a href="<?php echo htmlspecialchars($customer_mobile_app['playstore']); ?>" target="_blank"
-                                class="app-store-link ml-25 wow fadeInLeft" data-wow-delay="0.4s">
-                                <i class="fab fa-google-play"></i>
-                                <p><span>Android App On</span>Google Play</p>
-                            </a>
-                        <?php endif; ?>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
     <?php endif; ?>
 
-    <!-- end -->
-
-    <!-- Agent Mobile app -->
-    <?php
-    $agent_app_images = [];
-    if (!empty($agent_mobile_app['images'])) {
-        $decoded = json_decode($agent_mobile_app['images'], true);
-        if (is_array($decoded))
-            $agent_app_images = $decoded;
-    }
-    ?>
-    <?php if (!empty($agent_mobile_app) && !empty($agent_app_images)): ?>
-        <section class="mobile-app-area">
-            <div class="container">
-                <div class="row align-items-center gy-4 gy-lg-0">
-
-                    <!-- Text left side -->
-                    <div class="col-lg-6 pe-lg-5 order-2 order-lg-1 wow fadeInLeft">
-                        <h3>
-                            <?php echo htmlspecialchars($agent_mobile_app['title'] ?? ''); ?>
-                        </h3>
-                        <h5><span class="insurence-1">
-                                <?php echo htmlspecialchars($agent_mobile_app['subtitle'] ?? ''); ?>
-                            </span></h5>
-
-                        <?php echo $agent_mobile_app['description'] ?? ''; ?>
-
-                        <br>
-                        <?php if (!empty($agent_mobile_app['appstore'])): ?>
-                            <a href="<?php echo htmlspecialchars($agent_mobile_app['appstore']); ?>" target="_blank"
-                                class="app-store-link wow fadeInRight" data-wow-delay="0.4s">
-                                <i class="fab fa-apple"></i>
-                                <p><span>Available on the</span>Apple Store</p>
-                            </a>
-                        <?php endif; ?>
-
-                        <?php if (!empty($agent_mobile_app['playstore'])): ?>
-                            <a href="<?php echo htmlspecialchars($agent_mobile_app['playstore']); ?>" target="_blank"
-                                class="app-store-link ml-25 wow fadeInLeft" data-wow-delay="0.4s">
-                                <i class="fab fa-google-play"></i>
-                                <p><span>Android App On</span>Google Play</p>
-                            </a>
-                        <?php endif; ?>
-                    </div>
-
-                    <!-- Image carousel right side -->
-                    <div class="col-md-6 mx-auto order-1 order-lg-2 wow fadeInRight">
-                        <div id="agentAppCarousel" class="carousel slide app-carousel" data-bs-ride="carousel"
-                            data-bs-interval="3500">
-
-                            <div class="carousel-indicators">
-                                <?php foreach ($agent_app_images as $i => $img): ?>
-                                    <button type="button" data-bs-target="#agentAppCarousel"
-                                        data-bs-slide-to="<?php echo $i; ?>"
-                                        class="<?php echo $i === 0 ? 'active' : ''; ?>"></button>
-                                <?php endforeach; ?>
-                            </div>
-
-                            <div class="carousel-inner">
-                                <?php foreach ($agent_app_images as $i => $img): ?>
-                                    <div class="carousel-item <?php echo $i === 0 ? 'active' : ''; ?>">
-                                        <img src="<?php echo base_url($img); ?>" class="d-block w-100">
-                                    </div>
-                                <?php endforeach; ?>
-                            </div>
-
-                            <button class="carousel-control-prev custom-arrow" type="button"
-                                data-bs-target="#agentAppCarousel" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon"></span>
-                            </button>
-
-                            <button class="carousel-control-next custom-arrow" type="button"
-                                data-bs-target="#agentAppCarousel" data-bs-slide="next">
-                                <span class="carousel-control-next-icon"></span>
-                            </button>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <!-- end -->
-   <?php
-    // =========================================================================
-    // DYNAMIC INSTAGRAM REELS (Managed via Admin Panel: admin/video-loop)
-    // =========================================================================
-    $display_reels = [];
-    if (!empty($video_loops) && is_array($video_loops)) {
-        foreach ($video_loops as $v) {
-            if (!empty($v['instagram_url'])) {
-                $display_reels[] = $v['instagram_url'];
-            }
-        }
-    }
-
-   
-    ?>
-
-    <section class="video-looping-section wow fadeInUp" data-wow-delay="0.2s">
-        <div class="container-fluid px-0">
-            <!-- Header with Title & Navigation Arrows -->
-            <div class="video-looping-header">
-                <h2 class="video-looping-heading">
-                    <span class="video-word-regular">See Insuraa in Action</span>
-                </h2>
-                <div class="video-looping-controls" style="display: none;">
-                    <button type="button" class="video-nav-btn video-nav-prev" aria-label="Previous Slide">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button type="button" class="video-nav-btn video-nav-next" aria-label="Next Slide">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Swiper Slider Container -->
-            <div class="video-looping-slider-container">
-                <div class="swiper-container video-looping-swiper">
-                    <div class="swiper-wrapper">
-                        <?php foreach ($display_reels as $index => $instaUrl):
-                            $embedUrl = rtrim($instaUrl, '/') . '/embed/';
-                            ?>
-                            <div class="swiper-slide video-slide-wrapper">
-                                <div class="instagram-card-box" data-index="<?= $index; ?>">
-                                    <div class="instagram-crop-wrapper">
-                                        <iframe class="instagram-embed-iframe" src="<?= htmlspecialchars($embedUrl); ?>"
-                                            frameborder="0" scrolling="no" allowtransparency="true"
-                                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                                            loading="lazy">
-                                        </iframe>
-                                    </div>
-                                    <!-- Clickable overlay on side slides so swiper slides to clicked slide -->
-                                    <div class="slide-click-overlay" title="Click to view"></div>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-   
-
-    <style>
-        /* Video Looping Carousel Styles */
-        .video-looping-section {
-            padding: 70px 0 80px;
-            background: #ffffff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .video-looping-header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .video-looping-heading {
-            margin: 0 0 10px;
-            font-size: 38px;
-            line-height: 1.2;
-            display: inline-flex;
-            align-items: baseline;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .video-looping-heading .video-word-regular {
-            font-family: inherit;
-            font-weight: 700;
-            color: #1e293b;
-            letter-spacing: -0.5px;
-        }
-
-        .video-looping-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 6px;
-        }
-
-        .video-nav-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid #d6dbe1;
-            background: #ffffff;
-            color: #718096;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            padding: 0;
-            outline: none;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-        }
-
-        .video-nav-btn:hover {
-            border-color: #1ba1e2;
-            color: #1ba1e2;
-            background: #f0f9ff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(27, 161, 226, 0.18);
-        }
-
-        .video-nav-btn:active {
-            transform: translateY(0);
-        }
-
-        .video-looping-slider-container {
-            width: 100%;
-            overflow: hidden;
-            padding: 20px 0 30px;
-        }
-
-        .video-looping-swiper {
-            width: 100%;
-            overflow: visible !important;
-        }
-
-        .video-slide-wrapper {
-            width: 250px !important;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.4s ease;
-        }
-
-        /* Card Container - Only Video Display */
-        .instagram-card-box {
-            width: 250px;
-            height: 440px;
-            border-radius: 18px;
-            overflow: hidden;
-            position: relative;
-            background: #000000;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-            border: 1px solid #e2e8f0;
-            transform: scale(0.9);
-            filter: grayscale(40%);
-            opacity: 0.85;
-            transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* Active Slide (Center Card: Full color, enlarged, high shadow) */
-        .swiper-slide-active .instagram-card-box {
-            transform: scale(1.04);
-            filter: grayscale(0%);
-            opacity: 1;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
-            z-index: 5;
-        }
-
-        /* Crop Wrapper: Accurately hides top profile header & bottom comments/footer */
-        .instagram-crop-wrapper {
-            position: absolute;
-            top: -72px;
-            left: 50%;
-            transform: translateX(-50%) scale(1.38);
-            transform-origin: top center;
-            width: 250px;
-            height: 560px;
-            pointer-events: auto;
-        }
-
-        /* Iframe element */
-        .instagram-embed-iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-            background: #000000;
-        }
-
-        /* Overlay on side slides to slide on click */
-        .slide-click-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 4;
-            cursor: pointer;
-            display: block;
-        }
-
-        /* Active slide lets user interact directly with video / play button */
-        .swiper-slide-active .slide-click-overlay {
-            display: none;
-            pointer-events: none;
-        }
-
-        /* Responsive Mobile Adjustments */
-        @media (max-width: 767px) {
-            .video-looping-section {
-                padding: 50px 0 60px;
-            }
-            .video-looping-heading {
-                font-size: 30px;
-            }
-            .video-slide-wrapper {
-                width: 230px !important;
-            }
-            .instagram-card-box {
-                width: 230px;
-                height: 405px;
-            }
-            .instagram-crop-wrapper {
-                top: -66px;
-                transform: translateX(-50%) scale(1.38);
-                width: 230px;
-                height: 520px;
-            }
-        }
-    </style>
-     
-    <!-- ==================== END VIDEO LOOPING SECTION ==================== -->
-
-
-
-    
-
-    <!-- end -->
-    <section class="seo-keyword-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-12">
-
-                    <div class="seo-content-card text-center">
-
-                        <h2>
-                            All-in-One Insurance Management Software
-                            <br class="d-none d-md-block">
-                            Manage Your Entire Insurance Business in One Place
-                        </h2>
-
-                        <div class="seo-divider"></div>
-
-                        <p class="mb-3">
-                            Insuraa is an <strong>AI-powered Insurance Management Software</strong>
-                            built for insurance agents, agencies, brokers and growing insurance businesses.
-                            It brings your <strong>policies, customers, renewals, follow-ups, documents,
-                                agents and reports</strong> together in one simple platform.
-                        </p>
-
-                        <p class="mb-3">
-                            Manage <strong>Life, Health, Motor, Fire, Travel and General Insurance policies</strong>
-                            without relying on multiple tools or spreadsheets. From adding new policies
-                            to tracking renewals and staying connected with customers, everything is
-                            accessible from one centralized dashboard.
-                        </p>
-
-                        <p class="mb-3">
-                            Insuraa helps reduce repetitive work with
-                            <strong>AI-powered policy extraction</strong> that reads important information
-                            from uploaded policy documents. Smart reminders also help you stay on top
-                            of upcoming renewals and customer follow-ups.
-                        </p>
-
-                        <p class="mb-3">
-                            Whether you manage a small insurance agency or a growing team of agents
-                            and sub-agents, Insuraa provides the tools to
-                            <strong>manage customers, track business performance, monitor renewals,
-                                automate communication and make better decisions</strong> from one platform.
-                        </p>
-                        <p class="mt-3 mb-0">
-                            <strong>Insuraa — Manage More. Stress Less.</strong>
-                        </p>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <section class="smart-feature-unique">
-        <div class="container">
-            <div class="row align-items-start g-5">
-
-                <!-- LEFT CONTENT -->
-                <div class="col-lg-5 unique-left">
-                    <h2>
-                        Smart Features for Modern Insurance Agencies
-
-                    </h2>
-                    <p>
-                        <strong>Insuraa </strong>brings your entire insurance operation together in one powerful
-                        platform — from <strong>policy management and renewals</strong> to AI automation,
-                        <strong>customer management</strong> and <strong>team management</strong>.
-
-                    </p>
-                    <P>Manage your insurance business with less manual work, better visibility and smarter automation.
-                    </P>
-
-                    <p>
-                        The same platform also works as an advanced
-                        <strong>Investment Management Software</strong> 
-                    </p>
-
-                    <p class="unique-footer">
-                        By combining <strong>Insurance Management Software</strong>,
-                        <strong>Investment Management Software</strong>,and
-                        <strong>CRM Policy Management</strong>,
-                        Insuraa helps businesses save time, increase productivity, and scale faster.
-                    </p>
-                </div>
-
-                <!-- RIGHT FEATURE FLOW -->
-                <div class="col-lg-7">
-                    <div class="feature-flow">
-
-                        <div class="flow-item">
-                            <span class="flow-dot"></span>
-                            <ul>
-                                <li>All-in-One Policy Management</li>
-                            </ul>
-                            <p>Manage Life & General Insurance policies, documents, customers and policy history from
-                                one centralized platform.</p>
-                        </div>
-
-                        <div class="flow-item">
-                            <span class="flow-dot"></span>
-                            <ul>
-                                <li>AI-Powered Policy Extraction</li>
-                            </ul>
-                            <p> Upload a policy document and let AI extract relevant policy information automatically —
-                                reducing repetitive manual data entry.</p>
-                        </div>
-
-                        <div class="flow-item">
-                            <span class="flow-dot"></span>
-                            <ul>
-                                <li>Smart Renewal Management</li>
-                            </ul>
-                            <p> Track upcoming and expired policies with renewal alerts, premium calendar and timely
-                                customer follow-ups.</p>
-                        </div>
-
-                        <div class="flow-item">
-                            <span class="flow-dot"></span>
-                            <ul>
-                                <li>Agent & Sub-Agent Management</li>
-                            </ul>
-                            <p> Manage your team with dedicated agent/sub-agent access, role-based permissions, business
-                                tracking and commission reports.</p>
-                        </div>
-
-                        <div class="flow-item">
-                            <span class="flow-dot"></span>
-                            <ul>
-                                <li>WhatsApp Customer Automation</li>
-                            </ul>
-                            <p> Connect WhatsApp API to automate renewal reminders, birthday messages, anniversary
-                                messages and important customer notifications.</p>
-                        </div>
-
-                        <div class="flow-item">
-                            <span class="flow-dot"></span>
-                            <ul>
-                                <li>Customizable Insurance Platform</li>
-                            </ul>
-                            <p> Don't fit your business into fixed software. Customize workflows, reports, integrations
-                                and features around your agency's requirements.</p>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-   
-
-
-
-    <section class="who-use-section">
-        <div class="container">
-            <div class="who-use-wrap">
-
-                <div class="who-use-head">
-                    <span class="who-use-tag">Who Can Use Insuraa</span>
-                    <h2>Built for Insurance Businesses <br><span class="blue-text">of Every Size</span></h2>
-                    <p>
-                        Everything You Need to Run Your Insurance Business. Insuraa is designed for
-                        professionals and businesses that want to manage their complete insurance
-                        operations from one centralized platform.
-                    </p>
-                </div>
-
-                <div class="who-use-grid">
-
-                    <div class="who-use-image">
-                        <img src="<?php echo base_url('assets/website/imgs/built_for_every_size_left.png'); ?>"
-                            alt="Insuraa insurance management platform dashboard mockup" loading="lazy">
-                    </div>
-
-                    <div class="who-use-list">
-
-                        <div class="who-card">
-                            <div class="who-card-left">
-                                <div class="who-icon blue">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                        <circle cx="9" cy="7" r="4" />
-                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                                    </svg>
-                                </div>
-                                <div class="who-card-content">
-                                    <h3>Insurance Agency Owners</h3>
-                                    <p>Manage customers, policies, renewals, agents, commissions and business reports
-                                        from one dashboard.</p>
-                                </div>
-                            </div>
-                            <div class="who-card-arrow">
-                                <svg viewBox="0 0 24 24">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div class="who-card">
-                            <div class="who-card-left">
-                                <div class="who-icon green">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                        <circle cx="12" cy="7" r="4" />
-                                        <path d="M16 11l2 2 4-4" />
-                                    </svg>
-                                </div>
-                                <div class="who-card-content">
-                                    <h3>Insurance Agents &amp; Advisors</h3>
-                                    <p>Organize your client portfolio, policy information, renewals and daily follow-ups
-                                        with less manual work.</p>
-                                </div>
-                            </div>
-                            <div class="who-card-arrow">
-                                <svg viewBox="0 0 24 24">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div class="who-card">
-                            <div class="who-card-left">
-                                <div class="who-icon purple">
-                                    <svg viewBox="0 0 24 24">
-                                        <circle cx="12" cy="5" r="2.5" />
-                                        <circle cx="5" cy="19" r="2.5" />
-                                        <circle cx="19" cy="19" r="2.5" />
-                                        <path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5" />
-                                    </svg>
-                                </div>
-                                <div class="who-card-content">
-                                    <h3>Sub-Agent Networks</h3>
-                                    <p>Give your sub-agents controlled access while maximizing reach and management.</p>
-                                </div>
-                            </div>
-                            <div class="who-card-arrow">
-                                <svg viewBox="0 0 24 24">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div class="who-card">
-                            <div class="who-card-left">
-                                <div class="who-icon orange">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                                        <circle cx="9" cy="7" r="4" />
-                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                                    </svg>
-                                </div>
-                                <div class="who-card-content">
-                                    <h3>Wealth Management Teams</h3>
-                                    <p>Manage insurance-related client portfolios, policies, renewals and customer
-                                        communication alongside your existing business workflows.</p>
-                                </div>
-                            </div>
-                            <div class="who-card-arrow">
-                                <svg viewBox="0 0 24 24">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div class="who-card">
-                            <div class="who-card-left">
-                                <div class="who-icon sky">
-                                    <svg viewBox="0 0 24 24">
-                                        <line x1="18" y1="20" x2="18" y2="10" />
-                                        <line x1="12" y1="20" x2="12" y2="4" />
-                                        <line x1="6" y1="20" x2="6" y2="14" />
-                                    </svg>
-                                </div>
-                                <div class="who-card-content">
-                                    <h3>Growing Insurance Businesses</h3>
-                                    <p>Start with the ready-to-use platform and customize Insurance as your business and
-                                        operational requirements grow.</p>
-                                </div>
-                            </div>
-                            <div class="who-card-arrow">
-                                <svg viewBox="0 0 24 24">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <section class="seo-section">
-        <div class="container">
-
-            <h2 class="text-center mb-2">
-                What Solutions You Can Get from Insuraa?
-            </h2>
-            <div class="seo-divider"></div>
-            <p class="text-center mb-5">
-                Insuraa is an all-in-one <strong>Insurance Management Software</strong> that also works as
-                <strong>Investment Management Software</strong>,and advanced <strong>CRM Policy Management</strong> platform for Indian financial businesses.
-            </p>
-
-            <div class="row text-center g-4">
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
-                    <div class="solution-card">
-                        <div class="solution-icon">✓</div>
-                        <h5>Dashboard</h5>
-                        <p>
-                            Centralized dashboard to monitor insurance, investment in real-time.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
-                    <div class="solution-card">
-                        <div class="solution-icon">✓</div>
-                        <h5>Manage Clients</h5>
-                        <p>
-                            Powerful CRM Policy Management to manage leads, clients, follow-ups & relationships.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
-                    <div class="solution-card">
-                        <div class="solution-icon">✓</div>
-                        <h5>Policy Management</h5>
-                        <p>
-                            Complete Insurance Management Software to manage all policy types efficiently.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
-                    <div class="solution-card">
-                        <div class="solution-icon">✓</div>
-                        <h5>Renewal & Alerts</h5>
-                        <p>
-                            Automated renewal, EMI & payment alerts using  Software.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <style>
-        /* ===== Indisell-Replicated "Who Uses Insuraa" Section & 3 Cards ===== */
-        .seo-section-1.ins-who-sec {
-            background-color: #F6F5F0 !important;
-            padding: 40px 0 !important;
-            border-top: 1px solid #eceae4;
-            /* border-bottom: 1px solid #eceae4; */
-            font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        @media (min-width: 640px) {
-            .seo-section-1.ins-who-sec {
-                padding: 64px 0 !important;
-            }
-        }
-
-        .ins-who-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-who-container {
-                padding: 0 32px;
-            }
-        }
-
-        .ins-who-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            align-items: start;
-            gap: 40px;
-        }
-
-        @media (min-width: 992px) {
-            .ins-who-grid {
-                grid-template-columns: 380px 1fr;
-            }
-        }
-
-        .ins-who-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--primary-color, #2b439b);
-        }
-
-        .ins-who-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 9999px;
-            background-color: var(--secondary-color, #18cb96);
-            flex: none;
-        }
-
-        .seo-section-1.ins-who-sec .ins-who-title {
-            margin: 16px 0 0 !important;
-            font-size: 30px !important;
-            font-weight: 500 !important;
-            line-height: 1.04 !important;
-            letter-spacing: -0.035em !important;
-            text-wrap: balance;
-            color: #0f172a !important;
-            text-align: left !important;
-        }
-
-        @media (min-width: 640px) {
-            .seo-section-1.ins-who-sec .ins-who-title {
-                margin-top: 20px !important;
-                font-size: 44px !important;
-            }
-        }
-
-        .seo-section-1.ins-who-sec .ins-who-title b,
-        .seo-section-1.ins-who-sec .ins-who-title strong {
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .seo-section-1.ins-who-sec .ins-who-desc {
-            margin: 16px 0 0 !important;
-            font-size: 15px !important;
-            font-weight: 400;
-            line-height: 1.625 !important;
-            color: #64748b !important;
-            text-align: left !important;
-        }
-
-        @media (min-width: 640px) {
-            .seo-section-1.ins-who-sec .ins-who-desc {
-                margin-top: 20px !important;
-                font-size: 16px !important;
-            }
-        }
-
-        .ins-who-desc strong {
-            font-weight: 600;
-            color: #334155;
-        }
-
-        .ins-who-demo-link {
-            display: inline-block;
-            font-weight: 700;
-            color: var(--primary-color, #2b439b) !important;
-            text-decoration: none !important;
-            transition: color 0.15s ease, transform 0.15s ease;
-        }
-
-        .ins-who-demo-link:hover {
-            color: var(--primary-hover, #21347a) !important;
-        }
-
-        ol.ins-who-cards {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        @media (min-width: 640px) {
-            ol.ins-who-cards {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
-
-        ol.ins-who-cards li {
-            display: flex;
-            list-style: none;
-        }
-
-        .ins-who-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            width: 100%;
-            height: 100%;
-            border-radius: 22px;
-            background-color: #ffffff;
-            border: 1px solid #eceae4;
-            padding: 20px;
-            text-align: left;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        @media (min-width: 640px) {
-            .ins-who-card {
-                display: block;
-                padding: 24px;
-            }
-        }
-
-        .ins-who-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(43, 67, 155, 0.28);
-            box-shadow: 0 20px 44px -26px rgba(43, 67, 155, 0.24);
-        }
-
-        .ins-who-badge {
-            display: grid;
-            width: 36px;
-            height: 36px;
-            flex: none;
-            place-items: center;
-            border-radius: 9999px;
-            background-color: var(--primary-color, #2b439b);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        @media (min-width: 640px) {
-            .ins-who-badge {
-                width: 40px;
-                height: 40px;
-                font-size: 15px;
-            }
-        }
-
-        .ins-who-card-body {
-            display: block;
-            min-width: 0;
-        }
-
-        .seo-section-1.ins-who-sec .ins-who-card-title {
-            margin: 0 !important;
-            font-size: 16px !important;
-            font-weight: 700 !important;
-            line-height: 1.35 !important;
-            color: #0f172a !important;
-            text-align: left !important;
-        }
-
-        @media (min-width: 640px) {
-            .seo-section-1.ins-who-sec .ins-who-card-title {
-                margin-top: 20px !important;
-                font-size: 17px !important;
-            }
-        }
-
-        .seo-section-1.ins-who-sec .ins-who-card-desc {
-            margin: 6px 0 0 !important;
-            font-size: 13.5px !important;
-            font-weight: 400;
-            line-height: 1.625 !important;
-            color: #64748b !important;
-            text-align: left !important;
-        }
-
-        @media (min-width: 640px) {
-            .seo-section-1.ins-who-sec .ins-who-card-desc {
-                margin-top: 8px !important;
-                font-size: 14px !important;
-            }
-        }
-    </style>
-
-  
-
-
-    <section class="crm-feature-section">
-        <div class="container">
-
-            <h2>Features of Insurance CRM Software</h2>
-            <div class="crm-accent"></div>
-
-            <div class="row g-4">
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="crm-feature">
-                        <div class="crm-icon">✓</div>
-                        <div class="text-center" style="margin-top: 10px;">
-                            <h5>Client Information Centralization</h5>
-                            <p>
-                                CRM Policy Management stores client data, policies and
-                                investments securely.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="crm-feature">
-                        <div class="crm-icon">✓</div>
-                        <div class="text-center"  style="margin-top: 10px;">
-                            <h5>Efficient Client Onboarding</h5>
-                            <p>
-                                Insurance Management Software simplifies onboarding with digital
-                                documentation.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="crm-feature">
-                        <div class="crm-icon">✓</div>
-                        <div class="text-center"  style="margin-top: 10px;">
-                            <h5>Policy Tracking</h5>
-                            <p>
-                                Track policy status, renewals and payments using
-                                Investment Management Software.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <section class="agent-box-section">
-        <div class="container">
-
-            <div class="agent-box">
-
-                <h2>Software for Insurance Agents</h2>
-                <div class="agent-divider"></div>
-
-                <p>
-                    Insuraa is a comprehensive <strong>Insurance Management Software</strong>
-                    designed specifically for insurance agents in India. It helps agents manage
-                    policies, customers, commissions, renewals and follow-ups using advanced
-                    <strong>CRM Policy Management</strong>.
+    <!-- ======================================================= 3. WHAT IS INSURAA + PRODUCTS -->
+    <section class="ih-section" id="what-is-insuraa" aria-labelledby="ih-what-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center" style="margin-bottom:0">
+                <p class="ih-eyebrow">One platform, three apps</p>
+                <h2 id="ih-what-title" class="ih-display ih-h2">What is <b>Insuraa?</b></h2>
+                <p class="ih-define">
+                    <strong>Insuraa is insurance management software for insurance agents, sub-agents and agencies in India.</strong>
+                    It keeps Life and General insurance policies, customers, renewals, commissions and reports in one web
+                    platform, with Android and iOS apps for agents and a mobile app for their customers.
                 </p>
-
-                <p>
-                    Agents can also manage investment portfolios using
-                    <strong>Investment Management Software</strong> and — all from one dashboard.
-                </p>
-
             </div>
-
-        </div>
-    </section>
-
-
-    <section class="cloud-section">
-        <div class="container text-center">
-
-            <h2 class="mb-3">Cloud-Based Insurance Management Software</h2>
-            <div class="crm-accent"></div>
-            <p class="mb-4">
-                Insuraa is a cloud-based Insurance Management Software that provides
-                secure, scalable and anytime-anywhere access.
-            </p>
-
-            <div class="row g-3">
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="cloud-feature">✔ Multi-Device Access</div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="cloud-feature">✔ Policy & EMI Tracking</div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="cloud-feature">✔ Customizable Reports</div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="cloud-feature">✔ Automated Workflows</div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="cloud-feature">✔ CRM Policy Management</div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4">
-                    <div class="cloud-feature">✔ Secure Data Storage</div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-
-    <section class="agency-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-9">
-
-                    <h2 class="mb-4">
-                        Agency Management Software for Insurance Businesses
-                    </h2>
-
-                    <p>
-                        Insuraa provides top-level <strong>Agency Management Software</strong>
-                        with benefits like improved efficiency, enhanced accuracy,
-                        better customer satisfaction, scalability and security.
+            <div class="ih-products">
+                <article class="ih-product" aria-labelledby="ih-prod-web">
+                    <div class="ih-product-head">
+                        <span class="ih-ico"><?php echo $icon('chart', 20); ?></span>
+                        <h3 class="ih-product-title" id="ih-prod-web">Insuraa <span>Web Platform</span></h3>
+                    </div>
+                    <p class="ih-product-text">
+                        The agency's system of record. Customers, Life and General policies, AI policy extraction,
+                        renewal buckets, the premium calendar, agents and sub-agents with role-based permissions,
+                        commission reports and WhatsApp reminders through the WhatsApp API.
                     </p>
-
-                    <ul>
-                        <li>✔ Improved Efficiency & Automation</li>
-                        <li>✔ Better Customer Communication</li>
-                        <li>✔ Scalable Insurance Management Software</li>
-                        <li>✔ Advanced CRM Policy Management</li>
-                        <li>✔ Cost Savings & Real-Time Analytics</li>
+                    <ul class="ih-chips" aria-label="Web platform capabilities">
+                        <li class="ih-chip">Insurance CRM</li>
+                        <li class="ih-chip">Policy management</li>
+                        <li class="ih-chip">Renewal buckets</li>
+                        <li class="ih-chip">Commission reports</li>
+                        <li class="ih-chip">AI policy extraction</li>
                     </ul>
+                    <a class="ih-link" href="<?php echo base_url('features'); ?>">See every feature <?php echo $arrow; ?></a>
+                </article>
+                <article class="ih-product" aria-labelledby="ih-prod-apps">
+                    <div class="ih-product-head">
+                        <span class="ih-ico ih-ico--mint"><?php echo $icon('phone', 20); ?></span>
+                        <h3 class="ih-product-title" id="ih-prod-apps">Insuraa <span>Mobile Apps</span></h3>
+                    </div>
+                    <p class="ih-product-text">
+                        The Insuraa Agent app puts customers, policies, upcoming renewals, leads and commission on an
+                        agent's phone. The customer app lets your customers see their policies, open documents and
+                        receipts, track renewal dates and contact your agency.
+                    </p>
+                    <ul class="ih-chips" aria-label="Mobile app capabilities">
+                        <li class="ih-chip">Agent app · Android</li>
+                        <li class="ih-chip">Agent app · iOS</li>
+                        <li class="ih-chip">Customer app</li>
+                        <li class="ih-chip">Renewal alerts</li>
+                    </ul>
+                    <a class="ih-link" href="<?php echo base_url('insurance-agent'); ?>">About the apps <?php echo $arrow; ?></a>
+                </article>
+            </div>
+        </div>
+    </section>
 
+    <!-- ======================================================= 4. IN NUMBERS (product facts) -->
+    <section class="ih-section ih-section--flush-top" aria-labelledby="ih-numbers-title">
+        <div class="ih-container">
+            <div class="ih-numbers">
+                <h2 id="ih-numbers-title" class="ih-display ih-numbers-title">Insuraa, <b>by the numbers.</b></h2>
+                <div>
+                    <ul class="ih-num-grid">
+                        <li class="ih-num"><div class="ih-num-circle"><strong>6</strong></div><h3>Insurance lines</h3><p>Life, Health, Motor, Fire, Marine and Travel.</p></li>
+                        <li class="ih-num"><div class="ih-num-circle"><strong>4</strong></div><h3>Renewal buckets</h3><p>0–7 days, 8–15 days, 16+ days and expired.</p></li>
+                        <li class="ih-num"><div class="ih-num-circle"><strong>11</strong></div><h3>Policy fields read</h3><p>Filled in by AI from an uploaded policy PDF or image.</p></li>
+                        <li class="ih-num"><div class="ih-num-circle"><strong>3</strong></div><h3>Ways to work</h3><p>Web platform, Agent app and customer app.</p></li>
+                        <li class="ih-num"><div class="ih-num-circle"><small>From</small><strong>₹4,999</strong></div><h3>Basic plan</h3><p>Up to 100 customers. Three plans in all.</p></li>
+                    </ul>
+                    <p class="ih-note" style="text-align:left;margin-left:0">These are product facts, not customer statistics.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- ======================================================= 5. NAVY PANEL: CUSTOMISATION -->
+    <section class="ih-band" id="customisation" aria-labelledby="ih-custom-title">
+        <div class="ih-navy">
+            <p class="ih-navy-badge"><?php echo $icon('tools', 14, 2); ?> Customisable</p>
+            <h2 id="ih-custom-title" class="ih-display ih-h2">Need something specific? <b>We customise it.</b></h2>
+            <p class="ih-lead">Every agency works differently. Start with the ready-to-use platform and customise Insuraa as your business grows, without changing the way your office works.</p>
+            <div class="ih-actions">
+                <a class="ih-btn ih-btn--light" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Talk about your requirements</a>
+                <a class="ih-btn ih-btn--outline-light" href="<?php echo base_url('insurance-customization'); ?>">What we customise</a>
+            </div>
+            <ul class="ih-navy-chips" aria-label="What can be customised">
+                <li>Policy workflows and approval stages</li>
+                <li>Custom report formats</li>
+                <li>Integrations with your existing tools</li>
+                <li>Dedicated modules</li>
+                <li>Agent app features</li>
+                <li>Message templates and alerts</li>
+                <li>Staff, branch and agent permissions</li>
+            </ul>
+        </div>
+    </section>
 
-    
-
-    <!-- <section class="seo-popular-searches py-5">
-        <div class="container">
-
-            <h4>Popular Insurance & Financial Software Searches in India</h4>
-
-            <div class="search-tags">
-                <?php if (!empty($routes)): ?>
-                    <?php foreach ($routes as $row): ?>
-                        <a href="<?php echo base_url($row['route_name']); ?>" class="search-tag">
-                            <?php echo htmlspecialchars($row['title1']); ?>
-                        </a>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+    <!-- ======================================================= 6. PLATFORM TABS -->
+    <section class="ih-section" id="features" aria-labelledby="ih-features-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">The insurance management system</p>
+                <h2 id="ih-features-title" class="ih-display ih-h2">Everything your insurance business runs on, <b>in one platform.</b></h2>
+                <p class="ih-lead">Capturing policies, managing customers, renewing on time, running a team of agents and reporting on all of it: each step has its own place in Insuraa.</p>
             </div>
 
-        </div>
-    </section> -->
+            <div class="ih-tabs" role="tablist" aria-label="Insuraa capabilities" data-ih-tabs hidden>
+                <?php foreach ($tabs as $i => $t): ?>
+                    <button type="button" class="ih-tab" role="tab" id="ih-tab-<?php echo $t['id']; ?>" aria-controls="ih-panel-<?php echo $t['id']; ?>"
+                        aria-selected="<?php echo $i === 0 ? 'true' : 'false'; ?>" tabindex="<?php echo $i === 0 ? '0' : '-1'; ?>"><?php echo $h($t['tab']); ?></button>
+                <?php endforeach; ?>
+            </div>
 
-      <section class="seo-section-1 ins-who-sec">
-        <div class="ins-who-container">
-            <div class="ins-who-grid">
-                <div>
-                    <span class="ins-who-eyebrow">
-                        <span class="ins-who-dot" aria-hidden="true"></span>
-                        Built for Insurance Teams
-                    </span>
-                    <h2 class="ins-who-title">
-                        Who Uses <b>Insuraa</b> Management Software?
-                    </h2>
-                    <p class="ins-who-desc">
-                        Insuraa is trusted by <strong>insurance professionals</strong> for smart policy management and CRM. <br>
-                        <a class="ins-who-demo-link" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a demo &rarr;</a>
-                    </p>
+            <?php foreach ($tabs as $i => $t): ?>
+                <div class="ih-tabpanel" id="ih-panel-<?php echo $t['id']; ?>" role="tabpanel" aria-labelledby="ih-tab-<?php echo $t['id']; ?>" tabindex="0">
+                    <div class="ih-tab-grid">
+                        <div class="ih-tab-card">
+                            <span class="ih-ico ih-ico--solid"><?php echo $icon($t['icon'], 22); ?></span>
+                            <h3 class="ih-tab-title"><?php echo $h($t['title']); ?></h3>
+                            <p class="ih-tab-text"><?php echo $h($t['text']); ?></p>
+                            <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
+                            <a class="ih-btn ih-btn--ghost" href="<?php echo base_url($t['url']); ?>"><?php echo $h($t['explore']); ?></a>
+                        </div>
+
+                        <div class="ih-tab-visual" aria-hidden="true">
+                            <?php if ($t['id'] === 'capture'): ?>
+                                <span class="ih-tv-pill ih-tv-pill--a">PDF or image</span>
+                                <div class="ih-tv-card">
+                                    <div class="ih-tv-head">Extracted from policy PDF <span class="ih-sample">Sample</span></div>
+                                    <div class="ih-tv-row"><span>Policy holder</span><b>A. Shah</b></div>
+                                    <div class="ih-tv-row"><span>Policy number</span><b>HL-204871</b></div>
+                                    <div class="ih-tv-row"><span>Policy type</span><b>Health</b></div>
+                                    <div class="ih-tv-row"><span>Start / end</span><b>14 Jan 2026 – 13 Jan 2027</b></div>
+                                    <div class="ih-tv-row"><span>Premium</span><b>₹18,450</b></div>
+                                    <span class="ih-tv-btn">Review and save</span>
+                                </div>
+                                <span class="ih-tv-pill ih-tv-pill--b">✓ Details filled in</span>
+                            <?php elseif ($t['id'] === 'manage'): ?>
+                                <span class="ih-tv-pill ih-tv-pill--a">4 policies · 1 customer</span>
+                                <div class="ih-tv-card">
+                                    <div class="ih-tv-head">Customer · A. Shah <span class="ih-sample">Sample</span></div>
+                                    <div class="ih-tv-row"><span>Health · Family floater</span><b>Active</b></div>
+                                    <div class="ih-tv-row"><span>Motor · Private car</span><b>Renews in 41 days</b></div>
+                                    <div class="ih-tv-row"><span>Life · Term plan</span><b>Premium quarterly</b></div>
+                                    <div class="ih-tv-row"><span>Documents</span><b>6 files</b></div>
+                                    <span class="ih-tv-btn">Add follow-up</span>
+                                </div>
+                                <span class="ih-tv-pill ih-tv-pill--b">Next: call about car renewal</span>
+                            <?php elseif ($t['id'] === 'renew'): ?>
+                                <span class="ih-tv-pill ih-tv-pill--a">Premium calendar</span>
+                                <div class="ih-tv-card">
+                                    <div class="ih-tv-head">Renewals <span class="ih-sample">Sample</span></div>
+                                    <div class="ih-tv-buckets">
+                                        <div class="ih-b-red"><strong>12</strong>0–7 days</div>
+                                        <div class="ih-b-amber"><strong>19</strong>8–15 days</div>
+                                        <div class="ih-b-blue"><strong>26</strong>16+ days</div>
+                                        <div class="ih-b-grey"><strong>4</strong>Expired</div>
+                                    </div>
+                                    <div class="ih-tv-row"><span>P. Mehta · Motor</span><b>Ends in 2 days</b></div>
+                                    <div class="ih-tv-row"><span>A. Shah · Health</span><b>Ends in 3 days</b></div>
+                                    <span class="ih-tv-btn ih-tv-btn--wa">Send WhatsApp reminder</span>
+                                </div>
+                                <span class="ih-tv-pill ih-tv-pill--b">✓ Reminder sent</span>
+                            <?php elseif ($t['id'] === 'team'): ?>
+                                <span class="ih-tv-pill ih-tv-pill--a">Role: Sub-agent</span>
+                                <div class="ih-tv-card">
+                                    <div class="ih-tv-head">Agents and commission <span class="ih-sample">Sample</span></div>
+                                    <div class="ih-tv-row"><span>R. Patel · Agent</span><b>₹24,600</b></div>
+                                    <div class="ih-tv-row"><span>S. Joshi · Sub-agent</span><b>₹11,250</b></div>
+                                    <div class="ih-tv-row"><span>M. Iyer · Sub-agent</span><b>₹8,900</b></div>
+                                    <div class="ih-tv-row"><span>Permissions</span><b>View · Create · Edit</b></div>
+                                    <span class="ih-tv-btn">Add sub-agent</span>
+                                </div>
+                                <span class="ih-tv-pill ih-tv-pill--b">Commission this month</span>
+                            <?php else: ?>
+                                <span class="ih-tv-pill ih-tv-pill--a">Export ready</span>
+                                <div class="ih-tv-card">
+                                    <div class="ih-tv-head">Reports <span class="ih-sample">Sample</span></div>
+                                    <div class="ih-tv-row"><span>Policy register</span><b>1,316 policies</b></div>
+                                    <div class="ih-tv-row"><span>Upcoming installments</span><b>48 this month</b></div>
+                                    <div class="ih-tv-row"><span>New vs renewal business</span><b>31% / 69%</b></div>
+                                    <div class="ih-tv-row"><span>Agent commission</span><b>7 agents</b></div>
+                                    <span class="ih-tv-btn">Open report</span>
+                                </div>
+                                <span class="ih-tv-pill ih-tv-pill--b">Life and General</span>
+                            <?php endif; ?>
+                        </div>
+
+                        <ul class="ih-tab-points">
+                            <?php foreach ($t['points'] as $p): ?>
+                                <li class="ih-tab-point"><h4><?php echo $h($p[0]); ?></h4><p><?php echo $h($p[1]); ?></p></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
                 </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
 
-                <ol class="ins-who-cards">
+    <!-- ======================================================= 7. THE STATUS QUO -->
+    <section class="ih-section ih-section--sand" aria-labelledby="ih-problem-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">The status quo</p>
+                <h2 id="ih-problem-title" class="ih-display ih-h2">Right now, your agency runs on <b>spreadsheets and memory.</b></h2>
+                <p class="ih-lead">Most agencies start with Excel, a diary and a phone full of policy PDFs. It works until the book grows. These are the four places it starts to cost you.</p>
+            </div>
+            <ul class="ih-grid-4">
+                <li class="ih-problem"><span class="ih-ico ih-ico--red"><?php echo $icon('x', 16, 2.4); ?></span><h3>Policy PDFs everywhere</h3><p>Policies sit in email, WhatsApp chats and folders. Finding the right one while a customer waits on the phone takes too long.</p></li>
+                <li class="ih-problem"><span class="ih-ico ih-ico--red"><?php echo $icon('x', 16, 2.4); ?></span><h3>Renewals slip past</h3><p>An expiry date written in a diary is easy to miss, and a lapsed policy can mean a customer who renews somewhere else.</p></li>
+                <li class="ih-problem"><span class="ih-ico ih-ico--red"><?php echo $icon('x', 16, 2.4); ?></span><h3>Commission is worked out by hand</h3><p>With sub-agents, adding up who sold what and who is owed what turns month-end into a reconciliation exercise.</p></li>
+                <li class="ih-problem"><span class="ih-ico ih-ico--red"><?php echo $icon('x', 16, 2.4); ?></span><h3>Customers keep calling</h3><p>For a copy of their policy, a receipt or a due date: questions they could answer themselves if they had the information.</p></li>
+            </ul>
+            <p class="ih-note ih-note--strong">Each of these has an answer below.</p>
+        </div>
+    </section>
+
+    <!-- ======================================================= 8. THE SWITCH -->
+    <section class="ih-section" aria-labelledby="ih-switch-title">
+        <div class="ih-band"><div class="ih-switch">
+            <div class="ih-switch-grid">
+                <div>
+                    <p class="ih-eyebrow">The switch</p>
+                    <h2 id="ih-switch-title" class="ih-display ih-h2">Same agency. <b>Less paperwork.</b></h2>
+                    <p class="ih-lead">Your customers, insurers and products stay the same. What changes is how policies, renewals and your team are managed day to day.</p>
+                    <div class="ih-actions">
+                        <a class="ih-btn ih-btn--light" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo</a>
+                    </div>
+                </div>
+                <div class="ih-switch-table" role="table" aria-label="Agency work without and with Insuraa">
+                    <div class="ih-switch-head" role="row"><span role="columnheader"><span class="ih-sr">Task</span></span><span role="columnheader">Without Insuraa</span><span role="columnheader">With Insuraa</span></div>
+                    <?php
+                    $switch_rows = [
+                        ['New policies', 'Typed in field by field from the policy document', 'Upload the PDF, review the filled-in details, save'],
+                        ['Renewals', 'Checked by hand in a diary or spreadsheet', 'Grouped into 0–7, 8–15, 16+ days and expired'],
+                        ['Reminders', 'One call or message at a time', 'WhatsApp reminders through the WhatsApp API'],
+                        ['Sub-agents', 'Shared logins and manual commission sums', 'Role-based permissions and per-agent commission'],
+                        ['Customer questions', 'A call for every copy, receipt and date', 'A customer app with policies, documents and renewals'],
+                    ];
+                    foreach ($switch_rows as $r): ?>
+                        <div class="ih-switch-row" role="row">
+                            <span class="ih-switch-label" role="rowheader"><?php echo $h($r[0]); ?></span>
+                            <span class="ih-without" role="cell"><span><span class="ih-sr">Without Insuraa: </span><?php echo $h($r[1]); ?></span></span>
+                            <span class="ih-with" role="cell"><span><span class="ih-sr">With Insuraa: </span><?php echo $h($r[2]); ?></span></span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div></div>
+    </section>
+
+    <!-- ======================================================= 9. WHO IT'S FOR -->
+    <section class="ih-section ih-section--flush-top" id="who-its-for" aria-labelledby="ih-who-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">Who it's for</p>
+                <h2 id="ih-who-title" class="ih-display ih-h2">Built for agents, agency owners <b>and sub-agent networks.</b></h2>
+                <p class="ih-lead">From an advisor with fifty customers to an agency with a network of sub-agents, across Life and General insurance.</p>
+            </div>
+            <ul class="ih-grid-3">
+                <?php foreach ($audiences as $a): ?>
                     <li>
-                        <div class="ins-who-card">
-                            <span class="ins-who-badge">1</span>
-                            <span class="ins-who-card-body">
-                                <h3 class="ins-who-card-title">Policy Holders</h3>
-                                <p class="ins-who-card-desc">
-                                    Track insurance policies, renewals, payments and documents using Insurance Management Software with customer access.
-                                </p>
-                            </span>
+                        <article class="ih-tile">
+                            <span class="ih-ico<?php echo $a[1] ? ' ih-ico--' . $a[1] : ''; ?>"><?php echo $icon($a[0], 20); ?></span>
+                            <h3 class="ih-tile-title"><?php echo $h($a[2]); ?></h3>
+                            <p class="ih-tile-text"><?php echo $h($a[3]); ?></p>
+                            <a class="ih-link ih-cover" href="<?php echo base_url($a[4]); ?>"><?php echo $h($a[5]); ?> <?php echo $arrow; ?></a>
+                        </article>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <p class="ih-note">Insuraa is independent software for insurance intermediaries. It is not affiliated with LIC or any other insurance company.</p>
+        </div>
+    </section>
+
+    <!-- ======================================================= 10. ONE DASHBOARD -->
+    <section class="ih-section ih-section--flush-top" aria-labelledby="ih-dash-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">The control room</p>
+                <h2 id="ih-dash-title" class="ih-display ih-h2">One dashboard <b>runs the agency.</b></h2>
+                <p class="ih-lead">Customers, active policies, upcoming renewals, premium and commission, with the policy register and renewal list one click away.</p>
+            </div>
+            <div class="ih-dash-frame" aria-hidden="true">
+                <div class="ih-dash">
+                    <div class="ih-dash-bar"><i></i><i></i><i></i><span class="ih-dash-url">Insuraa · Dashboard</span><span class="ih-sample">Sample data</span></div>
+                    <div class="ih-dash-body">
+                        <div class="ih-dash-side">
+                            <div class="ih-dash-logo"><span>In</span>Insuraa</div>
+                            <div class="ih-dash-group">Overview</div>
+                            <div class="ih-dash-nav"><span class="is-on">Dashboard</span><span>Reports</span></div>
+                            <div class="ih-dash-group">Business</div>
+                            <div class="ih-dash-nav"><span>Customers</span><span>Policies</span><span>Renewals</span><span>Premium calendar</span></div>
+                            <div class="ih-dash-group">Team</div>
+                            <div class="ih-dash-nav"><span>Agents</span><span>Commission</span><span>Roles</span></div>
+                        </div>
+                        <div class="ih-dash-main">
+                            <div class="ih-dash-top"><span><b>Good morning, Shah Insurance Advisors</b><small>Life and General · all agents</small></span><span class="ih-tag ih-tag--mint">Updated today</span></div>
+                            <div class="ih-dash-kpis">
+                                <div class="ih-dash-kpi"><small>Customers</small><strong>842</strong><span>+14 this month</span></div>
+                                <div class="ih-dash-kpi"><small>Active policies</small><strong>1,316</strong><span>Life and General</span></div>
+                                <div class="ih-dash-kpi"><small>Renewals due</small><strong>57</strong><span>next 30 days</span></div>
+                                <div class="ih-dash-kpi"><small>Commission</small><strong>₹1,12,430</strong><span>this month</span></div>
+                            </div>
+                            <div class="ih-dash-row2">
+                                <div class="ih-dash-panel">
+                                    <div class="ih-dash-panel-head">Premium · last 12 months <span class="ih-dash-legend"><span><i></i>Renewal</span><span><i class="is-light"></i>New</span></span></div>
+                                    <div class="ih-dash-chart">
+                                        <?php foreach ([[40, 14], [46, 18], [42, 12], [52, 20], [48, 16], [56, 22], [54, 18], [60, 24], [58, 20], [66, 26], [62, 22], [70, 28]] as $b): ?>
+                                            <div><i class="is-light" style="height:<?php echo $b[1]; ?>%"></i><i style="height:<?php echo $b[0]; ?>%"></i></div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                                <div class="ih-dash-panel">
+                                    <div class="ih-dash-panel-head">Policy mix</div>
+                                    <div class="ih-dash-mix">
+                                        <div><span>Health</span><span class="bar"><i style="width:38%"></i></span><b>38%</b></div>
+                                        <div><span>Motor</span><span class="bar"><i style="width:29%"></i></span><b>29%</b></div>
+                                        <div><span>Life</span><span class="bar"><i style="width:24%"></i></span><b>24%</b></div>
+                                        <div><span>Other</span><span class="bar"><i style="width:9%"></i></span><b>9%</b></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ih-dash-table">
+                                <div class="ih-dash-tr"><span>Customer</span><span>Policy</span><span>Due</span><span>Status</span></div>
+                                <div class="ih-dash-tr"><b>P. Mehta</b><span>Motor · Car</span><span class="ih-tag ih-tag--red">2 days</span><span class="ih-tag ih-tag--mint">Reminded</span></div>
+                                <div class="ih-dash-tr"><b>A. Shah</b><span>Health · Floater</span><span class="ih-tag ih-tag--amber">3 days</span><span class="ih-tag ih-tag--mint">Reminded</span></div>
+                                <div class="ih-dash-tr"><b>K. Desai</b><span>Life · Endowment</span><span class="ih-tag ih-tag--amber">6 days</span><span class="ih-tag">Premium due</span></div>
+                                <div class="ih-dash-tr"><b>N. Rao</b><span>Fire · Shop</span><span class="ih-tag">21 days</span><span class="ih-tag">Upcoming</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul class="ih-tick-row">
+                <li>Renewal buckets</li>
+                <li>Premium calendar</li>
+                <li>Commission per agent</li>
+                <li>Role-based access</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ======================================================= 11. AI POLICY EXTRACTION -->
+    <section class="ih-section ih-section--sand" id="ai-policy-extraction" aria-labelledby="ih-ai-title">
+        <div class="ih-container">
+            <div class="ih-split">
+                <div>
+                    <p class="ih-eyebrow">AI policy extraction</p>
+                    <h2 id="ih-ai-title" class="ih-display ih-h2">Upload a policy. <b>Insuraa reads it for you.</b></h2>
+                    <p class="ih-lead">Typing a policy into software is slow and easy to get wrong. With Insuraa you upload the insurer's policy document and check the details instead of entering them.</p>
+                    <ul class="ih-checks ih-checks--dark">
+                        <li><b>Works with what insurers send.</b> A policy PDF, or an image of the policy document.</li>
+                        <li><b>Reads the fields that matter.</b> Policy holder, contact details, policy number, type, insurer, dates and premium.</li>
+                        <li><b>Stays connected.</b> The saved policy appears in the customer profile, renewal buckets and reports.</li>
+                    </ul>
+                    <div class="ih-actions">
+                        <a class="ih-btn ih-btn--dark" href="<?php echo base_url('ai-policy-extraction'); ?>">How AI policy extraction works <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
+                    </div>
+                </div>
+                <div class="ih-flow-card">
+                    <p class="ih-flow-title">What happens to one policy document</p>
+                    <ol class="ih-flow">
+                        <li><span class="ih-flow-num">1</span><b>Upload</b><span>PDF or image of the policy</span></li>
+                        <li><span class="ih-flow-num">2</span><b>AI reads it</b><span>Policy details are extracted</span></li>
+                        <li><span class="ih-flow-num">3</span><b>You review</b><span>Check the filled-in fields</span></li>
+                        <li><span class="ih-flow-num">4</span><b>Saved</b><span>To the customer's profile</span></li>
+                    </ol>
+                    <div class="ih-fields">
+                        <p>Fields Insuraa reads from the document</p>
+                        <ul class="ih-chips">
+                            <li class="ih-chip">Policy holder name</li>
+                            <li class="ih-chip">Mobile number</li>
+                            <li class="ih-chip">Email</li>
+                            <li class="ih-chip">Address</li>
+                            <li class="ih-chip">Date of birth</li>
+                            <li class="ih-chip">Policy number</li>
+                            <li class="ih-chip">Policy type</li>
+                            <li class="ih-chip">Insurer</li>
+                            <li class="ih-chip">Start date</li>
+                            <li class="ih-chip">End date</li>
+                            <li class="ih-chip">Premium amount</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================= 12. PRICING -->
+    <section class="ih-section" id="pricing" aria-labelledby="ih-pricing-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">Pricing</p>
+                <h2 id="ih-pricing-title" class="ih-display ih-h2">Simple, <b>transparent pricing.</b></h2>
+                <p class="ih-lead">Three plans, chosen by how many customers you manage and how much you want tailored.</p>
+            </div>
+            <div class="ih-plans">
+                <?php foreach ($plans as $plan): $pid = 'ih-plan-' . strtolower($plan['name']); ?>
+                    <article class="ih-plan<?php echo !empty($plan['featured']) ? ' ih-plan--featured' : ''; ?>" aria-labelledby="<?php echo $pid; ?>">
+                        <?php if (!empty($plan['featured'])): ?><span class="ih-plan-badge">For growing agencies</span><?php endif; ?>
+                        <h3 class="ih-plan-name" id="<?php echo $pid; ?>"><?php echo $h($plan['name']); ?></h3>
+                        <p class="ih-plan-for"><?php echo $h($plan['for']); ?></p>
+                        <p class="ih-price"><?php echo $h($plan['price']); ?></p>
+                        <p class="ih-price-note"><?php echo $h($plan['note']); ?></p>
+                        <ul class="ih-checks">
+                            <?php foreach ($plan['items'] as $item): ?><li><?php echo $h($item); ?></li><?php endforeach; ?>
+                        </ul>
+                        <a class="ih-btn <?php echo !empty($plan['featured']) ? 'ih-btn--primary' : 'ih-btn--ghost'; ?>" href="<?php echo base_url($plan['url']); ?>"><?php echo $h($plan['cta']); ?></a>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+            <div class="ih-plans-foot">
+                <span>Not sure which plan fits?</span>
+                <a class="ih-link" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo <?php echo $arrow; ?></a>
+                <a class="ih-link" href="<?php echo base_url('pricing'); ?>">Compare plans in detail <?php echo $arrow; ?></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================= 13. TRUST -->
+    <section class="ih-section ih-section--flush-top" aria-labelledby="ih-trust-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">Built to be trusted</p>
+                <h2 id="ih-trust-title" class="ih-display ih-h2">Your data. Your agency. <b>Secure.</b></h2>
+                <p class="ih-lead">An agency's book holds customers' personal and policy details. Here is how Insuraa treats it.</p>
+            </div>
+            <ul class="ih-grid-4">
+                <li class="ih-trust"><span class="ih-ico ih-ico--mint"><?php echo $icon('lock', 20); ?></span><h3>Encrypted</h3><p>Data is encrypted with SSL/TLS in transit and AES-256, as set out in the Insuraa data security policy.</p></li>
+                <li class="ih-trust"><span class="ih-ico"><?php echo $icon('shield', 20); ?></span><h3>Access by role</h3><p>Role-based permissions decide what each admin, staff member, agent and sub-agent can view, create, edit or delete.</p></li>
+                <li class="ih-trust"><span class="ih-ico ih-ico--amber"><?php echo $icon('download', 20); ?></span><h3>Your data, exportable</h3><p>Data export is included from the Basic plan, so your customer and policy records stay yours.</p></li>
+                <li class="ih-trust"><span class="ih-ico ih-ico--violet"><?php echo $icon('pin', 20); ?></span><h3>Built in India</h3><p>Developed by Digitalks Techno LLP in Surat for Indian insurance agents, sub-agents and agencies.</p></li>
+            </ul>
+            <div class="ih-center"><a class="ih-link ih-link--ink" href="<?php echo base_url('data-security-policy'); ?>">Read the data security policy <?php echo $arrow; ?></a></div>
+        </div>
+    </section>
+
+    <!-- ======================================================= 14. PLATFORMS -->
+    <section class="ih-section ih-section--sand" id="mobile-apps" aria-labelledby="ih-stack-title">
+        <div class="ih-container">
+            <div class="ih-stack">
+                <div>
+                    <p class="ih-eyebrow">Platforms</p>
+                    <h2 id="ih-stack-title" class="ih-display ih-h2">Works where <b>your team works.</b></h2>
+                    <p class="ih-lead">In the office on the web, in the field on the Insuraa Agent app, and with your customers on the customer app. WhatsApp reminders run through the WhatsApp API.</p>
+                    <div class="ih-actions">
+                        <a class="ih-btn ih-btn--ghost" href="<?php echo base_url('insurance-agent'); ?>">The agent app</a>
+                        <a class="ih-link" href="<?php echo base_url('insurance-customer-app'); ?>">The customer app <?php echo $arrow; ?></a>
+                    </div>
+                </div>
+                <div class="ih-stack-table">
+                    <div class="ih-stack-head"><span>Where Insuraa runs</span><span class="ih-tag ih-tag--mint">Web · Android · iOS</span></div>
+                    <div class="ih-stack-row">
+                        <span class="ih-stack-label">Office</span>
+                        <div class="ih-stack-pills"><span class="ih-stack-pill"><i><?php echo $icon('chart', 14); ?></i>Insuraa web platform</span></div>
+                    </div>
+                    <div class="ih-stack-row">
+                        <span class="ih-stack-label">Agent app</span>
+                        <div class="ih-stack-pills">
+                            <a class="ih-stack-pill" href="<?php echo $h($agent_playstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa Agent app on Google Play"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11 11.4 2.6 2.7-11.1 6.3 8.5-9Zm3.6-3.6 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.9-3 2.9-2.5ZM6.1 1.8l11.1 6.3-2.6 2.7-8.5-9Z"/></svg></i>Google Play</a>
+                            <a class="ih-stack-pill" href="<?php echo $h($agent_appstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa Agent app on the App Store"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.7-4.2ZM14 5.3c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg></i>App Store</a>
+                        </div>
+                    </div>
+                    <div class="ih-stack-row">
+                        <span class="ih-stack-label">Customer app</span>
+                        <div class="ih-stack-pills">
+                            <?php if (!empty($customer_playstore)): ?><a class="ih-stack-pill" href="<?php echo $h($customer_playstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa customer app on Google Play"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11 11.4 2.6 2.7-11.1 6.3 8.5-9Zm3.6-3.6 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.9-3 2.9-2.5ZM6.1 1.8l11.1 6.3-2.6 2.7-8.5-9Z"/></svg></i>Google Play</a><?php endif; ?>
+                            <?php if (!empty($customer_appstore)): ?><a class="ih-stack-pill" href="<?php echo $h($customer_appstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa customer app on the App Store"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.7-4.2ZM14 5.3c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg></i>App Store</a><?php endif; ?>
+                            <?php if (empty($customer_playstore) && empty($customer_appstore)): ?><a class="ih-stack-pill" href="<?php echo base_url('insurance-customer-app'); ?>"><i><?php echo $icon('phone', 14); ?></i>Customer mobile app</a><?php endif; ?>
+                        </div>
+                    </div>
+                    <div class="ih-stack-row">
+                        <span class="ih-stack-label">Messaging</span>
+                        <div class="ih-stack-pills"><a class="ih-stack-pill" href="<?php echo base_url('insurance-whatsapp-integration-software'); ?>"><i style="color:#1fa855"><?php echo $icon('chat', 14); ?></i>WhatsApp API</a></div>
+                    </div>
+                    <div class="ih-stack-row">
+                        <span class="ih-stack-label">Your tools</span>
+                        <div class="ih-stack-pills"><a class="ih-stack-pill" href="<?php echo base_url('insurance-customization'); ?>"><i><?php echo $icon('tools', 14); ?></i>Custom integrations on request</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================= 15. GO DEEPER -->
+    <section class="ih-section" aria-labelledby="ih-deeper-title">
+        <div class="ih-container">
+            <div class="ih-head ih-head--center">
+                <p class="ih-eyebrow">Go deeper</p>
+                <h2 id="ih-deeper-title" class="ih-display ih-h2">Eight capabilities. <b>One platform.</b></h2>
+                <p class="ih-lead">Each one has its own page: what it does, who it is for and how it works.</p>
+            </div>
+            <ul class="ih-deeper">
+                <?php foreach ($deeper as $d): ?>
+                    <li class="ih-deep">
+                        <span class="ih-ico"><?php echo $icon($d[0], 18); ?></span>
+                        <div>
+                            <h3><a href="<?php echo base_url($d[3]); ?>"><?php echo $h($d[1]); ?>&nbsp;<?php echo $icon('arrow', 14, 2.4); ?></a></h3>
+                            <p><?php echo $h($d[2]); ?></p>
                         </div>
                     </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </section>
 
-                    <li>
-                        <div class="ins-who-card">
-                            <span class="ins-who-badge">2</span>
-                            <span class="ins-who-card-body">
-                                <h3 class="ins-who-card-title">Insurance Agents</h3>
-                                <p class="ins-who-card-desc">
-                                    Use Insurance CRM Software to manage clients, policies, commissions, renewals and daily operations.
-                                </p>
-                            </span>
-                        </div>
-                    </li>
-
-                    <li>
-                        <div class="ins-who-card">
-                            <span class="ins-who-badge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            <span class="ins-who-card-body">
-                                <h3 class="ins-who-card-title">Brokers &amp; Agencies</h3>
-                                <p class="ins-who-card-desc">
-                                    All-in-one platform combining Insurance &amp; Investment in one system.
-                                </p>
-                            </span>
-                        </div>
-                    </li>
+    <!-- ======================================================= 16. GET STARTED -->
+    <section class="ih-section ih-section--sand" aria-labelledby="ih-start-title">
+        <div class="ih-container">
+            <div class="ih-steps-wrap">
+                <div>
+                    <p class="ih-eyebrow">Get started</p>
+                    <h2 id="ih-start-title" class="ih-display ih-h2">Three steps <b>to get going.</b></h2>
+                    <p class="ih-lead">Prefer to see it first? <a href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo →</a></p>
+                </div>
+                <ol class="ih-steps">
+                    <li class="ih-step"><span class="ih-step-num">1</span><h3>Book a free demo</h3><p>See Insuraa on a live call and ask how it fits the way your agency works.</p></li>
+                    <li class="ih-step"><span class="ih-step-num">2</span><h3>Pick a plan</h3><p>Basic, Business or Advanced, depending on how many customers you manage.</p></li>
+                    <li class="ih-step"><span class="ih-step-num">3</span><h3>Bring in your policies</h3><p>Upload policy documents and let AI policy extraction fill in the details.</p></li>
                 </ol>
             </div>
         </div>
     </section>
 
-    <style>
-        /* ===== Indisell-Replicated "Why Insuraa Exists" Split Card (Above FAQ) ===== */
-        .ins-story-sec {
-            padding: 40px 0;
-            background-color: #ffffff;
-            font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+    <!-- ======================================================= 17. VIDEOS -->
+    <?php if (!empty($reels)): ?>
+        <section class="ih-section" id="see-insuraa-in-action" aria-labelledby="ih-reels-title">
+            <div class="ih-container">
+                <div class="ih-head">
+                    <p class="ih-eyebrow">Videos</p>
+                    <h2 id="ih-reels-title" class="ih-display ih-h2">See Insuraa <b>in action.</b></h2>
+                    <p class="ih-lead">Short walkthroughs from the Insuraa team on Instagram. Scroll sideways for more.</p>
+                </div>
+                <ul class="ih-reels">
+                    <?php foreach ($reels as $i => $embed): ?>
+                        <li class="ih-reel">
+                            <div class="ih-reel-frame">
+                                <iframe src="<?php echo $h($embed); ?>" title="Insuraa video <?php echo (int) $i + 1; ?> on Instagram" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share"></iframe>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </section>
+    <?php endif; ?>
 
-        @media (min-width: 640px) {
-            .ins-story-sec {
-                padding: 64px 0;
-            }
-        }
-
-        .ins-story-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-story-container {
-                padding: 0 32px;
-            }
-        }
-
-        .ins-story-card {
-            max-width: 56rem;
-            margin: 0 auto;
-            overflow: hidden;
-            border-radius: 28px;
-            border: 1px solid #e6e3d9;
-            background-color: #ffffff;
-        }
-
-        .ins-story-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-        }
-
-        @media (min-width: 768px) {
-            .ins-story-grid {
-                grid-template-columns: 1fr 300px;
-            }
-        }
-
-        .ins-story-left {
-            padding: 24px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-story-left {
-                padding: 48px;
-            }
-        }
-
-        .ins-story-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--primary-color, #2b439b);
-        }
-
-        .ins-story-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 9999px;
-            background-color: var(--secondary-color, #18cb96);
-            flex: none;
-        }
-
-        .ins-story-title {
-            margin: 16px 0 0;
-            font-size: 26px;
-            font-weight: 500;
-            line-height: 1.04;
-            letter-spacing: -0.035em;
-            text-wrap: balance;
-            color: #0f172a;
-        }
-
-        @media (min-width: 640px) {
-            .ins-story-title {
-                margin-top: 20px;
-                font-size: 36px;
-            }
-        }
-
-        .ins-story-title b,
-        .ins-story-title strong {
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .ins-story-desc {
-            margin: 16px 0 0;
-            font-size: 15px;
-            font-weight: 400;
-            line-height: 1.625;
-            color: #344054;
-        }
-
-        @media (min-width: 640px) {
-            .ins-story-desc {
-                margin-top: 20px;
-                font-size: 16px;
-            }
-        }
-
-        .ins-story-author {
-            margin-top: 28px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .ins-story-avatar {
-            display: grid;
-            width: 44px;
-            height: 44px;
-            flex: none;
-            place-items: center;
-            border-radius: 9999px;
-            background: linear-gradient(135deg, var(--primary-color, #2b439b) 0%, var(--secondary-color, #18cb96) 100%);
-            font-size: 17px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .ins-story-author-name {
-            display: block;
-            font-size: 14.5px;
-            font-weight: 700;
-            line-height: 1.35;
-            color: #0f172a;
-        }
-
-        .ins-story-author-org {
-            display: block;
-            font-size: 12px;
-            line-height: 1.4;
-            color: #64748b;
-        }
-
-        .ins-story-right {
-            display: grid;
-            align-content: center;
-            gap: 10px;
-            border-top: 1px solid #e6e3d9;
-            background-color: #f6f5f0;
-            padding: 24px;
-        }
-
-        @media (min-width: 640px) {
-            .ins-story-right {
-                padding: 32px;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .ins-story-right {
-                border-top: 0;
-                border-left: 1px solid #e6e3d9;
-            }
-        }
-
-        .ins-story-point {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.4;
-            color: #0f172a;
-        }
-
-        .ins-story-check {
-            display: grid;
-            width: 18px;
-            height: 18px;
-            flex: none;
-            place-items: center;
-            border-radius: 9999px;
-            background-color: var(--secondary-soft, rgba(24, 203, 150, 0.16));
-            color: var(--secondary-text, #0f8f69);
-        }
-
-        .ins-story-about-link {
-            margin-top: 12px;
-            display: inline-flex;
-            width: fit-content;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary-color, #2b439b) !important;
-            text-decoration: none !important;
-            transition: color 0.15s ease;
-        }
-
-        .ins-story-about-link:hover {
-            color: var(--primary-hover, #21347a) !important;
-        }
-
-        .ins-story-about-link svg {
-            transition: transform 0.15s ease;
-        }
-
-        .ins-story-about-link:hover svg {
-            transform: translateX(2px);
-        }
-    </style>
-
-    <!-- Why Insuraa Exists Split Card (Placed Immediately Above FAQ) -->
-    <section id="why-insuraa-story" class="ins-story-sec">
-        <div class="ins-story-container">
-            <div class="ins-story-card">
-                <div class="ins-story-grid">
-                    <div class="ins-story-left">
-                        <span class="ins-story-eyebrow">
-                            <span class="ins-story-dot" aria-hidden="true"></span>
-                            Why Insuraa exists
-                        </span>
-
-                        <h2 class="ins-story-title">
-                            Built for Indian insurance agencies, <b>not generic spreadsheets.</b>
-                        </h2>
-
-                        <p class="ins-story-desc">
-                            Insurance agents and brokers lose hours every week chasing scattered policy PDFs, manual renewal sheets, sub-agent commissions, and missed client follow-ups. So we built Insuraa — unifying Life &amp; General policy tracking, AI document extraction, WhatsApp renewal alerts, and agency CRM into one secure platform built specifically for insurance professionals.
-                        </p>
-
-                        <div class="ins-story-author">
-                            <span class="ins-story-avatar" aria-hidden="true">I</span>
-                            <span>
-                                <span class="ins-story-author-name">Team Insuraa</span>
-                                <span class="ins-story-author-org">Digitalks Techno LLP.</span>
-                            </span>
-                        </div>
+    <!-- ======================================================= 18. WHY INSURAA EXISTS -->
+    <section class="ih-section<?php echo empty($reels) ? '' : ' ih-section--flush-top'; ?>" id="about-insuraa" aria-labelledby="ih-about-title">
+        <div class="ih-container">
+            <div class="ih-story">
+                <div class="ih-story-main">
+                    <p class="ih-eyebrow">Why Insuraa exists</p>
+                    <h2 id="ih-about-title" class="ih-display ih-story-title">Built for Indian insurance agencies, <b>not generic spreadsheets.</b></h2>
+                    <p class="ih-story-text">
+                        Insurance agents lose hours every week chasing scattered policy PDFs, manual renewal sheets,
+                        sub-agent commissions and missed follow-ups. Insuraa brings Life and General insurance, renewals,
+                        sub-agents, commissions and customer communication into one platform, so the agency's time goes
+                        to customers instead of paperwork.
+                    </p>
+                    <div class="ih-signoff">
+                        <span class="ih-signoff-mark" aria-hidden="true">D</span>
+                        <span><b>Team Insuraa</b><small>Digitalks Techno LLP, Surat</small></span>
                     </div>
-
-                    <div class="ins-story-right">
-                        <span class="ins-story-point">
-                            <span class="ins-story-check" aria-hidden="true">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            Built for Life &amp; General Insurance
-                        </span>
-
-                        <span class="ins-story-point">
-                            <span class="ins-story-check" aria-hidden="true">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            Automated WhatsApp renewals
-                        </span>
-
-                        <span class="ins-story-point">
-                            <span class="ins-story-check" aria-hidden="true">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 6 9 17l-5-5"></path>
-                                </svg>
-                            </span>
-                            Trusted by 100+ Indian agencies
-                        </span>
-
-                        <a class="ins-story-about-link" href="<?php echo base_url('about-us'); ?>">
-                            <span>About us</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 12h14M13 6l6 6-6 6"></path>
-                            </svg>
-                        </a>
-                    </div>
+                </div>
+                <div class="ih-story-side">
+                    <ul class="ih-checks">
+                        <li>Made for Indian insurance intermediaries</li>
+                        <li>Life and General insurance in one system</li>
+                        <li>Ready-made, then customised</li>
+                    </ul>
+                    <a class="ih-link" href="<?php echo base_url('about-us'); ?>">About us <?php echo $arrow; ?></a>
+                    <a class="ih-link" href="<?php echo base_url('blog'); ?>">Guides for insurance agents <?php echo $arrow; ?></a>
                 </div>
             </div>
         </div>
@@ -4283,219 +905,35 @@
 
 </main>
 
-<script src="https://newtest.insuraa.in/assets/libs/jquery/jquery.min.js?v26487"></script>
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-
 <script>
-    $(document).on('submit', '#contactDemoForm', function (e) {
-        e.preventDefault();
-
-        var name = $('#contact_name').val().trim();
-        var mobile = $('#contact_number').val().trim();
-        var company = $('#contact_company').val().trim();
-        var city = $('#contact_city').val().trim();
-        var message = $('#contact_message').val().trim();
-
-        if (!name || !mobile) {
-            showToast('Please enter your name and mobile number.', 'error');
-            return;
-        }
-
-        $.ajax({
-            url: "https://crm.insuraa.in/add-demo-lead",
-            type: "POST",
-            dataType: "json",
-            data: { name, mobile, company, city, message },
-            success: function (response) {
-                if (response.status) {
-                    var modalInstance = bootstrap.Modal.getInstance(document.getElementById('demoContactModal'));
-                    if (modalInstance) modalInstance.hide();
-                    $('#contactDemoForm')[0].reset();
-                    showToast(response.message, 'success');
-                } else {
-                    showToast(response.message, 'error');
-                }
-            },
-            error: function (xhr) {
-                console.log(xhr.responseText);
-                showToast('Something went wrong. Please try again.', 'error');
-            }
+/* Accessible tabs for the platform section. Without JavaScript every panel
+   stays visible and the tab bar stays hidden, so all content is crawlable. */
+(function () {
+    var list = document.querySelector('[data-ih-tabs]');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    list.hidden = false;
+    function select(i, focus) {
+        tabs.forEach(function (t, j) {
+            var on = i === j;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            if (panels[j]) panels[j].hidden = !on;
         });
-    });
-
-    // Reusable toast function
-    function showToast(message, type = 'success') {
-        Toastify({
-            text: message,
-            duration: 3000,
-            gravity: "top",
-            position: "right",
-            stopOnFocus: true,
-            style: {
-                background: type === 'success'
-                    ? "linear-gradient(to right, #2b439b, #18cb96)"
-                    : "linear-gradient(to right, #ff5f6d, #ffc371)",
-            }
-        }).showToast();
+        if (focus) tabs[i].focus();
     }
-</script>
-
-<script>
-    $(document).on('submit', '#bkp_contactDemoForm', function (e) {
-        e.preventDefault();
-
-        var name = $('#contact_name').val().trim();
-        var number = $('#contact_number').val().trim();
-        var company = $('#contact_company').val().trim();
-        var city = $('#contact_city').val().trim();
-        var message = $('#contact_message').val().trim();
-
-        if (!name || !number || !company || !city || !message) {
-            alert('Please fill all fields.');
-            return;
-        }
-
-        // Popup માં જે same WhatsApp number વાપરો છો એ જ અહીં
-        var waNumber = "<?= preg_replace('/\D+/', '', $setting['bookdemonumber']); ?>";
-
-        if (waNumber.length === 10) {
-            waNumber = '91' + waNumber;
-        }
-
-        var text = "Hello, I want to book a Free Demo.%0A%0A"
-            + "Name: " + encodeURIComponent(name) + "%0A"
-            + "Mobile: " + encodeURIComponent(number) + "%0A"
-            + "Company: " + encodeURIComponent(company) + "%0A"
-            + "City: " + encodeURIComponent(city) + "%0A"
-            + "Message: " + encodeURIComponent(message);
-
-        var waUrl = "https://wa.me/" + waNumber + "?text=" + text;
-
-        window.open(waUrl, '_blank');
-    });
-</script>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-        const allFaqs = document.querySelectorAll(
-            "#projectAccordion > .accordion-item"
-        );
-
-        const toggleBtn = document.getElementById("faqToggleBtn");
-        const limit = 10;
-        let isExpanded = false;
-
-        // Safety check
-        if (!allFaqs.length || !toggleBtn) {
-            console.error("FAQ items or button not found");
-            return;
-        }
-
-        // Hide FAQs after 10
-        allFaqs.forEach((item, index) => {
-            if (index >= limit) {
-                item.classList.add("faq-hidden");
-            }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i, false); });
+        t.addEventListener('keydown', function (e) {
+            var k = e.key, n = tabs.length, next = null;
+            if (k === 'ArrowRight') next = (i + 1) % n;
+            else if (k === 'ArrowLeft') next = (i - 1 + n) % n;
+            else if (k === 'Home') next = 0;
+            else if (k === 'End') next = n - 1;
+            if (next !== null) { e.preventDefault(); select(next, true); }
         });
-
-        // Button click
-        toggleBtn.addEventListener("click", function () {
-            isExpanded = !isExpanded;
-
-            allFaqs.forEach((item, index) => {
-                if (index >= limit) {
-                    item.classList.toggle("faq-hidden", !isExpanded);
-                }
-            });
-
-            toggleBtn.innerText = isExpanded ?
-                "Show Less FAQs" :
-                "Read More FAQs";
-        });
-
     });
-</script>
-<script>
-    $('#heroDemoForm').on('submit', function (e) {
-        e.preventDefault();
-
-        var mobile = $('#hero_mobile').val().trim();
-
-        if (mobile == '') {
-            alert('Please enter mobile number.');
-            return;
-        }
-
-        // Popup માં mobile autofill કરો
-        $('#demo_mobile').val(mobile);
-
-        // Popup open કરો
-        var demoModal = new bootstrap.Modal(document.getElementById('demoContactModal'));
-        demoModal.show();
-
-        // જરૂર હોય તો focus name પર મૂકો
-        $('#demo_name').focus();
-    });
-
-</script>
-
-
-<script>
-    /* ==================== INSTAGRAM REELS LOOPING SLIDER JS ==================== */
-    $(document).ready(function () {
-        function initInstagramSwiper() {
-            if (typeof Swiper === 'undefined') {
-                setTimeout(initInstagramSwiper, 100);
-                return;
-            }
-
-            if ($('.video-looping-swiper').length === 0) return;
-
-            var instaSwiper = new Swiper('.video-looping-swiper', {
-                slidesPerView: 'auto',
-                centeredSlides: true,
-                spaceBetween: 24,
-                loop: true,
-                loopedSlides: 6,
-                speed: 700,
-                slideToClickedSlide: true,
-                autoplay: {
-                    delay: 4000,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true,
-                },
-                navigation: {
-                    nextEl: '.video-nav-next',
-                    prevEl: '.video-nav-prev',
-                },
-                keyboard: {
-                    enabled: true,
-                },
-                breakpoints: {
-                    320: {
-                        spaceBetween: 14,
-                    },
-                    768: {
-                        spaceBetween: 20,
-                    },
-                    1024: {
-                        spaceBetween: 28,
-                    }
-                }
-            });
-
-            // Clicking on a side slide's overlay moves it into the center
-            $(document).on('click', '.slide-click-overlay', function () {
-                var $slide = $(this).closest('.swiper-slide');
-                if (instaSwiper) {
-                    var slideIndex = $slide.index();
-                    instaSwiper.slideTo(slideIndex);
-                }
-            });
-        }
-
-        initInstagramSwiper();
-    });
+    select(0, false);
+})();
 </script>

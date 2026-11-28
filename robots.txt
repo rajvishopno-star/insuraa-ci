@@ -1,27 +1,30 @@
-User-agent: *
-Allow: /
+# robots.txt for https://insuraa.in/
+#
+# Crawl control only. robots.txt does not keep a URL out of search results
+# and is not access control. Pages that must not be indexed (/login,
+# /register, the 404 page) carry <meta name="robots" content="noindex">,
+# and crawlers must be allowed to fetch them to see it. Private areas are
+# protected by authentication. Search and AI crawlers are all allowed.
 
-# Admin, Agent & Internal Dashboards
+User-agent: *
+# Signed-in application areas (authentication required)
 Disallow: /admin/
 Disallow: /agent/
 Disallow: /dashboard/
 Disallow: /users/
 Disallow: /user_roles/
-
-# Authentication & Account Pages
-Disallow: /login
-Disallow: /register
 Disallow: /auth/
 
-# API, Payment & Internal Endpoints
+# Form handlers and API endpoints (no content pages)
 Disallow: /api/
 Disallow: /payment/
 Disallow: /seo_generator/
+# Raw controller URLs; every public page has a clean URL (for example /features)
 Disallow: /website/
 
-# Internal Framework & Sensitive Directories
-Disallow: /application/
-Disallow: /system/
+# Customer documents. Must also be denied by the web server.
 Disallow: /upload/securedata/
+
+Allow: /
 
 Sitemap: https://insuraa.in/sitemap.xml

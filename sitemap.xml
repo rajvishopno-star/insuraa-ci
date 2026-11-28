@@ -1,8 +1,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <!--  Static Pages  -->
 <url>
-<loc>https://insuraa.in</loc>
-<lastmod>2026-09-14</lastmod>
+<loc>https://insuraa.in/</loc>
+<lastmod>2026-11-28</lastmod>
 <changefreq>daily</changefreq>
 <priority>1.0</priority>
 </url>
@@ -53,6 +53,31 @@
 <lastmod>2026-09-14</lastmod>
 <changefreq>yearly</changefreq>
 <priority>0.3</priority>
+</url>
+<!--  Pages linked from the homepage (added 2026-11-28; lastmod omitted until known)  -->
+<url>
+<loc>https://insuraa.in/pricing</loc>
+</url>
+<url>
+<loc>https://insuraa.in/ai-policy-extraction</loc>
+</url>
+<url>
+<loc>https://insuraa.in/insurance-customization</loc>
+</url>
+<url>
+<loc>https://insuraa.in/insurance-agent</loc>
+</url>
+<url>
+<loc>https://insuraa.in/insurance-customer-app</loc>
+</url>
+<url>
+<loc>https://insuraa.in/happy-clients</loc>
+</url>
+<url>
+<loc>https://insuraa.in/book-demo</loc>
+</url>
+<url>
+<loc>https://insuraa.in/blog</loc>
 </url>
 <!--  Company Pages (tbl companies)  -->
 <url>
