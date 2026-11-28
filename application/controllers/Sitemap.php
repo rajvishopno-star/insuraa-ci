@@ -50,9 +50,18 @@ class Sitemap extends CI_Controller
     private function _static_pages()
     {
         $pages = [
-            ['',                            '1.0', 'daily'  ],   // Home
+            ['/',                           '1.0', 'daily'  ],   // Home (trailing slash = canonical URL)
             ['/about-us',                   '0.8', 'monthly'],
             ['/features',                   '0.8', 'monthly'],
+            // Pages linked from the homepage that were missing (docs/seo 8.3)
+            ['/pricing',                    '0.8', 'monthly'],
+            ['/ai-policy-extraction',       '0.8', 'monthly'],
+            ['/insurance-customization',    '0.7', 'monthly'],
+            ['/insurance-agent',            '0.7', 'monthly'],
+            ['/insurance-customer-app',     '0.7', 'monthly'],
+            ['/happy-clients',              '0.7', 'monthly'],
+            ['/book-demo',                  '0.7', 'monthly'],
+            ['/blog',                       '0.7', 'weekly' ],
             ['/contact-us',                 '0.8', 'monthly'],
             ['/referral-program',           '0.7', 'monthly'],
             ['/privacy-policy',             '0.3', 'yearly' ],

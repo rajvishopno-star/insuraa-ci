@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 
 <head>
     <meta charset="UTF-8" />
@@ -8,170 +8,141 @@
     <?php
     $safe_mtitle = htmlspecialchars((string)($mtitle ?? ''), ENT_QUOTES, 'UTF-8');
     $safe_mdescription = htmlspecialchars((string)($mdiscription ?? ''), ENT_QUOTES, 'UTF-8');
-    $safe_mkeyword = htmlspecialchars((string)($mkeyword ?? ''), ENT_QUOTES, 'UTF-8');
+    $is_home_page = (isset($page) && $page === 'Home');
     ?>
     <title><?php echo $safe_mtitle; ?></title>
 
     <meta name="description" content="<?php echo $safe_mdescription; ?>">
-    <meta name="keywords" content="<?php echo $safe_mkeyword; ?>">
+    <?php /* <meta name="keywords"> removed sitewide: search engines ignore it (docs/seo T-15). */ ?>
 
     <?php
     $current_url = current_url();
     ?>
-    <?php if ($current_url == base_url()) { ?>
+    <?php if ($is_home_page) { ?>
+        <?php
+        // Homepage structured data: one connected @graph (docs/seo Blueprint 14.2).
+        // Built from the same settings the footer displays, so phone, email and
+        // social profiles cannot disagree with the visible page. No ratings,
+        // reviews or unpublished facts (address line, billing period) are claimed.
+        $ld_home = base_url();
+        $ld_emails = json_decode((string)($setting['email'] ?? ''), true);
+        $ld_emails = is_array($ld_emails) ? array_values(array_filter(array_map('trim', $ld_emails))) : array_filter([trim((string)($setting['email'] ?? ''))]);
+        $ld_phones = json_decode((string)($setting['mobile'] ?? ''), true);
+        $ld_phones = is_array($ld_phones) ? array_values(array_filter(array_map('trim', $ld_phones))) : array_filter([trim((string)($setting['mobile'] ?? ''))]);
+        $ld_phone = !empty($ld_phones) ? preg_replace('/[^\d+]/', '', reset($ld_phones)) : '';
+        $ld_same_as = [];
+        foreach (['facebook', 'instagram', 'youtube'] as $ld_net) {
+            if (!empty($setting[$ld_net]) && filter_var($setting[$ld_net], FILTER_VALIDATE_URL)) {
+                $ld_same_as[] = $setting[$ld_net];
+            }
+        }
+        foreach ([$agent_mobile_app['appstore'] ?? '', $agent_mobile_app['playstore'] ?? ''] as $ld_store) {
+            if (!empty($ld_store) && filter_var($ld_store, FILTER_VALIDATE_URL)) {
+                $ld_same_as[] = $ld_store;
+            }
+        }
+        $ld_logo = !empty($setting['header_logo']) ? base_url($setting['header_logo']) : base_url('assets/insuraa.png');
 
-        <script type="application/ld+json">
-                                                                                                                            {
-                                                                                                                              "@context": "https://schema.org",
-                                                                                                                              "@graph": [
-                                                                                                                                {
-                                                                                                                                  "@type": "Organization",
-                                                                                                                                  "@id": "https://insuraa.in/#organization",
-                                                                                                                                  "name": "Insuraa",
-                                                                                                                                  "legalName": "Insuraa Insurance Management Software",
-                                                                                                                                  "url": "https://insuraa.in/",
-                                                                                                                                  "logo": "https://insuraa.in/assets/logo.png",
-                                                                                                                                  "image": "https://insuraa.in/assets/logo.png",
-                                                                                                                                  "email": "contact@insuraa.in",
-                                                                                                                                  "telephone": "+91-8866779008",
-                                                                                                                                  "foundingLocation": "India",
-                                                                                                                                  "address": {
-                                                                                                                                    "@type": "PostalAddress",
-                                                                                                                                    "streetAddress": "2nd Floor, Shreenathji Bungalow, 6, Peddar Rd, near Raghuvir Shoppers",
-                                                                                                                                    "addressLocality": "Mota Varachha",
-                                                                                                                                    "addressRegion": "Gujarat",
-                                                                                                                                    "postalCode": "394101",
-                                                                                                                                    "addressCountry": "IN"
-                                                                                                                                  },
-                                                                                                                                  "contactPoint": {
-                                                                                                                                    "@type": "ContactPoint",
-                                                                                                                                    "telephone": "+91-8866779008",
-                                                                                                                                    "contactType": "customer support",
-                                                                                                                                    "areaServed": "IN",
-                                                                                                                                    "availableLanguage": ["en", "hi", "gu"]
-                                                                                                                                  },
-                                                                                                                                  "sameAs": [
-                                                                                                                                    "https://www.facebook.com/profile.php?id=61572830352858",
-                                                                                                                                    "https://www.instagram.com/insuraa.in/",
-                                                                                                                                    "https://www.youtube.com/@insuraa-soft"
-                                                                                                                                  ]
-                                                                                                                                },
+        $ld_org = [
+            '@type' => 'Organization',
+            '@id' => $ld_home . '#organization',
+            'name' => 'Insuraa',
+            'legalName' => 'Digitalks Techno LLP',
+            'url' => $ld_home,
+            'logo' => ['@type' => 'ImageObject', 'url' => $ld_logo],
+            'description' => 'Insuraa is insurance management software for insurance agents, sub-agents and agencies in India, built by Digitalks Techno LLP in Surat.',
+            'foundingDate' => '2025-01',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Surat',
+                'addressRegion' => 'Gujarat',
+                'addressCountry' => 'IN',
+            ],
+            'areaServed' => ['@type' => 'Country', 'name' => 'India'],
+        ];
+        if (!empty($ld_emails)) {
+            $ld_org['email'] = reset($ld_emails);
+        }
+        if ($ld_phone !== '') {
+            $ld_org['telephone'] = $ld_phone;
+            $ld_org['contactPoint'] = [[
+                '@type' => 'ContactPoint',
+                'telephone' => $ld_phone,
+                'contactType' => 'sales',
+                'areaServed' => 'IN',
+            ]];
+        }
+        if (!empty($ld_same_as)) {
+            $ld_org['sameAs'] = array_values(array_unique($ld_same_as));
+        }
 
-                                                                                                                                {
-                                                                                                                                  "@type": "WebSite",
-                                                                                                                                  "@id": "https://insuraa.in/#website",
-                                                                                                                                  "url": "https://insuraa.in/",
-                                                                                                                                  "name": "Insuraa – Insurance Management Software in India",
-                                                                                                                                  "publisher": { "@id": "https://insuraa.in/#organization" },
-                                                                                                                                  "potentialAction": {
-                                                                                                                                    "@type": "SearchAction",
-                                                                                                                                    "target": "https://insuraa.in/?s={search_term_string}",
-                                                                                                                                    "query-input": "required name=search_term_string"
-                                                                                                                                  },
-                                                                                                                                  "inLanguage": "en-IN"
-                                                                                                                                },
-
-                                                                                                                                {
-                                                                                                                                  "@type": "WebPage",
-                                                                                                                                  "@id": "https://insuraa.in/#webpage",
-                                                                                                                                  "url": "https://insuraa.in/",
-                                                                                                                                  "name": "Insurance Management Software in India | Insurance CRM, Policy, Investment & Loan System – Insuraa",
-                                                                                                                                  "isPartOf": { "@id": "https://insuraa.in/#website" },
-                                                                                                                                  "about": { "@id": "https://insuraa.in/#software" },
-                                                                                                                                  "primaryImageOfPage": {
-                                                                                                                                    "@type": "ImageObject",
-                                                                                                                                    "url": "https://insuraa.in/assets/logo.png"
-                                                                                                                                  }
-                                                                                                                                },
-
-                                                                                                                                {
-                                                                                                                                  "@type": "SoftwareApplication",
-                                                                                                                                  "@id": "https://insuraa.in/#software",
-                                                                                                                                  "name": "Insuraa",
-                                                                                                                                  "url": "https://insuraa.in/",
-                                                                                                                                  "applicationCategory": "BusinessApplication",
-                                                                                                                                  "applicationSubCategory": "Insurance Management Software",
-                                                                                                                                  "operatingSystem": "Web, Android, iOS",
-                                                                                                                                  "description": "Insuraa is a cloud-based Insurance Management Software in India for insurance agents, brokers and companies. It provides Insurance CRM, policy tracking, renewal reminders, commission management, investment management and loan management from one unified digital platform.",
-                                                                                                                                  "publisher": { "@id": "https://insuraa.in/#organization" },
-                                                                                                                                  "offers": [
-                                                                                                                                    {
-                                                                                                                                      "@type": "Offer",
-                                                                                                                                      "name": "Free Demo",
-                                                                                                                                      "price": "0",
-                                                                                                                                      "priceCurrency": "INR",
-                                                                                                                                      "availability": "https://schema.org/InStock",
-                                                                                                                                      "url": "https://insuraa.in/"
-                                                                                                                                    },
-                                                                                                                                    {
-                                                                                                                                      "@type": "Offer",
-                                                                                                                                      "name": "Annual Subscription",
-                                                                                                                                      "price": "4999",
-                                                                                                                                      "priceCurrency": "INR",
-                                                                                                                                      "availability": "https://schema.org/InStock",
-                                                                                                                                      "url": "https://insuraa.in/"
-                                                                                                                                    }
-                                                                                                                                  ],
-                                                                                                                                  "aggregateRating": {
-                                                                                                                                    "@type": "AggregateRating",
-                                                                                                                                    "ratingValue": "4.8",
-                                                                                                                                    "ratingCount": "150"
-                                                                                                                                  }
-                                                                                                                                }
-                                                                                                                              ]
-                                                                                                                            }
-                                                                                                                            </script>
-        <script type="application/ld+json">
-                                                                                                                            {
-                                                                                                                              "@context": "https://schema.org",
-                                                                                                                              "@type": "FAQPage",
-                                                                                                                              "@id": "https://insuraa.in/#faq",
-                                                                                                                              "mainEntity": [
-                                                                                                                                {
-                                                                                                                                  "@type": "Question",
-                                                                                                                                  "name": "What is Insurance Management Software in India?",
-                                                                                                                                  "acceptedAnswer": {
-                                                                                                                                    "@type": "Answer",
-                                                                                                                                    "text": "Insurance Management Software in India helps insurance agents, brokers and companies manage policies, CRM, renewals, commissions, investments and loans digitally from a single platform."
-                                                                                                                                  }
-                                                                                                                                },
-                                                                                                                                {
-                                                                                                                                  "@type": "Question",
-                                                                                                                                  "name": "Is Insuraa suitable for insurance agents and brokers?",
-                                                                                                                                  "acceptedAnswer": {
-                                                                                                                                    "@type": "Answer",
-                                                                                                                                    "text": "Yes, Insuraa is designed for insurance agents, brokers, financial advisors and agencies to manage insurance CRM, policy tracking, renewal reminders and commission management efficiently."
-                                                                                                                                  }
-                                                                                                                                },
-                                                                                                                                {
-                                                                                                                                  "@type": "Question",
-                                                                                                                                  "name": "Does Insuraa support policy renewal reminders?",
-                                                                                                                                  "acceptedAnswer": {
-                                                                                                                                    "@type": "Answer",
-                                                                                                                                    "text": "Yes, Insuraa provides automated SMS and notification reminders for insurance policy renewals, premium due dates and follow-ups."
-                                                                                                                                  }
-                                                                                                                                },
-                                                                                                                                {
-                                                                                                                                  "@type": "Question",
-                                                                                                                                  "name": "Can Insuraa manage investment and loan records?",
-                                                                                                                                  "acceptedAnswer": {
-                                                                                                                                    "@type": "Answer",
-                                                                                                                                    "text": "Yes, Insuraa also works as an Investment Management Software and Loan Management Software for financial advisors and agents."
-                                                                                                                                  }
-                                                                                                                                },
-                                                                                                                                {
-                                                                                                                                  "@type": "Question",
-                                                                                                                                  "name": "How can I start using Insuraa Insurance Software?",
-                                                                                                                                  "acceptedAnswer": {
-                                                                                                                                    "@type": "Answer",
-                                                                                                                                    "text": "You can book a free demo of Insuraa directly from the official website and start managing your insurance, investment and loan business digitally."
-                                                                                                                                  }
-                                                                                                                                }
-                                                                                                                              ]
-                                                                                                                            }
-                                                                                                                            </script>
-
-
+        $ld_graph = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                $ld_org,
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $ld_home . '#website',
+                    'url' => $ld_home,
+                    'name' => 'Insuraa',
+                    'publisher' => ['@id' => $ld_home . '#organization'],
+                    'inLanguage' => 'en-IN',
+                ],
+                [
+                    '@type' => 'WebPage',
+                    '@id' => $ld_home . '#webpage',
+                    'url' => $ld_home,
+                    'name' => (string)($mtitle ?? ''),
+                    'description' => (string)($mdiscription ?? ''),
+                    'isPartOf' => ['@id' => $ld_home . '#website'],
+                    'about' => ['@id' => $ld_home . '#software'],
+                    'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $og_image ?? base_url('assets/preview.png')],
+                    'inLanguage' => 'en-IN',
+                ],
+                [
+                    '@type' => 'SoftwareApplication',
+                    '@id' => $ld_home . '#software',
+                    'name' => 'Insuraa',
+                    'url' => $ld_home,
+                    'applicationCategory' => 'BusinessApplication',
+                    'applicationSubCategory' => 'Insurance agency management software',
+                    'operatingSystem' => 'Web, Android, iOS',
+                    'description' => 'Insurance management software for insurance agents, sub-agents and agencies in India: policy management, AI policy extraction, renewal management, commission reports and WhatsApp automation.',
+                    'featureList' => [
+                        'Insurance CRM with one profile per customer',
+                        'Life and General insurance policy management',
+                        'AI policy extraction from PDF or image policy documents',
+                        'Renewal buckets for 0-7, 8-15 and 16+ days and expired policies',
+                        'Premium calendar',
+                        'Agent and sub-agent commission reports',
+                        'Role-based permissions for agents and sub-agents',
+                        'WhatsApp API renewal reminders',
+                        'Agent mobile app and customer mobile app',
+                    ],
+                    'publisher' => ['@id' => $ld_home . '#organization'],
+                    'offers' => [
+                        [
+                            '@type' => 'Offer',
+                            'name' => 'Basic',
+                            'description' => 'Up to 100 customers',
+                            'price' => '4999',
+                            'priceCurrency' => 'INR',
+                            'url' => base_url('pricing'),
+                        ],
+                        [
+                            '@type' => 'Offer',
+                            'name' => 'Business',
+                            'description' => 'Up to 1,000 customers',
+                            'price' => '9999',
+                            'priceCurrency' => 'INR',
+                            'url' => base_url('pricing'),
+                        ],
+                    ],
+                ],
+            ],
+        ];
+        ?>
+        <script type="application/ld+json"><?php echo json_encode($ld_graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
 
     <?php } elseif ($current_url == base_url('about-us')) { ?>
 
@@ -321,9 +292,14 @@
                 "@type" => "FAQPage",
                 "mainEntity" => $faq_items
             ];
-            echo "<!-- FAQ Schema (dynamic page) -->\n";
+            if ($is_home_page) {
+                // Same @id space as the homepage @graph above.
+                $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => base_url() . '#faq', 'isPartOf' => ['@id' => base_url() . '#webpage'], 'mainEntity' => $faq_items];
+            }
+            echo "<!-- FAQ Schema: generated from the FAQs rendered on this page -->\n";
             echo "<script type=\"application/ld+json\">\n";
-            echo json_encode($faq_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            // JSON_HEX_TAG keeps CMS text from closing the <script> element early.
+            echo json_encode($faq_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
             echo "\n</script>\n";
         }
     }
@@ -336,20 +312,30 @@
     <!-- FIX 1: canonical hardcoded home URL na badle vaastvik current page URL -->
     <link rel="canonical" href="<?php echo $safe_current_url; ?>" />
 
+    <?php
+    // Pages may pass a dedicated 1200x630 share image; others keep the default.
+    $safe_og_image = htmlspecialchars((string)($og_image ?? base_url('assets/preview.png')), ENT_QUOTES, 'UTF-8');
+    ?>
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <!-- FIX 1: og:url pan hardcoded home na badle vaastvik current page URL -->
     <meta property="og:url" content="<?php echo $safe_current_url; ?>" />
     <meta property="og:title" content="<?php echo $safe_mtitle; ?>" />
     <meta property="og:description" content="<?php echo $safe_mdescription; ?>" />
-    <meta property="og:image" content="<?php echo base_url('assets/preview.png'); ?>" />
+    <meta property="og:image" content="<?php echo $safe_og_image; ?>" />
+    <?php if (!empty($og_image_width) && !empty($og_image_height)) { ?>
+    <meta property="og:image:width" content="<?php echo (int)$og_image_width; ?>" />
+    <meta property="og:image:height" content="<?php echo (int)$og_image_height; ?>" />
+    <meta property="og:image:alt" content="Insuraa: insurance management software for agents and agencies in India" />
+    <?php } ?>
     <meta property="og:site_name" content="Insuraa" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?php echo $safe_mtitle; ?>">
     <meta name="twitter:description" content="<?php echo $safe_mdescription; ?>">
-    <meta name="twitter:image" content="<?php echo base_url('assets/preview.png'); ?>">
+    <meta name="twitter:image" content="<?php echo $safe_og_image; ?>">
 
     <!-- Business Contact -->
     <meta property="business:contact_data:country_name" content="India" />
@@ -369,17 +355,21 @@
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/bootstrap.min.css" />
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/swiper-bundle.min.css" />
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/website/css/jquery.fancybox.min.css" />
+    <?php /* Version by file modification time (was rand(), which defeated browser caching on every page view). */ ?>
     <link rel="stylesheet"
-        href="<?php echo base_url(); ?>assets/website/css/style.css?v=<?php echo rand(100, 100000); ?>" />
+        href="<?php echo base_url(); ?>assets/website/css/style.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/style.css') ?: 1; ?>" />
     <link rel="stylesheet"
-        href="<?php echo base_url(); ?>assets/website/css/responsive.css?v=<?php echo rand(100, 100000); ?>" />
+        href="<?php echo base_url(); ?>assets/website/css/responsive.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/responsive.css') ?: 1; ?>" />
     <link rel="stylesheet"
         href="<?php echo base_url(); ?>assets/website/css/navbar-indisell.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/navbar-indisell.css') ?: 1; ?>" />
-    <script src="<?php echo base_url(); ?>assets/website/js/plugin/jquery-3.5.0.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <?php if ($is_home_page) { ?>
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="<?php echo base_url('assets/website/fonts/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2'); ?>" />
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+        href="<?php echo base_url(); ?>assets/website/css/home.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/home.css') ?: 1; ?>" />
+    <?php } ?>
+    <script src="<?php echo base_url(); ?>assets/website/js/plugin/jquery-3.5.0.min.js"></script>
+    <?php /* Owl Carousel (2 CSS + 1 render-blocking JS from cdnjs) removed: no template uses .owlCarousel(). */ ?>
 
 
 
@@ -848,8 +838,7 @@
         }
     </style>
 
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <?php /* Calendly widget.css/widget.js removed: no page calls Calendly, and it loaded on every request (docs/seo 16.3). */ ?>
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFYN3RV6KD"></script>
@@ -1450,7 +1439,8 @@
             margin-bottom: 22px;
         }
 
-        .demo-modal-header h3 {
+        .demo-modal-header h3,
+        .demo-modal-header .demo-modal-title {
             font-size: 24px;
             font-weight: 700;
             color: #0f172a;
@@ -1590,7 +1580,7 @@
                     <div id="step1" class="booking-wrapper">
                         <div class="left-sidebar">
                             <div class="company-name">Insuraa</div>
-                            <h1 class="meeting-title">45 Minute Meeting</h1>
+                            <p class="meeting-title">45 Minute Meeting</p>
 
                             <div class="info-item">
                                 <i class="far fa-clock info-icon"></i>
@@ -1603,8 +1593,7 @@
                             </div>
 
                             <div class="company-desc">
-                                Insuraa is India's leading software for Insurance, Investment, Loan, and CRM.
-                                Effortlessly manage policies, clients, loans, and renewals with our advanced tools.
+                                Insuraa is insurance management software for agents, sub-agents and agencies in India. See policies, renewals, commissions and AI policy extraction on a live call.
                             </div>
                         </div>
 
@@ -1639,7 +1628,7 @@
                                 </div>
 
                                 <div class="timeslots-section" id="timeslotsSection">
-                                    <h3 class="selected-date-header" id="selectedDateDisplay">Select a date</h3>
+                                    <p class="selected-date-header" id="selectedDateDisplay">Select a date</p>
 
                                     <div class="timeslots-grid" id="timeslotsGrid"></div>
 
@@ -1661,7 +1650,7 @@
                             </button>
 
                             <div class="company-name">Insuraa</div>
-                            <h1 class="meeting-title">45 Minute Meeting</h1>
+                            <p class="meeting-title">45 Minute Meeting</p>
 
                             <div class="info-item">
                                 <i class="far fa-clock info-icon"></i>
@@ -1685,15 +1674,14 @@
                             </div>
 
                             <div class="company-desc">
-                                Insuraa is India's leading software for Insurance, Investment, Loan, and CRM.
-                                Effortlessly manage policies, clients, loans, and renewals with our advanced tools.
+                                Insuraa is insurance management software for agents, sub-agents and agencies in India. See policies, renewals, commissions and AI policy extraction on a live call.
                             </div>
                         </div>
 
                         <div class="right-content">
                             <div class="Insuraa-badge">Powered by Insuraa</div>
 
-                            <h2 class="section-title">Enter Details</h2>
+                            <p class="section-title">Enter Details</p>
 
                             <div class="selected-slot-display">
                                 <i class="far fa-calendar-check"></i>
@@ -1723,7 +1711,7 @@
 
                             <div id="bookingSuccess" class="success-container" style="display:none;">
                                 <i class="fas fa-check-circle success-icon"></i>
-                                <h2 class="success-title">Booking Confirmed!</h2>
+                                <p class="success-title">Booking Confirmed!</p>
                                 <p class="success-message">Your meeting has been scheduled successfully.</p>
                             </div>
                         </div>
@@ -1736,34 +1724,43 @@
     </div>
 
     <!-- Book Free Demo Modal -->
-    <div id="demoContactModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div id="demoContactModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+        role="dialog" aria-modal="true" aria-labelledby="demoContactModalTitle">
         <!-- <div class="modal-dialog modal-dialog-centered" style="max-width: 300px;"> -->
         <div class="modal-dialog modal-dialog-centered demo-modal-dialog">
             <div class="demo-modal-box">
                 <div class="demo-modal-header">
-                    <h3>Book Free Demo</h3>
+                    <?php /* Not a heading: the modal sits before the page's H1 in the source (docs/seo T-09). */ ?>
+                    <p class="demo-modal-title" id="demoContactModalTitle">Book Free Demo</p>
                     <button type="button" class="demo-modal-close" data-bs-dismiss="modal"
                         aria-label="Close">&times;</button>
                 </div>
 
                 <form id="demoContactForm">
                     <div class="demo-form-group">
-                        <input type="text" id="demo_name" class="demo-form-control" placeholder="Your Name" required>
+                        <label for="demo_name" class="visually-hidden">Your name</label>
+                        <input type="text" id="demo_name" class="demo-form-control" placeholder="Your Name"
+                            autocomplete="name" required>
                     </div>
                     <div class="demo-form-group">
+                        <label for="demo_mobile" class="visually-hidden">Mobile number</label>
                         <input type="tel" id="demo_mobile" class="demo-form-control" placeholder="Mobile Number"
-                            required>
+                            autocomplete="tel" inputmode="tel" required>
                     </div>
                     <div class="demo-form-group">
-                        <input type="text" id="demo_company" class="demo-form-control" placeholder="Company Name"
-                            required>
+                        <label for="demo_company" class="visually-hidden">Agency or company name (optional)</label>
+                        <input type="text" id="demo_company" class="demo-form-control"
+                            placeholder="Agency / Company Name (optional)" autocomplete="organization">
                     </div>
                     <div class="demo-form-group">
-                        <input type="text" id="demo_city" class="demo-form-control" placeholder="City" required>
+                        <label for="demo_city" class="visually-hidden">City (optional)</label>
+                        <input type="text" id="demo_city" class="demo-form-control" placeholder="City (optional)"
+                            autocomplete="address-level2">
                     </div>
                     <div class="demo-form-group">
-                        <textarea id="demo_message" class="demo-form-control" rows="3" placeholder="Message"
-                            required></textarea>
+                        <label for="demo_message" class="visually-hidden">Message (optional)</label>
+                        <textarea id="demo_message" class="demo-form-control" rows="3"
+                            placeholder="What would you like to see? (optional)"></textarea>
                     </div>
 
                     <button type="submit" class="demo-whatsapp-btn">
@@ -2000,7 +1997,8 @@
             });
         });
     </script>
-    <script src="https://newtest.insuraa.in/assets/libs/jquery/jquery.min.js?v26487"></script>
+    <?php /* Second jQuery from the staging host newtest.insuraa.in removed: production must not depend on
+       staging, and re-loading jQuery wiped plugins bound to the local copy loaded in <head> (docs/seo T-07). */ ?>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
