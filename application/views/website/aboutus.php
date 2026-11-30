@@ -774,526 +774,419 @@ $team_pillars = [
     gap: 10px;
   }
 
-  .ins-ab-jrow {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 13px 14px;
-    border-radius: 16px;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
-  }
+.why-who-readmore-btn {
+  background: var(--primary-color, #2b439b);
+  color: #ffffff;
+  padding: 13px 40px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 50px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(19, 206, 150, 0.25);
+  transition: all 0.3s ease;
+}
 
-  .ins-ab-jrow:hover {
-    transform: translateX(3px);
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(24, 203, 150, 0.4);
-  }
+.why-who-readmore-btn:hover {
+  background: #0eb583;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(19, 206, 150, 0.38);
+  color: #ffffff;
+}
 
-  .ins-ab-jrow.is-current {
-    background-color: rgba(24, 203, 150, 0.12);
-    border-color: rgba(24, 203, 150, 0.45);
-  }
+.why-who-readmore-btn i {
+  font-size: 13px;
+  transition: transform 0.3s ease;
+}
 
-  .ins-ab-jdate {
-    flex: none;
-    min-width: 72px;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.1);
-    text-align: center;
-    font-size: 11px;
-    font-weight: 800;
-    color: #ffffff;
+@media (max-width: 991px) {
+  .why-who-section {
+    padding: 60px 0 50px;
   }
-
-  .ins-ab-jrow.is-current .ins-ab-jdate {
-    background-color: var(--ab-mint);
-    color: #0b1240;
+  .why-who-title {
+    font-size: 26px;
   }
-
-  .ins-ab-jcontent h3 {
-    margin: 0;
-    font-size: 14.5px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: #ffffff;
+  .why-who-card {
+    padding: 28px 20px;
   }
-
-  .ins-ab-jcontent p {
-    margin: 4px 0 0;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  .ins-ab-jcontent a {
-    color: var(--ab-mint);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  /* ===== Dedicated Section: Our Mission & Vision (Unique Contrasted Pair Cards) ===== */
-  .ins-ab-mv-sec {
-    border-top: 1px solid var(--ab-sand-line);
-    border-bottom: 1px solid var(--ab-sand-line);
-  }
-
-  .ins-ab-mv-grid {
-    max-width: 64rem;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    align-items: stretch;
-  }
-
-  @media (min-width: 768px) {
-    .ins-ab-mv-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-  }
-
-  .ins-ab-mv-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    border-radius: 26px;
-    padding: 28px;
-    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-  }
-
-  @media (min-width: 640px) {
-    .ins-ab-mv-card {
-      padding: 32px;
-    }
-  }
-
-  .ins-ab-mv-card--mission {
-    background-color: #ffffff;
-    border: 1px solid var(--ab-sand-line);
-    box-shadow: 0 2px 6px rgba(15, 20, 36, 0.03), 0 18px 40px -24px rgba(15, 20, 36, 0.12);
-  }
-
-  .ins-ab-mv-card--mission:hover {
-    transform: translateY(-4px);
-    border-color: rgba(43, 67, 155, 0.35);
-    box-shadow: 0 24px 52px -26px rgba(15, 20, 36, 0.18);
-  }
-
-  .ins-ab-mv-card--vision {
-    background-color: var(--ab-brand);
-    border: 1px solid var(--ab-brand);
-    color: #ffffff;
-    box-shadow: 0 26px 56px -26px rgba(43, 67, 155, 0.55);
-  }
-
-  .ins-ab-mv-card--vision::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(65% 60% at 95% 5%, rgba(24, 203, 150, 0.26), transparent 62%),
-      radial-gradient(50% 60% at 0% 100%, rgba(11, 18, 64, 0.45), transparent 65%);
-  }
-
-  .ins-ab-mv-card--vision:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 32px 64px -26px rgba(43, 67, 155, 0.65);
-  }
-
-  .ins-ab-mv-card > * {
-    position: relative;
-  }
-
-  .ins-ab-mv-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-
-  .ins-ab-mv-ico {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    border-radius: 14px;
-    transition: transform 0.22s ease;
-  }
-
-  .ins-ab-mv-card--mission .ins-ab-mv-ico {
-    background-color: var(--ab-brand-50);
-    color: var(--ab-brand);
-  }
-
-  .ins-ab-mv-card--vision .ins-ab-mv-ico {
-    background-color: rgba(24, 203, 150, 0.2);
-    color: var(--ab-mint);
-  }
-
-  .ins-ab-mv-card:hover .ins-ab-mv-ico {
-    transform: scale(1.06);
-  }
-
-  .ins-ab-mv-tag {
-    padding: 5px 12px;
-    border-radius: 9999px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .ins-ab-mv-card--mission .ins-ab-mv-tag {
-    background-color: var(--ab-sand);
-    border: 1px solid var(--ab-sand-line);
-    color: var(--ab-brand);
-  }
-
-  .ins-ab-mv-card--vision .ins-ab-mv-tag {
-    background-color: var(--ab-mint);
-    color: #0b1240;
-  }
-
-  .ins-ab-mv-title {
-    margin: 0;
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }
-
-  .ins-ab-mv-card--mission .ins-ab-mv-title {
-    color: var(--ab-ink);
-  }
-
-  .ins-ab-mv-card--vision .ins-ab-mv-title {
-    color: #ffffff;
-  }
-
-  .ins-ab-mv-text {
-    margin: 12px 0 0;
-    font-size: 15px;
-    line-height: 1.68;
-    flex: 1;
-  }
-
-  .ins-ab-mv-card--mission .ins-ab-mv-text {
-    color: var(--ab-muted);
-  }
-
-  .ins-ab-mv-card--vision .ins-ab-mv-text {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .ins-ab-mv-pills {
-    margin-top: 22px;
-    padding-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .ins-ab-mv-card--mission .ins-ab-mv-pills {
-    border-top: 1px solid #eef0f5;
-  }
-
-  .ins-ab-mv-card--vision .ins-ab-mv-pills {
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .ins-ab-mv-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .ins-ab-mv-card--mission .ins-ab-mv-pill {
-    background-color: var(--ab-brand-50);
-    color: var(--ab-brand);
-  }
-
-  .ins-ab-mv-card--vision .ins-ab-mv-pill {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-  }
+}
 </style>
 
-<main id="main-content" class="ins-ab-main">
-  <!-- ===== 1. Hero Section ===== -->
-  <div class="ins-ab-hero-wrap">
-    <div class="ins-ab-grid-lines" aria-hidden="true"></div>
-    <section class="ins-ab-hero" aria-labelledby="ins-ab-hero-title">
-      <div class="ins-ab-container">
-        <div class="ins-ab-hero-inner">
-          <span class="ins-ab-eyebrow">
-            <span class="ins-ab-eyebrow-dot" aria-hidden="true"></span>
-            About Insuraa
-          </span>
-          <h1 id="ins-ab-hero-title" class="ins-ab-display ins-ab-h1">
-            Simplifying insurance management for <b>Indian agents.</b>
-          </h1>
-          <p class="ins-ab-hero-lead">
-            Born from the vision of Bhavik &amp; Ravi at Digitalks Techno LLP, Insuraa gives insurance advisors and agencies one unified software platform for policies, customers, renewals, and team growth.
-          </p>
-        </div>
-      </div>
-    </section>
+<section class="process-banner-area pt-100 pb-100">
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <h1 class="banner-title text-center wow fadeInUp mt-100" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInUp;">About Us</h1>
+    </div>
   </div>
+</div>
+</section>
 
-  <!-- ===== 2. How We Got Here (3-Step Horizontal Track) ===== -->
-  <section id="our-journey" class="ins-ab-sec" aria-labelledby="ins-ab-journey-title">
-    <div class="ins-ab-container">
-      <div class="ins-ab-sec-head">
-        <span class="ins-ab-eyebrow">
-          <span class="ins-ab-eyebrow-dot" aria-hidden="true"></span>
-          How we got here
-        </span>
-        <h2 id="ins-ab-journey-title" class="ins-ab-display ins-ab-h2">
-          Field insight first. <b>Software second.</b>
-        </h2>
+<!-- Counter Area -->
+<section class="counter-area section-padding">
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6 col-lg-3 mt-8 mt-lg-0">
+      <div class="counter-item">
+        <span class="text-red font-semi-bold">Launched in January</span>
+        <h2 class="counter">2025</h2>
+        <span class="text-black">Remote from day one</span>
       </div>
+    </div>
+    <div class="col-sm-6 col-lg-3 mt-8 mt-lg-0">
+      <div class="counter-item">
+        <span class="font-poppins font-semi-bold text-red">Our product powers</span>
+        <div class="counter-number">
+          <h2 class="counter">15</h2>
+          <span>+</span>
+        </div>
+        <span class="text-black">Customer-facing teams</span>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3 mt-8 mt-lg-0">
+      <div class="counter-item">
+        <span class="font-poppins font-semi-bold text-red">We serve customers in</span>
+        <div class="counter-number">
+          <h2 class="counter">300</h2>
+          <span>+</span>
+        </div>
+        <span class="text-black">Happy agents</span>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3 mt-8 mt-lg-0">
+      <div class="counter-item">
+        <span class="font-poppins font-semi-bold text-red">Daily User</span>
+        <div class="counter-number">
+          <h2 class="counter">1000</h2>
+          <span>+</span>
+        </div>
+        <span class="text-black">Visited our site</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- Counter Area -->
 
-      <div class="ins-ab-timeline-wrap">
-        <div class="ins-ab-timeline-line" aria-hidden="true"></div>
-        <div class="ins-ab-timeline-grid">
-          <?php foreach ($story_steps as $step): ?>
-            <div class="ins-ab-step">
-              <span class="ins-ab-step-badge"><?php echo $h($step['num']); ?></span>
-              <div class="ins-ab-step-body">
-                <span class="ins-ab-step-meta"><?php echo $h($step['meta']); ?></span>
-                <h3 class="ins-ab-step-title"><?php echo $h($step['title']); ?></h3>
-                <p class="ins-ab-step-desc"><?php echo $h($step['desc']); ?></p>
-              </div>
-            </div>
-          <?php endforeach; ?>
+<!-- Why Insuraa & Who Is Insuraa For Section -->
+<section class="why-who-section section-padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="why-who-sec-header text-center">
+          <span class="why-who-tag">Discover Insuraa</span>
+          <h2 class="why-who-title">Empowering Insurance & Financial Leaders</h2>
+          <p class="why-who-desc">Built to simplify operations, automate renewals, and accelerate business growth across India.</p>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ===== 3. Mission, Vision & Principles (4-Card Sand Grid) ===== -->
-  <section class="ins-ab-sec ins-ab-sec--sand" aria-labelledby="ins-ab-belief-title">
-    <div class="ins-ab-container">
-      <div class="ins-ab-sec-head">
-        <span class="ins-ab-eyebrow">
-          <span class="ins-ab-eyebrow-dot" aria-hidden="true"></span>
-          Mission &amp; Vision
-        </span>
-        <h2 id="ins-ab-belief-title" class="ins-ab-display ins-ab-h2">
-          Built to empower <b>advisors &amp; agencies.</b>
-        </h2>
-        <p class="ins-ab-sec-lead">
-          Four commitments that guide how we design technology for India’s insurance and financial professionals.
+    <div class="row g-4 align-items-stretch">
+      <!-- Card 1: WHY INSURAA -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="why-who-card">
+          <div class="why-who-card-top">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="card-pill green">WHY CHOOSE US</span>
+              <div class="card-icon-wrap green">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+            </div>
+            <h3 class="card-title">WHY INSURAA</h3>
+            <p class="card-subtitle">Smarter insurance management engineered for high-growth advisors and agencies.</p>
+            <p class="card-lead-text">
+              Insuraa is India’s next-generation, cloud-based platform built to eliminate manual paperwork, scattered Excel sheets, and missed renewal commissions. It centralizes your entire insurance & investment business into one unified, intelligent workspace.
+            </p>
+          </div>
+
+       
+
+          <div class="why-who-card-footer mt-auto pt-3">
+            <a href="<?php echo base_url('why-insuraa'); ?>" class="card-inline-readmore">
+              <span class="inline-text">Read More</span> <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: WHO IS INSURAA FOR? -->
+      <div class="col-lg-6">
+        <div class="why-who-card">
+          <div class="why-who-card-top">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="card-pill blue">TARGET AUDIENCE</span>
+              <div class="card-icon-wrap blue">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <h3 class="card-title">WHO IS INSURAA FOR?</h3>
+            <p class="card-subtitle">Tailored for insurance and financial professionals of every scale.</p>
+            <p class="card-lead-text">
+              Whether you are an independent advisor managing a growing book of clients or an established insurance brokerage with a nationwide sub-agent network, Insuraa is engineered to adapt, scale, and accelerate your business efficiency.
+            </p>
+          </div>
+
+
+          <div class="why-who-card-footer mt-auto pt-3">
+            <a href="<?php echo base_url('solutions'); ?>" class="card-inline-readmore">
+              <span class="inline-text">Read More</span> <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Read More Button Below -->
+    
+  </div>
+</section>
+
+<!-- Our Story Area -->
+<section id="our-story" class="our-story-area section-padding">
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mt-n4">Our Story</h2>
+    </div>
+    <div class="col-lg-6">
+      <div class="our-story">
+        <p>
+          Insuraa was born from the vision of Bhavik & Ravi, founders of Digitalks Techno LLP, who recognized the need for an all-in-one solution to manage Insurance, Investment and CRM operations. Their journey began with a simple idea: to build an innovative insurance software that simplifies and automates financial management.
+        </p>
+        <p>
+          Before bringing Insuraa to life, extensive market research was conducted to understand the challenges faced by insurance agents and financial professionals. Through deep analysis, they identified the gaps in existing solutions and set out to develop a platform that addresses these needs effectively.
+        </p>
+        <p>
+          Engaging with industry leaders, including members of PA & BNI, Bhavik & Ravi gathered insights and feedback that helped shape Insuraa into a comprehensive and user-friendly platform. Today, Insuraa stands as a trusted software empowering agents and businesses across India to streamline their operations and maximize efficiency.
+        </p>
+
+      </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="story-timeline">
+            <div class="story-info-meta">
+                <h5>Started Digitalks Techno LLP</h5>
+                <span>Jan 2019</span>
+            </div>
+            <p>Bhavik & Ravi founded <a href="https://digitalkstechno.com/" target="_blank">Digitalks Techno LLP</a> with a vision to provide cutting-edge software solutions, laying the foundation for innovation in the tech industry.</p>
+        </div>
+        
+        <div class="story-timeline">
+            <div class="story-info-meta">
+                <h5>Launched Dcard</h5>
+                <span>Jun 2020</span>
+            </div>
+            <p>Digitalks introduced <a href="https://dcard.live/" target="_blank">Dcard.live</a>, a digital business card solution aimed at revolutionizing the way professionals share their contact information and network efficiently.</p>
+        </div>
+        
+        <div class="story-timeline">
+            <div class="story-info-meta">
+                <h5>Achieved 500+ <br>Software</h5>
+                <span>Apr 2023</span>
+            </div>
+            <p>Successfully developed and delivered over 500+ software and apps, serving 1000+ satisfied clients across various industries.</p>
+        </div>
+        
+        <div class="story-timeline">
+            <div class="story-info-meta">
+                <h5>Launched Insuraa</h5>
+                <span>Jan 2025</span>
+            </div>
+            <p>With deep market research and industry insights, Digitalks introduced Insuraa, an advanced platform for Insurance, Investment and CRM management.</p>
+        </div>
+
+    </div>
+  </div>
+</div>
+</section>
+<!-- Our Story Area -->
+
+<!-- Service Area -->
+<section class="service-area section-padding">
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="section-title-center">
+        <h2 class="mt-n3 mt-md-n4">Our Mission & Vision</h2>
+      </div>
+    </div>
+    
+    <div class="col-sm-6 col-lg-6">
+      <div class="service-item">
+        <img class="service-icon" src="<?php echo base_url('assets/website/imgs/');?>Insuraa design-08.png" alt="Insuraa Mission Icon" />
+        <h4 class="service-title">Our Mission</h4>
+        <p class="font-small">
+          Our mission is to empower insurance agents and financial professionals with cutting-edge technology, 
+          enabling them to manage policies, investments, and client relationships effortlessly. We strive to 
+          simplify operations, enhance efficiency, and drive growth for businesses across India.
         </p>
       </div>
-
-      <div class="ins-ab-belief-grid">
-        <?php foreach ($belief_cards as $card): ?>
-          <article class="ins-ab-belief-card">
-            <span class="ins-ab-belief-ico" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <?php echo $card['icon']; ?>
-              </svg>
-            </span>
-            <h3 class="ins-ab-belief-title"><?php echo $h($card['title']); ?></h3>
-            <p class="ins-ab-belief-desc"><?php echo $h($card['desc']); ?></p>
-          </article>
-        <?php endforeach; ?>
-      </div>
     </div>
-  </section>
-
-  <!-- ===== 4. Dedicated Section: Our Story (Unique Insuraa Split & Journey Card) ===== -->
-  <section id="our-story" class="ins-ab-sec" aria-labelledby="ins-ab-our-story-heading">
-    <div class="ins-ab-container">
-      <div class="ins-ab-story-box">
-        <div>
-          <span class="ins-ab-eyebrow">
-            <span class="ins-ab-eyebrow-dot" aria-hidden="true"></span>
-            Our Story
-          </span>
-          <h2 id="ins-ab-our-story-heading" class="ins-ab-story-heading">
-            Built from advisor insight <b>to simplify insurance.</b>
-          </h2>
-          <p class="ins-ab-story-lead">
-            Insuraa began with Bhavik &amp; Ravi, founders of Digitalks Techno LLP in Surat, to solve a daily operational gap: managing Insurance, Investment, and CRM records without scattered Excel sheets.
-          </p>
-          <p class="ins-ab-story-p">
-            Shaped through field research alongside advisors and industry networks such as PA &amp; BNI, Insuraa streamlines PDF policy extraction, renewal tracking, and client service into one modern workspace.
-          </p>
-
-          <div class="ins-ab-story-facts">
-            <div class="ins-ab-fact-item">
-              <strong>Jan 2019</strong>
-              <span>Digitalks Techno LLP founded</span>
-            </div>
-            <div class="ins-ab-fact-item">
-              <strong>Jan 2025</strong>
-              <span>Insuraa platform launched</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ins-ab-journey-panel">
-          <div class="ins-ab-journey-glow" aria-hidden="true"></div>
-          <div class="ins-ab-journey-top">
-            <span class="ins-ab-journey-kicker">Product Milestones</span>
-            <span class="ins-ab-journey-pill">Surat, India</span>
-          </div>
-
-          <div class="ins-ab-journey-list">
-            <div class="ins-ab-jrow">
-              <span class="ins-ab-jdate">Jan 2019</span>
-              <div class="ins-ab-jcontent">
-                <h3>Started Digitalks Techno LLP</h3>
-                <p>Founded <a href="https://digitalkstechno.com/" target="_blank" rel="noopener noreferrer">Digitalks Techno LLP</a> to engineer dependable business software.</p>
-              </div>
-            </div>
-
-            <div class="ins-ab-jrow">
-              <span class="ins-ab-jdate">Jun 2020</span>
-              <div class="ins-ab-jcontent">
-                <h3>Launched Dcard</h3>
-                <p>Introduced <a href="https://dcard.live/" target="_blank" rel="noopener noreferrer">Dcard.live</a> for digital business card sharing and networking.</p>
-              </div>
-            </div>
-
-            <div class="ins-ab-jrow">
-              <span class="ins-ab-jdate">Apr 2023</span>
-              <div class="ins-ab-jcontent">
-                <h3>500+ Software Delivered</h3>
-                <p>Delivered 500+ custom software systems and apps across 1,000+ businesses.</p>
-              </div>
-            </div>
-
-            <div class="ins-ab-jrow is-current">
-              <span class="ins-ab-jdate">Jan 2025</span>
-              <div class="ins-ab-jcontent">
-                <h3>Launched Insuraa</h3>
-                <p>Unified AI policy extraction, WhatsApp reminders, and agency CRM in one platform.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 5. Dedicated Section: Our Mission & Vision (Unique Contrasted Insuraa Pair) ===== -->
-  <section id="our-mission-vision" class="ins-ab-sec ins-ab-sec--sand ins-ab-mv-sec" aria-labelledby="ins-ab-mv-heading">
-    <div class="ins-ab-container">
-      <div class="ins-ab-sec-head">
-        <span class="ins-ab-eyebrow">
-          <span class="ins-ab-eyebrow-dot" aria-hidden="true"></span>
-          Purpose &amp; Direction
-        </span>
-        <h2 id="ins-ab-mv-heading" class="ins-ab-display ins-ab-h2">
-          Our Mission <b>&amp; Vision</b>
-        </h2>
-        <p class="ins-ab-sec-lead">
-          Smart insurance software engineered to give advisors speed, clarity, and room to scale.
+    
+    <div class="col-sm-6 col-lg-6">
+      <div class="service-item">
+        <img class="service-icon" src="<?php echo base_url('assets/website/imgs/');?>Insuraa design-09.png" alt="Insuraa Vision Icon" />
+        <h4 class="service-title">Our Vision</h4>
+        <p class="font-small">
+          Our vision is to become India's leading insurance and financial management software, revolutionizing the 
+          way professionals handle their businesses. We aim to build a seamless, AI-powered ecosystem that fosters 
+          trust, transparency, and long-term success for our users.
         </p>
       </div>
+    </div>
 
-      <div class="ins-ab-mv-grid">
-        <article class="ins-ab-mv-card ins-ab-mv-card--mission">
-          <div class="ins-ab-mv-top">
-            <span class="ins-ab-mv-ico" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
-              </svg>
-            </span>
-            <span class="ins-ab-mv-tag">01 · Mission</span>
-          </div>
-          <h3 class="ins-ab-mv-title">Our Mission</h3>
-          <p class="ins-ab-mv-text">
-            To simplify insurance operations with innovative technology, automation, and smart tools that empower insurance professionals to work efficiently and serve their customers better.
-          </p>
-          <div class="ins-ab-mv-pills" aria-hidden="true">
-            <span class="ins-ab-mv-pill">AI Policy Reading</span>
-            <span class="ins-ab-mv-pill">Automated Renewals</span>
-            <span class="ins-ab-mv-pill">Zero Typing</span>
-          </div>
-        </article>
+    
+  </div>
+</div>
+</section>
+<!-- Service Area -->
 
-        <article class="ins-ab-mv-card ins-ab-mv-card--vision">
-          <div class="ins-ab-mv-top">
-            <span class="ins-ab-mv-ico" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>
-              </svg>
-            </span>
-            <span class="ins-ab-mv-tag">02 · Vision</span>
-          </div>
-          <h3 class="ins-ab-mv-title">Our Vision</h3>
-          <p class="ins-ab-mv-text">
-            To build a smarter, connected insurance ecosystem where managing policies, customers, and business growth becomes seamless for every insurance professional across India.
-          </p>
-          <div class="ins-ab-mv-pills" aria-hidden="true">
-            <span class="ins-ab-mv-pill">Connected Ecosystem</span>
-            <span class="ins-ab-mv-pill">Web &amp; Mobile Apps</span>
-            <span class="ins-ab-mv-pill">Agency Scale</span>
-          </div>
-        </article>
+
+<!-- Client Area -->
+<section class="client-area client-area-two">
+<div class="container">
+  <div class="client-wrapper">
+    <div class="row">
+      <div class="col-12">
+        <div class="section-title-center">
+          <h2 class="font-bold mt-n3 mt-md-n4">Our Clients</h2>
+        </div>
+        <div class="client-text">
+          <h4 class="mt-n3"><span>50+ Businesses</span> Rely on Insuraa to manage their <span>insurance operations</span> seamlessly</h4>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- ===== 6. Team, Why Insuraa & Empowering Agencies Split ===== -->
-  <section class="ins-ab-sec" style="padding-bottom: 36px;" aria-labelledby="ins-ab-team-title">
-    <div class="ins-ab-container">
-      <div class="ins-ab-split-grid">
-        <div>
-          <span class="ins-ab-eyebrow">
-            <span class="ins-ab-eyebrow-dot" aria-hidden="true"></span>
-            The team
-          </span>
-          <h2 id="ins-ab-team-title" class="ins-ab-display ins-ab-split-title">
-            Operator focus. <b>Built with advisors.</b>
-          </h2>
-          <p class="ins-ab-split-p">
-            Before building Insuraa, Digitalks Techno LLP conducted extensive field research with insurance agents and business networks including PA &amp; BNI — identifying where Excel sheets and legacy tools fall short.
-          </p>
-          <p class="ins-ab-split-p">
-            Today, our Surat-based engineering and support team works directly with agencies across India to simplify policy imports, automate WhatsApp renewals, and keep client service effortless.
-            <?php if (!empty($primary_email)): ?>
-              <a class="ins-ab-inline-link" href="mailto:<?php echo $h($primary_email); ?>">Write to us.</a>
-            <?php else: ?>
-              <a class="ins-ab-inline-link" href="<?php echo $contact_url; ?>">Write to us.</a>
-            <?php endif; ?>
-          </p>
+    <div class="row justify-content-center">
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/11.png');?>" alt="Brand Image" />
         </div>
-
-        <div class="ins-ab-pillars-stack">
-          <?php foreach ($team_pillars as $pillar): ?>
-            <div class="ins-ab-pillar-card">
-              <span class="ins-ab-pillar-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <?php echo $pillar['icon']; ?>
-                </svg>
-              </span>
-              <div>
-                <span class="ins-ab-pillar-title"><?php echo $h($pillar['title']); ?></span>
-                <span class="ins-ab-pillar-desc"><?php echo $h($pillar['desc']); ?></span>
-                <a class="ins-ab-pillar-link"
-                   href="<?php echo $pillar['href']; ?>"
-                   <?php echo !empty($pillar['ext']) ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo $h($pillar['link']); ?></a>
-              </div>
-            </div>
-          <?php endforeach; ?>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/2.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/3.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/4.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/5.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/6.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/7.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/8.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/9.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/10.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/19.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/12.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/13.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/14.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/15.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/16.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/17.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/18.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/19.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/25.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/20.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/21.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/22.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/23.png');?>" alt="Brand Image" />
+        </div>
+      </div>
+      <div class="w-50 w-md-20">
+        <div class="client-image">
+          <img src="<?php echo base_url('assets/website/imgs/24.png');?>" alt="Brand Image" />
         </div>
       </div>
 
