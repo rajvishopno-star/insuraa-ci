@@ -60,6 +60,7 @@ $route['book-demo'] = 'website/bookdemo';
 $route['about-us'] = 'website/aboutus';
 $route['pricing'] = 'website/pricing';
 $route['features'] = 'website/features';
+$route['faq'] = 'website/faq';
 $route['blog'] = 'website/blog';
 $route['blogs'] = 'website/blog';
 $route['blog/(:any)'] = 'website/blog_details/$1';

@@ -29,7 +29,7 @@ $is_solution_active = in_array($segment, $core_solution_segments, true);
 if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by_route($segment)) {
     $is_solution_active = true;
 }
-$is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
+$is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us', 'faq'], true);
 ?>
 
 <div class="ins-header-wrap" id="insHeaderWrap">
@@ -276,8 +276,8 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                                         </span>
                                     </a>
 
-                                    <a href="<?php echo base_url('#faq'); ?>"
-                                        class="ins-mega-item"
+                                    <a href="<?php echo base_url('faq'); ?>"
+                                        class="ins-mega-item <?php echo ($segment == 'faq') ? 'active' : ''; ?>"
                                         role="menuitem">
                                         <span class="ins-mega-icon" aria-hidden="true">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -447,7 +447,47 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                 <a href="<?php echo base_url('happy-clients'); ?>"
                     class="ins-mobile-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>">Customer</a>
 
-          
+                <div>
+                    <button type="button"
+                        class="ins-mobile-accordion-btn"
+                        data-ins-mobile-acc="resources"
+                        aria-expanded="false">
+                        <span>Resources</span>
+                        <svg class="ins-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </button>
+                    <div class="ins-mobile-sub" data-ins-mobile-panel="resources">
+                        <a href="<?php echo base_url('blog'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>">
+                            <span class="ins-mobile-sub-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </span>
+                            Blog
+                        </a>
+                        <a href="<?php echo base_url('about-us'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'about-us') ? 'active' : ''; ?>">
+                            <span class="ins-mobile-sub-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            About Us
+                        </a>
+                        <a href="<?php echo base_url('faq'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'faq') ? 'active' : ''; ?>">
+                            <span class="ins-mobile-sub-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                            </span>
+                            FAQ
+                        </a>
+                    </div>
+                </div>
 
                 <a href="<?php echo base_url('distribution-partner'); ?>"
                     class="ins-mobile-link <?php echo ($segment == 'distribution-partner') ? 'active' : ''; ?>">Partner with us</a>

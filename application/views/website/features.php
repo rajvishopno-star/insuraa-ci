@@ -1286,10 +1286,6 @@ $contact_url = base_url('contact-us');
               <p>Review parsed holder, premium and renewal dates side by side with the PDF before committing.</p>
             </div>
           </div>
-
-         
-
-        
         </div>
       </div>
     </div>

@@ -33,7 +33,22 @@ $is_partner_page = (isset($page) && $page === 'distribution_partner')
   || (function_exists('get_instance') && ($ci_dp =& get_instance()) && isset($ci_dp->uri) && $ci_dp->uri->segment(1) === 'distribution-partner');
 $is_features_page = (isset($page) && $page === 'features')
   || (function_exists('get_instance') && ($ci_ft =& get_instance()) && isset($ci_ft->uri) && $ci_ft->uri->segment(1) === 'features');
-$hide_global_faq = $is_bookdemo_page || $is_partner_page || $is_features_page;
+$is_about_page = (isset($page) && $page === 'About')
+  || (function_exists('get_instance') && ($ci_ab =& get_instance()) && isset($ci_ab->uri) && $ci_ab->uri->segment(1) === 'about-us');
+$is_faq_page = (isset($page) && $page === 'FAQ')
+  || (function_exists('get_instance') && ($ci_fq =& get_instance()) && isset($ci_fq->uri) && $ci_fq->uri->segment(1) === 'faq');
+$ci_pol_seg = (function_exists('get_instance') && ($ci_pol =& get_instance()) && isset($ci_pol->uri))
+  ? (string) $ci_pol->uri->segment(1)
+  : '';
+$is_policy_page = in_array($ci_pol_seg, [
+  'privacy-policy',
+  'terms-conditions',
+  'refund-cancellation-policy',
+  'data-security-policy',
+], true);
+$is_customer_page = (isset($page) && $page === 'Customer')
+  || ($ci_pol_seg === 'happy-clients');
+$hide_global_faq = $is_bookdemo_page || $is_partner_page || $is_features_page || $is_about_page || $is_faq_page || $is_policy_page || $is_customer_page;
 $hide_global_cta = $is_bookdemo_page || $is_partner_page;
 
 $footer_faqs = [];

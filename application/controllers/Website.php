@@ -641,6 +641,18 @@ class Website extends Web_Controller
         $this->web_template('website/aboutus', $this->data);
     }
 
+    public function faq()
+    {
+        $this->load->model('faq_model');
+        $this->data['mtitle'] = "FAQ - Frequently Asked Questions | Insuraa";
+        $this->data['mdiscription'] = "Find answers to common questions about Insuraa insurance management software, AI policy extraction, renewals, WhatsApp reminders, apps, and pricing.";
+        $this->data['mkeyword'] = "Insuraa FAQ, Insurance software questions, Insurance CRM help, AI policy extraction FAQ";
+        $this->data['db_faqs'] = $this->faq_model->get_all_ordered();
+
+        $this->data['page'] = 'FAQ';
+        $this->web_template('website/faq', $this->data);
+    }
+
     public function pricing()
     {
         return $this->pricing_bkp();
@@ -1194,17 +1206,20 @@ class Website extends Web_Controller
         $this->web_template('website/who_insuraa_for', $data);
 
     }
-     public function happy_clients()
-  {
-      $data['mtitle'] = "Happy Clients - Insuraa";
-      $data['mdiscription'] = "Learn about our happy clients and how our insurance solutions have helped them.";
-      $data['mkeyword'] = "Happy clients, Insurance software, Customer satisfaction";
+    public function happy_clients()
+    {
+        $data['mtitle'] = "Customer Management & Happy Clients | Insuraa";
+        $data['mdiscription'] = "Manage your insurance customer database, family policy portfolios, KYC documents, renewal reminders, and customer mobile app in one Insuraa workspace.";
+        $data['mkeyword'] = "Insuraa customer management, Insurance customer CRM, Policyholder app, Happy clients Insuraa";
 
-      $this->load->model('home_slider_model');
-      $data['clients'] = $this->home_slider_model->get_all();
+        $this->load->model('home_slider_model');
+        $this->load->model('customer_mobile_app_model');
+        $data['clients'] = $this->home_slider_model->get_all();
+        $data['customer_mobile_app'] = $this->customer_mobile_app_model->get_record();
+        $data['page'] = 'Customer';
 
-      $this->web_template('website/happy_clients', $data);
-  }
+        $this->web_template('website/happy_clients', $data);
+    }
     public function distribution_partner()
     {
         $data['mtitle'] = "Insuraa Distribution Partner Program | Build Your Insurance-Tech Business";
