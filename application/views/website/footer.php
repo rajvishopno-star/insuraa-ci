@@ -27,14 +27,25 @@ $primary_mobile = $footer_mobiles[0] ?? '';
 $primary_mobile_href = preg_replace('/[^\d+]/', '', $primary_mobile);
 $footer_logo_src = !empty($setting['footer_logo']) ? base_url($setting['footer_logo']) : base_url('assets/insuraa2.png');
 
+$is_bookdemo_page = (isset($page) && $page === 'bookdemo')
+  || (function_exists('get_instance') && ($ci_bd =& get_instance()) && isset($ci_bd->uri) && $ci_bd->uri->segment(1) === 'book-demo');
+$is_partner_page = (isset($page) && $page === 'distribution_partner')
+  || (function_exists('get_instance') && ($ci_dp =& get_instance()) && isset($ci_dp->uri) && $ci_dp->uri->segment(1) === 'distribution-partner');
+$is_features_page = (isset($page) && $page === 'features')
+  || (function_exists('get_instance') && ($ci_ft =& get_instance()) && isset($ci_ft->uri) && $ci_ft->uri->segment(1) === 'features');
+$hide_global_faq = $is_bookdemo_page || $is_partner_page || $is_features_page;
+$hide_global_cta = $is_bookdemo_page || $is_partner_page;
+
 $footer_faqs = [];
-if (!empty($faqs) && is_array($faqs)) {
-  $footer_faqs = $faqs;
-} else {
-  $ci_faq =& get_instance();
-  if (isset($ci_faq)) {
-    $ci_faq->load->model('faq_model');
-    $footer_faqs = $ci_faq->faq_model->get_all_ordered();
+if (!$hide_global_faq) {
+  if (!empty($faqs) && is_array($faqs)) {
+    $footer_faqs = $faqs;
+  } else {
+    $ci_faq =& get_instance();
+    if (isset($ci_faq)) {
+      $ci_faq->load->model('faq_model');
+      $footer_faqs = $ci_faq->faq_model->get_all_ordered();
+    }
   }
 }
 ?>
@@ -695,7 +706,12 @@ if (!empty($faqs) && is_array($faqs)) {
     border-radius: 22px;
     border: 1px solid #e6e3d9;
     background-color: #f6f5f0;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    transition: background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  details.ins-faq-item:hover {
+    border-color: rgba(43, 67, 155, 0.28);
   }
 
   details.ins-faq-item[open] {
@@ -793,7 +809,7 @@ if (!empty($faqs) && is_array($faqs)) {
   }
 </style>
 
-<?php if (!empty($footer_faqs)): ?>
+<?php if (!$hide_global_faq && !empty($footer_faqs)): ?>
 <!-- FAQ Section (Indisell Reference Replicated Immediately Above Growth CTA) -->
 <section id="faq" class="ins-faq-section">
   <div class="ins-faq-container">
@@ -806,6 +822,8 @@ if (!empty($faqs) && is_array($faqs)) {
         <h2 class="ins-faq-title">
           <?php if (isset($page) && $page === 'Home'): ?>
             Frequently asked questions <b>about Insuraa.</b>
+          <?php elseif (isset($page) && $page === 'Pricing'): ?>
+            Frequently asked questions <b>about pricing.</b>
           <?php else: ?>
             The questions every demo <b>starts with.</b>
           <?php endif; ?>
@@ -853,25 +871,84 @@ if (!empty($faqs) && is_array($faqs)) {
 <script>
   (function () {
     var btn = document.getElementById('insFaqToggleAll');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var extras = document.querySelectorAll('#insFaqList .ins-faq-extra');
-      var expanded = btn.getAttribute('aria-expanded') === 'true';
-      extras.forEach(function (el) {
-        if (expanded) {
-          el.classList.add('ins-faq-extra-hidden');
-        } else {
-          el.classList.remove('ins-faq-extra-hidden');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var extras = document.querySelectorAll('#insFaqList .ins-faq-extra');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        extras.forEach(function (el) {
+          if (expanded) {
+            el.classList.add('ins-faq-extra-hidden');
+          } else {
+            el.classList.remove('ins-faq-extra-hidden');
+          }
+        });
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        var label = btn.querySelector('span');
+        if (label) label.textContent = expanded ? 'Browse the full FAQ' : 'Show fewer FAQs';
+      });
+    }
+
+    /* Smooth expand/collapse transition for Home & Pricing FAQ accordions */
+    var faqItems = document.querySelectorAll('#insFaqList details.ins-faq-item');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!faqItems.length || reduceMotion || typeof Element.prototype.animate !== 'function') return;
+
+    faqItems.forEach(function (el) {
+      var summary = el.querySelector('summary.ins-faq-summary');
+      if (!summary) return;
+      var anim = null;
+      var isClosing = false;
+      var isExpanding = false;
+
+      summary.addEventListener('click', function (e) {
+        e.preventDefault();
+        el.style.overflow = 'hidden';
+
+        if (isClosing || !el.open) {
+          el.style.height = el.offsetHeight + 'px';
+          el.open = true;
+          window.requestAnimationFrame(function () {
+            isExpanding = true;
+            var startH = el.offsetHeight + 'px';
+            el.style.height = 'auto';
+            var endH = el.offsetHeight + 'px';
+            el.style.height = startH;
+            if (anim) anim.cancel();
+            anim = el.animate({ height: [startH, endH] }, {
+              duration: 260,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+            });
+            anim.onfinish = function () {
+              el.style.height = el.style.overflow = '';
+              anim = null;
+              isExpanding = false;
+              isClosing = false;
+            };
+          });
+        } else if (isExpanding || el.open) {
+          isClosing = true;
+          var startH = el.offsetHeight + 'px';
+          var endH = summary.offsetHeight + 'px';
+          if (anim) anim.cancel();
+          anim = el.animate({ height: [startH, endH] }, {
+            duration: 220,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+          });
+          anim.onfinish = function () {
+            el.open = false;
+            el.style.height = el.style.overflow = '';
+            anim = null;
+            isClosing = false;
+            isExpanding = false;
+          };
         }
       });
-      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-      var label = btn.querySelector('span');
-      if (label) label.textContent = expanded ? 'Browse the full FAQ' : 'Show fewer FAQs';
     });
   })();
 </script>
 <?php endif; ?>
 
+<?php if (!$hide_global_cta): ?>
 <!-- Pre-Footer CTA Section (Indisell Reference Replicated with Insuraa Branding & Actions) -->
 <section class="ins-prefooter-outer">
   <div class="ins-prefooter-card">
@@ -888,7 +965,7 @@ if (!empty($faqs) && is_array($faqs)) {
     </p>
 
     <div class="ins-prefooter-actions">
-      <a class="ins-prefooter-btn-primary" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+      <a class="ins-prefooter-btn-primary" href="<?php echo base_url('book-demo'); ?>">
         <span>Book a free demo</span>
         <span class="ins-prefooter-btn-arrow" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -903,6 +980,7 @@ if (!empty($faqs) && is_array($faqs)) {
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- Footer Area (Indisell Layout Replicated with Insuraa Brand & Dynamic Content) -->
 <footer class="ins-footer-outer">
@@ -1029,7 +1107,7 @@ if (!empty($faqs) && is_array($faqs)) {
           <ul class="ins-footer-nav-list">
             <li><a href="<?php echo base_url('about-us'); ?>">About Us</a></li>
             <li><a href="<?php echo base_url('contact-us'); ?>">Contact Us</a></li>
-            <li><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a Demo</a></li>
+            <li><a href="<?php echo base_url('book-demo'); ?>">Book a Demo</a></li>
             <li><a href="<?php echo base_url('privacy-policy'); ?>">Privacy Policy</a></li>
             <li><a href="<?php echo base_url('terms-conditions'); ?>">Terms &amp; Conditions</a></li>
             <li><a href="<?php echo base_url('refund-cancellation-policy'); ?>">Refund &amp; Cancellation</a></li>

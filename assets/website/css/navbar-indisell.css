@@ -246,6 +246,10 @@
     width: 520px;
 }
 
+.ins-mega-menu--resources {
+    width: 310px;
+}
+
 @media (min-width: 1024px) {
     .ins-dropdown-item.is-open > .ins-mega-menu {
         opacity: 1;
@@ -721,6 +725,7 @@
 
 .ins-mobile-link:hover,
 .ins-mobile-link.active,
+.ins-mobile-accordion-btn.active,
 .ins-mobile-accordion-btn[aria-expanded="true"] {
     background-color: var(--primary-light, #eef2fb);
     color: var(--primary-color, #2b439b) !important;

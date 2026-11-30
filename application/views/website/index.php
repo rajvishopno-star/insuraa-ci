@@ -74,17 +74,6 @@ $agent_playstore = !empty($agent_mobile_app['playstore']) ? $agent_mobile_app['p
 $customer_appstore = $customer_mobile_app['appstore'] ?? '';
 $customer_playstore = $customer_mobile_app['playstore'] ?? '';
 
-/* ---------- Instagram reels (admin: Video loop) ---------- */
-$reels = [];
-if (!empty($video_loops) && is_array($video_loops)) {
-    foreach ($video_loops as $v) {
-        $url = trim((string) ($v['instagram_url'] ?? ''));
-        if ($url !== '' && preg_match('#^https://(www\.)?instagram\.com/#i', $url)) {
-            $reels[] = rtrim(strtok($url, '?'), '/') . '/embed/';
-        }
-    }
-}
-
 /* ---------- Platform tabs ---------- */
 $tabs = [
     [
@@ -850,30 +839,8 @@ $deeper = [
         </div>
     </section>
 
-    <!-- ======================================================= 17. VIDEOS -->
-    <?php if (!empty($reels)): ?>
-        <section class="ih-section" id="see-insuraa-in-action" aria-labelledby="ih-reels-title">
-            <div class="ih-container">
-                <div class="ih-head">
-                    <p class="ih-eyebrow">Videos</p>
-                    <h2 id="ih-reels-title" class="ih-display ih-h2">See Insuraa <b>in action.</b></h2>
-                    <p class="ih-lead">Short walkthroughs from the Insuraa team on Instagram. Scroll sideways for more.</p>
-                </div>
-                <ul class="ih-reels">
-                    <?php foreach ($reels as $i => $embed): ?>
-                        <li class="ih-reel">
-                            <div class="ih-reel-frame">
-                                <iframe src="<?php echo $h($embed); ?>" title="Insuraa video <?php echo (int) $i + 1; ?> on Instagram" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share"></iframe>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <!-- ======================================================= 18. WHY INSURAA EXISTS -->
-    <section class="ih-section<?php echo empty($reels) ? '' : ' ih-section--flush-top'; ?>" id="about-insuraa" aria-labelledby="ih-about-title">
+    <!-- ======================================================= 17. WHY INSURAA EXISTS -->
+    <section class="ih-section" id="about-insuraa" aria-labelledby="ih-about-title">
         <div class="ih-container">
             <div class="ih-story">
                 <div class="ih-story-main">

@@ -29,12 +29,13 @@ $is_solution_active = in_array($segment, $core_solution_segments, true);
 if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by_route($segment)) {
     $is_solution_active = true;
 }
+$is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 ?>
 
 <div class="ins-header-wrap" id="insHeaderWrap">
     <!-- Top Announcement Bar -->
     <div class="ins-topbar">
-        <a href="javascript:void(0);" class="ins-topbar-link" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+        <a href="<?php echo base_url('book-demo'); ?>" class="ins-topbar-link">
             <span class="ins-topbar-sparkle" aria-hidden="true">✨</span>
             <span class="ins-topbar-text">
                 <b>Book a live demo</b><span class="ins-topbar-desc"> — AI-Powered Insurance CRM walkthrough in 20 minutes, free</span>
@@ -219,14 +220,82 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
                     </div>
                 </div>
 
+                
+
+
                 <a href="<?php echo base_url('pricing'); ?>"
                     class="ins-nav-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>">Pricing</a>
 
                 <a href="<?php echo base_url('happy-clients'); ?>"
                     class="ins-nav-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>">Customer</a>
 
-                <a href="<?php echo base_url('blog'); ?>"
-                    class="ins-nav-link <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>">Blog</a>
+                <div class="ins-dropdown-item" data-ins-dropdown="1">
+                    <button type="button"
+                        class="ins-nav-link <?php echo $is_resources_active ? 'active' : ''; ?>"
+                        aria-expanded="false"
+                        aria-haspopup="menu">
+                        <span>Resources</span>
+                        <svg class="ins-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </button>
+
+                    <div class="ins-mega-menu ins-mega-menu--resources" role="menu">
+                        <div class="ins-mega-card">
+                            <div class="ins-mega-body">
+                                <div class="ins-mega-col-title">Learn</div>
+                                <div class="ins-mega-grid ins-mega-grid--single">
+                                    <a href="<?php echo base_url('blog'); ?>"
+                                        class="ins-mega-item <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>"
+                                        role="menuitem">
+                                        <span class="ins-mega-icon" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                            </svg>
+                                        </span>
+                                        <span class="ins-mega-text">
+                                            <span class="ins-mega-item-title">Blog</span>
+                                            <span class="ins-mega-item-desc">Insurance CRM guides, product updates &amp; insights</span>
+                                        </span>
+                                    </a>
+
+                                    <a href="<?php echo base_url('about-us'); ?>"
+                                        class="ins-mega-item <?php echo ($segment == 'about-us') ? 'active' : ''; ?>"
+                                        role="menuitem">
+                                        <span class="ins-mega-icon" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="9" cy="7" r="4"></circle>
+                                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            </svg>
+                                        </span>
+                                        <span class="ins-mega-text">
+                                            <span class="ins-mega-item-title">About Us</span>
+                                            <span class="ins-mega-item-desc">Our story and mission for Indian agencies</span>
+                                        </span>
+                                    </a>
+
+                                    <a href="<?php echo base_url('#faq'); ?>"
+                                        class="ins-mega-item"
+                                        role="menuitem">
+                                        <span class="ins-mega-icon" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                            </svg>
+                                        </span>
+                                        <span class="ins-mega-text">
+                                            <span class="ins-mega-item-title">FAQ</span>
+                                            <span class="ins-mega-item-desc">Policy imports, WhatsApp renewals, pricing &amp; setup</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </nav>
 
             <!-- Desktop Right Actions -->
@@ -237,10 +306,8 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
                 <a href="<?php echo base_url('distribution-partner'); ?>"
                     class="ins-btn-outline">Partner with us</a>
 
-                <a href="javascript:void(0);"
-                    class="ins-btn-demo"
-                    data-bs-toggle="modal"
-                    data-bs-target="#demoContactModal">
+                <a href="<?php echo base_url('book-demo'); ?>"
+                    class="ins-btn-demo <?php echo ($segment == 'book-demo') ? 'active' : ''; ?>">
                     <span>Book Free Demo</span>
                     <span class="ins-btn-demo-arrow" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -252,10 +319,8 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
 
             <!-- Mobile / Tablet Right Actions -->
             <div class="ins-mobile-controls">
-                <a href="javascript:void(0);"
-                    class="ins-btn-demo ins-mobile-bar-cta"
-                    data-bs-toggle="modal"
-                    data-bs-target="#demoContactModal">
+                <a href="<?php echo base_url('book-demo'); ?>"
+                    class="ins-btn-demo ins-mobile-bar-cta">
                     <span>Book Free Demo</span>
                 </a>
                 <button type="button"
@@ -382,8 +447,7 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
                 <a href="<?php echo base_url('happy-clients'); ?>"
                     class="ins-mobile-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>">Customer</a>
 
-                <a href="<?php echo base_url('blog'); ?>"
-                    class="ins-mobile-link <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>">Blog</a>
+          
 
                 <a href="<?php echo base_url('distribution-partner'); ?>"
                     class="ins-mobile-link <?php echo ($segment == 'distribution-partner') ? 'active' : ''; ?>">Partner with us</a>
@@ -392,11 +456,9 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
                     class="ins-mobile-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">Contact us</a>
 
                 <div class="ins-mobile-actions">
-                    <a href="javascript:void(0);"
+                    <a href="<?php echo base_url('book-demo'); ?>"
                         class="ins-btn-demo"
-                        data-ins-close-drawer
-                        data-bs-toggle="modal"
-                        data-bs-target="#demoContactModal">
+                        data-ins-close-drawer>
                         <span>Book Free Demo</span>
                         <span class="ins-btn-demo-arrow" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -454,6 +516,11 @@ if (!$is_solution_active && !empty($segment) && $ci->dynamic_route_model->get_by
                     setMenu(openIndex === i ? -1 : i);
                 });
             }
+            wrap.querySelectorAll('.ins-mega-menu a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    setMenu(-1);
+                });
+            });
         });
 
         document.addEventListener('mousedown', function (e) {

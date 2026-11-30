@@ -49,8 +49,7 @@
 .ih-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 640px) { .ih-container { padding: 0 32px; } }
 
-.ih-section { padding: 64px 0; }
-@media (min-width: 900px) { .ih-section { padding: 96px 0; } }
+.ih-section { padding-top: 65px; padding-bottom: 65px; }
 .ih-section--sand { background: var(--ih-sand); }
 .ih-section--flush-top { padding-top: 0; }
 
@@ -148,13 +147,13 @@
    ========================================================================== */
 .ih-hero {
   position: relative;
-  padding: 144px 0 72px; /* header is position:fixed (navbar-indisell.css) */
+  padding: 144px 0 109px; /* header is position:fixed; 109px - 44px logo overlap = 65px spacing */
   background:
     radial-gradient(55% 70% at 100% 0%, rgba(43, 67, 155, .12), transparent 70%),
     radial-gradient(40% 50% at 0% 100%, rgba(24, 203, 150, .10), transparent 70%),
     linear-gradient(180deg, #fbfaf7 0%, #fff 100%);
 }
-@media (min-width: 1024px) { .ih-hero { padding: 158px 0 112px; } }
+@media (min-width: 1024px) { .ih-hero { padding: 158px 0 109px; } }
 
 .ih-hero-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 1024px) { .ih-hero-grid { grid-template-columns: 1.05fr .95fr; gap: 40px; } }
@@ -256,7 +255,7 @@
 /* ==========================================================================
    2. Logo strip
    ========================================================================== */
-.ih-logos { position: relative; margin-top: -44px; padding-bottom: 8px; z-index: 2; }
+.ih-logos { position: relative; margin-top: -44px; padding-bottom: 0; z-index: 2; }
 .ih-logos-card { display: grid; align-items: center; overflow: hidden; border: 1px solid var(--ih-line); border-radius: 20px; background: #fff; box-shadow: 0 30px 50px -40px rgba(15, 20, 36, .3); }
 @media (min-width: 900px) { .ih-logos-card { grid-template-columns: 240px 1fr; } }
 .ih-logos-label { padding: 20px 24px; border-bottom: 1px solid var(--ih-line); }
@@ -590,15 +589,7 @@ a.ih-stack-pill:hover { border-color: var(--ih-ink); color: var(--ih-ink); }
 .ih-step p { margin: 8px 0 0; color: var(--ih-muted); font-size: 14.5px; line-height: 1.6; }
 
 /* ==========================================================================
-   17. Videos
-   ========================================================================== */
-.ih-reels { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; scrollbar-width: thin; }
-.ih-reel { flex: 0 0 280px; scroll-snap-align: start; }
-.ih-reel-frame { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border: 1px solid var(--ih-line); border-radius: 22px; background: var(--ih-line-soft); }
-.ih-reel-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-/* ==========================================================================
-   18. Story card
+   17. Story card
    ========================================================================== */
 .ih-story { display: grid; overflow: hidden; max-width: 900px; margin: 0 auto; border: 1px solid var(--ih-line); border-radius: 28px; background: #fff; }
 @media (min-width: 900px) { .ih-story { grid-template-columns: 1.5fr 1fr; } }
@@ -614,6 +605,11 @@ a.ih-stack-pill:hover { border-color: var(--ih-ink); color: var(--ih-ink); }
 .ih-story-side { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 32px; background: var(--ih-sand); }
 .ih .ih-story-side .ih-checks { margin-top: 0; }
 .ih-story-side .ih-checks li { font-size: 15px; font-weight: 600; }
+
+/* Uniform 65px spacing across shared footer sections on Home Page only */
+.ih ~ .ins-faq-section { padding-top: 0; padding-bottom: 65px; }
+.ih ~ .ins-prefooter-outer { padding-top: 0; padding-bottom: 65px; }
+.ih ~ .ins-footer-outer { padding-top: 0; }
 
 /* ==========================================================================
    Motion

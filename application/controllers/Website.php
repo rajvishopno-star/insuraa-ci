@@ -618,7 +618,12 @@ class Website extends Web_Controller
 
     public function bookdemo()
     {
-        $this->load->view('website/bookdemo');
+        $this->data['mtitle'] = "Book a Free Demo | Insurance Management Software – Insuraa";
+        $this->data['mdiscription'] = "Book a free 20-minute live walkthrough of Insuraa Insurance Management Software. See AI policy extraction, WhatsApp renewal reminders, and agency CRM.";
+        $this->data['mkeyword'] = "Book demo Insuraa, Insurance management software demo, Insurance CRM demo, Insurance agent software India";
+
+        $this->data['page'] = 'bookdemo';
+        $this->web_template('website/bookdemo', $this->data);
     }
 
     public function builderscrm()
@@ -646,6 +651,29 @@ class Website extends Web_Controller
         $this->data['mtitle'] = "Pricing - Insuraa";
         $this->data['mdiscription'] = "Check out Insuraa’s flexible pricing plans. Choose the best insurance agent software plan that suits your needs.";
         $this->data['mkeyword'] = "Insuraa pricing, Insurance software cost, Best insurance agent software plans";
+
+        $this->data['faqs'] = [
+            [
+                'question' => 'Which plan should I start with as a solo insurance agent?',
+                'answer'   => 'Start with the Basic plan at ₹4,999 if you manage up to 100 customers and want structured customer profiles, policy documents, data export, and a clean dashboard. If you actively manage leads, sub-agents, or up to 1,000 customers, Business at ₹9,999 gives you team collaboration, WhatsApp reminders, and automated follow-ups.',
+            ],
+            [
+                'question' => 'Can I upgrade from Basic to Business as my agency grows?',
+                'answer'   => 'Yes. All your customer records, uploaded policy documents, and renewal history stay intact when moving from Basic to Business or Advanced — no re-entry is required.',
+            ],
+            [
+                'question' => 'What is included in the Advanced custom plan?',
+                'answer'   => 'Advanced is tailored for established agencies and networks needing multi-user role permissions, AI-powered insights, custom API integrations, personalized reports, custom branding or their own mobile app, and a dedicated account manager.',
+            ],
+            [
+                'question' => 'Is my customer and policy data safe and exportable?',
+                'answer'   => 'Yes. Secure cloud storage, role-based access control, and full data export are supported starting from the Basic plan so your customer book always belongs to you.',
+            ],
+            [
+                'question' => 'Can I see a live demo before picking a plan?',
+                'answer'   => 'Yes. Book a free live demo and our team will walk you through AI policy extraction, renewal management, and WhatsApp automation while recommending the right tier for your customer volume.',
+            ],
+        ];
 
         $this->data['page'] = 'Pricing';
         $this->web_template('website/pricing', $this->data);
@@ -1177,11 +1205,12 @@ class Website extends Web_Controller
 
       $this->web_template('website/happy_clients', $data);
   }
-   public function distribution_partner()
+    public function distribution_partner()
     {
         $data['mtitle'] = "Insuraa Distribution Partner Program | Build Your Insurance-Tech Business";
         $data['mdiscription'] = "Become an Insuraa Distribution Partner. Introduce AI-powered insurance management software to insurance agents and agencies and build a recurring revenue business.";
         $data['mkeyword'] = "Insuraa distribution partner, insurance software partner program, insurance software reseller, insurance software distributor India";
+        $data['page'] = 'distribution_partner';
 
         $this->web_template('website/distribution_partner', $data);
     }

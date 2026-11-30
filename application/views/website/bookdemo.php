@@ -1,1362 +1,977 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php
+$mobiles = [];
+if (!empty($setting['mobile'])) {
+  $decoded_mobiles = json_decode($setting['mobile'], true);
+  if (is_array($decoded_mobiles)) {
+    $mobiles = array_values(array_filter(array_map('trim', $decoded_mobiles)));
+  } elseif (is_string($setting['mobile'])) {
+    $mobiles = [trim($setting['mobile'])];
+  }
+}
+if (empty($mobiles) && !empty($setting['bookdemonumber'])) {
+  $mobiles = [trim($setting['bookdemonumber'])];
+}
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WHTQ7CYXYE"></script>
+$emails = [];
+if (!empty($setting['email'])) {
+  $decoded_emails = json_decode($setting['email'], true);
+  if (is_array($decoded_emails)) {
+    $emails = array_values(array_filter(array_map('trim', $decoded_emails)));
+  } elseif (is_string($setting['email'])) {
+    $emails = [trim($setting['email'])];
+  }
+}
+
+$primary_email = $emails[0] ?? '';
+$primary_mobile = $mobiles[0] ?? '';
+
+$wa_source = !empty($setting['whatsapp'])
+  ? $setting['whatsapp']
+  : (!empty($setting['bookdemonumber']) ? $setting['bookdemonumber'] : $primary_mobile);
+$wa_digits = preg_replace('/\D+/', '', (string) $wa_source);
+if (strlen($wa_digits) === 10) {
+  $wa_digits = '91' . $wa_digits;
+}
+$wa_url = !empty($wa_digits)
+  ? 'https://wa.me/' . $wa_digits . '?text=' . rawurlencode("Hello Insuraa team, I would like to book a free demo of Insuraa Insurance Management Software.")
+  : '';
+?>
+
+<style>
+  .ins-bd-main {
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    letter-spacing: -0.011em;
+    color: #0f1424;
+    background:
+      radial-gradient(55% 70% at 88% 0%, rgba(43, 67, 155, 0.14), transparent 62%),
+      radial-gradient(40% 50% at 8% 100%, rgba(24, 203, 150, 0.10), transparent 60%),
+      linear-gradient(180deg, #f6f5f0 0%, #ffffff 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ins-bd-grid-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .ins-bd-section {
+    position: relative;
+    padding: 56px 0 40px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-section {
+      padding: 80px 0 56px;
+    }
+  }
+
+  .ins-bd-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-container {
+      padding: 120px 32px 0px;
+    }
+  }
+ 
+  .ins-bd-hero {
+    max-width: 48rem;
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-hero {
+      margin-bottom: 56px;
+    }
+  }
+
+  .ins-bd-eyebrow-wrap {
+    margin-bottom: 16px;
+  }
+
+  .ins-bd-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    color: var(--primary-color, #2b439b);
+  }
+
+  .ins-bd-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--secondary-color, #18cb96);
+    flex: none;
+  }
+
+  .ins-bd-title {
+    margin: 0;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: #0f1424;
+  }
+
+  .ins-bd-title b,
+  .ins-bd-title strong {
+    font-weight: 800;
+    color: #0f1424;
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-title {
+      font-size: 44px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ins-bd-title {
+      font-size: 48px;
+    }
+  }
+
+  .ins-bd-subtitle {
+    margin: 16px auto 0;
+    max-width: 42rem;
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.625;
+    text-wrap: pretty;
+    color: #667085;
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-subtitle {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  }
+
+  /* Exact Indisell /contact 2-column centered layout (max-w-4xl, md:grid-cols-[1.4fr_1fr]) */
+  .ins-bd-layout {
+    max-width: 56rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  @media (min-width: 768px) {
+    .ins-bd-layout {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+
+  .ins-bd-form-card {
+    display: grid;
+    gap: 20px;
+    border-radius: 28px;
+    border: 1px solid #e6e3d9;
+    background-color: #ffffff;
+    padding: 24px;
+    box-shadow: 0 30px 70px -40px rgba(16, 24, 40, 0.35);
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-form-card {
+      padding: 32px;
+    }
+  }
+
+  .ins-bd-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-bd-row-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ins-bd-field {
+    min-width: 0;
+  }
+
+  .ins-bd-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    color: #667085;
+  }
+
+  .ins-bd-input,
+  .ins-bd-select,
+  .ins-bd-textarea {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid #e6e3d9;
+    background-color: #f6f5f0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: #0f1424;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-bd-input,
+  .ins-bd-select {
+    height: 48px;
+    padding: 0 16px;
+    line-height: normal;
+  }
+
+  .ins-bd-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 42px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 16px;
+  }
+
+  .ins-bd-select.is-placeholder {
+    color: #667085;
+  }
+
+  .ins-bd-select option {
+    color: #0f1424;
+    background-color: #ffffff;
+  }
+
+  .ins-bd-textarea {
+    min-height: 104px;
+    padding: 12px 16px;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  .ins-bd-input::placeholder,
+  .ins-bd-textarea::placeholder {
+    color: #8a93a6;
+    opacity: 1;
+  }
+
+  .ins-bd-input:focus,
+  .ins-bd-select:focus,
+  .ins-bd-textarea:focus {
+    border-color: var(--primary-color, #2b439b);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(43, 67, 155, 0.12);
+  }
+
+  .ins-bd-input.is-invalid,
+  .ins-bd-select.is-invalid,
+  .ins-bd-textarea.is-invalid {
+    border-color: #dc2626;
+    background-color: #fffafa;
+  }
+
+  .ins-bd-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    width: 100%;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--primary-color, #2b439b);
+    padding: 0 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 12px 28px -12px rgba(43, 67, 155, 0.65);
+    transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ins-bd-submit:hover:not(:disabled) {
+    background-color: var(--primary-hover, #21347a);
+  }
+
+  .ins-bd-submit:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .ins-bd-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+  }
+
+  .ins-bd-spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    animation: insBdSpin 0.7s linear infinite;
+    display: none;
+  }
+
+  .ins-bd-submit.is-loading .ins-bd-spinner {
+    display: inline-block;
+  }
+
+  @keyframes insBdSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .ins-bd-feedback {
+    display: none;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .ins-bd-feedback.is-success {
+    display: block;
+    background-color: #e8fbf5;
+    border: 1px solid rgba(24, 203, 150, 0.45);
+    color: #0b6e50;
+  }
+
+  .ins-bd-feedback.is-error {
+    display: block;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+  }
+
+  .ins-bd-note {
+    margin: 0;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #6b7589;
+  }
+
+  /* ===== Right Sidebar (Exact Indisell /contact 2 stacked cards) ===== */
+  .ins-bd-aside {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  .ins-bd-side-card {
+    border-radius: 22px;
+    border: 1px solid #e6e3d9;
+    background-color: #ffffff;
+    padding: 20px;
+  }
+
+  .ins-bd-side-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    line-height: 1.3;
+    color: #6b7589;
+  }
+
+  .ins-bd-steps {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #344054;
+  }
+
+  .ins-bd-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ins-bd-steps b {
+    font-weight: 700;
+    color: var(--primary-color, #2b439b);
+    flex: none;
+  }
+
+  .ins-bd-direct-links {
+    margin-top: 8px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .ins-bd-direct-link {
+    display: inline-block;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--primary-color, #2b439b);
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .ins-bd-direct-link:hover {
+    color: var(--primary-hover, #21347a);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ins-bd-direct-note {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #667085;
+  }
+
+  .ins-bd-wa-btn {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 9999px;
+    border: 1px solid rgba(24, 203, 150, 0.42);
+    background-color: #e8fbf5;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f8f69;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .ins-bd-wa-btn:hover {
+    background-color: #d6f7ec;
+    border-color: var(--secondary-color, #18cb96);
+    color: #0b6e50;
+  }
+
+  .email-num{
+    font-size: 15px;
+    gap: 10px;
+    font-weight: 500;
+    line-height: normal;
+  }
+</style>
+
+<main class="ins-bd-main">
+  <div class="ins-bd-grid-lines" aria-hidden="true"></div>
+
+  <section class="ins-bd-section">
+    <div class="ins-bd-container">
+      <!-- Hero Section -->
+      <div class="ins-bd-hero">
+        <div class="ins-bd-eyebrow-wrap">
+          <span class="ins-bd-eyebrow">
+            <span class="ins-bd-eyebrow-dot" aria-hidden="true"></span>
+            Book a demo
+          </span>
+        </div>
+
+        <h1 class="ins-bd-title">
+          See Insuraa on your <b>agency.</b>
+        </h1>
+
+        <p class="ins-bd-subtitle">
+          Twenty minutes: we walk you through live policy management, AI PDF extraction, automated WhatsApp renewals, and sub-agent commission tracking. No commitment.
+        </p>
+      </div>
+
+      <!-- 2-Column Demo Booking Form + Info Layout -->
+      <div class="ins-bd-layout">
+        <!-- Left Form Card -->
+        <form id="bookFreeDemoForm" class="ins-bd-form-card" novalidate>
+          <div class="ins-bd-row-2">
+            <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_name">Full name *</label>
+              <input
+                id="bd_name"
+                name="name"
+                type="text"
+                class="ins-bd-input"
+                placeholder="Aarav Shah"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_company">Company / agency name *</label>
+              <input
+                id="bd_company"
+                name="company"
+                type="text"
+                class="ins-bd-input"
+                placeholder="Shah Insurance Advisors"
+                autocomplete="organization"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="ins-bd-row-2">
+            <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_email">Email address *</label>
+              <input
+                id="bd_email"
+                name="email"
+                type="email"
+                class="ins-bd-input"
+                placeholder="you@youragency.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_mobile">Mobile number *</label>
+              <input
+                id="bd_mobile"
+                name="mobile"
+                type="tel"
+                class="ins-bd-input"
+                placeholder="+91 98765 43210"
+                autocomplete="tel"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="ins-bd-row-2">
+            <!-- <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_city">City *</label>
+              <input
+                id="bd_city"
+                name="city"
+                type="text"
+                class="ins-bd-input"
+                placeholder="Surat"
+                autocomplete="address-level2"
+                required
+              >
+            </div> -->
+
+            <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_business_type">Insurance business type *</label>
+              <select
+                id="bd_business_type"
+                name="business_type"
+                class="ins-bd-select is-placeholder"
+                required
+              >
+                <option value="" disabled selected>Select business type…</option>
+                <option value="Independent Insurance Advisor">Independent Insurance Advisor / POSP</option>
+                <option value="Multi-Agent Insurance Agency">Multi-Agent Insurance Agency</option>
+                <option value="IMF (Insurance Marketing Firm)">IMF (Insurance Marketing Firm)</option>
+                <option value="Insurance Broking Firm">Insurance Broking Firm</option>
+                <option value="Life, Health & Motor Specialist">Life, Health &amp; Motor Specialist</option>
+                <option value="Insurance, Investment & Loan Advisory">Insurance, Investment &amp; Loan Advisory</option>
+              </select>
+            </div>
+             <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_date">Preferred demo date</label>
+              <input
+                id="bd_date"
+                name="preferred_date"
+                type="date"
+                class="ins-bd-input"
+                min="<?php echo date('Y-m-d'); ?>"
+              >
+            </div>
+          </div>
+
+          <div class="ins-bd-row-2">
+            <!-- <div class="ins-bd-field">
+              <label class="ins-bd-label" for="bd_team_size">Number of agents / employees *</label>
+              <select
+                id="bd_team_size"
+                name="team_size"
+                class="ins-bd-select is-placeholder"
+                required
+              >
+                <option value="" disabled selected>Select team size…</option>
+                <option value="1 User (Solo Advisor)">Just me (1 user)</option>
+                <option value="2-5 Agents / Staff">2–5 agents / employees</option>
+                <option value="6-15 Agents / Staff">6–15 agents / employees</option>
+                <option value="16-50 Agents / Staff">16–50 agents / employees</option>
+                <option value="50+ Enterprise Team">50+ enterprise team</option>
+              </select>
+            </div> -->
+
+           
+          </div>
+
+          <div class="ins-bd-field">
+            <label class="ins-bd-label" for="bd_message">Message / requirements *</label>
+            <textarea
+              id="bd_message"
+              name="message"
+              class="ins-bd-textarea"
+              rows="3"
+              placeholder="Write a Message..."
+              required
+            ></textarea>
+          </div>
+
+          <input
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"
+            name="company_url"
+            id="bd_hp"
+            value=""
+          >
+
+          <div id="bookDemoFeedback" class="ins-bd-feedback" role="alert" aria-live="polite"></div>
+
+          <button type="submit" id="bookDemoSubmitBtn" class="ins-bd-submit">
+            <span class="ins-bd-spinner" aria-hidden="true"></span>
+            <span class="ins-bd-submit-label">Book free demo</span>
+            <svg class="ins-bd-submit-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+
+          <p class="ins-bd-note">
+            We only use this to contact you about your demo. No spam, ever.
+          </p>
+        </form>
+
+        <!-- Right Sidebar -->
+        <aside class="ins-bd-aside">
+          <div class="ins-bd-side-card">
+            <div class="ins-bd-side-title">What happens next</div>
+            <ol class="ins-bd-steps">
+              <li>
+                <b>1.</b>
+                <span>We reply within a working day.</span>
+              </li>
+              <li>
+                <b>2.</b>
+                <span>A 20-minute walkthrough tailored to your agency.</span>
+              </li>
+              <li>
+                <b>3.</b>
+                <span>See AI PDF policy extraction, WhatsApp renewals &amp; CRM live.</span>
+              </li>
+              <li>
+                <b>4.</b>
+                <span>Go live when the time savings convince you.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="ins-bd-side-card">
+            <div class="ins-bd-side-title">Direct</div>
+
+            <div class="ins-bd-direct-links">
+              <!-- <?php foreach ($emails as $email): ?>
+                <a href="mailto:<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>" class="ins-bd-direct-link">
+                  <?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>
+                </a>
+              <?php endforeach; ?> -->
+              <div class="email-num">
+                <a href="mailto:contact@insuraa.in"> contact@insuraa.in</a> <br>
+               <a href="+91 7016268071">+91 7016268071</a>
+              </div>
+
+              <!-- <?php foreach ($mobiles as $mobile):
+                $tel_href = preg_replace('/[^\d+]/', '', $mobile);
+                ?>
+                <a href="tel:<?php echo htmlspecialchars($tel_href, ENT_QUOTES, 'UTF-8'); ?>" class="ins-bd-direct-link">
+                  <?php echo htmlspecialchars($mobile, ENT_QUOTES, 'UTF-8'); ?>
+                </a>
+              <?php endforeach; ?> -->
+            </div>
+
+            <p class="ins-bd-direct-note">
+              Or WhatsApp us — fastest for agencies and existing customers.
+            </p>
+
+            <!-- <?php if (!empty($wa_url)): ?>
+              <a href="<?php echo htmlspecialchars($wa_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="ins-bd-wa-btn">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                <span>Chat on WhatsApp</span>
+              </a>
+            <?php endif; ?> -->
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  (function () {
+    var form = document.getElementById('bookFreeDemoForm');
+    if (!form) return;
 
-  gtag('config', 'G-WHTQ7CYXYE');
-</script>
+    var submitBtn = document.getElementById('bookDemoSubmitBtn');
+    var submitLabel = submitBtn ? submitBtn.querySelector('.ins-bd-submit-label') : null;
+    var submitArrow = submitBtn ? submitBtn.querySelector('.ins-bd-submit-arrow') : null;
+    var feedbackEl = document.getElementById('bookDemoFeedback');
+    var businessTypeEl = document.getElementById('bd_business_type');
+    var teamSizeEl = document.getElementById('bd_team_size');
+    var dateEl = document.getElementById('bd_date');
+    var isSubmitting = false;
 
-<title>Book a Free Demo | Insurance Management Software – Insuraa</title>
-<meta name="description" content="Book a free personalized demo of Insuraa cloud-based Insurance Management Software for agents, brokers, and agencies in India.">
-<meta name="keywords" content="book demo insuraa, insurance management software demo, insurance crm demo, insurance agent software india">
+    function syncSelectPlaceholder(el) {
+      if (!el) return;
+      el.classList.toggle('is-placeholder', !el.value);
+    }
 
-<meta name="author" content="Insuraa">
-<meta name="robots" content="index, follow">
-<?php $page_canonical = htmlspecialchars(current_url(), ENT_QUOTES, 'UTF-8'); ?>
-<link rel="canonical" href="<?php echo $page_canonical; ?>">
-<meta name="theme-color" content="#2f5bea">
+    if (businessTypeEl) {
+      businessTypeEl.addEventListener('change', function () { syncSelectPlaceholder(businessTypeEl); });
+    }
+    if (teamSizeEl) {
+      teamSizeEl.addEventListener('change', function () { syncSelectPlaceholder(teamSizeEl); });
+    }
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="<?php echo $page_canonical; ?>">
-<meta property="og:title" content="Book a Free Demo | Insurance Management Software – Insuraa">
-<meta property="og:description" content="Book a free personalized demo of Insuraa cloud-based Insurance Management Software for agents, brokers, and agencies in India.">
-<meta property="og:image" content="<?php echo base_url('assets/preview.png'); ?>">
-<meta property="og:site_name" content="Insuraa">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Book a Free Demo | Insurance Management Software – Insuraa">
-<meta name="twitter:description" content="Book a free personalized demo of Insuraa cloud-based Insurance Management Software for agents, brokers, and agencies in India.">
-<meta name="twitter:image" content="<?php echo base_url('assets/preview.png'); ?>">
-
-<link rel="icon" href="<?php echo base_url('assets/favicon.png'); ?>" type="image/png">
-<link rel="alternate" href="<?php echo $page_canonical; ?>" hreflang="en-in">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-
-    {
-      "@type": "Organization",
-      "@id": "https://insuraa.in/#organization",
-      "name": "Insuraa",
-      "url": "https://insuraa.in/",
-      "logo": "https://insuraa.in/assets/logo.png",
-      "email": "contact@insuraa.in",
-      "telephone": "+91-8866779008",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Surat",
-        "addressRegion": "Gujarat",
-        "addressCountry": "IN"
-      },
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=61572830352858",
-        "https://www.instagram.com/insuraa.in/",
-        "https://www.youtube.com/@insuraa-soft"
-      ]
-    },
-
-    {
-      "@type": "WebSite",
-      "@id": "https://insuraa.in/#website",
-      "url": "https://insuraa.in/",
-      "name": "Insuraa – Insurance Management Software",
-      "publisher": { "@id": "https://insuraa.in/#organization" },
-      "inLanguage": "en-IN"
-    },
-
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://insuraa.in/#software",
-      "name": "Insuraa",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Insurance Management Software",
-      "operatingSystem": "Web, Android, iOS",
-      "description": "Insuraa is a cloud-based Insurance Management Software in India for insurance agents, brokers and agencies to manage CRM, policies, renewals, commissions, investments and loans from one platform.",
-      "publisher": { "@id": "https://insuraa.in/#organization" },
-      "offers": {
-        "@type": "Offer",
-        "price": "12000",
-        "priceCurrency": "INR",
-        "availability": "https://schema.org/InStock"
+    function notifyUser(message, type) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(message, type);
+      } else if (typeof window.Toastify === 'function') {
+        window.Toastify({
+          text: message,
+          duration: 3500,
+          gravity: 'top',
+          position: 'right',
+          stopOnFocus: true,
+          style: {
+            background: type === 'success'
+              ? 'linear-gradient(to right, #2b439b, #18cb96)'
+              : 'linear-gradient(to right, #dc2626, #f97316)'
+          }
+        }).showToast();
+      }
+      if (feedbackEl) {
+        feedbackEl.className = 'ins-bd-feedback ' + (type === 'success' ? 'is-success' : 'is-error');
+        feedbackEl.textContent = message;
       }
     }
 
-  ]
-}
-</script>
-
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<link href="<?php echo base_url(); ?>assets/website/css/manrope-font.css" rel="stylesheet">
-
-
-
-<style>
-:root {
-    --primary-color: #2b439b;
-    --secondary-color: #18cb96;
-    --primary: var(--primary-color);
-    --accent: var(--secondary-color);
-    --dark: #0f172a;
-    --light-bg: #f8faff;
-}
-
-body, input, button, select, textarea {
-    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-    -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.011em;
-}
-body {
-    background-color: #fff;
-    color: var(--dark);
-}
-
-/* Professional Header Style */
-.hero-area {
-    padding: 60px 0;
-    background: radial-gradient(circle at 0% 0%, rgba(47, 69, 197, 0.05) 0%, rgba(255, 255, 255, 1) 100%);
-}
-
-.main-logo {
-    transition: transform 0.3s ease;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
-}
-
-h1 {
-    font-weight: 800;
-    font-size: 2.5rem;
-    line-height: 1.2;
-    letter-spacing: -1px;
-}
-
-.highlight1 { color: var(--primary); }
-.highlight2 { 
-    color: var(--accent);
-    background: rgba(0, 186, 134, 0.1);
-    display: inline-block;
-    padding: 5px 15px;
-    border-radius: 50px;
-    font-size: 1.2rem;
-}
-
-/* Image Containers */
-.img-wrapper {
-    background: #ffffff;
-    padding: 15px;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-    margin-bottom: 40px;
-    border: 1px solid #f0f0f0;
-}
-
-/* Feature Cards - Redesigned */
-.feature-box-blue {
-    background: #ffffff;
-    border: 1px solid #eef2ff;
-    border-radius: 20px;
-    padding: 30px 20px;
-    text-align: center;
-    height: 100%;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-}
-
-.feature-box-blue:hover {
-    transform: translateY(-12px);
-    background: var(--primary);
-    box-shadow: 0 20px 40px rgba(47, 69, 197, 0.3);
-}
-
-.feature-box-blue i {
-    font-size: 40px;
-    margin-bottom: 20px;
-    color: var(--primary);
-    transition: 0.3s;
-}
-
-.feature-box-blue h6 {
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.feature-box-blue p {
-    font-size: 14px;
-    color: #64748b;
-    margin: 0;
-    transition: 0.3s;
-}
-
-.feature-box-blue:hover i, 
-.feature-box-blue:hover h6, 
-.feature-box-blue:hover p {
-    color: #ffffff !important;
-}
-
-/* Carousel Styling */
-.custom-slider {
-    border: none !important;
-    background: #f8fafc;
-    padding: 40px !important;
-    border-radius: 30px !important;
-    box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.carousel-control-prev, .carousel-control-next {
-    width: 45px;
-    height: 45px;
-    background-color: var(--primary);
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 1;
-    margin: 0 10px;
-}
-
-.carousel-indicators [data-bs-target] {
-    background-color: var(--primary);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-/* Section Spacing */
-section h1 {
-    margin-bottom: 15px;
-}
-section h2 {
-    font-size: 1.1rem;
-    color: #64748b;
-    margin-bottom: 40px;
-}
-
-footer {
-    background: var(--dark);
-    padding: 40px 0;
-    margin-top: 80px;
-}
-
-hr {
-    opacity: 0.1;
-    margin: 50px 0;
-}
-
-/* Demo Section Styles */
-.demo-card-wrap {
-position: relative;
-padding: 10px;
-background: #fff;
-border-radius: 30px;
-box-shadow: 0 40px 80px rgba(0,0,0,0.08);
-transition: transform 0.4s ease;
-}
-.demo-card-wrap:hover {
-transform: scale(1.02) rotate(-1deg);
-}
-.demo-img {
-border-radius: 20px;
-width: 100%;
-}
-
-.contact-items {
-display: flex;
-flex-direction: column;
-gap: 20px;
-}
-.contact-box {
-display: flex;
-align-items: center;
-padding: 15px;
-border-radius: 16px;
-background: #fdfdff;
-border: 1px solid #f1f4ff;
-transition: 0.3s;
-}
-.contact-box:hover {
-background: #fff;
-box-shadow: 0 10px 25px rgba(43, 67, 155, 0.1);
-border-color: var(--primary-color);
-}
-.c-icon {
-width: 54px;
-height: 54px;
-border-radius: 12px;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 22px;
-margin-right: 20px;
-}
-.c-details span {
-display: block;
-font-size: 14px;
-font-weight: 600;
-color: #64748b;
-}
-.c-details a {
-font-size: 20px;
-font-weight: 800;
-color: #1e293b;
-text-decoration: none;
-}
-
-/* Social Icons Styling */
-.s-link {
-width: 42px;
-height: 42px;
-display: flex;
-align-items: center;
-justify-content: center;
-border-radius: 10px;
-background: #f1f5f9;
-color: #475569;
-text-decoration: none;
-font-size: 18px;
-transition: all 0.3s ease;
-}
-.s-link:hover { transform: translateY(-5px); color: #fff; }
-.s-link.fb:hover { background: #1877F2; }
-.s-link.ig:hover { background: #E4405F; }
-.s-link.li:hover { background: #0A66C2; }
-.s-link.tw:hover { background: #000000; }
-.s-link.yt:hover { background: #FF0000; }
-.s-link.go:hover { background: #4285F4; }
-
-.social-footer-strip {
-background: #f8fafc;
-padding: 20px;
-border-radius: 20px;
-border: 1px dashed #cbd5e1;
-}
-
-/* Feature Category Tabs */
-.feature-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 35px;
-}
-.feature-tabs .tab-pill {
-    border: 1px solid #e2e8ff;
-    background: #fff;
-    color: #475569;
-    font-weight: 600;
-    font-size: 13.5px;
-    padding: 8px 18px;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: 0.25s;
-}
-.feature-tabs .tab-pill:hover,
-.feature-tabs .tab-pill.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-}
-.feature-box-blue.new-feature {
-    border: 1px dashed rgba(43, 67, 155, 0.65);
-    position: relative;
-}
-.feature-box-blue.new-feature::after {
-    content: "New";
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    padding: 3px 9px;
-    border-radius: 20px;
-}
-
-@media (max-width: 576px) {
-
-    body {
-        font-size: 13px;
-        line-height: 1.45;
+    function clearFeedback() {
+      if (feedbackEl) {
+        feedbackEl.className = 'ins-bd-feedback';
+        feedbackEl.textContent = '';
+      }
+      form.querySelectorAll('.is-invalid').forEach(function (el) {
+        el.classList.remove('is-invalid');
+      });
     }
 
-    /* GLOBAL SECTION SPACING */
-    section {
-        padding-top: 20px !important;
-        padding-bottom: 20px !important;
+    function setLoading(loading) {
+      isSubmitting = loading;
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      if (loading) {
+        submitBtn.classList.add('is-loading');
+        if (submitLabel) submitLabel.textContent = 'Booking your demo...';
+        if (submitArrow) submitArrow.style.display = 'none';
+      } else {
+        submitBtn.classList.remove('is-loading');
+        if (submitLabel) submitLabel.textContent = 'Book free demo';
+        if (submitArrow) submitArrow.style.display = '';
+      }
     }
 
-    .container {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (isSubmitting) return;
 
-    /* HEADINGS */
-    h1 {
-        font-size: 1.35rem !important;
-        margin-bottom: 10px !important;
-        letter-spacing: -0.3px;
-    }
+      clearFeedback();
 
-    h2 {
-        font-size: 0.9rem !important;
-        margin-bottom: 18px !important;
-        line-height: 1.4;
-    }
-
-    section h2 {
-        margin-bottom: 20px !important;
-    }
-
-    /* HERO */
-    .hero-area {
-        padding: 20px 0 !important;
-    }
-
-    /* FEATURE CARDS */
-    .feature-box-blue {
-        padding: 14px 12px !important;
-        border-radius: 14px;
-        margin-bottom: 0;
-    }
-
-    .feature-box-blue i {
-        font-size: 26px !important;
-        margin-bottom: 8px !important;
-    }
-
-    .feature-box-blue h6 {
-        font-size: 14px !important;
-        margin-bottom: 4px !important;
-    }
-
-    .feature-box-blue p {
-        font-size: 12.5px !important;
-        line-height: 1.35;
-    }
-
-    /* IMAGE / SLIDER WRAPPER */
-    .img-wrapper,
-    .custom-slider {
-        padding: 14px !important;
-        border-radius: 16px !important;
-        margin-bottom: 7px  !important;
-    }
-
-    /* SLIDER IMAGE HEIGHT */
-    .carousel img {
-        height: auto !important;
-        max-height: 460px !important;
-    }
-
-    /* FORCE 1 IMAGE PER SLIDE */
-    .carousel .row {
-        display: block !important;
-    }
-
-    .carousel .col-md-6,
-    .carousel .col-md-4 {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-bottom: 12px !important;
-    }
-
-    /* CONTROLS */
-    .carousel-control-prev,
-    .carousel-control-next {
-        width: 32px !important;
-        height: 32px !important;
-    }
-
-    /* CONTACT / DEMO */
-    .demo-card-wrap {
-        padding: 10px !important;
-        border-radius: 16px;
-    }
-
-    .contact-box {
-        padding: 10px !important;
-        border-radius: 12px;
-    }
-
-    .c-icon {
-        width: 38px !important;
-        height: 38px !important;
-        font-size: 16px;
-        margin-right: 10px;
-    }
-
-    .c-details a {
-        font-size: 15px !important;
-    }
-
-    /* HR */
-    hr {
-        margin: 20px 0 !important;
-    }
-
-    /* FOOTER */
-    footer {
-        padding: 25px 0 !important;
-    }
-    .justify-content-center .col-lg-3, .py-4 .col-md-3{
-        width: 50%;
-        margin-top: 0px;
-        padding: 5px;
-    }
-.py-4 {
-    padding-top: 0.5rem !important;
-    padding-bottom: 1.5rem !important;
-}
-.my-5 {
-    margin-top: 0rem !important;
-  }
-.main-logo{
-  height:70px !important;
-  }
-.feature-tabs {
-    gap: 6px;
-    margin-bottom: 20px;
-}
-.feature-tabs .tab-pill {
-    font-size: 11.5px;
-    padding: 6px 12px;
-}
-}
-@media (max-width: 576px) {
-    #customerAppSlider .row {
-        display: block !important;
-    }
-    #customerAppSlider .col-md-6 {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-bottom: 12px;
-    }
-    #customerAppSlider img {
-        height: auto !important;
-        max-height: 420px !important;
-        object-fit: contain !important;
-    }
-	#customerAppSlider .carousel-item {
-        text-align: center;
-    }
-}
-</style>
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1988532788377674');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-   
-</head>
-
-<body>
-
-<div class="hero-area">
-    <div class="container text-center">
-        <img src="https://insuraa.in/assets/insuraa.png" height="90" alt="Insuraa Logo" class="main-logo mb-4">
-        
-        <h1>Complete <span class="highlight1">Insurance Management</span> Solution<br>
-        For <span class="highlight1">Agents, Agencies & Small Insurance</span> Businesses.</h1>
-        
-        <br>
-        <div class="highlight2">
-            <b>⏰ No more missed renewals. 📂 No more scattered documents. 😌 No more stress.</b>
-        </div>
-        
-      
-
-        <hr>
-
-        <div class="py-4">
-            <h1>Software Feature</h1>
-            <br>
-
-            <div class="row g-4 justify-content-center">
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-gauge"></i>
-                        <h6>Smart Dashboard</h6>
-                        <p>All business insights at one place</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-clipboard-list"></i>
-                        <h6>CRM Management</h6>
-                        <p>Leads, follow-ups & conversions</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-user-group"></i>
-                        <h6>Customer Management</h6>
-                        <p>Centralized customer records</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <h6>Insurance Policies</h6>
-                        <p>Life, Health, Motor & more</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-file-contract"></i>
-                        <h6>Quotation</h6>
-                        <p>Generate & share instant policy quotes</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <h6>Investments</h6>
-                        <p>SIP, Lumpsum & Due tracking</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-layer-group"></i>
-                        <h6>Loan Management</h6>
-                        <p>All loan records in one place</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-file-invoice"></i>
-                        <h6>Commission & Reports</h6>
-                        <p>Agent & policy wise earnings</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-wallet"></i>
-                        <h6>Income & Expense</h6>
-                        <p>Track profit & cash flow</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-bell"></i>
-                        <h6>Renewal Reminders</h6>
-                        <p>Never miss policy renewals</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-file-shield"></i>
-                        <h6>Claim Management</h6>
-                        <p>Track claims efficiently</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-list-check"></i>
-                        <h6>Task Management</h6>
-                        <p>Assign & track daily agent tasks</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-users-gear"></i>
-                        <h6>User & Agent Control</h6>
-                        <p>Role-based access system</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue">
-                        <i class="fa-solid fa-globe"></i>
-                        <h6>Website Integration</h6>
-                        <p>Manage website from dashboard</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-puzzle-piece"></i>
-                        <h6>Plugins</h6>
-                        <p>Extend software with add-on modules</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-database"></i>
-                        <h6>Masters</h6>
-                        <p>Set up companies, plans & data lists</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <h6>WhatsApp Messages</h6>
-                        <p>Auto WhatsApp alerts to customers</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-envelope"></i>
-                        <h6>Email Messages</h6>
-                        <p>Automated email communication</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-comment-dots"></i>
-                        <h6>Notifications</h6>
-                        <p>Real-time system & app alerts</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-gear"></i>
-                        <h6>Software Setting</h6>
-                        <p>Customize software as per your need</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-file-excel"></i>
-                        <h6>Excel Manager</h6>
-                        <p>Bulk import & export of records</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-credit-card"></i>
-                        <h6>Subscription</h6>
-                        <p>Manage your software plan & billing</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="feature-box-blue new-feature">
-                        <i class="fa-solid fa-gift"></i>
-                        <h6>Refer & Earn</h6>
-                        <p>Invite others & earn rewards</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-       <div id="softwareSlider" class="carousel slide custom-slider my-5" data-bs-ride="carousel">
-
-    <div class="carousel-indicators">
-        <?php for($i = 0; $i < 16; $i++){ ?>
-            <button 
-                type="button" 
-                data-bs-target="#softwareSlider" 
-                data-bs-slide-to="<?php echo $i; ?>" 
-                class="<?php echo ($i == 0) ? 'active' : ''; ?>">
-            </button>
-        <?php } ?>
-    </div>
-
-    <div class="carousel-inner">
-
-        <?php for($i = 1; $i <= 16; $i++){ ?>
-
-            <div class="carousel-item <?php echo ($i == 1) ? 'active' : ''; ?>">
-
-                <img 
-                    src="<?php echo base_url('assets/insuraa/new_image/Software_image_'.$i.'.png'); ?>" 
-                    class="d-block w-100 shadow-sm rounded" 
-                    alt="Software Image <?php echo $i; ?>" 
-                    style="max-height:550px; object-fit:contain;"
-                >
-
-            </div>
-
-        <?php } ?>
-
-    </div>
-
-    <button 
-        class="carousel-control-prev" 
-        type="button" 
-        data-bs-target="#softwareSlider" 
-        data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-    </button>
-
-    <button 
-        class="carousel-control-next" 
-        type="button" 
-        data-bs-target="#softwareSlider" 
-        data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-    </button>
-
-</div>
-
-        <hr>
-
-        <div class="py-4">
-            <h1>Agent & Admin App Features</h1>
-            <br>
-            <div class="row g-4">
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-mobile-screen-button"></i><h6>Mobile First Dashboard</h6><p>Quick overview optimized for mobile screens</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-user-check"></i><h6>Instant Customer Access</h6><p>View customer details anytime, anywhere</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-folder-open"></i><h6>Policy Pocket</h6><p>Carry all customer policies in your pocket</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-bell"></i><h6>Smart App Alerts</h6><p>Real-time renewal & payment notifications</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-hand-holding-dollar"></i><h6>Live Commission Status</h6><p>Track earnings instantly on your mobile</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-file-circle-check"></i><h6>Quick Claim Tracking</h6><p>Check claim status in just one tap</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-chart-pie"></i><h6>Performance Insights</h6><p>Daily & monthly business performance</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-users-gear"></i><h6>Agent Activity Control</h6><p>Monitor agent work from admin app</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-cloud-arrow-up"></i><h6>Secure Cloud Data</h6><p>All data safely stored and synced</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-lock"></i><h6>Role Based Access</h6><p>Different permissions for agents & admins</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-arrows-rotate"></i><h6>Real-Time Sync</h6><p>Instant data sync between app & software</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-headset"></i><h6>Support & Help Desk</h6><p>Get quick help directly from the app</p></div></div>
-            </div>
-        </div>
-
-        <div id="agentAppSlider" class="carousel slide custom-slider my-5" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                <?php $img = 1; for($slide=1;$slide<=6;$slide++){ ?>
-                <div class="carousel-item <?php echo ($slide==1)?'active':''; ?>">
-                    <div class="row g-4 justify-content-center">
-                        <?php for($col=1;$col<=2;$col++){ ?>
-                        <div class="col-md-6">
-                            <img src="<?php echo base_url('assets/insuraa/admin_app ('.$img.').jpeg');?>" class="img-fluid rounded-4" style="height:600px; width:100%; object-fit:contain; background:#fff;" alt="Agent App Screen">
-                        </div>
-                        <?php $img++; } ?>
-                    </div>
-                </div>
-                <?php } ?>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#agentAppSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#agentAppSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-        </div>
-
-        <hr>
-
-        <div class="py-4">
-            <h1>Customer App Features</h1>
-            <br>
-            <div class="row g-4">
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-house"></i><h6>Personal Dashboard</h6><p>Quick overview of policies & investments</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-file-shield"></i><h6>My Policies</h6><p>View all insurance policy details anytime</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-wallet"></i><h6>Wealth Overview</h6><p>Track investments, SIP & wealth products</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-folder"></i><h6>Document Vault</h6><p>Securely store Aadhaar, PAN & policies</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-calculator"></i><h6>Financial Calculators</h6><p>SIP, Lumpsum & STP calculators</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-bell"></i><h6>Policy Alerts</h6><p>Get renewal & installment reminders</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-file-circle-check"></i><h6>Claim Status</h6><p>Track insurance claim progress easily</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-user"></i><h6>Profile Management</h6><p>Manage personal & family details</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-people-roof"></i><h6>Family Policies</h6><p>View self & family insurance records</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-phone"></i><h6>Contact Agent</h6><p>One-tap connect with your agent</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-lock"></i><h6>Secure Login</h6><p>Safe access with encrypted security</p></div></div>
-                <div class="col-md-3 col-sm-6"><div class="feature-box-blue"><i class="fa-solid fa-right-from-bracket"></i><h6>Easy Logout</h6><p>Simple & secure session control</p></div></div>
-            </div>
-        </div>
-
-        <div id="customerAppSlider" class="carousel slide custom-slider my-5" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                <?php $img = 1; for($slide=1;$slide<=3;$slide++){ ?>
-                <div class="carousel-item <?php echo ($slide==1)?'active':''; ?>">
-                    <div class="row g-4 justify-content-center">
-                        <?php for($col=1;$col<=2;$col++){ ?>
-                        <div class="col-md-6">
-                            <img src="<?php echo base_url('assets/insuraa/Coustomer_app ('.$img.').jpeg');?>" class="img-fluid rounded-4 shadow-sm" style="height:600px; width:100%; object-fit:contain; background:#fff;" alt="Customer App Screen">
-                        </div>
-                        <?php $img++; } ?>
-                    </div>
-                </div>
-                <?php } ?>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#customerAppSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#customerAppSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-        </div>
-
-            <hr>
-            
-            <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/img1.avif');?>" class="img-fluid rounded" alt="Insuraa Aboutus">
-            </div>
-            <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/img4.avif');?>" class="img-fluid rounded" alt="Insuraa whatsapp">
-            </div>
-            <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/img3.avif');?>" class="img-fluid rounded" alt="Insuraa Constom">
-            </div>
-            <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/2_2.png');?>" class="img-fluid rounded" alt="Insuraa Pricing">
-            </div>
-            <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/3_2.png');?>" class="img-fluid rounded" alt="Insuraa Pricing">
-            </div>       
-            <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/wp_mail_1.png');?>" class="img-fluid rounded" alt="Insuraa Pricing">
-            </div>
-        <div class="img-wrapper">
-                <img src="<?php echo base_url('assets/insuraa/img/image_24.png');?>" class="img-fluid rounded" alt="Insuraa Pricing">
-            </div>
-          
-    </div>
-</div>
-
-<section class="py-5" style="background: #ffffff;">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            
-            <div class="col-lg-6">
-                <div class="demo-card-wrap">
-                    <img src="<?php echo base_url('assets/insuraa/img/book_demo.png');?>" class="img-fluid demo-img" alt="Book Demo Now">
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="ps-lg-4">
-                    <h2 class="display-6 fw-bold mb-3">Book Your <span style="color: var(--primary-color, #2b439b);">Free Demo</span> Today</h2>
-                    <p class="text-muted mb-5 fs-5">Connect with our experts to understand how Insuraa can transform your insurance business.</p>
-
-                    <div class="contact-items mb-5">
-                        <div class="contact-box">
-                            <div class="c-icon bg-success bg-opacity-10 text-success">
-                                <i class="fa-solid fa-phone-volume"></i>
-                            </div>
-                            <div class="c-details">
-                                <span>Insuraa Support</span>
-                                <a href="tel:8980204400">+91 89802 04400</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-box">
-                            <div class="c-icon bg-primary bg-opacity-10 text-primary">
-                                <i class="fa-solid fa-user-tie"></i>
-                            </div>
-                            <div class="c-details">
-                                <span>Bhavik (Sales)</span>
-                                <a href="tel:8866779008">+91 88667 79008</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-box">
-                            <div class="c-icon bg-info bg-opacity-10 text-info">
-                                <i class="fa-solid fa-user-tie"></i>
-                            </div>
-                            <div class="c-details">
-                                <span>Ravi (Sales)</span>
-                                <a href="tel:7016268071">+91 70162 68071</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="social-footer-strip">
-                        <p class="small fw-bold text-uppercase text-muted mb-3" style="letter-spacing: 1px;">Follow us on Social Media</p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="https://insuraa.in" class="s-link"><i class="fa-solid fa-globe"></i></a>
-                            <a href="https://www.facebook.com/insuraa.insurance.software" class="s-link fb"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="https://www.instagram.com/insuraa_insurance_software/" class="s-link ig"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://www.linkedin.com/company/insuraa-insurance-software/" class="s-link li"><i class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="https://x.com/insuraa_soft" class="s-link tw"><i class="fa-brands fa-x-twitter"></i></a>
-                            <a href="https://www.youtube.com/@insuraa-insurance-software" class="s-link yt"><i class="fa-brands fa-youtube"></i></a>
-                            <a href="https://www.google.com/search?q=Insuraa+insurance+software" class="s-link go"><i class="fa-brands fa-google"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div class="container text-center">
-        <p class="text-white mb-0">&copy; <?= date('Y'); ?> Insuraa. All Rights Reserved.</p>
-    </div>
-</footer>
-
-<!--<div class="whatsapp-float">
-    <a href="https://api.whatsapp.com/send?phone=918866779008&text=Hello%2C%20I%20have%20visited%20your%20website%20and%20am%20interested%20in%20a%20demo%20of%20Insuraa%20%F0%9F%98%80.%20Please%20share%20the%20details.%20Thank%20you%21" target="_blank" class="float-btn">
-        <span class="float-text">Book Demo</span>
-        <div class="float-icon">
-            <i class="fab fa-whatsapp"></i>
-        </div>
-    </a>
-</div>-->
-  
-<div class="whatsapp-float">
-    <a href="javascript:void(0);" onclick="openDemoPopup()" class="float-btn">
-        <span class="float-text">Book Demo</span>
-        <div class="float-icon">
-            <i class="fab fa-whatsapp"></i>
-        </div>
-    </a>
-</div>
-
-<style>
-    .whatsapp-float {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        z-index: 9999;
-    }
-
-    .float-btn {
-        display: flex;
-        align-items: center;
-        text-decoration: none;
-        background: #25d366;
-        padding: 10px 10px 10px 20px;
-        border-radius: 50px;
-        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
-        transition: all 0.3s ease;
-        position: relative;
-    }
-
-    .float-text {
-        color: #fff;
-        font-weight: 700;
-        margin-right: 15px;
-        font-size: 15px;
-        letter-spacing: 0.5px;
-    }
-
-    .float-icon {
-        width: 45px;
-        height: 45px;
-        background: #fff;
-        color: #25d366;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 26px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    /* Pulsating Animation */
-    .whatsapp-float::before {
-        content: "";
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background: #25d366;
-        border-radius: 50px;
-        z-index: -1;
-        animation: pulse-green 2s infinite;
-        top: 0;
-        left: 0;
-    }
-
-    @keyframes pulse-green {
-        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-        70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
-
-    .float-btn:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(37, 211, 102, 0.5);
-        background: #20ba5a;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-        .float-text {
-            display: none; /* Mobile par sirf icon dikhega space bachane ke liye */
-        }
-        .float-btn {
-            padding: 8px;
-            border-radius: 50%;
-        }
-        .whatsapp-float {
-            bottom: 20px;
-            right: 20px;
-        }
-    }
-.demo-popup-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.55);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-}
-
-.demo-popup {
-    background: #fff;
-    padding: 25px;
-    width: 90%;
-    max-width: 400px;
-    border-radius: 16px;
-    position: relative;
-}
-
-.demo-popup h3 {
-    margin-bottom: 15px;
-    font-weight: 800;
-}
-
-.demo-popup input,
-.demo-popup textarea {
-    width: 100%;
-    margin-bottom: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    font-size: 14px;
-}
-
-.demo-popup textarea {
-    resize: none;
-    height: 80px;
-}
-
-.demo-popup button {
-    width: 100%;
-    padding: 12px;
-    background: #25D366;
-    border: none;
-    color: #fff;
-    font-weight: 700;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.close-popup {
-    position: absolute;
-    right: 14px;
-    top: 10px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-</style>
-
-<!-- Demo Popup -->
-<div id="demoPopup" class="demo-popup-overlay">
-    <div class="demo-popup">
-        <span class="close-popup" onclick="closeDemoPopup()">×</span>
-        <h3>Book Free Demo</h3>
-
-        <form id="demoForm">
-            <input type="text" id="d_name" placeholder="Your Name" required>
-            <input type="tel" id="d_phone" placeholder="Mobile Number" required>
-            <input type="text" id="d_company" placeholder="Company Name">
-            <input type="text" id="d_city" placeholder="City">
-            <textarea id="d_msg" placeholder="Message"></textarea>
-
-            <button type="submit">Send on WhatsApp</button>
-        </form>
-    </div>
-</div>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    var form = document.getElementById("demoForm");
-    if(form){
-        form.addEventListener("submit", function() {
-            fbq('track', 'Lead');
-        });
-    }
-});
-</script>
-
-<script>
-/* Show popup after 10 seconds */
-setTimeout(function () {
-    document.getElementById('demoPopup').style.display = 'flex';
-}, 15000);
-
-function openDemoPopup() {
-    document.getElementById('demoPopup').style.display = 'flex';
-}
-
-  
-/* Close popup */
-function closeDemoPopup() {
-    document.getElementById('demoPopup').style.display = 'none';
-}
-
-/* Form Submit → WhatsApp */
-/*document.getElementById('demoForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    let name = document.getElementById('d_name').value;
-    let phone = document.getElementById('d_phone').value;
-    let company = document.getElementById('d_company').value;
-    let city = document.getElementById('d_city').value;
-    let msg = document.getElementById('d_msg').value;
-
-    let text =
-        `Hello, I visited your website and want a demo of Insuraa.%0A%0A` +
-        `Name: ${name}%0A` +
-        `Mobile: ${phone}%0A` +
-        `Company: ${company}%0A` +
-        `City: ${city}%0A` +
-        `Message: ${msg}`;
-
-    let whatsappUrl = `https://api.whatsapp.com/send?phone=918866779008&text=${text}`;
-
-    window.open(whatsappUrl, '_blank');
-});*/
-</script>
-  
-<script src="https://newtest.insuraa.in/assets/libs/jquery/jquery.min.js?v26487"></script>
-
-<link rel="stylesheet" type="text/css"
-      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-
-<script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-
-<script>
-$(document).on('submit', '#demoForm', function (e) {
-    e.preventDefault();
-
-    var name    = $('#d_name').val().trim();
-    var mobile  = $('#d_phone').val().trim();
-    var company = $('#d_company').val().trim();
-    var city    = $('#d_city').val().trim();
-    var message = $('#d_msg').val().trim();
-
-    // Validation
-    if (!name || !mobile) {
-        showToast('Please enter your name and mobile number.', 'error');
+      var hp = document.getElementById('bd_hp');
+      if (hp && hp.value.trim() !== '') {
         return;
-    }
+      }
 
-    $.ajax({
-        url: "https://crm.insuraa.in/add-demo-lead",
-        type: "POST",
-        dataType: "json",
-        data: {
-            name: name,
-            mobile: mobile,
-            company: company,
-            city: city,
-            message: message
-        },
+      var nameEl = document.getElementById('bd_name');
+      var companyEl = document.getElementById('bd_company');
+      var emailEl = document.getElementById('bd_email');
+      var mobileEl = document.getElementById('bd_mobile');
+      var cityEl = document.getElementById('bd_city');
+      var messageEl = document.getElementById('bd_message');
 
-        success: function (response) {
+      var name = nameEl.value.trim();
+      var company = companyEl.value.trim();
+      var email = emailEl.value.trim();
+      var mobile = mobileEl.value.trim();
+      var city = cityEl.value.trim();
+      var businessType = businessTypeEl ? businessTypeEl.value.trim() : '';
+      var teamSize = teamSizeEl ? teamSizeEl.value.trim() : '';
+      var preferredDate = dateEl ? dateEl.value.trim() : '';
+      var rawMessage = messageEl.value.trim();
 
-            if (response.status) {
+      var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      var mobileDigits = mobile.replace(/\D+/g, '');
 
-                // Close modal
-                closeDemoPopup();
+      if (!name) {
+        nameEl.classList.add('is-invalid');
+        notifyUser('Please enter your full name.', 'error');
+        nameEl.focus();
+        return;
+      }
+      if (!company) {
+        companyEl.classList.add('is-invalid');
+        notifyUser('Please enter your agency or company name.', 'error');
+        companyEl.focus();
+        return;
+      }
+      if (!email || !emailValid) {
+        emailEl.classList.add('is-invalid');
+        notifyUser('Please enter a valid email address.', 'error');
+        emailEl.focus();
+        return;
+      }
+      if (!mobile || mobileDigits.length < 10) {
+        mobileEl.classList.add('is-invalid');
+        notifyUser('Please enter a valid 10-digit mobile number.', 'error');
+        mobileEl.focus();
+        return;
+      }
+      if (!city) {
+        cityEl.classList.add('is-invalid');
+        notifyUser('Please enter your city.', 'error');
+        cityEl.focus();
+        return;
+      }
+      if (!businessType) {
+        businessTypeEl.classList.add('is-invalid');
+        notifyUser('Please select your insurance business type.', 'error');
+        businessTypeEl.focus();
+        return;
+      }
+      if (!teamSize) {
+        teamSizeEl.classList.add('is-invalid');
+        notifyUser('Please select the number of agents or employees.', 'error');
+        teamSizeEl.focus();
+        return;
+      }
+      if (preferredDate) {
+        var todayIso = new Date().toISOString().split('T')[0];
+        if (preferredDate < todayIso) {
+          dateEl.classList.add('is-invalid');
+          notifyUser('Please select today or a future date for your demo.', 'error');
+          dateEl.focus();
+          return;
+        }
+      }
+      if (!rawMessage) {
+        messageEl.classList.add('is-invalid');
+        notifyUser('Please enter your requirements or message.', 'error');
+        messageEl.focus();
+        return;
+      }
 
-                // Reset form
-                $('#demoForm')[0].reset();
+      var detailsLines = [
+        'Source: Book Free Demo Page',
+        'Email: ' + email,
+        'Business Type: ' + businessType,
+        'Team Size: ' + teamSize
+      ];
+      if (preferredDate) {
+        detailsLines.push('Preferred Demo Date: ' + preferredDate);
+      }
+      detailsLines.push('', rawMessage);
+      var composedMessage = detailsLines.join('\n');
 
-                // Success message
-                showToast(response.message, 'success');
+      setLoading(true);
 
+      var postData = {
+        name: name,
+        email: email,
+        mobile: mobile,
+        company: company,
+        city: city,
+        business_type: businessType,
+        team_size: teamSize,
+        preferred_date: preferredDate,
+        message: composedMessage
+      };
+
+      var ajaxFn = (window.jQuery && window.jQuery.ajax) ? window.jQuery.ajax : null;
+      if (ajaxFn) {
+        ajaxFn({
+          url: 'https://crm.insuraa.in/add-demo-lead',
+          type: 'POST',
+          dataType: 'json',
+          data: postData,
+          success: function (response) {
+            if (response && response.status) {
+              form.reset();
+              syncSelectPlaceholder(businessTypeEl);
+              syncSelectPlaceholder(teamSizeEl);
+              notifyUser(response.message || 'Demo booked! Our team will contact you within one working day.', 'success');
             } else {
-
-                showToast(response.message, 'error');
-
+              notifyUser((response && response.message) || 'Could not submit your demo request. Please try again.', 'error');
             }
-        },
-
-        error: function (xhr) {
-
-            console.log(xhr.responseText);
-
-            showToast(
-                'Something went wrong. Please try again.',
-                'error'
-            );
-        }
+          },
+          error: function () {
+            notifyUser('Something went wrong while booking your demo. Please try again or reach us via WhatsApp.', 'error');
+          },
+          complete: function () {
+            setLoading(false);
+          }
+        });
+      } else {
+        fetch('https://crm.insuraa.in/add-demo-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: new URLSearchParams(postData).toString()
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (response) {
+            if (response && response.status) {
+              form.reset();
+              syncSelectPlaceholder(businessTypeEl);
+              syncSelectPlaceholder(teamSizeEl);
+              notifyUser(response.message || 'Demo booked! Our team will contact you within one working day.', 'success');
+            } else {
+              notifyUser((response && response.message) || 'Could not submit your demo request. Please try again.', 'error');
+            }
+          })
+          .catch(function () {
+            notifyUser('Something went wrong while booking your demo. Please try again or reach us via WhatsApp.', 'error');
+          })
+          .finally(function () {
+            setLoading(false);
+          });
+      }
     });
-});
-
-
-// Reusable Toast Function
-function showToast(message, type = 'success') {
-
-    Toastify({
-        text: message,
-        duration: 3000,
-        gravity: "top",
-        position: "right",
-        stopOnFocus: true,
-
-        style: {
-            background: type === 'success'
-                ? "linear-gradient(to right, #2b439b, #18cb96)"
-                : "linear-gradient(to right, #ff5f6d, #ffc371)"
-        }
-
-    }).showToast();
-}
+  })();
 </script>
-
-<script>
-function rebuildCarousel(sliderId, imagesPerSlideDesktop) {
-    const slider = document.getElementById(sliderId);
-    if (!slider) return;
-
-    const inner = slider.querySelector('.carousel-inner');
-    const images = Array.from(inner.querySelectorAll('img'));
-
-    let perSlide = window.innerWidth <= 576 ? 1 : imagesPerSlideDesktop;
-
-    inner.innerHTML = '';
-    let slideIndex = 0;
-
-    for (let i = 0; i < images.length; i += perSlide) {
-        const item = document.createElement('div');
-        item.className = 'carousel-item' + (slideIndex === 0 ? ' active' : '');
-
-        const row = document.createElement('div');
-        row.className = 'row g-4 justify-content-center';
-
-        for (let j = i; j < i + perSlide && j < images.length; j++) {
-            const col = document.createElement('div');
-            col.className = perSlide === 1 ? 'col-12' : 'col-md-6';
-            col.appendChild(images[j]);
-            row.appendChild(col);
-        }
-
-        item.appendChild(row);
-        inner.appendChild(item);
-        slideIndex++;
-    }
-}
-
-/* INIT + RESIZE */
-function initSliders() {
-    rebuildCarousel('agentAppSlider', 2);
-    rebuildCarousel('customerAppSlider', 2);
-}
-
-window.addEventListener('load', initSliders);
-window.addEventListener('resize', () => {
-    clearTimeout(window._resizeTimer);
-    window._resizeTimer = setTimeout(initSliders, 300);
-});
-</script>
-
-
-</body>
-</html>
