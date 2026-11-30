@@ -393,7 +393,7 @@
 
 
           <div class="why-who-card-footer mt-auto pt-3">
-            <a href="<?php echo base_url('who-is-insuraa-for'); ?>" class="card-inline-readmore">
+            <a href="<?php echo base_url('solutions'); ?>" class="card-inline-readmore">
               <span class="inline-text">Read More</span> <i class="fas fa-arrow-right"></i>
             </a>
           </div>

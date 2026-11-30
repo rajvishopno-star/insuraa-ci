@@ -250,6 +250,22 @@
     width: 310px;
 }
 
+/* Three-group Solutions menu */
+.ins-mega-menu--solutions {
+    width: 860px;
+    left: -110px;
+}
+
+.ins-mega-body--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ins-mega-menu a:focus-visible,
+.ins-nav-link:focus-visible {
+    outline: 3px solid var(--primary-color, #2b439b);
+    outline-offset: -2px;
+}
+
 @media (min-width: 1024px) {
     .ins-dropdown-item.is-open > .ins-mega-menu {
         opacity: 1;

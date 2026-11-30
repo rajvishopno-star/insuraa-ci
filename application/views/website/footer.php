@@ -820,7 +820,9 @@ if (!$hide_global_faq) {
           FAQ
         </span>
         <h2 class="ins-faq-title">
-          <?php if (isset($page) && $page === 'Home'): ?>
+          <?php if (!empty($faq_heading)): /* trusted HTML set in the controller */ ?>
+            <?php echo $faq_heading; ?>
+          <?php elseif (isset($page) && $page === 'Home'): ?>
             Frequently asked questions <b>about Insuraa.</b>
           <?php elseif (isset($page) && $page === 'Pricing'): ?>
             Frequently asked questions <b>about pricing.</b>
@@ -829,7 +831,7 @@ if (!$hide_global_faq) {
           <?php endif; ?>
         </h2>
         <p class="ins-faq-desc">
-          Short answers here. Need full details on policy imports, WhatsApp renewals, permissions, or plans? Our team is happy to walk you through.
+          <?php echo !empty($faq_intro) ? htmlspecialchars($faq_intro, ENT_QUOTES, 'UTF-8') : 'Short answers here. Need full details on policy imports, WhatsApp renewals, permissions, or plans? Our team is happy to walk you through.'; ?>
         </p>
         <div class="ins-faq-actions">
           <?php if (count($footer_faqs) > 5): ?>
@@ -957,11 +959,11 @@ if (!$hide_global_faq) {
     <div aria-hidden="true" class="ins-prefooter-ring-lg"></div>
 
     <h2 class="ins-prefooter-title">
-      Ready to unlock your agency&#x27;s next stage of growth?
+      <?php echo !empty($cta_heading) ? htmlspecialchars($cta_heading, ENT_QUOTES, 'UTF-8') : 'Ready to unlock your agency&#x27;s next stage of growth?'; ?>
     </h2>
 
     <p class="ins-prefooter-desc">
-      See Insuraa live — manage policies, AI document extraction, sub-agents, and WhatsApp renewals from one unified platform.
+      <?php echo !empty($cta_text) ? htmlspecialchars($cta_text, ENT_QUOTES, 'UTF-8') : 'See Insuraa live — manage policies, AI document extraction, sub-agents, and WhatsApp renewals from one unified platform.'; ?>
     </p>
 
     <div class="ins-prefooter-actions">
@@ -1067,27 +1069,31 @@ if (!$hide_global_faq) {
           <div class="ins-footer-col-title">Features</div>
           <ul class="ins-footer-nav-list">
             <li><a href="<?php echo base_url('ai-policy-extraction'); ?>">AI Policy Extraction</a></li>
-            <li><a href="<?php echo base_url('insurance-crm'); ?>">Insurance CRM</a></li>
             <li><a href="<?php echo base_url('insurance-policy-management'); ?>">Policy Management</a></li>
-            <li><a href="<?php echo base_url('insurance-renewal-management'); ?>">Renewal Management</a></li>
             <li><a href="<?php echo base_url('insurance-whatsapp-automation'); ?>">WhatsApp Automation</a></li>
-            <li><a href="<?php echo base_url('insurance-dashboard'); ?>">Business Dashboard</a></li>
             <li><a href="<?php echo base_url('insurance-reports'); ?>">Reports &amp; Analytics</a></li>
+            <li><a href="<?php echo base_url('insurance-dashboard'); ?>">Business Dashboard</a></li>
+            <li><a href="<?php echo base_url('insurance-agent'); ?>">Agent App</a></li>
+            <li><a href="<?php echo base_url('insurance-customer-app'); ?>">Customer App</a></li>
+            <li><a href="<?php echo base_url('insurance-customization'); ?>">Customisation</a></li>
+            <li><a href="<?php echo base_url('insurance-software'); ?>">Insurance Software</a></li>
             <li><a href="<?php echo base_url('features'); ?>">All Features</a></li>
           </ul>
         </nav>
 
-        <nav aria-label="Solution">
-          <div class="ins-footer-col-title">Solution</div>
+        <nav aria-label="Solutions">
+          <div class="ins-footer-col-title">Solutions</div>
           <ul class="ins-footer-nav-list">
-            <li><a href="<?php echo base_url('insurance-software'); ?>">Insurance Software</a></li>
-            <li><a href="<?php echo base_url('crm-software'); ?>">CRM Software</a></li>
-            <li><a href="<?php echo base_url('insurance-agent'); ?>">Insurance Agent</a></li>
-            <li><a href="<?php echo base_url('insurance-agent-app'); ?>">Insurance Agent App</a></li>
-            <li><a href="<?php echo base_url('insurance-customer-app'); ?>">Insurance Customer App</a></li>
-            <li><a href="<?php echo base_url('insurance-role-permission'); ?>">Role &amp; Permission</a></li>
-            <li><a href="<?php echo base_url('insurance-customization'); ?>">Customizations</a></li>
-            <li><a href="<?php echo base_url('who-is-insuraa-for'); ?>">Who Is Insuraa For</a></li>
+            <li><a href="<?php echo base_url('insurance-agent-software'); ?>">Independent Agents</a></li>
+            <li><a href="<?php echo base_url('insurance-agency-management-software'); ?>">Agencies &amp; Sub-Agents</a></li>
+            <li><a href="<?php echo base_url('life-insurance-crm-software'); ?>">Life &amp; LIC Agents</a></li>
+            <li><a href="<?php echo base_url('health-insurance-crm-software'); ?>">Health Insurance</a></li>
+            <li><a href="<?php echo base_url('motor-insurance-crm-software'); ?>">Motor Insurance</a></li>
+            <li><a href="<?php echo base_url('general-insurance-agency-software'); ?>">General &amp; Commercial</a></li>
+            <li><a href="<?php echo base_url('insurance-crm-software'); ?>">Leads &amp; Customers</a></li>
+            <li><a href="<?php echo base_url('insurance-renewal-management-software'); ?>">Renewals &amp; Retention</a></li>
+            <li><a href="<?php echo base_url('insurance-commission-management-software'); ?>">Commission Tracking</a></li>
+            <li><a href="<?php echo base_url('solutions'); ?>">All Solutions</a></li>
           </ul>
         </nav>
 

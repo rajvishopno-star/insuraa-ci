@@ -791,7 +791,7 @@ src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
        <div id="softwareSlider" class="carousel slide custom-slider my-5" data-bs-ride="carousel">
 
     <div class="carousel-indicators">
-        <?php for($i = 0; $i < 16; $i++){ ?>
+        <?php for($i = 0; $i < 8; $i++){ ?>
             <button 
                 type="button" 
                 data-bs-target="#softwareSlider" 
@@ -802,25 +802,14 @@ src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
     </div>
 
     <div class="carousel-inner">
-
-        <?php for($i = 1; $i <= 16; $i++){ ?>
-
-            <div class="carousel-item <?php echo ($i == 1) ? 'active' : ''; ?>">
-
-                <img 
-                    src="<?php echo base_url('assets/insuraa/new_image/Software_image_'.$i.'.png'); ?>" 
-                    class="d-block w-100 shadow-sm rounded" 
-                    alt="Software Image <?php echo $i; ?>" 
-                    style="max-height:550px; object-fit:contain;"
-                >
-
+                <?php /* Sample-data visuals. Do not restore assets/insuraa screenshots: they contain personal details. */ ?>
+                <?php $n = 0; foreach (['renewal-list' => 'Renewal list', 'policy-calendar' => 'Policy calendar', 'lead-board' => 'Lead board', 'customer-record' => 'Customer record', 'role-permissions' => 'Role permissions', 'task-list' => 'Task list', 'commission-report' => 'Agent commission report', 'income-list' => 'Insurance income list'] as $file => $label) { ?>
+                    <div class="carousel-item <?php echo ($n++ === 0) ? 'active' : ''; ?>">
+                        <img src="<?php echo base_url('assets/website/imgs/solutions/' . $file . '.webp'); ?>" class="d-block w-100 shadow-sm rounded" alt="<?php echo $label; ?>, sample data" style="max-height:550px; object-fit:contain;">
+                    </div>
+                <?php } ?>
             </div>
-
-        <?php } ?>
-
-    </div>
-
-    <button 
+            <button 
         class="carousel-control-prev" 
         type="button" 
         data-bs-target="#softwareSlider" 
@@ -861,17 +850,16 @@ src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
 
         <div id="agentAppSlider" class="carousel slide custom-slider my-5" data-bs-ride="carousel">
             <div class="carousel-inner">
-                <?php $img = 1; for($slide=1;$slide<=6;$slide++){ ?>
-                <div class="carousel-item <?php echo ($slide==1)?'active':''; ?>">
+                <?php /* Sample-data visuals. Do not restore assets/insuraa screenshots: they contain personal details. */ ?>
+                <div class="carousel-item active">
                     <div class="row g-4 justify-content-center">
-                        <?php for($col=1;$col<=2;$col++){ ?>
+                        <?php foreach (['agent-app-dashboard' => 'Agent app dashboard', 'agent-app-customers' => 'Agent app customer list'] as $file => $label) { ?>
                         <div class="col-md-6">
-                            <img src="<?php echo base_url('assets/insuraa/admin_app ('.$img.').jpeg');?>" class="img-fluid rounded-4" style="height:600px; width:100%; object-fit:contain; background:#fff;" alt="Agent App Screen">
+                            <img src="<?php echo base_url('assets/website/imgs/solutions/' . $file . '.webp'); ?>" class="img-fluid rounded-4" style="height:600px; width:100%; object-fit:contain; background:#fff;" alt="<?php echo $label; ?>, sample data">
                         </div>
-                        <?php $img++; } ?>
+                        <?php } ?>
                     </div>
                 </div>
-                <?php } ?>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#agentAppSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
             <button class="carousel-control-next" type="button" data-bs-target="#agentAppSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
@@ -900,17 +888,16 @@ src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1"
 
         <div id="customerAppSlider" class="carousel slide custom-slider my-5" data-bs-ride="carousel">
             <div class="carousel-inner">
-                <?php $img = 1; for($slide=1;$slide<=3;$slide++){ ?>
-                <div class="carousel-item <?php echo ($slide==1)?'active':''; ?>">
+                <?php /* Sample-data visuals. Do not restore assets/insuraa screenshots: they contain personal details. */ ?>
+                <div class="carousel-item active">
                     <div class="row g-4 justify-content-center">
-                        <?php for($col=1;$col<=2;$col++){ ?>
+                        <?php foreach (['customer-app-policies' => 'Customer app policies', 'customer-app-documents' => 'Customer app documents'] as $file => $label) { ?>
                         <div class="col-md-6">
-                            <img src="<?php echo base_url('assets/insuraa/Coustomer_app ('.$img.').jpeg');?>" class="img-fluid rounded-4 shadow-sm" style="height:600px; width:100%; object-fit:contain; background:#fff;" alt="Customer App Screen">
+                            <img src="<?php echo base_url('assets/website/imgs/solutions/' . $file . '.webp'); ?>" class="img-fluid rounded-4" style="height:600px; width:100%; object-fit:contain; background:#fff;" alt="<?php echo $label; ?>, sample data">
                         </div>
-                        <?php $img++; } ?>
+                        <?php } ?>
                     </div>
                 </div>
-                <?php } ?>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#customerAppSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
             <button class="carousel-control-next" type="button" data-bs-target="#customerAppSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>

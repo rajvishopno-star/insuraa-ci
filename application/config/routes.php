@@ -66,7 +66,27 @@ $route['blog/(:any)'] = 'website/blog_details/$1';
 $route['agents'] = 'website/agents';
 $route['ai-policy-extraction'] = 'website/ai_policy_extraction';
 $route['insurance-policy-management'] = 'website/insurance_policy_management';
-$route['insurance-renewal-management'] = 'website/insurance_renewal_management';
+$route['insurance-renewal-management-software'] = 'website/insurance_renewal_management_software';
+// Old renewal URLs: 301 to the page above (see Website::renewals_redirect).
+$route['insurance-renewal-management'] = 'website/renewals_redirect';
+$route['insurance-renewal-reminder-software'] = 'website/renewals_redirect';
+
+// Solutions pages. Old CRM, team and role URLs 301 from their own controller methods.
+$route['insurance-crm-software'] = 'website/insurance_crm_software';
+$route['insurance-agent-software'] = 'website/insurance_agent_software';
+$route['insurance-agency-management-software'] = 'website/insurance_agency_management_software';
+$route['insurance-commission-management-software'] = 'website/insurance_commission_management_software';
+$route['life-insurance-crm-software'] = 'website/life_insurance_crm_software';
+$route['health-insurance-crm-software'] = 'website/health_insurance_crm_software';
+$route['motor-insurance-crm-software'] = 'website/motor_insurance_crm_software';
+$route['general-insurance-agency-software'] = 'website/general_insurance_agency_software';
+$route['solutions'] = 'website/solutions';
+// Near-identical city/state copies of Solutions pages: 301 to the page itself (docs/seo URL action map).
+$sol_cities = 'ahmedabad|andhra-pradesh|assam|bangalore|bihar|chhattisgarh|delhi|goa|gujarat|haryana|himachal-pradesh|indore|jaipur|jharkhand|karnataka|kerala|madhya-pradesh|maharashtra|mumbai|odisha|pune|punjab|rajasthan|rajkot|surat|tamil-nadu|telangana|uttar-pradesh|uttarakhand|vadodara|west-bengal';
+$route['(insurance-agent-software|insurance-agency-management-software|life-insurance-crm-software|health-insurance-crm-software|motor-insurance-crm-software|general-insurance-agency-software|insurance-crm-software|insurance-renewal-management-software|insurance-commission-management-software|insurance-posp-software|insurance-broker-software)-(' . $sol_cities . ')'] = 'website/solution_variant/$1';
+$route['(insurance-posp-software|insurance-broker-software)'] = 'website/solution_variant/$1';
+unset($sol_cities);
+
 $route['insurance-crm'] = 'website/insurance_crm';
 $route['insurance-agent-app'] = 'website/insurance_agent_app';
 $route['insurance-whatsapp-automation'] = 'website/insurance_whatsapp_automation';
@@ -102,12 +122,8 @@ $route['data-security-policy'] = 'website/data_security_policy';
 $route['referral-program'] = 'website/referral_program';
 
 // $route['insurance-management-software'] = 'website/insurance_management_software';
-// $route['insurance-crm-software'] = 'website/insurance_crm_software';
-// $route['insurance-agent-software'] = 'website/insurance_agent_software';
 // $route['insurance-policy-management-software'] = 'website/insurance_policy_management_software';
 // $route['insurance-broker-management-software'] = 'website/insurance_broker_management_software';
-// $route['insurance-renewal-reminder-software'] = 'website/insurance_renewal_reminder_software';
-// $route['insurance-commission-management-software'] = 'website/insurance_commission_management_software';
 // $route['insurance-crm-for-agents'] = 'website/insurance_crm_for_agents';
 // $route['insurance-software-for-brokers'] = 'website/insurance_software_for_brokers';
 // $route['cloud-based-insurance-software'] = 'website/cloud_based_insurance_software';
@@ -115,7 +131,6 @@ $route['referral-program'] = 'website/referral_program';
 // $route['insurance-policy-tracking-software'] = 'website/insurance_policy_tracking_software';
 // $route['insurance-software-india'] = 'website/insurance_software_india';
 // $route['insurance-crm-india'] = 'website/insurance_crm_india';
-// $route['insurance-renewal-management-software'] = 'website/insurance_renewal_management_software';
 
 // admin
 $route['vcf/(:any)'] = 'website/vcf/$1';

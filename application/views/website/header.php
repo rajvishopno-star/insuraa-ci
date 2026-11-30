@@ -368,6 +368,10 @@
     <link rel="stylesheet"
         href="<?php echo base_url(); ?>assets/website/css/home.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/home.css') ?: 1; ?>" />
     <?php } ?>
+    <?php if (!empty($solution_page)) { ?>
+    <link rel="stylesheet"
+        href="<?php echo base_url(); ?>assets/website/css/solutions.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/solutions.css') ?: 1; ?>" />
+    <?php } ?>
     <script src="<?php echo base_url(); ?>assets/website/js/plugin/jquery-3.5.0.min.js"></script>
     <?php /* Owl Carousel (2 CSS + 1 render-blocking JS from cdnjs) removed: no template uses .owlCarousel(). */ ?>
 

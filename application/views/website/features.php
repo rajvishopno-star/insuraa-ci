@@ -1514,7 +1514,7 @@ $contact_url = base_url('contact-us');
               Prepare multi-insurer quotations, monitor premium installments and payments, and stay on top of every client claim until final settlement.
             </p>
             <div class="ins-ft-mod-btns">
-              <a href="<?php echo base_url('insurance-renewal-management'); ?>" class="ins-ft-btn-md-primary">
+              <a href="<?php echo base_url('insurance-renewal-management-software'); ?>" class="ins-ft-btn-md-primary">
                 <span>Deep dive</span>
                 <span class="ins-ft-btn-arrow-circle" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>

@@ -56,6 +56,16 @@ class Sitemap extends CI_Controller
             // Pages linked from the homepage that were missing (docs/seo 8.3)
             ['/pricing',                    '0.8', 'monthly'],
             ['/ai-policy-extraction',       '0.8', 'monthly'],
+            ['/solutions', '0.8', 'monthly'],
+            ['/insurance-agent-software', '0.8', 'monthly'],
+            ['/insurance-agency-management-software', '0.8', 'monthly'],
+            ['/life-insurance-crm-software', '0.8', 'monthly'],
+            ['/health-insurance-crm-software', '0.8', 'monthly'],
+            ['/motor-insurance-crm-software', '0.8', 'monthly'],
+            ['/general-insurance-agency-software', '0.8', 'monthly'],
+            ['/insurance-crm-software', '0.8', 'monthly'],
+            ['/insurance-renewal-management-software', '0.8', 'monthly'],
+            ['/insurance-commission-management-software', '0.8', 'monthly'],
             ['/insurance-customization',    '0.7', 'monthly'],
             ['/insurance-agent',            '0.7', 'monthly'],
             ['/insurance-customer-app',     '0.7', 'monthly'],
@@ -169,6 +179,9 @@ class Sitemap extends CI_Controller
             if (empty($r['route_name'])) continue;
 
             $slug = trim($r['route_name'], '/');
+
+            // Solutions pages are listed under static pages; their city, POSP and broker copies redirect.
+            if (preg_match('~^(insurance-agent-software|insurance-agency-management-software|life-insurance-crm-software|health-insurance-crm-software|motor-insurance-crm-software|general-insurance-agency-software|insurance-crm-software|insurance-renewal-management-software|insurance-commission-management-software|insurance-posp-software|insurance-broker-software)(-(ahmedabad|andhra-pradesh|assam|bangalore|bihar|chhattisgarh|delhi|goa|gujarat|haryana|himachal-pradesh|indore|jaipur|jharkhand|karnataka|kerala|madhya-pradesh|maharashtra|mumbai|odisha|pune|punjab|rajasthan|rajkot|surat|tamil-nadu|telangana|uttar-pradesh|uttarakhand|vadodara|west-bengal))?$~i', $slug)) continue;
 
             // lastmod: agar table ma updated_date/created_date hoy to use karo,
             // baki $this->today fallback rahese.
