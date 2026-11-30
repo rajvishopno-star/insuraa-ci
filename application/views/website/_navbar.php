@@ -148,8 +148,8 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                                         </span>
                                     </a>
 
-                                    <a href="<?php echo base_url('faq'); ?>"
-                                        class="ins-mega-item <?php echo ($segment == 'faq') ? 'active' : ''; ?>"
+                                    <a href="<?php echo base_url('#faq'); ?>"
+                                        class="ins-mega-item"
                                         role="menuitem">
                                         <span class="ins-mega-icon" aria-hidden="true">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -241,90 +241,12 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                             <path d="m6 9 6 6 6-6"></path>
                         </svg>
                     </button>
-                    <div class="ins-mobile-sub" data-ins-mobile-panel="solutions">
-                        <a href="<?php echo base_url('ai-policy-extraction'); ?>" class="ins-mobile-featured">
-                            <span class="ins-mobile-featured-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"></path>
-                                </svg>
-                            </span>
-                            <span class="ins-mobile-featured-title">AI Policy Extraction</span>
-                            <span class="ins-mega-badge">New</span>
-                        </a>
-
-                        <div class="ins-mobile-sub-label">Everything inside Insuraa</div>
-                        <a href="<?php echo base_url('insurance-software'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'insurance-software') ? 'active' : ''; ?>">
-                            <span class="ins-mobile-sub-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"></path>
-                                </svg>
-                            </span>
-                            Insurance Agencies
-                        </a>
-                        <a href="<?php echo base_url('who-is-insuraa-for'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'who-is-insuraa-for') ? 'active' : ''; ?>">
-                            <span class="ins-mobile-sub-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                </svg>
-                            </span>
-                            IMFs &amp; Brokers
-                        </a>
-                        <a href="<?php echo base_url('insurance-crm'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'insurance-crm') ? 'active' : ''; ?>">
-                            <span class="ins-mobile-sub-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    <path d="M9 12l2 2 4-4"></path>
-                                </svg>
-                            </span>
-                            Insurance CRM
-                        </a>
-                        <a href="<?php echo base_url('insurance-renewal-management'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'insurance-renewal-management') ? 'active' : ''; ?>">
-                            <span class="ins-mobile-sub-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                                    <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
-                                </svg>
-                            </span>
-                            Renewal Management
-                        </a>
-                        <a href="<?php echo base_url('insurance-agent-app'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'insurance-agent-app') ? 'active' : ''; ?>">
-                            <span class="ins-mobile-sub-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="7" y="2" width="10" height="20" rx="2"></rect>
-                                    <path d="M11 18h2"></path>
-                                </svg>
-                            </span>
-                            Mobile Apps
-                        </a>
-                        <a href="<?php echo base_url('insurance-whatsapp-automation'); ?>" class="ins-mobile-sub-link <?php echo ($segment == 'insurance-whatsapp-automation') ? 'active' : ''; ?>">
-                            <span class="ins-mobile-sub-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
-                                </svg>
-                            </span>
-                            WhatsApp Automation
-                        </a>
-
-                        <?php if (!empty($dynamic_routes)): ?>
-                            <div class="ins-mobile-sub-label">Specialized Solutions</div>
-                            <div class="ins-mobile-dynamic-scroll">
-                                <?php foreach ($dynamic_routes as $route):
-                                    $r_name = $route['route_name'] ?? '';
-                                    $r_title = $route['title1'] ?? '';
-                                    if (empty($r_name) || empty($r_title)) {
-                                        continue;
-                                    }
-                                    ?>
-                                    <a href="<?php echo base_url($r_name); ?>"
-                                        class="ins-mobile-sub-link <?php echo ($segment === $r_name) ? 'active' : ''; ?>">
-                                        <?php echo htmlspecialchars($r_title, ENT_QUOTES, 'UTF-8'); ?>
-                                    </a>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
-
-                        <a href="<?php echo base_url('who-is-insuraa-for'); ?>" class="ins-mobile-sub-all">Explore all solutions →</a>
+                    <div class="ins-mobile-sub" id="insMobileSolutions" data-ins-mobile-panel="solutions">
+                        <?php foreach ($ins_nav_solutions as $group => $items): ?>
+                            <div class="ins-mobile-sub-label"><?php echo $group; ?></div>
+                            <?php foreach ($items as $item) echo $ins_nav_item($item, $segment, true); ?>
+                        <?php endforeach; ?>
+                        <a href="<?php echo base_url('solutions'); ?>" class="ins-mobile-sub-all">All solutions →</a>
                     </div>
                 </div>
 
