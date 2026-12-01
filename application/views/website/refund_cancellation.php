@@ -38,17 +38,9 @@
 <?php endif; ?>
 <?php
 $this->load->view('website/_policy_page', [
-    'policy_slug'     => 'refund-cancellation-policy',
-    'policy_eyebrow'  => 'Billing & Cancellation',
+    'policy_eyebrow'  => 'Legal',
     'policy_title_a'  => 'Refund &',
     'policy_title_b'  => 'Cancellation Policy',
-    'policy_subtitle' => 'Guidelines covering cancellation windows, refund eligibility, non-refundable services, and processing timelines.',
-    'policy_badge'    => 'Clear Guidelines',
-    'policy_icon'     => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
-    'policy_facts'    => [
-        'Cancellation requests via support@insuraa.in',
-        'Refunds credited to the original payment method',
-        'Clear rules on consultancy & custom software fees',
-    ],
+    'policy_subtitle' => 'Last Updated: 01/01/2025',
     'policy_html'     => ob_get_clean(),
 ]);

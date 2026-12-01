@@ -1,516 +1,631 @@
-<main>
-    <style>
-        .agent-page {
-            font-family: inherit;
-            color: #1e293b;
-            background: #ffffff;
-            overflow-x: hidden;
-        }
+<?php
+$h = function ($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
 
-        .green-text {
-            color: var(--primary-color, #2b439b) !important;
-        }
+$demo_url = base_url('book-demo');
+$arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-        /* Hero Section */
-        .agent-hero {
-            padding: 130px 0 60px;
-            background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
-            position: relative;
-            overflow: hidden;
-        }
+$top_features = [
+    [
+        'accent' => 'mint',
+        'tag'    => 'Client Directory',
+        'title'  => 'My Clients',
+        'desc'   => 'View and manage your customer details easily.',
+        'meta'   => 'Searchable contact profiles & policy links on mobile',
+        'icon'   => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    ],
+    [
+        'accent' => 'brand',
+        'tag'    => 'Policy Vault',
+        'title'  => 'Policies',
+        'desc'   => 'Check policy details, status and documents.',
+        'meta'   => 'Life & General policy schedules accessible on the go',
+        'icon'   => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    ],
+];
 
-        .agent-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 18px;
-            border-radius: 50px;
-            background: var(--secondary-light, #e8fbf5);
-            color: var(--primary-color, #2b439b);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: .5px;
-            margin-bottom: 24px;
-            text-transform: uppercase;
-        }
+$mid_features = [
+    [
+        'accent' => 'violet',
+        'title'  => 'Renewals',
+        'desc'   => 'Track upcoming renewals and never miss a date.',
+        'pill'   => '0–7d & 8–15d alerts',
+        'icon'   => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    ],
+    [
+        'accent' => 'rose',
+        'title'  => 'Leads',
+        'desc'   => 'View and follow up on new leads.',
+        'pill'   => 'Field pipeline active',
+        'icon'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+    ],
+    [
+        'accent' => 'amber',
+        'title'  => 'Commission',
+        'desc'   => 'Track your commission earnings in real time.',
+        'pill'   => 'Live payout view',
+        'icon'   => '<path d="M6 4h12M6 9h12M9 4c4 0 6 2 6 5s-2 5-6 5H6l8 7"/>',
+    ],
+];
 
-        .agent-badge i {
-            font-size: 13px;
-        }
+$bot_features = [
+    [
+        'accent' => 'mint',
+        'title'  => 'Reports',
+        'desc'   => 'Access quick reports on your performance.',
+        'pill'   => 'Performance snapshot',
+        'icon'   => '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    ],
+    [
+        'accent' => 'brand',
+        'title'  => 'Notifications',
+        'desc'   => 'Stay updated with the latest alerts and changes.',
+        'pill'   => 'Instant push updates',
+        'icon'   => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    ],
+];
+?>
+<link rel="stylesheet" href="<?php echo base_url('assets/website/css/feature-pages.css?v=' . (@filemtime(FCPATH . 'assets/website/css/feature-pages.css') ?: 1)); ?>" />
 
-        .agent-hero h1 {
-            font-size: 46px;
-            line-height: 1.2;
-            font-weight: 800;
-            color: #111827;
-            margin-bottom: 20px;
-        }
+<style>
+  /* Insurance Agent Mobile Business Experience Mockup */
+  .ins-ag-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 18px 0;
+  }
 
-        .agent-hero p.hero-desc {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #4b5563;
-            margin-bottom: 32px;
-            max-width: 520px;
-        }
+  .ins-ag-phone {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 332px;
+    padding: 10px;
+    border-radius: 36px;
+    background-color: var(--fp-ink);
+    box-shadow: 0 32px 64px -26px rgba(15, 20, 36, 0.42);
+  }
 
-        .agent-btn-primary {
-            background: var(--primary-color, #2b439b);
-            color: #ffffff !important;
-            border-radius: 5px;
-            padding: 13px 30px;
-            font-weight: 700;
-            font-size: 15px;
-            border: 2px solid var(--primary-color, #2b439b);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
-            text-decoration: none;
-        }
+  .ins-ag-screen {
+    border-radius: 28px;
+    background-color: #f8fafc;
+    overflow: hidden;
+    padding-bottom: 14px;
+  }
 
-        .agent-btn-primary:hover {
-            background: var(--primary-hover, #21347a);
-            border-color: var(--primary-hover, #21347a);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
-            color: #ffffff !important;
-        }
+  .ins-ag-notch {
+    width: 90px;
+    height: 18px;
+    margin: 0 auto;
+    border-radius: 0 0 12px 12px;
+    background-color: var(--fp-ink);
+  }
 
-        .agent-hero-img-wrap {
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  .ins-ag-appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
 
-        .agent-hero-img {
-            max-width: 100%;
-            height: auto;
-            filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.05));
-            transition: transform 0.35s ease;
-        }
+  .ins-ag-appbar-id {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
 
-        .agent-hero-img:hover {
-            transform: translateY(-4px);
-        }
+  .ins-ag-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background-color: var(--fp-brand);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
 
-        /* Section Tag & Headers */
-        .agent-sec-header {
-            text-align: center;
-            margin-bottom: 48px;
-        }
+  .ins-ag-appbar-id strong {
+    display: block;
+    font-size: 13px;
+    color: var(--fp-ink);
+    line-height: 1.2;
+  }
 
-        .agent-sec-tag {
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            color: var(--primary-color, #2b439b);
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-        }
+  .ins-ag-appbar-id small {
+    display: block;
+    font-size: 10.5px;
+    color: var(--fp-muted);
+  }
 
-        .agent-sec-tag::before,
-        .agent-sec-tag::after {
-            content: "";
-            display: inline-block;
-            width: 28px;
-            height: 2px;
-            background: var(--primary-color, #2b439b);
-            border-radius: 2px;
-        }
+  .ins-ag-body {
+    padding: 0 14px;
+    display: grid;
+    gap: 10px;
+  }
 
-        /* Features Section */
-        .agent-features-sec {
-            padding: 50px 0 80px;
-            background: #ffffff;
-        }
+  .ins-ag-comm-box {
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--fp-navy) 0%, var(--fp-brand) 100%);
+    color: #ffffff;
+  }
 
-        .agent-feat-card {
-            background: #ffffff;
-            border: 1px solid #edf2f7;
-            border-radius: 20px;
-            padding: 30px 24px;
-            height: 100%;
-            transition: all 0.35s ease;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-        }
+  .ins-ag-comm-box small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
 
-        .agent-feat-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary-color, #2b439b);
-            box-shadow: 0 16px 36px rgba(43, 67, 155, 0.12);
-        }
+  .ins-ag-comm-box strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+  }
 
-        .agent-card-icon {
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            margin-bottom: 22px;
-            transition: transform 0.3s ease;
-        }
+  .ins-ag-comm-sub {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--fp-mint);
+    font-weight: 700;
+  }
 
-        .agent-feat-card:hover .agent-card-icon {
-            transform: scale(1.08);
-        }
+  .ins-ag-quick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
 
-        /* Card Icon Color Variations */
-        .agent-card-icon.mint {
-            background: var(--secondary-light, #e8fbf5);
-            color: var(--primary-color, #2b439b);
-        }
+  .ins-ag-quick div {
+    padding: 10px 6px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    border: 1px solid var(--fp-line-soft);
+    text-align: center;
+  }
 
-        .agent-card-icon.blue {
-            background: var(--primary-light, #eef2fb);
-            color: #3b82f6;
-        }
+  .ins-ag-quick strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
 
-        .agent-card-icon.purple {
-            background: #f3e8ff;
-            color: #9333ea;
-        }
+  .ins-ag-quick small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--fp-muted);
+  }
 
-        .agent-card-icon.rose {
-            background: #ffe4e6;
-            color: #e11d48;
-        }
+  .ins-ag-listcard {
+    padding: 12px;
+    border-radius: 14px;
+    background-color: #ffffff;
+    border: 1px solid var(--fp-line-soft);
+    display: grid;
+    gap: 8px;
+  }
 
-        .agent-card-icon.orange {
-            background: #fff7ed;
-            color: #f97316;
-        }
+  .ins-ag-listrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
 
-        .agent-card-icon.teal {
-            background: #f0fdfa;
-            color: #0d9488;
-        }
+  .ins-ag-listrow b {
+    color: var(--fp-ink);
+  }
 
-        .agent-card-icon.lavender {
-            background: #f5f3ff;
-            color: #7c3aed;
-        }
+  .ins-ag-float {
+    display: none;
+  }
 
-        .agent-card-title {
-            font-size: 19px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 8px;
-        }
-
-        .agent-card-desc {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #64748b;
-            margin: 0;
-        }
-
-        /* CTA Banner Section (exact from ai_policy_extraction.php) */
-        .ai-cta-sec {
-            padding: 0px 0 50px;
-            background: #ffffff;
-        }
-
-        .ai-cta-banner {
-            background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
-            border-radius: 28px;
-            padding: 50px 60px;
-            color: #ffffff;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .cta-mini-dash {
-            display: inline-block;
-            width: 28px;
-            height: 3px;
-            background: var(--primary-color, #2b439b);
-            border-radius: 2px;
-            margin-bottom: 20px;
-        }
-
-        .ai-cta-banner h2 {
-            font-size: 36px;
-            font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 16px;
-        }
-
-        .ai-cta-banner p.desc {
-            font-size: 16px;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 28px;
-            max-width: 480px;
-        }
-
-        .ai-btn-primary {
-            background: var(--primary-color, #2b439b);
-            color: #ffffff !important;
-            border-radius: 5px;
-            padding: 13px 30px;
-            font-weight: 700;
-            font-size: 15px;
-            border: 2px solid var(--primary-color, #2b439b);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
-            text-decoration: none;
-        }
-
-        .ai-btn-primary:hover {
-            background: var(--primary-hover, #21347a);
-            border-color: var(--primary-hover, #21347a);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
-            color: #ffffff !important;
-        }
-
-        .ai-cta-img-wrap {
-            text-align: center;
-        }
-
-        .ai-cta-img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        .ai-sec-tag {
-      font-size: 13px;
+  @media (min-width: 640px) {
+    .ins-ag-float {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--fp-sand-line);
+      background-color: #ffffff;
+      box-shadow: 0 18px 36px -18px rgba(15, 20, 36, 0.28);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--primary-color, #2b439b);
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 10px;
+      color: var(--fp-ink);
     }
 
-        /* Responsive */
-        @media (max-width: 991px) {
-            .agent-hero {
-                padding: 100px 0 50px;
-            }
+    .ins-ag-float--a {
+      top: 44px;
+      left: 12px;
+    }
 
-            .agent-hero h1 {
-                font-size: 34px;
-            }
+    .ins-ag-float--b {
+      bottom: 48px;
+      right: 10px;
+    }
+  }
 
-            .ai-cta-banner {
-                padding: 36px 24px;
-            }
+  /* 2 + 3 + 2 Zero-Orphan Asymmetric Bento for 7 Agent Features */
+  .ins-ag-bento {
+    display: grid;
+    gap: 18px;
+  }
 
-            .ai-cta-banner h2 {
-                font-size: 28px;
-            }
+  .ins-ag-row-2 {
+    display: grid;
+    gap: 18px;
+  }
 
-            .agent-features-sec {
-                padding: 40px 0 60px;
-            }
-        }
+  .ins-ag-row-3 {
+    display: grid;
+    gap: 18px;
+  }
 
-        @media (max-width: 575px) {
-            .agent-hero h1 {
-                font-size: 28px;
-            }
+  @media (min-width: 768px) {
+    .ins-ag-row-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
 
-            .agent-feat-card {
-                padding: 24px 20px;
-            }
-        }
-    </style>
+    .ins-ag-row-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
 
-    <div class="agent-page">
+  .ins-ag-card-wide {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 26px;
+    border-radius: 22px;
+    border: 1px solid var(--fp-sand-line);
+    background-color: var(--fp-sand);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
 
-        <!-- HERO SECTION -->
-        <section class="agent-hero">
-            <div class="container">
-                <div class="row align-items-center gy-4">
+  .ins-ag-card-wide:hover,
+  .ins-ag-card-mid:hover,
+  .ins-ag-card-strip:hover {
+    transform: translateY(-3px);
+    border-color: var(--fp-brand-100);
+    box-shadow: var(--fp-shadow);
+  }
 
-                    <!-- Left Content -->
-                    <div class="col-lg-6">
-                        <span class="agent-badge">
-                            <i class="fas fa-mobile-alt"></i> AGENT APP
-                        </span>
+  .ins-ag-card-wide h3,
+  .ins-ag-card-mid h3,
+  .ins-ag-card-strip h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
 
-                        <h1>
-                            Give Your Agents a<br>
-                            <span class="green-text">Mobile Business<br>Experience</span>
-                        </h1>
+  .ins-ag-card-wide p,
+  .ins-ag-card-mid p,
+  .ins-ag-card-strip p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fp-muted);
+  }
 
-                        <p class="hero-desc">
-                            Your agents don't need to depend on the office desktop for every task. Give them access to
-                            relevant customer and policy information through a dedicated mobile experience.
-                        </p>
+  .ins-ag-card-meta {
+    margin-top: 12px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 1px solid var(--fp-sand-line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fp-ink-2);
+  }
 
-                        <div>
-                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal"
-                                class="btn agent-btn-primary">
-                                Explore Agent App <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+  .ins-ag-card-mid {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: 22px;
+    border: 1px solid var(--fp-line);
+    background-color: #ffffff;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
 
-                    <!-- Right Hero Graphic -->
-                    <div class="col-lg-6">
-                        <div class="agent-hero-img-wrap">
-                            <img src="<?php echo base_url('assets/website/imgs/agent_hero.png'); ?>"
-                                alt="Give Your Agents a Mobile Business Experience - Insuraa Agent App"
-                                class="img-fluid agent-hero-img">
-                        </div>
-                    </div>
+  .ins-ag-card-mid-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
 
+  .ins-ag-card-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: 20px;
+    border: 1px solid var(--fp-line);
+    background-color: #ffffff;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .ins-ag-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  @media (max-width: 575px) {
+    .ins-ag-card-strip {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* Field to Office Sync Strip */
+  .ins-ag-sync-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .ins-ag-sync-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .ins-ag-sync-tile {
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--fp-sand-line);
+    background-color: #ffffff;
+  }
+
+  .ins-ag-sync-tile small {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fp-brand);
+    margin-bottom: 6px;
+  }
+
+  .ins-ag-sync-tile h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
+
+  .ins-ag-sync-tile p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--fp-muted);
+  }
+</style>
+
+<main id="main-content" class="ins-fp">
+  <!-- ===== 1. Hero: Mobile Agent App Showcase ===== -->
+  <section class="ins-fp-hero" aria-labelledby="ins-ag-hero-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-hero-grid">
+        <div>
+          <p class="ins-fp-eyebrow">Agent App</p>
+          <h1 id="ins-ag-hero-title" class="ins-fp-display ins-fp-hero-title">
+            Give Your Agents a <b>Mobile Business Experience.</b>
+          </h1>
+          <p class="ins-fp-lead">
+            Your agents don't need to depend on the office desktop for every task. Give them access to relevant customer and policy information through a dedicated mobile experience.
+          </p>
+
+          <div class="ins-fp-actions">
+            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <span>Explore Agent App</span>
+              <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
+            </a>
+            <a href="#agent-features" class="ins-fp-btn ins-fp-btn--ghost">Explore 7 modules</a>
+          </div>
+
+          <ul class="ins-fp-ticks" aria-label="Agent mobile highlights">
+            <li>Customers &amp; policy PDFs on phone</li>
+            <li>Upcoming renewals &amp; lead tracking</li>
+            <li>Real-time commission visibility</li>
+          </ul>
+        </div>
+
+        <div class="ins-ag-stage" aria-hidden="true">
+          <div class="ins-ag-float ins-ag-float--a">
+            <span class="ins-fp-tag ins-fp-tag--mint">Field Ready</span>
+            <span>Android &amp; iOS Agent App</span>
+          </div>
+
+          <div class="ins-ag-phone">
+            <div class="ins-ag-screen">
+              <div class="ins-ag-notch"></div>
+              <div class="ins-ag-appbar">
+                <div class="ins-ag-appbar-id">
+                  <span class="ins-ag-mark">In</span>
+                  <div>
+                    <strong>Insuraa Agent</strong>
+                    <small>Rakesh · Field Advisor</small>
+                  </div>
                 </div>
+                <span class="ins-fp-sample">Sample</span>
+              </div>
+
+              <div class="ins-ag-body">
+                <div class="ins-ag-comm-box">
+                  <small>My Commission · This Month</small>
+                  <strong>₹24,600</strong>
+                  <div class="ins-ag-comm-sub">
+                    <span>Across 31 active policies</span>
+                    <span>Live sync ✓</span>
+                  </div>
+                </div>
+
+                <div class="ins-ag-quick">
+                  <div><strong>142</strong><small>Clients</small></div>
+                  <div><strong style="color:var(--fp-rose);">12</strong><small>Due Renewals</small></div>
+                  <div><strong style="color:var(--fp-brand);">8</strong><small>Open Leads</small></div>
+                </div>
+
+                <div class="ins-ag-listcard">
+                  <div class="ins-ag-listrow">
+                    <b>P. Mehta · Motor</b>
+                    <span class="ins-fp-tag ins-fp-tag--rose">Due 2d</span>
+                  </div>
+                  <div class="ins-ag-listrow">
+                    <b>A. Shah · Health Floater</b>
+                    <span class="ins-fp-tag ins-fp-tag--amber">Due 5d</span>
+                  </div>
+                  <div class="ins-ag-listrow">
+                    <b>N. Patel · New Inquiry</b>
+                    <span class="ins-fp-tag ins-fp-tag--mint">Lead Follow-up</span>
+                  </div>
+                </div>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- AGENT APP FEATURES SECTION -->
-        <section class="agent-features-sec">
-            <div class="container">
-
-                <!-- Section Tag -->
-                <div class="agent-sec-header">
-                    <span class="agent-sec-tag">AGENT APP FEATURES</span>
-                </div>
-
-                <!-- Row 1: 4 Cards -->
-                <div class="row g-4 mb-4">
-
-                    <!-- Card 1: My Clients -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon mint">
-                                <i class="fas fa-user-friends"></i>
-                            </div>
-                            <h3 class="agent-card-title">My Clients</h3>
-                            <p class="agent-card-desc">View and manage your customer details easily.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: Policies -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon blue">
-                                <i class="fas fa-file-alt"></i>
-                            </div>
-                            <h3 class="agent-card-title">Policies</h3>
-                            <p class="agent-card-desc">Check policy details, status and documents.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Renewals -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon purple">
-                                <i class="far fa-calendar-alt"></i>
-                            </div>
-                            <h3 class="agent-card-title">Renewals</h3>
-                            <p class="agent-card-desc">Track upcoming renewals and never miss a date.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 4: Leads -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon rose">
-                                <i class="fas fa-bullseye"></i>
-                            </div>
-                            <h3 class="agent-card-title">Leads</h3>
-                            <p class="agent-card-desc">View and follow up on new leads.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 5: Commission -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon orange">
-                                <i class="fas fa-rupee-sign"></i>
-                            </div>
-                            <h3 class="agent-card-title">Commission</h3>
-                            <p class="agent-card-desc">Track your commission earnings in real time.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 6: Reports -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon teal">
-                                <i class="fas fa-chart-bar"></i>
-                            </div>
-                            <h3 class="agent-card-title">Reports</h3>
-                            <p class="agent-card-desc">Access quick reports on your performance.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 7: Notifications -->
-                    <div class="col-lg-3 col-md-6 col-12">
-                        <div class="agent-feat-card">
-                            <div class="agent-card-icon lavender">
-                                <i class="fas fa-bell"></i>
-                            </div>
-                            <h3 class="agent-card-title">Notifications</h3>
-                            <p class="agent-card-desc">Stay updated with the latest alerts and changes.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-               
-            </div>
-        </section>
-
-        <!-- CTA BANNER SECTION (Exact from ai_policy_extraction.php) -->
-        <section class="ai-cta-sec">
-            <div class="container">
-                <div class="ai-cta-banner">
-                    <div class="row align-items-center gy-4">
-
-                        <!-- Left CTA text -->
-                        <div class="col-lg-6">
-                            <span class="ai-sec-tag text-white-50">— READY TO GET STARTED</span>
-                            <h2 class="text-white">
-                                Ready to Manage Your<br>
-                                Insurance Business <span class="green-text">Smarter?</span>
-                            </h2>
-
-                            <p class="desc">
-                                Bring policies, customers, renewals, agents, automation and reporting together with
-                                Insuraa.
-                            </p>
-
-                            <div>
-                                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal"
-                                    class="btn ai-btn-primary">
-                                    Book Your Free Demo <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
-
-                            <p class="mt-3 text-white-50 small mb-0">
-                                See Insuraa in action. Ask about customization.
-                            </p>
-                        </div>
-
-                        <!-- Right CTA Graphic -->
-                        <div class="col-lg-6">
-                            <div class="ai-cta-img-wrap">
-                                <img src="<?php echo base_url('assets/website/imgs/f1-contact.png'); ?>"
-                                    alt="Insuraa Smart Insurance Platform" class="img-fluid ai-cta-img">
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
+          <div class="ins-ag-float ins-ag-float--b">
+            <span class="ins-fp-tag ins-fp-tag--brand">Synced</span>
+            <span>Connected to Agency CRM</span>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- ===== 2. Agent App Features (Asymmetric 2 + 3 + 2 Bento) ===== -->
+  <section class="ins-fp-sec" id="agent-features" aria-labelledby="ins-ag-feat-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-head">
+        <p class="ins-fp-eyebrow">Agent App Features</p>
+        <h2 id="ins-ag-feat-title" class="ins-fp-display ins-fp-h2">
+          Everything agents need <b>in the field.</b>
+        </h2>
+        <p class="ins-fp-lead">
+          Equip individual advisors and sub-agents with instant mobile access to clients, policies, leads, renewals, and earnings.
+        </p>
+      </div>
+
+      <div class="ins-ag-bento">
+        <!-- Row 1: 2 Wide Foundation Cards -->
+        <div class="ins-ag-row-2">
+          <?php foreach ($top_features as $feat): ?>
+            <article class="ins-ag-card-wide">
+              <span class="ins-fp-ico ins-fp-ico--<?php echo $h($feat['accent']); ?>" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <?php echo $feat['icon']; ?>
+                </svg>
+              </span>
+              <div>
+                <span class="ins-fp-tag ins-fp-tag--<?php echo $h($feat['accent']); ?>" style="margin-bottom:8px;"><?php echo $h($feat['tag']); ?></span>
+                <h3><?php echo $h($feat['title']); ?></h3>
+                <p><?php echo $h($feat['desc']); ?></p>
+                <span class="ins-ag-card-meta"><?php echo $h($feat['meta']); ?></span>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <!-- Row 2: 3 Balanced Core Workflow Cards -->
+        <div class="ins-ag-row-3">
+          <?php foreach ($mid_features as $feat): ?>
+            <article class="ins-ag-card-mid">
+              <div class="ins-ag-card-mid-top">
+                <span class="ins-fp-ico ins-fp-ico--<?php echo $h($feat['accent']); ?>" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <?php echo $feat['icon']; ?>
+                  </svg>
+                </span>
+                <span class="ins-fp-tag ins-fp-tag--<?php echo $h($feat['accent']); ?>"><?php echo $h($feat['pill']); ?></span>
+              </div>
+              <h3><?php echo $h($feat['title']); ?></h3>
+              <p><?php echo $h($feat['desc']); ?></p>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <!-- Row 3: 2 Horizontal Split Strips -->
+        <div class="ins-ag-row-2">
+          <?php foreach ($bot_features as $feat): ?>
+            <article class="ins-ag-card-strip">
+              <div class="ins-ag-strip-left">
+                <span class="ins-fp-ico ins-fp-ico--<?php echo $h($feat['accent']); ?>" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <?php echo $feat['icon']; ?>
+                  </svg>
+                </span>
+                <div>
+                  <h3><?php echo $h($feat['title']); ?></h3>
+                  <p><?php echo $h($feat['desc']); ?></p>
+                </div>
+              </div>
+              <span class="ins-fp-tag ins-fp-tag--<?php echo $h($feat['accent']); ?>"><?php echo $h($feat['pill']); ?></span>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Mobile-to-Agency Sync Overview (Sand Band) ===== -->
+  <section class="ins-fp-sec ins-fp-sec--sand" aria-labelledby="ins-ag-sync-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-head">
+        <p class="ins-fp-eyebrow">Team Alignment</p>
+        <h2 id="ins-ag-sync-title" class="ins-fp-display ins-fp-h2">
+          Built for independent agents <b>and sub-agent teams.</b>
+        </h2>
+      </div>
+
+      <div class="ins-ag-sync-grid">
+        <article class="ins-ag-sync-tile">
+          <small>01 · Field Work</small>
+          <h3>Act outside the office</h3>
+          <p>Check policyholder info, policy documents, and upcoming renewals directly during client meetings.</p>
+        </article>
+        <article class="ins-ag-sync-tile">
+          <small>02 · Role Permissions</small>
+          <h3>Controlled data access</h3>
+          <p>Sub-agents view their assigned clients, leads, and earnings safely without exposing agency-wide records.</p>
+        </article>
+        <article class="ins-ag-sync-tile">
+          <small>03 · Transparent Payouts</small>
+          <h3>Clear commission tracking</h3>
+          <p>Agents stay motivated with instant commission visibility while the office avoids month-end spreadsheet reconciliation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
+  <?php $this->load->view('website/_feature_cta', [
+      'cta_sec_url'   => base_url('insurance-reports'),
+      'cta_sec_label' => 'Explore agency reports',
+  ]); ?>
 </main>

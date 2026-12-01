@@ -71,7 +71,7 @@ $related = [
 $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red', 28 => 'violet', 30 => 'violet'];
 ?>
 
-<main class="sol" id="main-content">
+<main class="sol sol-v2" id="main-content">
 
     <!-- Hero -->
     <section class="sol-hero" aria-labelledby="sol-title">
@@ -84,7 +84,8 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
                         <li aria-current="page">Renewal management</li>
                     </ol>
                 </nav>
-                <h1 id="sol-title">Insurance Renewal Management Software</h1>
+                <div class="sol-v2-eyebrow">Due-date command center</div>
+                <h1 id="sol-title">Insurance <b>Renewal Management</b> Software</h1>
                 <p class="sol-lede">
                     Know which policies end this week, who still needs a call, and what has already slipped past.
                     Insuraa turns the end dates in your policy book into a working renewal list for agents and agencies.
@@ -92,6 +93,11 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
                 <div class="sol-actions">
                     <a class="sol-btn sol-btn--primary" href="<?php echo base_url('book-demo'); ?>">Book a free demo <?php echo $arrow; ?></a>
                     <a class="sol-btn sol-btn--ghost" href="<?php echo base_url('features'); ?>">Explore Insuraa</a>
+                </div>
+                <div class="sol-v2-chips" aria-label="Renewal features">
+                    <span class="sol-v2-chip">0–7 / 8–15 / 16+ day lists</span>
+                    <span class="sol-v2-chip">WhatsApp API reminders</span>
+                    <span class="sol-v2-chip">Expired follow-up list</span>
                 </div>
                 <p class="sol-lines">Health, Motor, Life, Fire, Marine, Travel and Home policies.</p>
             </div>
@@ -136,19 +142,24 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
 
     <!-- Direct answer -->
     <section class="sol-section sol-answer" aria-labelledby="sol-what">
-        <div class="sol-wrap sol-answer-grid">
-            <h2 id="sol-what">What is insurance renewal management software?</h2>
-            <div>
-                <p class="sol-answer-text">
-                    Insurance renewal management software tracks when each customer’s policy ends and helps an agent
-                    follow up before that date. Insuraa does this for insurance agents, sub-agents and agencies in India.
-                    It sorts policies into upcoming and expired lists, shows premium due dates on a calendar and can send
-                    reminders through the WhatsApp API.
-                </p>
-                <p>
-                    It is the working list for policies you have already sold. Insurers still issue the renewed policy;
-                    Insuraa helps you keep the date, the customer and the follow-up together.
-                </p>
+        <div class="sol-wrap">
+            <div class="sol-v2-answer-card sol-answer-grid">
+                <div>
+                    <div class="sol-v2-eyebrow">Overview</div>
+                    <h2 id="sol-what">What is <b>insurance renewal management</b> software?</h2>
+                </div>
+                <div>
+                    <p class="sol-answer-text">
+                        Insurance renewal management software tracks when each customer’s policy ends and helps an agent
+                        follow up before that date. Insuraa does this for insurance agents, sub-agents and agencies in India.
+                        It sorts policies into upcoming and expired lists, shows premium due dates on a calendar and can send
+                        reminders through the WhatsApp API.
+                    </p>
+                    <p>
+                        It is the working list for policies you have already sold. Insurers still issue the renewed policy;
+                        Insuraa helps you keep the date, the customer and the follow-up together.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
@@ -157,7 +168,8 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
     <section class="sol-section sol-section--sand" aria-labelledby="sol-buckets">
         <div class="sol-wrap">
             <div class="sol-head">
-                <h2 id="sol-buckets">Four lists, sorted by how soon you need to act</h2>
+                <div class="sol-v2-eyebrow">Priority buckets</div>
+                <h2 id="sol-buckets">Four lists, sorted by <b>how soon you need to act</b></h2>
                 <p>A long list of dates hides the urgent ones. Insuraa splits renewals by the time left, so the day starts with the right calls.</p>
             </div>
             <ol class="sol-track">
@@ -176,7 +188,8 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
     <section class="sol-section" aria-labelledby="sol-how">
         <div class="sol-wrap sol-split sol-split--top">
             <div class="sol-sticky">
-                <h2 id="sol-how">How renewal tracking works in Insuraa</h2>
+                <div class="sol-v2-eyebrow">End-to-end process</div>
+                <h2 id="sol-how">How renewal tracking <b>works in Insuraa</b></h2>
                 <p>From a policy document to a recorded outcome, in the order the work happens.</p>
                 <a class="sol-link" href="<?php echo base_url('ai-policy-extraction'); ?>">See how AI policy extraction works <?php echo $arrow; ?></a>
             </div>
@@ -196,7 +209,11 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
         <div class="sol-wrap sol-split">
             <figure class="sol-cal-card" id="mock-calendar">
                 <div role="img" aria-label="Illustration of a premium calendar for March 2027 with sample dates marked by policy type: Health, Motor, Life and Other.">
-                    <div class="sol-cal-head" aria-hidden="true"><b>March 2027</b><span class="sol-sample">Sample data</span></div>
+                    <div class="sol-v2-chrome" aria-hidden="true">
+                        <div class="sol-v2-dots"><i></i><i></i><i></i></div>
+                        <b>March 2027</b>
+                        <span class="sol-sample">Sample data</span>
+                    </div>
                     <div class="sol-cal" aria-hidden="true">
                         <?php foreach (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as $dow): ?><span class="sol-cal-dow"><?php echo $dow; ?></span><?php endforeach; ?>
                         <?php for ($d = 1; $d <= 31; $d++): ?><span class="<?php echo isset($cal_marks[$d]) ? 'is-' . $cal_marks[$d] : ''; ?><?php echo $d === 10 ? ' is-today' : ''; ?>"><?php echo $d; ?></span><?php endfor; ?>
@@ -205,7 +222,8 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
                 </div>
             </figure>
             <div>
-                <h2 id="sol-cal">See premium due dates before they arrive</h2>
+                <div class="sol-v2-eyebrow">Monthly calendar</div>
+                <h2 id="sol-cal">See <b>premium due dates</b> before they arrive</h2>
                 <p>A yearly motor policy and a life policy with regular installments need different attention. The premium calendar puts their dates in one view.</p>
                 <ul class="sol-list">
                     <li><b>Due dates by month.</b> View premium due dates across customers and policies.</li>
@@ -220,7 +238,8 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
     <section class="sol-section" aria-labelledby="sol-wa">
         <div class="sol-wrap sol-split">
             <div>
-                <h2 id="sol-wa">Reminders where your customers already reply</h2>
+                <div class="sol-v2-eyebrow">Automated templates</div>
+                <h2 id="sol-wa">Reminders where your <b>customers already reply</b></h2>
                 <p>
                     Insuraa connects to the WhatsApp API and has editable message templates that you switch on or off.
                     Two are written for policy dates and one for life installments.
@@ -247,14 +266,15 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
     <section class="sol-section sol-section--navy" aria-labelledby="sol-context">
         <div class="sol-wrap">
             <div class="sol-head">
-                <h2 id="sol-context">A renewal call is easier with the whole customer in front of you</h2>
+                <div class="sol-v2-eyebrow">Customer context</div>
+                <h2 id="sol-context">A renewal call is easier with the <b>whole customer in front of you</b></h2>
                 <p>Each renewal belongs to a customer record, so the person calling can see more than a date.</p>
             </div>
-            <div class="sol-context">
-                <div><h3>Policies</h3><p>Every policy the customer holds, with its history and premium calendar.</p></div>
-                <div><h3>Family</h3><p>Family details linked to the customer, useful when several policies sit in one household.</p></div>
-                <div><h3>Documents</h3><p>Policy files and customer documents, ready when someone asks for a copy.</p></div>
-                <div><h3>Follow-ups</h3><p>Past interactions, the next action, and tasks with a date, priority and status.</p></div>
+            <div class="sol-v2-grid-4">
+                <article class="sol-v2-card sol-v2-card--navy"><h3>Policies</h3><p>Every policy the customer holds, with its history and premium calendar.</p></article>
+                <article class="sol-v2-card sol-v2-card--navy"><h3>Family</h3><p>Family details linked to the customer, useful when several policies sit in one household.</p></article>
+                <article class="sol-v2-card sol-v2-card--navy"><h3>Documents</h3><p>Policy files and customer documents, ready when someone asks for a copy.</p></article>
+                <article class="sol-v2-card sol-v2-card--navy"><h3>Follow-ups</h3><p>Past interactions, the next action, and tasks with a date, priority and status.</p></article>
             </div>
             <div class="sol-actions">
                 <a class="sol-btn sol-btn--light" href="<?php echo base_url('book-demo'); ?>">See it in a demo <?php echo $arrow; ?></a>
@@ -266,10 +286,14 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
     <!-- Audiences -->
     <section class="sol-section" aria-labelledby="sol-who">
         <div class="sol-wrap">
-            <div class="sol-head"><h2 id="sol-who">One renewal book, two ways of working</h2></div>
+            <div class="sol-head">
+                <div class="sol-v2-eyebrow">Who uses it</div>
+                <h2 id="sol-who">One renewal book, <b>two ways of working</b></h2>
+            </div>
             <div class="sol-duo">
                 <div>
-                    <h3>For independent agents</h3>
+                    <div class="sol-v2-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                    <h3 style="margin-top:16px;">For independent agents</h3>
                     <p>You sell, service and renew. Insuraa takes the dates out of the diary so you can plan the week.</p>
                     <ul class="sol-list">
                         <li>Start from the 0–7 day list each morning.</li>
@@ -279,7 +303,8 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
                     <a class="sol-link" href="<?php echo base_url('insurance-agent-software'); ?>">Insuraa for independent agents <?php echo $arrow; ?></a>
                 </div>
                 <div>
-                    <h3>For agencies with a team</h3>
+                    <div class="sol-v2-ico sol-v2-ico--mint" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <h3 style="margin-top:16px;">For agencies with a team</h3>
                     <p>Several people touch one renewal. Insuraa shows the owner what is due and controls who can act on it.</p>
                     <ul class="sol-list">
                         <li>Give staff, agents and sub-agents access that matches their role.</li>
@@ -296,18 +321,21 @@ $cal_marks = [12 => 'red', 14 => 'blue', 17 => 'amber', 20 => 'blue', 24 => 'red
     <section class="sol-section sol-section--sand" aria-labelledby="sol-reports">
         <div class="sol-wrap sol-split sol-split--top">
             <div>
-                <h2 id="sol-reports">Reports that answer “what is due, and what did we keep?”</h2>
+                <div class="sol-v2-eyebrow">Renewal reporting</div>
+                <h2 id="sol-reports">Reports that answer <b>“what is due, and what did we keep?”</b></h2>
                 <a class="sol-link" href="<?php echo base_url('insurance-reports'); ?>">See all Insuraa reports <?php echo $arrow; ?></a>
             </div>
-            <table class="sol-table">
-                <caption class="sol-sr">Insuraa reports used for renewal work</caption>
-                <thead><tr><th scope="col">Report</th><th scope="col">What it shows</th></tr></thead>
-                <tbody>
-                    <?php foreach ($reports as $r): ?>
-                        <tr><th scope="row"><?php echo $h($r[0]); ?></th><td><?php echo $h($r[1]); ?></td></tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+            <div class="sol-v2-table-card">
+                <table class="sol-table">
+                    <caption class="sol-sr">Insuraa reports used for renewal work</caption>
+                    <thead><tr><th scope="col">Report</th><th scope="col">What it shows</th></tr></thead>
+                    <tbody>
+                        <?php foreach ($reports as $r): ?>
+                            <tr><th scope="row"><?php echo $h($r[0]); ?></th><td><?php echo $h($r[1]); ?></td></tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 

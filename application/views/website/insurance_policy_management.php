@@ -1,620 +1,569 @@
-<main>
-    <style>
-        .policy-mgmt-page {
-            font-family: inherit;
-            color: #1e293b;
-            background: #ffffff;
-        }
+<?php
+$h = function ($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
 
-        .green-text {
-            color: var(--primary-color, #2b439b) !important;
-        }
+$demo_url = base_url('book-demo');
+$arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-        /* Hero Section */
-        .policy-hero {
-            padding: 130px 0 60px;
-            background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
-            position: relative;
-            overflow: hidden;
-        }
+$life_items = [
+    'Policy details',
+    'Customer information',
+    'Premium information',
+    'Policy documents',
+    'Installments',
+    'Policy history',
+];
 
-        .policy-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 18px;
-            border-radius: 50px;
-            background: var(--secondary-light, #e8fbf5);
-            color: var(--primary-color, #2b439b);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: .5px;
-            margin-bottom: 24px;
-            text-transform: uppercase;
-        }
+$general_items = [
+    'Health Insurance',
+    'Motor Insurance',
+    'Fire Insurance',
+    'Marine Insurance',
+    'Travel Insurance',
+    'Other General Insurance policies',
+];
+?>
+<link rel="stylesheet" href="<?php echo base_url('assets/website/css/feature-pages.css?v=' . (@filemtime(FCPATH . 'assets/website/css/feature-pages.css') ?: 1)); ?>" />
 
-        .policy-hero h1 {
-            font-size: 44px;
-            line-height: 1.2;
-            font-weight: 800;
-            color: #111827;
-            margin-bottom: 20px;
-        }
+<style>
+  /* Policy Management Workbench & Register Preview */
+  .ins-pm-stage {
+    padding: 14px;
+    border-radius: 28px;
+    border: 1px solid var(--fp-sand-line);
+    background: linear-gradient(180deg, var(--fp-sand) 0%, #efede6 100%);
+    box-shadow: 0 26px 56px -30px rgba(15, 20, 36, 0.28);
+  }
 
-        .policy-hero p.hero-desc {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #4b5563;
-            margin-bottom: 32px;
-            max-width: 540px;
-        }
+  .ins-pm-win {
+    padding: 18px;
+    border-radius: 20px;
+    border: 1px solid var(--fp-line);
+    background-color: #ffffff;
+  }
 
-        .policy-btn-primary,
-        .ai-btn-primary {
-            background: var(--primary-color, #2b439b);
-            color: #ffffff !important;
-            border-radius: 5px;
-            padding: 13px 30px;
-            font-weight: 700;
-            font-size: 15px;
-            border: 2px solid var(--primary-color, #2b439b);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(43, 67, 155, 0.25);
-        }
+  .ins-pm-win-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--fp-line-soft);
+  }
 
-        .policy-btn-primary:hover,
-        .ai-btn-primary:hover {
-            background: var(--primary-hover, #21347a);
-            border-color: var(--primary-hover, #21347a);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(43, 67, 155, 0.35);
-        }
+  .ins-pm-tabs {
+    display: inline-flex;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: var(--fp-sand);
+    border: 1px solid var(--fp-sand-line);
+  }
 
-        .policy-btn-outline {
-            background: #ffffff;
-            color: var(--primary-color, #2b439b) !important;
-            border-radius: 50px;
-            padding: 12px 32px;
-            font-weight: 700;
-            font-size: 15px;
-            border: 1.5px solid var(--primary-color, #2b439b);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-        }
+  .ins-pm-tab {
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--fp-muted);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
 
-        .policy-btn-outline:hover {
-            background: var(--secondary-light, #e8fbf5);
-            transform: translateY(-2px);
-        }
+  .ins-pm-tab.is-on {
+    background-color: var(--fp-brand);
+    color: #ffffff;
+  }
 
-        .policy-hero-img-wrap {
-            text-align: center;
-        }
+  .ins-pm-rows {
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
 
-        .policy-hero-img {
-            max-width: 100%;
-            height: auto;
-        }
+  .ins-pm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--fp-line-soft);
+    background-color: #fafbfc;
+  }
 
-        /* Policy Cards Section */
-        .policy-types-sec {
-            padding: 30px 0 70px;
-            background: #ffffff;
-        }
+  .ins-pm-row[hidden] {
+    display: none;
+  }
 
-        .policy-type-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 24px;
-            padding: 36px 32px;
-            height: 100%;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-        }
+  .ins-pm-row-main strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
 
-        .policy-type-card.life-card {
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            border: 1px solid #e2e8f0;
-        }
+  .ins-pm-row-main small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--fp-muted);
+  }
 
-        .policy-type-card.general-card {
-            background: linear-gradient(135deg, #f0fdf4 0%, var(--secondary-light, #e8fbf5) 100%);
-            border: 1px solid var(--secondary-light, #e8fbf5);
-        }
+  .ins-pm-row-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 
-        .policy-type-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
-        }
+  .ins-pm-win-foot {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background-color: var(--fp-mint-50);
+    color: var(--fp-mint-ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
 
-        .policy-card-icon {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
+  /* Two-Column Life & General Portfolio Split */
+  .ins-pm-split {
+    display: grid;
+    gap: 20px;
+    align-items: stretch;
+  }
 
-        .policy-card-icon.blue-bg {
-            background: var(--primary-color, #2b439b);
-            color: #ffffff;
-            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
-        }
+  @media (min-width: 900px) {
+    .ins-pm-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
 
-        .policy-card-icon.green-bg {
-            background: var(--primary-color, #2b439b);
-            color: #ffffff;
-            box-shadow: 0 8px 18px rgba(43, 67, 155, 0.25);
-        }
+  .ins-pm-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 26px;
+    border: 1px solid var(--fp-line);
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 20, 36, 0.03);
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  }
 
-        .policy-type-card h2 {
-            font-size: 28px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 12px;
-        }
+  .ins-pm-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--fp-brand-100);
+    box-shadow: var(--fp-shadow);
+  }
 
-        .policy-manage-label {
-            font-size: 15px;
-            font-weight: 700;
-            color: #334155;
-            margin-bottom: 16px;
-        }
+  .ins-pm-card-head {
+    padding: 24px 26px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid var(--fp-line-soft);
+  }
 
-        .policy-feature-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+  .ins-pm-card-head--life {
+    background: linear-gradient(135deg, var(--fp-brand-50) 0%, #ffffff 100%);
+  }
 
-        .policy-feature-list li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 15px;
-            font-weight: 500;
-            color: #475569;
-            margin-bottom: 12px;
-        }
+  .ins-pm-card-head--gen {
+    background: linear-gradient(135deg, var(--fp-mint-50) 0%, #ffffff 100%);
+  }
 
-        .policy-feature-list li i {
-            color: var(--primary-color, #2b439b);
-            font-size: 18px;
-            flex-shrink: 0;
-        }
+  .ins-pm-card-head-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-        /* Card Graphic Illustrations */
-        .card-graphic-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            min-height: 250px;
-            position: relative;
-        }
+  .ins-pm-card-head h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--fp-ink);
+    line-height: 1.2;
+  }
 
-        /* Life Insurance Illustration Container */
-        .life-illustration-wrap {
-            position: relative;
-            width: 100%;
-            max-width: 260px;
-            height: 240px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  .ins-pm-card-head small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fp-muted);
+  }
 
-        /* General Insurance Illustration Container */
-        .gen-illustration-wrap {
-            position: relative;
-            width: 100%;
-            max-width: 280px;
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  .ins-pm-card-body {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
 
-        /* CTA Banner Section - Exact match with ai_policy_extraction.php */
-        .ai-cta-sec {
-            padding: 50px 0;
-            background: #ffffff;
-        }
+  .ins-pm-manage-label {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fp-brand);
+  }
 
-        .ai-cta-banner {
-            background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
-            border-radius: 28px;
-            padding: 50px 60px;
-            color: #ffffff;
-            overflow: hidden;
-            position: relative;
-        }
+  .ins-pm-checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    flex: 1;
+  }
 
-        .ai-cta-banner h2 {
-            font-size: 36px;
-            font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 16px;
-        }
+  @media (min-width: 520px) {
+    .ins-pm-checklist {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
 
-        .ai-cta-banner p.desc {
-            font-size: 16px;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 28px;
-            max-width: 480px;
-        }
+  .ins-pm-checklist li {
+    position: relative;
+    padding: 10px 12px 10px 36px;
+    border-radius: 12px;
+    background-color: #f9fafb;
+    border: 1px solid var(--fp-line-soft);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fp-ink-2);
+  }
 
-        .ai-cta-img-wrap {
-            text-align: center;
-        }
+  .ins-pm-checklist li::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 12px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--fp-mint-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b7a5a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 10px no-repeat;
+  }
 
-        .ai-cta-img {
-            max-width: 100%;
-            height: auto;
-        }
+  .ins-pm-subbar {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fp-line-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
-        .ai-sec-tag {
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: var(--primary-color, #2b439b);
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 10px;
-        }
+  .ins-pm-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background-color: var(--fp-sand);
+    border: 1px solid var(--fp-sand-line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fp-ink-2);
+  }
 
-        /* Responsive adjustments */
-        @media (max-width: 991px) {
-            .policy-hero h1 {
-                font-size: 34px;
-            }
+  /* 4-Stage Policy Lifecycle Bar */
+  .ins-pm-lifecycle {
+    display: grid;
+    gap: 16px;
+  }
 
-            .policy-type-card h2 {
-                font-size: 24px;
-            }
+  @media (min-width: 640px) {
+    .ins-pm-lifecycle {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 
-            .ai-cta-banner {
-                padding: 36px 24px;
-            }
+  @media (min-width: 1024px) {
+    .ins-pm-lifecycle {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
 
-            .ai-cta-banner h2 {
-                font-size: 28px;
-            }
+  .ins-pm-stage-card {
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--fp-sand-line);
+    background-color: #ffffff;
+  }
 
-            .card-graphic-wrap {
-                margin-top: 30px;
-            }
-        }
+  .ins-pm-stage-num {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: var(--fp-brand-50);
+    color: var(--fp-brand);
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
 
-        @media (max-width: 575px) {
-            .policy-hero h1 {
-                font-size: 28px;
-            }
+  .ins-pm-stage-card h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
 
-            .policy-type-card {
-                padding: 24px 20px;
-            }
+  .ins-pm-stage-card p {
+    margin: 7px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--fp-muted);
+  }
+</style>
 
-            .card-graphic-wrap {
-                margin-top: 30px;
-                display: none;
-            }
-        }
-    </style>
+<main id="main-content" class="ins-fp">
+  <!-- ===== 1. Hero: Policy Management Overview + Interactive Register ===== -->
+  <section class="ins-fp-hero" aria-labelledby="ins-pm-hero-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-hero-grid">
+        <div>
+          <p class="ins-fp-eyebrow">Policy Management</p>
+          <h1 id="ins-pm-hero-title" class="ins-fp-display ins-fp-hero-title">
+            Complete Insurance <b>Policy Management.</b>
+          </h1>
+          <p class="ins-fp-lead">
+            Manage your insurance portfolio from one centralized platform instead of relying on spreadsheets, files and disconnected systems.
+          </p>
 
-    <div class="policy-mgmt-page">
+          <div class="ins-fp-actions">
+            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <span>Explore Policy Management</span>
+              <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
+            </a>
+            <a href="#policy-lines" class="ins-fp-btn ins-fp-btn--ghost">View policy lines</a>
+          </div>
 
-        <!-- HERO SECTION -->
-        <section class="policy-hero">
-            <div class="container">
-                <div class="row align-items-center gy-4">
+          <ul class="ins-fp-ticks" aria-label="Policy capabilities">
+            <li>Life &amp; General policy lines</li>
+            <li>Stored PDFs &amp; installments</li>
+            <li>Complete policy history</li>
+          </ul>
+        </div>
 
-                    <!-- Left Text Content -->
-                    <div class="col-lg-6">
-                        <span class="policy-badge">
-                            <i class="fas fa-shield-alt"></i> POLICY MANAGEMENT
-                        </span>
-
-                        <h1>
-                            Complete Insurance <span class="green-text">Policy Management</span>
-                        </h1>
-
-                        <p class="hero-desc">
-                            Manage your insurance portfolio from one centralized platform instead of relying on
-                            spreadsheets, files and disconnected systems.
-                        </p>
-
-                        <div>
-                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal"
-                                class="btn policy-btn-primary">
-                                Explore Policy Management <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Right Graphic -->
-                    <div class="col-lg-6">
-                        <div class="policy-hero-img-wrap">
-                            <img src="<?php echo base_url('assets/website/imgs/f2.png'); ?>"
-                                alt="Complete Insurance Policy Management" class="img-fluid policy-hero-img">
-                        </div>
-                    </div>
-
-                </div>
+        <div class="ins-pm-stage" aria-hidden="true">
+          <div class="ins-pm-win">
+            <div class="ins-pm-win-top">
+              <div class="ins-pm-tabs">
+                <button type="button" class="ins-pm-tab is-on" data-pm-filter="all">All Lines</button>
+                <button type="button" class="ins-pm-tab" data-pm-filter="life">Life</button>
+                <button type="button" class="ins-pm-tab" data-pm-filter="general">General</button>
+              </div>
+              <span class="ins-fp-sample">Sample</span>
             </div>
-        </section>
 
-        <!-- POLICY TYPES SECTION -->
-        <section class="policy-types-sec">
-            <div class="container">
-                <div class="row gy-4">
-
-                    <!-- Life Insurance Card -->
-                    <div class="col-lg-6">
-                        <div class="policy-type-card life-card">
-                            <div class="row align-items-center">
-
-                                <div class="col-md-7">
-                                    <div class="policy-card-icon blue-bg">
-                                        <i class="fas fa-users"></i>
-                                    </div>
-                                    <h2>Life Insurance</h2>
-                                    <p class="policy-manage-label">Manage:</p>
-
-                                    <ul class="policy-feature-list">
-                                        <li><i class="fas fa-check-circle"></i> Policy details</li>
-                                        <li><i class="fas fa-check-circle"></i> Customer information</li>
-                                        <li><i class="fas fa-check-circle"></i> Premium information</li>
-                                        <li><i class="fas fa-check-circle"></i> Policy documents</li>
-                                        <li><i class="fas fa-check-circle"></i> Installments</li>
-                                        <li><i class="fas fa-check-circle"></i> Policy history</li>
-                                    </ul>
-                                </div>
-
-                                <div class="col-md-5">
-                                    <div class="card-graphic-wrap">
-                                        <div class="life-illustration-wrap">
-                                            <svg viewBox="0 0 240 220" width="100%" height="100%"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <defs>
-                                                    <linearGradient id="bgGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                        <stop offset="0%" stop-color="var(--primary-light, #eef2fb)" />
-                                                        <stop offset="100%" stop-color="#bae6fd" />
-                                                    </linearGradient>
-                                                    <linearGradient id="shieldGradBlue" x1="0%" y1="0%" x2="100%"
-                                                        y2="100%">
-                                                        <stop offset="0%" stop-color="#3b82f6" />
-                                                        <stop offset="100%" stop-color="#1d4ed8" />
-                                                    </linearGradient>
-                                                    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-                                                        <feDropShadow dx="0" dy="8" stdDeviation="6"
-                                                            flood-color="#0284c7" flood-opacity="0.18" />
-                                                    </filter>
-                                                </defs>
-
-                                                <!-- Background Glow Blob -->
-                                                <path
-                                                    d="M40 110 C40 50, 90 20, 150 30 C200 40, 220 90, 210 140 C200 190, 140 210, 80 200 C30 190, 40 160, 40 110 Z"
-                                                    fill="url(#bgGradBlue)" opacity="0.75" />
-
-                                                <!-- Family Silhouette Vector -->
-                                                <g transform="translate(35, 45)">
-                                                    <!-- Father -->
-                                                    <circle cx="85" cy="45" r="16" fill="#1e3a8a" />
-                                                    <path d="M65 110 C65 75, 75 70, 85 70 C95 70, 105 75, 105 110 Z"
-                                                        fill="#2b439b" />
-
-                                                    <!-- Mother -->
-                                                    <circle cx="45" cy="52" r="15" fill="#1e3a8a" />
-                                                    <path d="M28 110 C28 82, 38 77, 45 77 C52 77, 62 82, 62 110 Z"
-                                                        fill="#38bdf8" />
-
-                                                    <!-- Child -->
-                                                    <circle cx="65" cy="72" r="11" fill="#1e3a8a" />
-                                                    <path d="M52 115 C52 95, 58 92, 65 92 C72 92, 78 95, 78 115 Z"
-                                                        fill="#facc15" />
-                                                </g>
-
-                                                <!-- Protection Shield Badge -->
-                                                <g transform="translate(140, 105)" filter="url(#shadow)">
-                                                    <path
-                                                        d="M35 5 C55 5, 70 18, 70 40 C70 70, 42 90, 35 95 C28 90, 0 70, 0 40 C0 18, 15 5, 35 5 Z"
-                                                        fill="url(#shieldGradBlue)" />
-                                                    <path d="M22 44 L31 54 L48 34" stroke="#ffffff" stroke-width="6"
-                                                        stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                                                </g>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- General Insurance Card -->
-                    <div class="col-lg-6">
-                        <div class="policy-type-card general-card">
-                            <div class="row align-items-center">
-
-                                <div class="col-md-7">
-                                    <div class="policy-card-icon green-bg">
-                                        <i class="fas fa-car"></i>
-                                    </div>
-                                    <h2>General Insurance</h2>
-                                    <p class="policy-manage-label">Manage:</p>
-
-                                    <ul class="policy-feature-list">
-                                        <li><i class="fas fa-check-circle"></i> Health Insurance</li>
-                                        <li><i class="fas fa-check-circle"></i> Motor Insurance</li>
-                                        <li><i class="fas fa-check-circle"></i> Fire Insurance</li>
-                                        <li><i class="fas fa-check-circle"></i> Marine Insurance</li>
-                                        <li><i class="fas fa-check-circle"></i> Travel Insurance</li>
-                                        <li><i class="fas fa-check-circle"></i> Other General Insurance policies</li>
-                                    </ul>
-                                </div>
-
-                                <div class="col-md-5">
-                                    <div class="card-graphic-wrap">
-                                        <div class="gen-illustration-wrap">
-                                            <svg viewBox="0 0 260 230" width="100%" height="100%"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <defs>
-                                                    <linearGradient id="bgGradGreen" x1="0%" y1="0%" x2="100%"
-                                                        y2="100%">
-                                                        <stop offset="0%" stop-color="#dcfce7" />
-                                                        <stop offset="100%" stop-color="#a7f3d0" />
-                                                    </linearGradient>
-                                                    <linearGradient id="shieldGradGreen" x1="0%" y1="0%" x2="100%"
-                                                        y2="100%">
-                                                        <stop offset="0%" stop-color="#18cb96" />
-                                                        <stop offset="100%" stop-color="#059669" />
-                                                    </linearGradient>
-                                                    <filter id="shadowGen" x="-10%" y="-10%" width="120%" height="120%">
-                                                        <feDropShadow dx="0" dy="8" stdDeviation="6"
-                                                            flood-color="#059669" flood-opacity="0.2" />
-                                                    </filter>
-                                                </defs>
-
-                                                <!-- Background Circle Glow -->
-                                                <circle cx="130" cy="115" r="95" fill="url(#bgGradGreen)"
-                                                    opacity="0.65" />
-
-                                                <!-- Floating Category Badges -->
-                                                <!-- Health Icon -->
-                                                <g transform="translate(45, 30)">
-                                                    <circle cx="18" cy="18" r="18" fill="#ffffff"
-                                                        filter="url(#shadowGen)" />
-                                                    <path
-                                                        d="M18 25 L16.5 23.6 C11.3 18.9 8 15.9 8 12.2 C8 9.2 10.4 6.8 13.4 6.8 C15.1 6.8 16.7 7.6 18 8.9 C19.3 7.6 20.9 6.8 22.6 6.8 C25.6 6.8 28 9.2 28 12.2 C28 15.9 24.7 18.9 19.5 23.6 L18 25 Z"
-                                                        fill="#18cb96" />
-                                                </g>
-
-                                                <!-- Home Icon -->
-                                                <g transform="translate(195, 35)">
-                                                    <circle cx="18" cy="18" r="18" fill="#ffffff"
-                                                        filter="url(#shadowGen)" />
-                                                    <path
-                                                        d="M18 10 L8 18 L10.5 18 L10.5 26 L15.5 26 L15.5 21 L20.5 21 L20.5 26 L25.5 26 L25.5 18 L28 18 Z"
-                                                        fill="#0284c7" />
-                                                </g>
-
-                                                <!-- Fire Icon -->
-                                                <g transform="translate(205, 95)">
-                                                    <circle cx="18" cy="18" r="18" fill="#ffffff"
-                                                        filter="url(#shadowGen)" />
-                                                    <path
-                                                        d="M18 8 C18 8 12 14 12 19 C12 22.3 14.7 25 18 25 C21.3 25 24 22.3 24 19 C24 14 18 8 18 8 Z"
-                                                        fill="#ea580c" />
-                                                </g>
-
-                                                <!-- Flight Icon -->
-                                                <g transform="translate(190, 155)">
-                                                    <circle cx="18" cy="18" r="18" fill="#ffffff"
-                                                        filter="url(#shadowGen)" />
-                                                    <path
-                                                        d="M25 17 L19 13.5 L19 8 C19 6.9 18.1 6 17 6 C15.9 6 15 6.9 15 8 L15 13.5 L9 17 L9 19 L15 17.5 L15 22 L13 23.5 L13 25 L17 24 L21 25 L21 23.5 L19 22 L19 17.5 L25 19 Z"
-                                                        fill="#2b439b" />
-                                                </g>
-
-                                                <!-- Motor / Car Icon -->
-                                                <g transform="translate(15, 145)">
-                                                    <circle cx="18" cy="18" r="18" fill="#ffffff"
-                                                        filter="url(#shadowGen)" />
-                                                    <path
-                                                        d="M23 14 L22 10 C21.7 9.4 21 9 20.3 9 L13.7 9 C13 9 12.3 9.4 12 10 L11 14 C9.8 14.4 9 15.6 9 17 L9 24 C9 24.6 9.4 25 10 25 L11 25 C11.6 25 12 24.6 12 24 L12 23 L22 23 L22 24 C22 24.6 22.4 25 23 25 L24 25 C24.6 25 25 24.6 25 24 L25 17 C25 15.6 24.2 14.4 23 14 Z M13.5 20 C12.7 20 12 19.3 12 18.5 C12 17.7 12.7 17 13.5 17 C14.3 17 15 17.7 15 18.5 C15 19.3 14.3 20 13.5 20 Z M20.5 20 C19.7 20 19 19.3 19 18.5 C19 17.7 19.7 17 20.5 17 C21.3 17 22 17.7 22 18.5 C22 19.3 21.3 20 20.5 20 Z M12.8 14 L13.5 11 L20.5 11 L21.2 14 Z"
-                                                        fill="#059669" />
-                                                </g>
-
-                                                <!-- Central Main Blue Car & Umbrella Visual -->
-                                                <g transform="translate(68, 85)">
-                                                    <!-- Blue Car -->
-                                                    <rect x="15" y="40" width="80" height="35" rx="12" fill="#2b439b" />
-                                                    <path d="M25 40 L35 22 L75 22 L85 40 Z" fill="#1d4ed8" />
-                                                    <circle cx="35" cy="75" r="10" fill="#1e293b" />
-                                                    <circle cx="35" cy="75" r="4" fill="#94a3b8" />
-                                                    <circle cx="75" cy="75" r="10" fill="#1e293b" />
-                                                    <circle cx="75" cy="75" r="4" fill="#94a3b8" />
-                                                    <ellipse cx="23" cy="52" rx="4" ry="6" fill="#fef08a" />
-                                                    <ellipse cx="87" cy="52" rx="4" ry="6" fill="#fef08a" />
-                                                </g>
-
-                                                <!-- Protection Green Shield Badge -->
-                                                <g transform="translate(145, 125)" filter="url(#shadowGen)">
-                                                    <path
-                                                        d="M30 4 C48 4, 60 15, 60 34 C60 60, 36 76, 30 80 C24 76, 0 60, 0 34 C0 15, 12 4, 30 4 Z"
-                                                        fill="url(#shieldGradGreen)" />
-                                                    <path d="M19 38 L27 46 L42 28" stroke="#ffffff" stroke-width="5"
-                                                        stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                                                </g>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
+            <div class="ins-pm-rows">
+              <div class="ins-pm-row" data-pm-type="general">
+                <div class="ins-pm-row-main">
+                  <strong>Health · Family Floater (HL-204871)</strong>
+                  <small>Aarav &amp; Priya Shah · Annual ₹18,450</small>
                 </div>
-
-
-
-            </div>
-        </section>
-
-        <!-- CTA BANNER SECTION -->
-        <section class="ai-cta-sec">
-            <div class="container">
-                <div class="ai-cta-banner">
-                    <div class="row align-items-center gy-4">
-
-                        <!-- Left CTA text -->
-                        <div class="col-lg-6">
-                            <span class="ai-sec-tag text-white-50">— READY TO GET STARTED</span>
-                            <h2 class="text-white mt-2">
-                                Ready to Manage Your<br>
-                                Insurance Business <span class="green-text">Smarter?</span>
-                            </h2>
-
-                            <p class="desc">
-                                Bring policies, customers, renewals, agents, automation and reporting together with
-                                Insuraa.
-                            </p>
-
-                            <div>
-                                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal"
-                                    class="btn ai-btn-primary">
-                                    Book Your Free Demo <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
-
-                            <p class="mt-3 text-white-50 small mb-0">
-                                See Insuraa in action. Ask about customization.
-                            </p>
-                        </div>
-
-                        <!-- Right CTA Graphic -->
-                        <div class="col-lg-6">
-                            <div class="ai-cta-img-wrap">
-                                <img src="<?php echo base_url('assets/website/imgs/f1-contact.png'); ?>"
-                                    alt="Insuraa Smart Insurance Platform" class="img-fluid ai-cta-img">
-                            </div>
-                        </div>
-
-                    </div>
+                <div class="ins-pm-row-right">
+                  <span class="ins-fp-tag ins-fp-tag--amber">Due 5d</span>
+                  <span class="ins-fp-tag ins-fp-tag--mint">PDF</span>
                 </div>
-            </div>
-        </section>
+              </div>
 
+              <div class="ins-pm-row" data-pm-type="life">
+                <div class="ins-pm-row-main">
+                  <strong>Life · Term Protection (LF-918342)</strong>
+                  <small>R. Patel · Half-yearly installment · Verified</small>
+                </div>
+                <div class="ins-pm-row-right">
+                  <span class="ins-fp-tag ins-fp-tag--brand">Life</span>
+                  <span class="ins-fp-tag ins-fp-tag--mint">PDF</span>
+                </div>
+              </div>
+
+              <div class="ins-pm-row" data-pm-type="general">
+                <div class="ins-pm-row-main">
+                  <strong>Motor · Comprehensive (MT-882410)</strong>
+                  <small>P. Mehta · Renewed · History synced</small>
+                </div>
+                <div class="ins-pm-row-right">
+                  <span class="ins-fp-tag ins-fp-tag--mint">Active</span>
+                </div>
+              </div>
+
+              <div class="ins-pm-row" data-pm-type="general">
+                <div class="ins-pm-row-main">
+                  <strong>Fire &amp; Marine Cargo (FM-309114)</strong>
+                  <small>Surat Textiles LLP · Commercial line</small>
+                </div>
+                <div class="ins-pm-row-right">
+                  <span class="ins-fp-tag ins-fp-tag--violet">General</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ins-pm-win-foot">
+              <span>Documents, installments &amp; renewals linked</span>
+              <span>Centralized vault</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- ===== 2. Life Insurance vs General Insurance Portfolio Split ===== -->
+  <section class="ins-fp-sec" id="policy-lines" aria-labelledby="ins-pm-lines-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-head">
+        <p class="ins-fp-eyebrow">Supported Portfolio</p>
+        <h2 id="ins-pm-lines-title" class="ins-fp-display ins-fp-h2">
+          Life and General policies <b>organized together.</b>
+        </h2>
+        <p class="ins-fp-lead">
+          Track every policy line, customer record, installment mode, and attached PDF inside one clean policy register.
+        </p>
+      </div>
+
+      <div class="ins-pm-split">
+        <!-- Life Insurance Card -->
+        <article class="ins-pm-card">
+          <div class="ins-pm-card-head ins-pm-card-head--life">
+            <div class="ins-pm-card-head-left">
+              <span class="ins-fp-ico ins-fp-ico--brand" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <div>
+                <h2>Life Insurance</h2>
+                <small>Term, Endowment &amp; Long-Term Plans</small>
+              </div>
+            </div>
+            <span class="ins-fp-tag ins-fp-tag--brand">6 Modules</span>
+          </div>
+
+          <div class="ins-pm-card-body">
+            <p class="ins-pm-manage-label">Manage:</p>
+            <ul class="ins-pm-checklist">
+              <?php foreach ($life_items as $li): ?>
+                <li><?php echo $h($li); ?></li>
+              <?php endforeach; ?>
+            </ul>
+
+            <div class="ins-pm-subbar">
+              <span class="ins-pm-pill">Installment Schedules</span>
+              <span class="ins-pm-pill">Policy PDF Vault</span>
+              <span class="ins-pm-pill">Renewal Tracking</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- General Insurance Card -->
+        <article class="ins-pm-card">
+          <div class="ins-pm-card-head ins-pm-card-head--gen">
+            <div class="ins-pm-card-head-left">
+              <span class="ins-fp-ico ins-fp-ico--mint" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <div>
+                <h2>General Insurance</h2>
+                <small>Personal &amp; Commercial Coverage Lines</small>
+              </div>
+            </div>
+            <span class="ins-fp-tag ins-fp-tag--mint">All Lines</span>
+          </div>
+
+          <div class="ins-pm-card-body">
+            <p class="ins-pm-manage-label">Manage:</p>
+            <ul class="ins-pm-checklist">
+              <?php foreach ($general_items as $gi): ?>
+                <li><?php echo $h($gi); ?></li>
+              <?php endforeach; ?>
+            </ul>
+
+            <div class="ins-pm-subbar">
+              <span class="ins-pm-pill">Annual Renewals</span>
+              <span class="ins-pm-pill">Vehicle Docs Validity</span>
+              <span class="ins-pm-pill">Endorsements</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 4-Stage Policy Lifecycle Bar ===== -->
+  <section class="ins-fp-sec ins-fp-sec--sand" aria-labelledby="ins-pm-life-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-head">
+        <p class="ins-fp-eyebrow">End-to-End Flow</p>
+        <h2 id="ins-pm-life-title" class="ins-fp-display ins-fp-h2">
+          Connected from upload <b>through renewal.</b>
+        </h2>
+      </div>
+
+      <div class="ins-pm-lifecycle">
+        <article class="ins-pm-stage-card">
+          <span class="ins-pm-stage-num">01 · Capture</span>
+          <h3>AI PDF Upload</h3>
+          <p>Upload any insurer policy PDF or image to populate core policy details cleanly without manual re-entry.</p>
+        </article>
+        <article class="ins-pm-stage-card">
+          <span class="ins-pm-stage-num">02 · Organize</span>
+          <h3>Vault &amp; Client Link</h3>
+          <p>Tie every policy directly to its policyholder profile with stored policy PDFs, receipts, and KYC copies.</p>
+        </article>
+        <article class="ins-pm-stage-card">
+          <span class="ins-pm-stage-num">03 · Track</span>
+          <h3>Installments &amp; Buckets</h3>
+          <p>Stay ahead of due dates using 0–7, 8–15, and 16+ day renewal buckets and installment alerts.</p>
+        </article>
+        <article class="ins-pm-stage-card">
+          <span class="ins-pm-stage-num">04 · Audit</span>
+          <h3>Full Policy History</h3>
+          <p>Review prior renewals, insurer changes, commission logs, and policy registers anytime from one dashboard.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
+  <?php $this->load->view('website/_feature_cta', [
+      'cta_sec_url'   => base_url('ai-policy-extraction'),
+      'cta_sec_label' => 'Explore AI policy extraction',
+  ]); ?>
 </main>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('[data-pm-filter]');
+    var rows = document.querySelectorAll('[data-pm-type]');
+    if (!tabs.length || !rows.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var filter = tab.getAttribute('data-pm-filter');
+        tabs.forEach(function (t) { t.classList.toggle('is-on', t === tab); });
+        rows.forEach(function (row) {
+          var type = row.getAttribute('data-pm-type');
+          row.hidden = !(filter === 'all' || type === filter);
+        });
+      });
+    });
+  })();
+</script>

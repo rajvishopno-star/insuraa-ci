@@ -96,18 +96,31 @@ if (!empty($db_faqs) && is_array($db_faqs)) {
         if ($q === '' || $a === '') {
             continue;
         }
+        /* Skip obvious placeholder/test strings (single word or gibberish without spaces) */
+        if (strpos($q, ' ') === false || preg_match('/^(test|asdf|qwerty|gdgdfgf|hygjgjg)/i', $q)) {
+            continue;
+        }
+        $q_hay = strtolower($q);
         $hay = strtolower($q . ' ' . $a);
 
-        if (preg_match('/life and general|insurance types|health, motor|motor, fire/', $hay)) {
+        if (preg_match('/what is insuraa|who can use|why choose|growing insurance agency|ready-made saas/', $q_hay)) {
+            $cat = 'general';
+        } elseif (preg_match('/life and general|insurance types|health, motor|motor, fire/', $q_hay)) {
             $cat = 'insurance-types';
-        } elseif (preg_match('/whatsapp|integrate|existing business workflow|customis|customiz|support team|new features/', $hay)) {
+        } elseif (preg_match('/pricing|plan|cost|subscription|purchase|free demo|before purchasing/', $q_hay)) {
+            $cat = 'pricing';
+        } elseif (preg_match('/sub-agent|mobile app|agents and sub-agents|control what my agents|agent app|customer app/', $q_hay)) {
+            $cat = 'agents-customers';
+        } elseif (preg_match('/whatsapp|renewal reminders|integrate|existing business workflow|customiz|customis|support team/', $q_hay)) {
+            $cat = 'support';
+        } elseif (preg_match('/life and general|health, motor|motor, fire/', $hay)) {
+            $cat = 'insurance-types';
+        } elseif (preg_match('/whatsapp|integrate|customis|customiz|support team/', $hay)) {
             $cat = 'support';
         } elseif (preg_match('/pricing|plan|cost|subscription|purchase|free demo/', $hay)) {
             $cat = 'pricing';
-        } elseif (preg_match('/sub-agent|mobile app|agents and sub-agents|control what my agents|customer portfolio/', $hay)) {
+        } elseif (preg_match('/sub-agent|mobile app|agents and sub-agents|control what my agents/', $hay)) {
             $cat = 'agents-customers';
-        } elseif (preg_match('/what is insuraa|who can use|why choose|growing insurance agency|ready-made saas/', $hay)) {
-            $cat = 'general';
         } else {
             $cat = 'features';
         }
@@ -202,6 +215,15 @@ $faq_schema = [
     'inLanguage' => 'en-IN',
     'mainEntity' => $schema_items,
 ];
+
+$breadcrumb_schema = [
+    '@context'        => 'https://schema.org',
+    '@type'           => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => rtrim(base_url(), '/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'FAQ', 'item' => base_url('faq')],
+    ],
+];
 ?>
 
 <style>
@@ -217,13 +239,13 @@ $faq_schema = [
 
   /* ==========================================================================
      Insuraa FAQ Page
-     Design system matched to indisell.io/faq in Insuraa brand tokens
+     Exact layout & visual translation of indisell.io/faq in Insuraa Manrope + colors
      ========================================================================== */
   .ins-fq-main {
     --fq-ink: #0f1424;
     --fq-ink-2: #344054;
-    --fq-muted: #5b6478;
-    --fq-muted-2: #667085;
+    --fq-muted: #667085;
+    --fq-muted-2: #6b7589;
     --fq-sand: #f6f5f0;
     --fq-sand-line: #e6e3d9;
     --fq-brand: var(--primary-color, #2b439b);
@@ -258,7 +280,7 @@ $faq_schema = [
     }
   }
 
-  /* ===== Hero (brand-mesh + grid-lines) ===== */
+  /* ===== Hero (IndiSell brand-mesh) ===== */
   .ins-fq-hero-wrap {
     position: relative;
     overflow: hidden;
@@ -268,26 +290,14 @@ $faq_schema = [
       linear-gradient(180deg, #f6f5f0 0%, #ffffff 100%);
   }
 
-  .ins-fq-grid-lines {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(15, 20, 36, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 20, 36, 0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 90%);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 90%);
-  }
-
   .ins-fq-hero {
     position: relative;
-    padding: 132px 0 36px;
+    padding: 138px 0 40px;
   }
 
   @media (min-width: 640px) {
     .ins-fq-hero {
-      padding: 176px 0 48px;
+      padding: 176px 0 56px;
     }
   }
 
@@ -318,9 +328,9 @@ $faq_schema = [
   }
 
   .ins-fq-h1 {
-    margin: 18px 0 0;
+    margin: 20px 0 0;
     font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 500;
     line-height: 1.04;
     letter-spacing: -0.035em;
@@ -345,10 +355,9 @@ $faq_schema = [
   }
 
   .ins-fq-lead {
-    margin: 18px auto 0;
-    max-width: 40rem;
-    font-size: 16.5px;
-    line-height: 1.65;
+    margin: 20px auto 0;
+    font-size: 17px;
+    line-height: 1.625;
     color: var(--fq-muted);
   }
 
@@ -360,16 +369,17 @@ $faq_schema = [
 
   .ins-fq-lead a:hover {
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* ===== Search + Categories + Accordions Body ===== */
   .ins-fq-body-sec {
-    padding: 24px 0 48px;
+    padding: 24px 0 40px;
   }
 
   @media (min-width: 640px) {
     .ins-fq-body-sec {
-      padding: 36px 0 64px;
+      padding: 40px 0 64px;
     }
   }
 
@@ -385,7 +395,7 @@ $faq_schema = [
 
   .ins-fq-search-ico {
     position: absolute;
-    left: 18px;
+    left: 16px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--fq-muted);
@@ -394,19 +404,20 @@ $faq_schema = [
 
   .ins-fq-search-input {
     width: 100% !important;
-    height: 54px !important;
-    padding: 14px 44px 14px 48px !important;
+    height: auto !important;
+    padding: 16px 44px 16px 48px !important;
     margin: 0 !important;
     border-radius: 9999px !important;
     border: 1px solid var(--fq-sand-line) !important;
     background-color: #ffffff !important;
     font-family: inherit !important;
     font-size: 15px !important;
-    font-weight: 500;
+    font-weight: 400;
+    line-height: 1.5 !important;
     color: var(--fq-ink) !important;
     box-shadow: 0 18px 40px -28px rgba(16, 24, 40, 0.35) !important;
     outline: none !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .ins-fq-search-input::placeholder {
@@ -444,27 +455,28 @@ $faq_schema = [
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 38px;
+    margin-bottom: 40px;
   }
 
   .ins-fq-cat-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 14px;
+    gap: 6px;
+    padding: 6px 14px;
     border-radius: 9999px;
     border: 1px solid var(--fq-sand-line);
     background-color: #ffffff;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.35;
     color: var(--fq-ink);
     text-decoration: none !important;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .ins-fq-cat-pill:hover {
     border-color: var(--fq-ink);
-    transform: translateY(-1px);
+    color: var(--fq-ink);
   }
 
   .ins-fq-cat-pill.is-active {
@@ -491,38 +503,22 @@ $faq_schema = [
     display: none;
   }
 
-  .ins-fq-group-head {
+  .ins-fq-group-title {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 0 0 18px;
-  }
-
-  .ins-fq-group-ico {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    flex: none;
-    place-items: center;
-    border-radius: 10px;
-    background-color: var(--fq-brand-50);
-    color: var(--fq-brand);
-  }
-
-  .ins-fq-group-title {
-    margin: 0;
+    margin: 0 0 20px;
     font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     color: var(--fq-ink);
   }
 
-  @media (min-width: 640px) {
-    .ins-fq-group-title {
-      font-size: 25px;
-    }
+  .ins-fq-group-title svg {
+    color: var(--fq-brand);
+    flex: none;
   }
 
   .ins-fq-list {
@@ -536,7 +532,7 @@ $faq_schema = [
     background-color: var(--fq-sand);
     padding: 0 20px;
     overflow: hidden;
-    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   @media (min-width: 640px) {
@@ -550,12 +546,12 @@ $faq_schema = [
   }
 
   details.ins-fq-item:hover {
-    border-color: rgba(43, 67, 155, 0.3);
+    border-color: rgba(43, 67, 155, 0.28);
   }
 
   details.ins-fq-item[open] {
     background-color: #ffffff;
-    border-color: rgba(15, 20, 36, 0.16);
+    border-color: var(--fq-sand-line);
     box-shadow: 0 16px 40px -24px rgba(16, 24, 40, 0.3);
   }
 
@@ -568,7 +564,7 @@ $faq_schema = [
     cursor: pointer;
     font-size: 15.5px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--fq-ink);
   }
 
@@ -586,7 +582,7 @@ $faq_schema = [
     border-radius: 9999px;
     background-color: var(--fq-ink);
     color: #ffffff;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
   }
 
   details.ins-fq-item[open] .ins-fq-plus {
@@ -596,9 +592,9 @@ $faq_schema = [
 
   .ins-fq-answer {
     margin: 0;
-    padding: 0 38px 20px 0;
+    padding: 0 40px 20px 0;
     font-size: 14.5px;
-    line-height: 1.65;
+    line-height: 1.625;
     color: var(--fq-muted);
   }
 
@@ -606,7 +602,7 @@ $faq_schema = [
     display: none;
     text-align: center;
     padding: 40px 24px;
-    border-radius: 24px;
+    border-radius: 20px;
     border: 1px dashed var(--fq-sand-line);
     background-color: var(--fq-sand);
   }
@@ -642,14 +638,20 @@ $faq_schema = [
     font-weight: 700;
     text-decoration: none !important;
   }
+
+  /* Match spacing before footer pre-footer CTA cleanly */
+  .ins-fq-main ~ .ins-prefooter-outer {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
 </style>
 
 <script type="application/ld+json"><?php echo json_encode($faq_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+<script type="application/ld+json"><?php echo json_encode($breadcrumb_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
 
 <main id="main-content" class="ins-fq-main">
   <!-- ===== 1. Hero Section ===== -->
   <div class="ins-fq-hero-wrap">
-    <div class="ins-fq-grid-lines" aria-hidden="true"></div>
     <section class="ins-fq-hero" aria-labelledby="ins-fq-hero-title">
       <div class="ins-fq-container">
         <div class="ins-fq-hero-inner">
@@ -658,10 +660,10 @@ $faq_schema = [
             <?php echo (int) $total_count; ?> questions answered
           </span>
           <h1 id="ins-fq-hero-title" class="ins-fq-h1">
-            Ask us anything. <b>We probably already did.</b>
+            Ask us anything. We probably already did.
           </h1>
           <p class="ins-fq-lead">
-            Customers, policies, AI extraction, WhatsApp renewals, mobile apps, and pricing — in plain language. Can’t find yours? <a href="<?php echo $contact_url; ?>">Ask us directly</a> — our team is happy to help.
+            Customers, policies, AI extraction, WhatsApp renewals, mobile apps, and pricing — in plain language. Can’t find yours? <a href="<?php echo $contact_url; ?>">Ask us directly</a> — a human answers.
           </p>
         </div>
       </div>
@@ -673,19 +675,19 @@ $faq_schema = [
     <div class="ins-fq-container">
       <div class="ins-fq-column">
         <div class="ins-fq-search-wrap">
-          <svg class="ins-fq-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg class="ins-fq-search-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
           </svg>
           <input id="insFqSearch"
                  type="search"
                  class="ins-fq-search-input"
-                 placeholder="Search — e.g. AI extraction, WhatsApp, renewals, pricing, apps…"
+                 placeholder="Search — e.g. AI extraction, WhatsApp, renewals, pricing…"
                  aria-label="Search questions">
           <button id="insFqSearchClear" type="button" class="ins-fq-search-clear" aria-label="Clear search">×</button>
         </div>
 
-        <nav class="ins-fq-cat-nav" aria-label="FAQ categories">
+        <nav class="ins-fq-cat-nav" aria-label="FAQ sections">
           <?php foreach ($categories as $cat):
             if (empty($cat['items'])) continue;
           ?>
@@ -702,14 +704,12 @@ $faq_schema = [
           if (empty($cat['items'])) continue;
         ?>
           <section id="cat-<?php echo $h($cat['id']); ?>" class="ins-fq-group">
-            <div class="ins-fq-group-head">
-              <span class="ins-fq-group-ico" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <?php echo $cat['icon']; ?>
-                </svg>
-              </span>
-              <h2 class="ins-fq-group-title"><?php echo $h($cat['title']); ?></h2>
-            </div>
+            <h2 class="ins-fq-group-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <?php echo $cat['icon']; ?>
+              </svg>
+              <span><?php echo $h($cat['title']); ?></span>
+            </h2>
 
             <div class="ins-fq-list">
               <?php foreach ($cat['items'] as $idx => $item):

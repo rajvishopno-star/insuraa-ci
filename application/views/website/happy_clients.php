@@ -808,23 +808,128 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     color: var(--cm-navy) !important;
   }
 
-  /* ===== Band 4: Dynamic Clients Showcase (Reference 2-Column Card Design) ===== */
+  /* ===== Band 4: Next-Level Dynamic Clients Showcase (Home Page Design System) ===== */
+  .ins-cm-sec--clients {
+    position: relative;
+    padding: 65px 0;
+    background-color: var(--cm-sand);
+    border-top: 1px solid var(--cm-sand-line);
+    border-bottom: 1px solid var(--cm-sand-line);
+  }
+
+  .ins-cm-clients-bar {
+    margin: 0 auto 30px;
+    padding: 10px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--cm-line);
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 20, 36, 0.02), 0 14px 30px -24px rgba(15, 20, 36, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ins-cm-clients-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ins-cm-clients-tab {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--cm-line);
+    background-color: var(--cm-sand);
+    color: var(--cm-ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .ins-cm-clients-tab:hover {
+    border-color: var(--cm-brand);
+    color: var(--cm-brand);
+  }
+
+  .ins-cm-clients-tab.is-active {
+    border-color: var(--cm-ink);
+    background-color: var(--cm-ink);
+    color: #ffffff;
+  }
+
+  .ins-cm-clients-toolbar {
+    flex: 1 1 280px;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--cm-line);
+    background-color: var(--cm-sand);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ins-cm-clients-toolbar:focus-within {
+    background-color: #ffffff;
+    border-color: var(--cm-brand);
+    box-shadow: 0 0 0 3px rgba(43, 67, 155, 0.12);
+  }
+
+  .ins-cm-clients-toolbar svg {
+    color: var(--cm-muted);
+    flex: none;
+  }
+
+  .ins-cm-clients-search {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--cm-ink);
+  }
+
+  .ins-cm-clients-search::placeholder {
+    color: var(--cm-muted);
+  }
+
+  .ins-cm-clients-count {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 1px solid var(--cm-line);
+    color: var(--cm-brand);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
   .ins-cm-clients-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    align-items: stretch;
     gap: 18px;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .ins-cm-clients-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .ins-cm-clients-grid {
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
   }
 
@@ -834,144 +939,121 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 22px;
-    border-radius: 20px;
-    border: 1px solid #ebe8df;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid var(--cm-line);
     background-color: #ffffff;
-    box-shadow: 0 2px 10px rgba(15, 20, 36, 0.03);
-    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-  }
-
-  @media (min-width: 640px) {
-    .ins-cm-client-card {
-      padding: 26px 26px 24px;
-    }
-  }
-
-  .ins-cm-client-card::before {
-    content: "";
-    position: absolute;
-    top: -40px;
-    right: -32px;
-    width: 148px;
-    height: 148px;
-    border-radius: 50%;
-    background-color: #f3f1ea;
-    pointer-events: none;
-    transition: background-color 0.24s ease;
-  }
-
-  @media (min-width: 640px) {
-    .ins-cm-client-card::before {
-      top: -44px;
-      right: -34px;
-      width: 150px;
-      height: 150px;
-    }
-  }
-
-  .ins-cm-client-card::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3.5px;
-    background: linear-gradient(90deg, var(--cm-brand) 0%, var(--cm-mint) 100%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.24s ease;
+    box-shadow: 0 2px 6px rgba(15, 20, 36, 0.02), 0 18px 36px -26px rgba(15, 20, 36, 0.16);
+    transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
   }
 
   .ins-cm-client-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(43, 67, 155, 0.35);
-    box-shadow: 0 20px 38px -20px rgba(43, 67, 155, 0.26), 0 8px 18px -12px rgba(24, 203, 150, 0.16);
+    border-color: rgba(43, 67, 155, 0.28);
+    box-shadow: 0 8px 18px rgba(15, 20, 36, 0.04), 0 24px 44px -26px rgba(43, 67, 155, 0.24);
   }
 
-  .ins-cm-client-card:hover::after {
-    opacity: 1;
-  }
-
-  .ins-cm-client-num {
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    z-index: 1;
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: #d4d8e1;
-    font-variant-numeric: tabular-nums;
-    pointer-events: none;
-    transition: color 0.24s ease;
-  }
-
-  @media (min-width: 640px) {
-    .ins-cm-client-num {
-      top: 22px;
-      right: 26px;
-      font-size: 32px;
-    }
-  }
-
-  .ins-cm-client-card:hover .ins-cm-client-num {
-    color: #8496c7;
+  .ins-cm-client-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 46px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f0f2f6;
   }
 
   .ins-cm-client-logo-box {
-    position: relative;
-    z-index: 2;
-    width: 164px;
-    max-width: calc(100% - 92px);
-    height: 82px;
-    border-radius: 14px;
-    background-color: #ffffff;
-    border: 1px solid #ebe8df;
-    box-shadow: 0 4px 12px -4px rgba(15, 20, 36, 0.08);
-    padding: 12px 18px;
-    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    max-width: 175px;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-decoration: none !important;
-    transition: transform 0.22s ease, border-color 0.22s ease;
-  }
-
-  @media (min-width: 640px) {
-    .ins-cm-client-logo-box {
-      width: 176px;
-      height: 86px;
-    }
+    transform-origin: left center;
+    transition: transform 0.22s ease;
   }
 
   .ins-cm-client-card:hover .ins-cm-client-logo-box {
-    transform: translateY(-1px);
-    border-color: var(--cm-brand-100);
+    transform: scale(1.02);
   }
 
   .ins-cm-client-logo-box img {
+    display: block;
     max-width: 100%;
-    max-height: 100%;
+    max-height: 44px;
     width: auto;
     height: auto;
     object-fit: contain;
+    object-position: left center;
+    border-radius: 8px;
+    mix-blend-mode: multiply;
   }
 
   .ins-cm-client-fallback {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     color: var(--cm-brand);
-    text-align: center;
-    line-height: 1.2;
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .ins-cm-client-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: var(--cm-sand);
+    border: 1px solid var(--cm-sand-line);
+    color: var(--cm-muted);
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .ins-cm-client-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cm-mint);
+    flex: none;
+  }
+
+  .ins-cm-client-visit {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: var(--cm-sand);
+    border: 1px solid var(--cm-sand-line);
+    color: var(--cm-ink-2) !important;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .ins-cm-client-visit:hover {
+    background-color: var(--cm-brand);
+    border-color: var(--cm-brand);
+    color: #ffffff !important;
   }
 
   .ins-cm-client-body {
-    position: relative;
-    z-index: 1;
-    margin-top: 22px;
-    margin-bottom: 20px;
+    padding: 18px 0 20px;
     flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   .ins-cm-client-title {
@@ -1006,50 +1088,67 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
   }
 
   .ins-cm-client-foot {
-    position: relative;
-    z-index: 1;
     margin-top: auto;
-    padding: 5px;
-    border-radius: 14px;
-    background-color: #f3f1ea;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
   }
 
   .ins-cm-client-store {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 42px;
-    padding: 0 10px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    background-color: transparent;
+    gap: 7px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--cm-line);
+    background-color: #f8f9fc;
     color: var(--cm-ink) !important;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
     text-decoration: none !important;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
 
+  .ins-cm-client-store.is-live::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cm-mint);
+    flex: none;
+  }
+
   .ins-cm-client-store:hover {
+    background-color: var(--cm-navy);
+    border-color: var(--cm-navy);
+    color: #ffffff !important;
+    box-shadow: 0 10px 20px -12px rgba(11, 18, 64, 0.55);
+  }
+
+  .ins-cm-clients-empty {
+    display: none;
+    padding: 36px 24px;
+    border-radius: 24px;
+    border: 1px solid var(--cm-line);
     background-color: #ffffff;
-    border-color: var(--cm-sand-line);
-    color: var(--cm-brand) !important;
-    box-shadow: 0 2px 8px -2px rgba(15, 20, 36, 0.08);
+    text-align: center;
+    color: var(--cm-muted);
+    font-size: 15px;
   }
 
   /* ===== Band 5: Benefits Panel (Home Brand-Blue Banner Style) ===== */
   .ins-cm-band {
-    padding: 0 12px 65px;
+    padding: 65px 12px;
   }
 
   @media (min-width: 640px) {
     .ins-cm-band {
-      padding: 0 20px 65px;
+      padding: 65px 20px;
     }
   }
 
@@ -1345,7 +1444,7 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
   </section>
 
   <!-- ===== 4. Dynamic Clients Grid Showcase (Preserves home_slider_model records) ===== -->
-  <section class="ins-cm-sec" aria-labelledby="ins-cm-clients-title">
+  <section class="ins-cm-sec ins-cm-sec--clients" aria-labelledby="ins-cm-clients-title">
     <div class="ins-cm-container">
       <div class="ins-cm-head">
         <p class="ins-cm-eyebrow">Our Clients</p>
@@ -1403,7 +1502,22 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
               return $spaced !== '' ? $spaced : 'Insuraa Partner ' . ($index + 1);
           };
         ?>
-        <div class="ins-cm-clients-grid">
+        <?php if (count($clients) > 6): ?>
+          <div class="ins-cm-clients-bar">
+            <div class="ins-cm-clients-tabs" role="tablist" aria-label="Filter client showcase">
+              <button type="button" class="ins-cm-clients-tab is-active" data-client-filter="all">All Partners</button>
+              <button type="button" class="ins-cm-clients-tab" data-client-filter="apps">Live Mobile Apps</button>
+              <button type="button" class="ins-cm-clients-tab" data-client-filter="web">With Website</button>
+            </div>
+            <div class="ins-cm-clients-toolbar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="insClientsSearch" class="ins-cm-clients-search" placeholder="Search agency or partner…" aria-label="Search clients">
+              <span class="ins-cm-clients-count" id="insClientsCount"><?php echo count($clients); ?> teams</span>
+            </div>
+          </div>
+        <?php endif; ?>
+
+        <div class="ins-cm-clients-grid" id="insClientsGrid">
           <?php foreach ($clients as $i => $client):
             $raw_title = trim((string) ($client['title'] ?? ''));
             $raw_desc  = trim((string) ($client['description'] ?? ''));
@@ -1414,21 +1528,35 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
             $display_title = $derive_client_title($raw_title, $raw_desc, $link, $i);
             $badge_num     = str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
             $link_attrs    = $link !== '' ? 'target="_blank" rel="noopener noreferrer"' : '';
+            $has_apps      = ($playstore !== '' || $appstore !== '') ? '1' : '0';
+            $has_web       = $link !== '' ? '1' : '0';
           ?>
-            <article class="ins-cm-client-card">
-              <span class="ins-cm-client-num" aria-hidden="true"><?php echo $badge_num; ?></span>
+            <article class="ins-cm-client-card"
+                     data-client-name="<?php echo $h(strtolower($display_title . ' ' . $clean_desc)); ?>"
+                     data-has-apps="<?php echo $has_apps; ?>"
+                     data-has-web="<?php echo $has_web; ?>">
+              <div class="ins-cm-client-header">
+                <a href="<?php echo $link !== '' ? $h($link) : 'javascript:void(0);'; ?>"
+                   class="ins-cm-client-logo-box <?php echo $link === '' ? 'hc-no-link' : ''; ?>"
+                   data-name="Website"
+                   title="<?php echo $h($display_title); ?>"
+                   <?php echo $link_attrs; ?>>
+                  <?php if (!empty($client['logo'])): ?>
+                    <img src="<?php echo base_url($client['logo']); ?>" alt="<?php echo $h($display_title); ?>" loading="lazy" decoding="async">
+                  <?php else: ?>
+                    <span class="ins-cm-client-fallback"><?php echo $h($display_title); ?></span>
+                  <?php endif; ?>
+                </a>
 
-              <a href="<?php echo $link !== '' ? $h($link) : 'javascript:void(0);'; ?>"
-                 class="ins-cm-client-logo-box <?php echo $link === '' ? 'hc-no-link' : ''; ?>"
-                 data-name="Website"
-                 title="<?php echo $h($display_title); ?>"
-                 <?php echo $link_attrs; ?>>
-                <?php if (!empty($client['logo'])): ?>
-                  <img src="<?php echo base_url($client['logo']); ?>" alt="<?php echo $h($display_title); ?>" loading="lazy" decoding="async">
+                <?php if ($link !== ''): ?>
+                  <a href="<?php echo $h($link); ?>" class="ins-cm-client-visit" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Site</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 <?php else: ?>
-                  <span class="ins-cm-client-fallback"><?php echo $h($display_title); ?></span>
+                  <span class="ins-cm-client-badge" aria-label="Partner #<?php echo $badge_num; ?>">#<?php echo $badge_num; ?></span>
                 <?php endif; ?>
-              </a>
+              </div>
 
               <div class="ins-cm-client-body">
                 <h3 class="ins-cm-client-title">
@@ -1444,14 +1572,14 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 
               <div class="ins-cm-client-foot">
                 <a href="<?php echo $playstore !== '' ? $h($playstore) : 'javascript:void(0);'; ?>"
-                   class="ins-cm-client-store <?php echo $playstore === '' ? 'hc-no-link' : ''; ?>"
+                   class="ins-cm-client-store <?php echo $playstore !== '' ? 'is-live' : 'hc-no-link'; ?>"
                    data-name="Google Play"
                    <?php echo $playstore !== '' ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
                   <?php echo $play_svg; ?>
                   <span>Google Play</span>
                 </a>
                 <a href="<?php echo $appstore !== '' ? $h($appstore) : 'javascript:void(0);'; ?>"
-                   class="ins-cm-client-store <?php echo $appstore === '' ? 'hc-no-link' : ''; ?>"
+                   class="ins-cm-client-store <?php echo $appstore !== '' ? 'is-live' : 'hc-no-link'; ?>"
                    data-name="App Store"
                    <?php echo $appstore !== '' ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
                   <?php echo $apple_svg; ?>
@@ -1461,6 +1589,7 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
             </article>
           <?php endforeach; ?>
         </div>
+        <div class="ins-cm-clients-empty" id="insClientsEmpty">No matching client teams found.</div>
       <?php else: ?>
         <p class="text-center" style="color:var(--cm-muted);">No client showcase entries found.</p>
       <?php endif; ?>
@@ -1510,4 +1639,42 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       alert(name + ' is coming soon. Stay tuned!');
     }
   });
+
+  (function () {
+    var input = document.getElementById('insClientsSearch');
+    var grid = document.getElementById('insClientsGrid');
+    var countEl = document.getElementById('insClientsCount');
+    var emptyEl = document.getElementById('insClientsEmpty');
+    var tabs = document.querySelectorAll('.ins-cm-clients-tab[data-client-filter]');
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.ins-cm-client-card'));
+    var activeFilter = 'all';
+
+    function applyFilter() {
+      var q = input ? (input.value || '').trim().toLowerCase() : '';
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hay = card.getAttribute('data-client-name') || '';
+        var matchSearch = q === '' || hay.indexOf(q) !== -1;
+        var matchTab = activeFilter === 'all'
+          || (activeFilter === 'apps' && card.getAttribute('data-has-apps') === '1')
+          || (activeFilter === 'web' && card.getAttribute('data-has-web') === '1');
+        var visible = matchSearch && matchTab;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+      if (countEl) countEl.textContent = shown + (shown === 1 ? ' team' : ' teams');
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    if (input) input.addEventListener('input', applyFilter);
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.getAttribute('data-client-filter') || 'all';
+        tabs.forEach(function (t) { t.classList.toggle('is-active', t === btn); });
+        applyFilter();
+      });
+    });
+  })();
 </script>

@@ -50,17 +50,9 @@
 <?php endif; ?>
 <?php
 $this->load->view('website/_policy_page', [
-    'policy_slug'     => 'data-security-policy',
-    'policy_eyebrow'  => 'Security Standards',
+    'policy_eyebrow'  => 'Security',
     'policy_title_a'  => 'Data Security',
     'policy_title_b'  => 'Policy',
-    'policy_subtitle' => 'Encryption protocols, access controls, certified storage practices, and retention safeguards protecting Insuraa user data.',
-    'policy_badge'    => 'AES-256 & SSL/TLS',
-    'policy_icon'     => '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/>',
-    'policy_facts'    => [
-        'AES-256 and SSL/TLS encryption protocols',
-        'PCI-DSS compliant payment gateways',
-        'Restricted personnel access & 2FA security guidance',
-    ],
+    'policy_subtitle' => 'Last Updated: 01/01/2025',
     'policy_html'     => ob_get_clean(),
 ]);

@@ -195,7 +195,7 @@ $deeper = [
                         place. Upload a policy document and let AI fill in the details. Send renewal reminders on WhatsApp.
                     </p>
                     <div class="ih-actions">
-                        <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+                        <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>">
                             Book a free demo <span class="ih-btn-arrow"><?php echo $arrow; ?></span>
                         </a>
                         <a class="ih-btn ih-btn--ghost" href="<?php echo base_url('pricing'); ?>">See pricing</a>
@@ -434,7 +434,7 @@ $deeper = [
                             <span class="ih-ico ih-ico--solid"><?php echo $icon($t['icon'], 22); ?></span>
                             <h3 class="ih-tab-title"><?php echo $h($t['title']); ?></h3>
                             <p class="ih-tab-text"><?php echo $h($t['text']); ?></p>
-                            <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
+                            <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>">Book a free demo <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
                             <a class="ih-btn ih-btn--ghost" href="<?php echo base_url($t['url']); ?>"><?php echo $h($t['explore']); ?></a>
                         </div>
 
@@ -540,7 +540,7 @@ $deeper = [
                     <h2 id="ih-switch-title" class="ih-display ih-h2">Same agency. <b>Less paperwork.</b></h2>
                     <p class="ih-lead">Your customers, insurers and products stay the same. What changes is how policies, renewals and your team are managed day to day.</p>
                     <div class="ih-actions">
-                        <a class="ih-btn ih-btn--light" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo</a>
+                        <a class="ih-btn ih-btn--light" href="<?php echo $h($demo_href); ?>">Book a free demo</a>
                     </div>
                 </div>
                 <div class="ih-switch-table" role="table" aria-label="Agency work without and with Insuraa">
@@ -728,7 +728,7 @@ $deeper = [
             </div>
             <div class="ih-plans-foot">
                 <span>Not sure which plan fits?</span>
-                <a class="ih-link" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo <?php echo $arrow; ?></a>
+                <a class="ih-link" href="<?php echo $h($demo_href); ?>">Book a free demo <?php echo $arrow; ?></a>
                 <a class="ih-link" href="<?php echo base_url('pricing'); ?>">Compare plans in detail <?php echo $arrow; ?></a>
             </div>
         </div>
@@ -788,7 +788,7 @@ $deeper = [
                     </div>
                     <div class="ih-stack-row">
                         <span class="ih-stack-label">Messaging</span>
-                        <div class="ih-stack-pills"><a class="ih-stack-pill" href="<?php echo base_url('insurance-whatsapp-integration-software'); ?>"><i style="color:#1fa855"><?php echo $icon('chat', 14); ?></i>WhatsApp API</a></div>
+                        <div class="ih-stack-pills"><a class="ih-stack-pill" href="<?php echo base_url('insurance-whatsapp-automation'); ?>"><i style="color:#1fa855"><?php echo $icon('chat', 14); ?></i>WhatsApp API</a></div>
                     </div>
                     <div class="ih-stack-row">
                         <span class="ih-stack-label">Your tools</span>
@@ -828,7 +828,7 @@ $deeper = [
                 <div>
                     <p class="ih-eyebrow">Get started</p>
                     <h2 id="ih-start-title" class="ih-display ih-h2">Three steps <b>to get going.</b></h2>
-                    <p class="ih-lead">Prefer to see it first? <a href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">Book a free demo →</a></p>
+                    <p class="ih-lead">Prefer to see it first? <a href="<?php echo $h($demo_href); ?>">Book a free demo →</a></p>
                 </div>
                 <ol class="ih-steps">
                     <li class="ih-step"><span class="ih-step-num">1</span><h3>Book a free demo</h3><p>See Insuraa on a live call and ask how it fits the way your agency works.</p></li>

@@ -1,605 +1,554 @@
-<main>
-  <style>
-    .custapp-page {
-      font-family: inherit;
-      color: #1e293b;
-      background: #ffffff;
-      overflow-x: hidden;
-    }
+<?php
+$h = function ($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
 
-    .green-text {
-      color: var(--primary-color, #2b439b) !important;
-    }
+$demo_url      = base_url('book-demo');
+$customers_url = base_url('happy-clients');
+$arrow_svg     = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-    /* Hero Section */
-    .custapp-hero {
-      padding: 130px 0 60px;
-      background: linear-gradient(180deg, var(--secondary-light, #e8fbf5) 0%, #ffffff 100%);
-      position: relative;
-      overflow: hidden;
-    }
+$app_features = [
+    [
+        'accent' => 'mint',
+        'title'  => 'My Policies',
+        'desc'   => 'View all your active and past policies in one place.',
+        'screen' => '4 active policies across Health, Motor & Life with instant policy summary.',
+        'icon'   => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    ],
+    [
+        'accent' => 'violet',
+        'title'  => 'Documents',
+        'desc'   => 'Access your policy documents, receipts and more.',
+        'screen' => 'Download verified policy PDFs and premium payment receipts 24/7.',
+        'icon'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    ],
+    [
+        'accent' => 'brand',
+        'title'  => 'Renewals',
+        'desc'   => 'Track upcoming renewals and never miss a date.',
+        'screen' => 'See upcoming renewal dates and due premiums clearly on one calendar.',
+        'icon'   => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    ],
+    [
+        'accent' => 'amber',
+        'title'  => 'Notifications',
+        'desc'   => 'Get the latest updates and important alerts.',
+        'screen' => 'Receive instant renewal reminders and policy endorsement alerts.',
+        'icon'   => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    ],
+    [
+        'accent' => 'rose',
+        'title'  => 'Support',
+        'desc'   => 'Contact your agency for quick help.',
+        'screen' => 'One-tap call or message straight to your trusted insurance advisor.',
+        'icon'   => '<path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+    ],
+    [
+        'accent' => 'mint',
+        'title'  => 'Customer Information',
+        'desc'   => 'View and manage your personal details.',
+        'screen' => 'Review contact info, family members, and nominee records securely.',
+        'icon'   => '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    ],
+];
+?>
+<link rel="stylesheet" href="<?php echo base_url('assets/website/css/feature-pages.css?v=' . (@filemtime(FCPATH . 'assets/website/css/feature-pages.css') ?: 1)); ?>" />
 
-    .custapp-badge {
-      display: inline-flex;
+<style>
+  /* Customer Mobile App Mockup & Interactive Walkthrough */
+  .ins-ca-tagline {
+    margin: 18px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background-color: var(--fp-mint-50);
+    color: var(--fp-mint-ink);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .ins-ca-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+  }
+
+  .ins-ca-phone {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 332px;
+    padding: 10px;
+    border-radius: 36px;
+    background-color: var(--fp-ink);
+    box-shadow: 0 32px 64px -26px rgba(15, 20, 36, 0.42);
+  }
+
+  .ins-ca-screen {
+    border-radius: 28px;
+    background-color: #ffffff;
+    overflow: hidden;
+    padding-bottom: 16px;
+  }
+
+  .ins-ca-notch {
+    width: 90px;
+    height: 18px;
+    margin: 0 auto;
+    border-radius: 0 0 12px 12px;
+    background-color: var(--fp-ink);
+  }
+
+  .ins-ca-appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+
+  .ins-ca-appbar strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--fp-ink);
+  }
+
+  .ins-ca-appbar small {
+    display: block;
+    font-size: 11px;
+    color: var(--fp-muted);
+  }
+
+  .ins-ca-body {
+    padding: 0 14px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .ins-ca-card-hero {
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--fp-brand) 0%, var(--fp-navy) 100%);
+    color: #ffffff;
+  }
+
+  .ins-ca-card-hero small {
+    display: block;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.74);
+    font-weight: 700;
+  }
+
+  .ins-ca-card-hero strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .ins-ca-actions-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .ins-ca-actions-mini div {
+    padding: 9px 6px;
+    border-radius: 11px;
+    background-color: var(--fp-sand);
+    border: 1px solid var(--fp-sand-line);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--fp-ink);
+  }
+
+  .ins-ca-pols {
+    display: grid;
+    gap: 7px;
+  }
+
+  .ins-ca-pol {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--fp-line-soft);
+    background-color: #fafbfc;
+    font-size: 11.5px;
+  }
+
+  .ins-ca-pol b {
+    color: var(--fp-ink);
+  }
+
+  .ins-ca-float {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .ins-ca-float {
+      position: absolute;
+      z-index: 3;
+      display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 18px;
-      border-radius: 50px;
-      background: var(--primary-light, #eef2fb);
-      color: var(--primary-color, #2b439b);
-      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--fp-sand-line);
+      background-color: #ffffff;
+      box-shadow: 0 18px 36px -18px rgba(15, 20, 36, 0.28);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: .5px;
-      margin-bottom: 24px;
-      text-transform: uppercase;
+      color: var(--fp-ink);
     }
 
-    .custapp-badge i {
-      font-size: 13px;
+    .ins-ca-float--a {
+      top: 46px;
+      left: 8px;
     }
 
-    .custapp-hero h1 {
-      font-size: 46px;
-      line-height: 1.2;
-      font-weight: 800;
-      color: #111827;
-      margin-bottom: 20px;
+    .ins-ca-float--b {
+      bottom: 42px;
+      right: 8px;
     }
+  }
 
-    .custapp-hero p.hero-desc {
-      font-size: 16px;
-      line-height: 1.7;
-      color: #4b5563;
-      margin-bottom: 24px;
-      
+  /* Interactive Possible Features Showcase */
+  .ins-ca-showcase {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .ins-ca-showcase {
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 32px;
     }
+  }
 
-    .custapp-tagline-wrap {
-      margin-top: 20px;
+  .ins-ca-screen-panel {
+    padding: 24px;
+    border-radius: 26px;
+    background: radial-gradient(65% 70% at 95% 5%, rgba(43, 67, 155, 0.52), transparent 72%), var(--fp-navy);
+    color: #ffffff;
+    box-shadow: 0 24px 52px -28px rgba(11, 18, 64, 0.45);
+  }
+
+  @media (min-width: 960px) {
+    .ins-ca-screen-panel {
+      position: sticky;
+      top: 110px;
     }
+  }
 
-    .custapp-tagline-dash {
-      width: 28px;
-      height: 2.5px;
-      background: var(--secondary-color, #18cb96);
-      border-radius: 2px;
-      margin-bottom: 12px;
+  .ins-ca-sp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .ins-ca-sp-top strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .ins-ca-sp-box {
+    margin-top: 16px;
+    padding: 18px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    color: var(--fp-ink);
+  }
+
+  .ins-ca-sp-box strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
+
+  .ins-ca-sp-box p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--fp-muted);
+  }
+
+  .ins-ca-grid-6 {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .ins-ca-grid-6 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
+  }
 
-    .custapp-tagline {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--primary-color, #2b439b);
-      font-style: italic;
-      font-family: var(--font-sans);
-      line-height: 1.3;
-      display: inline-block;
-      position: relative;
+  .ins-ca-feat {
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--fp-sand-line);
+    background-color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ins-ca-feat:hover {
+    transform: translateY(-2px);
+    border-color: var(--fp-brand-100);
+  }
+
+  .ins-ca-feat.is-active {
+    border-color: var(--fp-brand);
+    box-shadow: var(--fp-shadow);
+  }
+
+  .ins-ca-feat h3 {
+    margin: 14px 0 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--fp-ink);
+  }
+
+  .ins-ca-feat p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--fp-muted);
+  }
+
+  /* Pocket Highlight Banner */
+  .ins-ca-pocket {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px 26px;
+    border-radius: 24px;
+    background-color: var(--fp-sand);
+    border: 1px solid var(--fp-sand-line);
+  }
+
+  @media (min-width: 768px) {
+    .ins-ca-pocket {
+      padding: 34px 40px;
     }
+  }
 
-    .custapp-tagline-curve {
-      position: absolute;
-      bottom: -8px;
-      left: 0;
-      width: 100%;
-      height: 8px;
-    }
+  .ins-ca-pocket-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
 
-    .custapp-hero-img-wrap {
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+  .ins-ca-pocket h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--fp-ink);
+    line-height: 1.25;
+  }
 
-    .custapp-hero-img {
-      max-width: 100%;
-      height: auto;
-      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.05));
-      transition: transform 0.35s ease;
-    }
+  .ins-ca-pocket h2 span {
+    color: var(--fp-brand);
+  }
+</style>
 
-    .custapp-hero-img:hover {
-      transform: translateY(-4px);
-    }
+<main id="main-content" class="ins-fp">
+  <!-- ===== 1. Hero: Customer Mobile App Preview ===== -->
+  <section class="ins-fp-hero" aria-labelledby="ins-ca-hero-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-hero-grid">
+        <div>
+          <p class="ins-fp-eyebrow">Customer App</p>
+          <h1 id="ins-ca-hero-title" class="ins-fp-display ins-fp-hero-title">
+            Give Customers Their Own <b>Insurance App.</b>
+          </h1>
+          <p class="ins-fp-lead">
+            Help customers access their insurance information and stay connected with your agency through a dedicated customer mobile experience.
+          </p>
 
-    /* Section Tag & Headers */
-    .custapp-sec-header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
+          <div class="ins-ca-tagline">
+            <span>Your agency in your customer's pocket.</span>
+          </div>
 
-    .custapp-sec-tag {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--primary-color, #2b439b);
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
+          <div class="ins-fp-actions">
+            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <span>Explore Customer App</span>
+              <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
+            </a>
+            <a href="#app-features" class="ins-fp-btn ins-fp-btn--ghost">See app features</a>
+          </div>
+        </div>
 
-    .custapp-sec-tag::before,
-    .custapp-sec-tag::after {
-      content: "";
-      display: inline-block;
-      width: 28px;
-      height: 2px;
-      background: var(--secondary-color, #18cb96);
-      border-radius: 2px;
-    }
+        <div class="ins-ca-stage" aria-hidden="true">
+          <div class="ins-ca-float ins-ca-float--a">
+            <span class="ins-fp-tag ins-fp-tag--mint">24/7 Access</span>
+            <span>Policy PDFs &amp; Receipts</span>
+          </div>
 
-    /* Possible Features Section */
-    .custapp-features-sec {
-      padding: 50px 0 40px;
-      background: #ffffff;
-    }
+          <div class="ins-ca-phone">
+            <div class="ins-ca-screen">
+              <div class="ins-ca-notch"></div>
+              <div class="ins-ca-appbar">
+                <div>
+                  <strong>Welcome, Aarav Shah</strong>
+                  <small>Shah Insurance Advisors</small>
+                </div>
+                <span class="ins-fp-sample">Sample</span>
+              </div>
 
-    .custapp-feat-card {
-      background: #ffffff;
-      border: 1px solid #edf2f7;
-      border-radius: 22px;
-      padding: 32px 28px;
-      height: 100%;
-      transition: all 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-    }
+              <div class="ins-ca-body">
+                <div class="ins-ca-card-hero">
+                  <small>My Active Portfolio</small>
+                  <strong>4 Policies Covered</strong>
+                  <div style="margin-top:8px;font-size:11px;color:var(--fp-mint);font-weight:700;">Health · Motor · Life · Travel</div>
+                </div>
 
-    .custapp-feat-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--secondary-color, #18cb96);
-      box-shadow: 0 16px 36px var(--primary-soft, rgba(43, 67, 155, 0.12));
-    }
+                <div class="ins-ca-actions-mini">
+                  <div>Policy PDFs</div>
+                  <div>Renewals</div>
+                  <div>Support</div>
+                </div>
 
-    .custapp-card-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 22px;
-      transition: transform 0.3s ease;
-    }
+                <div class="ins-ca-pols">
+                  <div class="ins-ca-pol">
+                    <b>Health · Family Floater</b>
+                    <span class="ins-fp-tag ins-fp-tag--amber">Due 5d</span>
+                  </div>
+                  <div class="ins-ca-pol">
+                    <b>Motor · Car Shield</b>
+                    <span class="ins-fp-tag ins-fp-tag--mint">PDF Saved</span>
+                  </div>
+                  <div class="ins-ca-pol">
+                    <b>Life · Term Plan</b>
+                    <span class="ins-fp-tag ins-fp-tag--brand">Active</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-    .custapp-feat-card:hover .custapp-card-icon {
-      transform: scale(1.08);
-    }
+          <div class="ins-ca-float ins-ca-float--b">
+            <span class="ins-fp-tag ins-fp-tag--brand">Connected</span>
+            <span>Direct Agency Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    /* Card Icon Color Variations */
-    .custapp-card-icon.mint {
-      background: var(--secondary-light, #e8fbf5);
-      color: var(--secondary-text, #0f8f69);
-    }
+  <!-- ===== 2. Possible Features Walkthrough + 6 Cards ===== -->
+  <section class="ins-fp-sec ins-fp-sec--sand" id="app-features" aria-labelledby="ins-ca-feat-title">
+    <div class="ins-fp-container">
+      <div class="ins-fp-head">
+        <p class="ins-fp-eyebrow">Possible Features</p>
+        <h2 id="ins-ca-feat-title" class="ins-fp-display ins-fp-h2">
+          Self-service for policyholders, <b>zero hassle for your team.</b>
+        </h2>
+        <p class="ins-fp-lead">
+          Explore what customers can view and manage directly inside the mobile app.
+        </p>
+      </div>
 
-    .custapp-card-icon.purple {
-      background: #f3e8ff;
-      color: #9333ea;
-    }
+      <div class="ins-ca-showcase">
+        <div class="ins-ca-screen-panel" aria-live="polite">
+          <div class="ins-ca-sp-top">
+            <strong>Customer App View</strong>
+            <span class="ins-fp-tag ins-fp-tag--mint">Mobile Ready</span>
+          </div>
+          <div class="ins-ca-sp-box">
+            <strong id="caScreenTitle"><?php echo $h($app_features[0]['title']); ?></strong>
+            <p id="caScreenDesc"><?php echo $h($app_features[0]['screen']); ?></p>
+          </div>
+        </div>
 
-    .custapp-card-icon.blue {
-      background: var(--primary-light, #eef2fb);
-      color: #3b82f6;
-    }
-
-    .custapp-card-icon.orange {
-      background: #fff7ed;
-      color: #f97316;
-    }
-
-    .custapp-card-icon.rose {
-      background: #ffe4e6;
-      color: #e11d48;
-    }
-
-    .custapp-card-icon.teal {
-      background: #f0fdfa;
-      color: #0d9488;
-    }
-
-    .custapp-card-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: #111827;
-      margin-bottom: 8px;
-    }
-
-    .custapp-card-desc {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #64748b;
-      margin: 0;
-    }
-
-    /* Highlight Banner Strip */
-    .custapp-highlight-sec {
-      padding: 20px 0 60px;
-      background: #ffffff;
-    }
-
-    .custapp-highlight-card {
-      background: linear-gradient(90deg, var(--primary-light, #eef2fb) 0%, var(--secondary-light, #e8fbf5) 100%);
-      border: 1px solid var(--secondary-soft, rgba(24, 203, 150, 0.35));
-      border-radius: 24px;
-      padding: 28px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: 0 6px 25px var(--primary-soft, rgba(43, 67, 155, 0.06));
-      position: relative;
-      overflow: hidden;
-    }
-
-    .custapp-highlight-left {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .custapp-highlight-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: var(--secondary-light, #e8fbf5);
-      color: var(--primary-color, #2b439b);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-    }
-
-    .custapp-highlight-divider {
-      width: 1.5px;
-      height: 48px;
-      background: #cbd5e1;
-      opacity: 0.6;
-    }
-
-    .custapp-highlight-title {
-      font-size: 25px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0;
-      line-height: 1.3;
-    }
-
-    .custapp-doodle-arrow {
-      color: var(--primary-color, #2b439b);
-      flex-shrink: 0;
-    }
-
-    /* CTA Banner Section (exact from ai_policy_extraction.php) */
-    .ai-cta-sec {
-      padding: 0px 0 70px;
-      background: #ffffff;
-    }
-
-    .ai-cta-banner {
-      background: linear-gradient(135deg, var(--primary-dark, #162457) 0%, var(--primary-color, #2b439b) 55%, var(--secondary-hover, #12a87c) 100%);
-      border-radius: 28px;
-      padding: 50px 60px;
-      color: #ffffff;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .cta-mini-dash {
-      display: inline-block;
-      width: 28px;
-      height: 3px;
-      background: var(--secondary-color, #18cb96);
-      border-radius: 2px;
-      margin-bottom: 20px;
-    }
-
-    .ai-cta-banner h2 {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-
-    .ai-cta-banner p.desc {
-      font-size: 16px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.8);
-      margin-bottom: 28px;
-      max-width: 480px;
-    }
-
-    .ai-btn-primary {
-      background: var(--secondary-color, #18cb96);
-      color: #0f172a !important;
-      border-radius: 5px;
-      padding: 13px 30px;
-      font-weight: 700;
-      font-size: 15px;
-      border: 2px solid var(--secondary-color, #18cb96);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.3s ease;
-      box-shadow: 0 8px 20px var(--secondary-soft, rgba(24, 203, 150, 0.25));
-      text-decoration: none;
-    }
-
-    .ai-btn-primary:hover {
-      background: #ffffff;
-      border-color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
-      color: var(--primary-color, #2b439b) !important;
-    }
-
-    .ai-cta-img-wrap {
-      text-align: center;
-    }
-
-    .ai-cta-img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .ai-sec-tag {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--primary-color, #2b439b);
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    /* Responsive */
-    @media (max-width: 991px) {
-      .custapp-hero {
-        padding: 100px 0 50px;
-      }
-      .custapp-hero h1 {
-        font-size: 34px;
-      }
-      .custapp-highlight-title {
-        font-size: 24px;
-      }
-      .ai-cta-banner {
-        padding: 36px 24px;
-      }
-      .ai-cta-banner h2 {
-        font-size: 28px;
-      }
-      .custapp-features-sec {
-        padding: 40px 0 30px;
-      }
-    }
-
-    @media (max-width: 767px) {
-      .custapp-highlight-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 24px 20px;
-      }
-      .custapp-highlight-left {
-        flex-direction: column;
-        gap: 16px;
-      }
-      .custapp-highlight-divider {
-        display: none;
-      }
-      .custapp-doodle-arrow {
-        transform: rotate(90deg);
-      }
-    }
-
-    @media (max-width: 575px) {
-      .custapp-hero h1 {
-        font-size: 28px;
-      }
-      .custapp-tagline {
-        font-size: 20px;
-      }
-      .custapp-highlight-title {
-        font-size: 20px;
-      }
-      .custapp-feat-card {
-        padding: 24px 20px;
-      }
-    }
-  </style>
-
-  <div class="custapp-page">
-
-    <!-- HERO SECTION -->
-    <section class="custapp-hero">
-      <div class="container">
-        <div class="row align-items-center gy-4">
-
-          <!-- Left Content -->
-          <div class="col-lg-6">
-            <span class="custapp-badge">
-              <i class="fas fa-user-circle"></i>CUSTOMER APP
-            </span>
-
-            <h1>
-              Give Customers Their<br>
-              Own <span class="green-text">Insurance App</span>
-            </h1>
-
-            <p class="hero-desc">
-              Help customers access their insurance information and stay connected with your agency through a dedicated customer mobile experience.
-            </p>
-
-            <div class="custapp-tagline-wrap">
-              <div class="custapp-tagline-dash"></div>
-              <div class="custapp-tagline">
-                Your agency in your customer's pocket.
-                <svg class="custapp-tagline-curve" viewBox="0 0 200 8" fill="none" preserveAspectRatio="none">
-                  <path d="M2,6 C60,2 140,2 198,6" stroke="#18cb96" stroke-width="2.5" stroke-linecap="round"/>
+        <div class="ins-ca-grid-6" role="tablist" aria-label="Customer app modules">
+          <?php foreach ($app_features as $idx => $feat): ?>
+            <button type="button"
+                    class="ins-ca-feat <?php echo $idx === 0 ? 'is-active' : ''; ?>"
+                    data-ca-idx="<?php echo $idx; ?>"
+                    aria-selected="<?php echo $idx === 0 ? 'true' : 'false'; ?>">
+              <span class="ins-fp-ico ins-fp-ico--<?php echo $h($feat['accent']); ?>" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <?php echo $feat['icon']; ?>
                 </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Hero Graphic -->
-          <div class="col-lg-6">
-            <div class="custapp-hero-img-wrap">
-              <img src="<?php echo base_url('assets/website/imgs/customer_app_hero.png'); ?>" alt="Give Customers Their Own Insurance App - Insuraa" class="img-fluid custapp-hero-img">
-            </div>
-          </div>
-
+              </span>
+              <h3><?php echo $h($feat['title']); ?></h3>
+              <p><?php echo $h($feat['desc']); ?></p>
+            </button>
+          <?php endforeach; ?>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- POSSIBLE FEATURES SECTION -->
-    <section class="custapp-features-sec">
-      <div class="container">
-
-        <!-- Section Tag -->
-        <div class="custapp-sec-header">
-          <span class="custapp-sec-tag">POSSIBLE FEATURES</span>
-        </div>
-
-        <div class="row g-4">
-
-          <!-- Card 1: My Policies -->
-          <div class="col-lg-4 col-md-6 col-12">
-            <div class="custapp-feat-card">
-              <div class="custapp-card-icon mint">
-                <i class="fas fa-file-alt"></i>
-              </div>
-              <h3 class="custapp-card-title">My Policies</h3>
-              <p class="custapp-card-desc">View all your active and past policies in one place.</p>
-            </div>
-          </div>
-
-          <!-- Card 2: Documents -->
-          <div class="col-lg-4 col-md-6 col-12">
-            <div class="custapp-feat-card">
-              <div class="custapp-card-icon purple">
-                <i class="fas fa-file-invoice"></i>
-              </div>
-              <h3 class="custapp-card-title">Documents</h3>
-              <p class="custapp-card-desc">Access your policy documents, receipts and more.</p>
-            </div>
-          </div>
-
-          <!-- Card 3: Renewals -->
-          <div class="col-lg-4 col-md-6 col-12">
-            <div class="custapp-feat-card">
-              <div class="custapp-card-icon blue">
-                <i class="far fa-calendar-alt"></i>
-              </div>
-              <h3 class="custapp-card-title">Renewals</h3>
-              <p class="custapp-card-desc">Track upcoming renewals and never miss a date.</p>
-            </div>
-          </div>
-
-          <!-- Card 4: Notifications -->
-          <div class="col-lg-4 col-md-6 col-12">
-            <div class="custapp-feat-card">
-              <div class="custapp-card-icon orange">
-                <i class="fas fa-bell"></i>
-              </div>
-              <h3 class="custapp-card-title">Notifications</h3>
-              <p class="custapp-card-desc">Get the latest updates and important alerts.</p>
-            </div>
-          </div>
-
-          <!-- Card 5: Support -->
-          <div class="col-lg-4 col-md-6 col-12">
-            <div class="custapp-feat-card">
-              <div class="custapp-card-icon rose">
-                <i class="fas fa-headset"></i>
-              </div>
-              <h3 class="custapp-card-title">Support</h3>
-              <p class="custapp-card-desc">Contact your agency for quick help.</p>
-            </div>
-          </div>
-
-          <!-- Card 6: Customer Information -->
-          <div class="col-lg-4 col-md-6 col-12">
-            <div class="custapp-feat-card">
-              <div class="custapp-card-icon teal">
-                <i class="fas fa-user-circle"></i>
-              </div>
-              <h3 class="custapp-card-title">Customer Information</h3>
-              <p class="custapp-card-desc">View and manage your personal details.</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- HIGHLIGHT CALLOUT BANNER STRIP -->
-    <section class="custapp-highlight-sec">
-      <div class="container">
-        <div class="custapp-highlight-card">
-          <div class="custapp-highlight-left">
-            <div class="custapp-highlight-icon">
-              <i class="fas fa-mobile-alt"></i>
-            </div>
-            <div class="custapp-highlight-divider"></div>
-            <h2 class="custapp-highlight-title">
-              Your agency in your <span class="green-text">customer's pocket.</span>
-            </h2>
-          </div>
-          <div class="custapp-doodle-arrow">
-            <svg width="68" height="42" viewBox="0 0 68 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M58 8 C42 16, 22 28, 6 36 M6 36 L18 33 M6 36 L14 23" stroke="#18cb96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ===== 3. Highlight Callout Strip ===== -->
+  <section class="ins-fp-sec" aria-labelledby="ins-ca-pocket-title">
+    <div class="ins-fp-container">
+      <div class="ins-ca-pocket">
+        <div class="ins-ca-pocket-left">
+          <span class="ins-fp-ico ins-fp-ico--mint" style="width:52px;height:52px;" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>
             </svg>
-          </div>
+          </span>
+          <h2 id="ins-ca-pocket-title">Your agency in your <span>customer's pocket.</span></h2>
         </div>
+
+        <a href="<?php echo $customers_url; ?>" class="ins-fp-btn ins-fp-btn--primary">
+          <span>See customer management</span>
+          <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- CTA BANNER SECTION (Exact from ai_policy_extraction.php) -->
-    <section class="ai-cta-sec">
-      <div class="container">
-        <div class="ai-cta-banner">
-          <div class="row align-items-center gy-4">
-
-            <!-- Left CTA text -->
-            <div class="col-lg-6">
-              <span class="ai-sec-tag text-white-50">— READY TO GET STARTED</span>
-              <h2 class="text-white">
-                Ready to Manage Your<br>
-                Insurance Business <span class="green-text">Smarter?</span>
-              </h2>
-
-              <p class="desc">
-                Bring policies, customers, renewals, agents, automation and reporting together with Insuraa.
-              </p>
-
-              <div>
-                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="btn ai-btn-primary">
-                  Book Your Free Demo <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-
-              <p class="mt-3 text-white-50 small mb-0">
-                See Insuraa in action. Ask about customization.
-              </p>
-            </div>
-
-            <!-- Right CTA Graphic -->
-            <div class="col-lg-6">
-              <div class="ai-cta-img-wrap">
-                <img src="<?php echo base_url('assets/website/imgs/f1-contact.png'); ?>" alt="Insuraa Smart Insurance Platform" class="img-fluid ai-cta-img">
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </div>
+  <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
+  <?php $this->load->view('website/_feature_cta', [
+      'cta_sec_url'   => base_url('insurance-agent'),
+      'cta_sec_label' => 'Explore Agent App',
+  ]); ?>
 </main>
+
+<script>
+  (function () {
+    var data = <?php echo json_encode(array_map(function ($x) {
+        return ['title' => $x['title'], 'screen' => $x['screen']];
+    }, $app_features)); ?>;
+    var btns = document.querySelectorAll('[data-ca-idx]');
+    var tEl = document.getElementById('caScreenTitle');
+    var dEl = document.getElementById('caScreenDesc');
+    if (!btns.length || !tEl) return;
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(btn.getAttribute('data-ca-idx'), 10);
+        var item = data[idx];
+        if (!item) return;
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tEl.textContent = item.title;
+        dEl.textContent = item.screen;
+      });
+    });
+  })();
+</script>

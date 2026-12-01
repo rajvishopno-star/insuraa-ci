@@ -50,17 +50,9 @@
 <?php endif; ?>
 <?php
 $this->load->view('website/_policy_page', [
-    'policy_slug'     => 'privacy-policy',
-    'policy_eyebrow'  => 'Privacy & Data Protection',
+    'policy_eyebrow'  => 'Legal',
     'policy_title_a'  => 'Privacy',
     'policy_title_b'  => 'Policy',
-    'policy_subtitle' => 'How Insuraa collects, uses, shares, and protects personal, transaction, and device information across our platform.',
-    'policy_badge'    => 'Transparent Usage',
-    'policy_icon'     => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.2"/><path d="M9.5 16c.6-1.4 4.4-1.4 5 0"/>',
-    'policy_facts'    => [
-        'We do not sell your personal information',
-        'Access, update, or deletion rights supported',
-        'Privacy inquiries answered at support@insuraa.in',
-    ],
+    'policy_subtitle' => 'Last Updated: 01/01/2025',
     'policy_html'     => ob_get_clean(),
 ]);

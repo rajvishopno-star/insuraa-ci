@@ -50,17 +50,9 @@
 <?php endif; ?>
 <?php
 $this->load->view('website/_policy_page', [
-    'policy_slug'     => 'terms-conditions',
-    'policy_eyebrow'  => 'Platform Agreement',
+    'policy_eyebrow'  => 'Legal',
     'policy_title_a'  => 'Terms &',
     'policy_title_b'  => 'Conditions',
-    'policy_subtitle' => 'Rules and responsibilities governing access to Insuraa services, account security, subscriptions, and policy workflows.',
-    'policy_badge'    => 'Service Terms',
-    'policy_icon'     => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/>',
-    'policy_facts'    => [
-        'Authorized payment & subscription terms',
-        'Account confidentiality & lawful use standards',
-        'Clear policy verification & liability boundaries',
-    ],
+    'policy_subtitle' => 'Last Updated: 01/01/2025',
     'policy_html'     => ob_get_clean(),
 ]);

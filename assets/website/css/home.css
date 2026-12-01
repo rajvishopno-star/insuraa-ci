@@ -568,13 +568,20 @@ a.ih-stack-pill:hover { border-color: var(--ih-ink); color: var(--ih-ink); }
 @media (min-width: 1100px) { .ih-deeper { grid-template-columns: repeat(4, 1fr); } }
 .ih-deep { position: relative; display: flex; gap: 14px; height: 100%; padding: 20px; border: 1px solid var(--ih-line); border-radius: 18px; background: #fff; transition: border-color .2s, box-shadow .2s; }
 .ih-deep:hover { border-color: var(--ih-brand-100); box-shadow: var(--ih-shadow); }
-.ih-deep .ih-ico { width: 40px; height: 40px; border-radius: 12px; background: #f9fafb; color: var(--ih-ink); box-shadow: inset 0 0 0 1px var(--ih-line); }
+.ih-deep .ih-ico { width: 40px; height: 40px; border-radius: 12px; background: #f9fafb; color: var(--ih-ink); box-shadow: inset 0 0 0 1px var(--ih-line); transition: background-color .2s, color .2s, box-shadow .2s; }
+.ih-deep:hover .ih-ico { background: var(--ih-brand-50); color: var(--ih-brand); box-shadow: inset 0 0 0 1px var(--ih-brand-100); }
 .ih .ih-deep h3 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
-.ih-deep h3 a { color: var(--ih-ink); }
+.ih .ih-deep h3 a { color: var(--ih-ink); transition: color .2s; }
+.ih .ih-deep:hover h3 a,
+.ih .ih-deep h3 a:hover,
+.ih .ih-deep h3 a:focus,
+.ih .ih-deep h3 a:focus-visible { color: var(--ih-brand); text-decoration: none; }
+.ih .ih-deep h3 a svg { transition: transform .2s; flex: none; }
+.ih .ih-deep:hover h3 a svg { transform: translateX(3px); }
 .ih-deep h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .ih .ih-deep h3 a:focus-visible { box-shadow: none; }
 .ih-deep:focus-within { box-shadow: var(--ih-focus); }
-.ih-deep p { margin: 4px 0 0; color: var(--ih-muted); font-size: 13.5px; line-height: 1.5; }
+.ih .ih-deep p { margin: 4px 0 0; color: var(--ih-muted); font-size: 13.5px; line-height: 1.5; }
 
 /* ==========================================================================
    16. Get started (three steps)

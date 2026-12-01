@@ -1238,9 +1238,47 @@ if (!empty($office_maplink)) {
         return;
       }
 
+      var waLines = [
+        'Hello Insuraa Team,',
+        '',
+        'I am contacting you through the Insuraa website.',
+        '',
+        'Name: ' + name,
+        'Mobile Number: ' + mobile,
+        'Email: ' + email,
+        'Company/Agency Name: ' + company,
+        'City: ' + city,
+        'Subject: ' + inquiryType,
+        'Message: ' + rawMessage,
+        '',
+        'Please get back to me.'
+      ];
+
+      var waNumber = '917016268071';
+      var waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waLines.join('\n'));
+
       var composedMessage = 'Topic: ' + inquiryType + '\nEmail: ' + email + '\n\n' + rawMessage;
 
       setLoading(true);
+
+      var waWin = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!waWin || waWin.closed || typeof waWin.closed === 'undefined') {
+        window.location.href = waUrl;
+      }
+
+      form.reset();
+      if (reasonSelect) reasonSelect.classList.add('is-placeholder');
+      notifyUser('Redirecting to WhatsApp with your message...', 'success');
+
+      var payloadData = {
+        name: name,
+        email: email,
+        mobile: mobile,
+        company: company,
+        city: city,
+        inquiry_type: inquiryType,
+        message: composedMessage
+      };
 
       var ajaxFn = (window.jQuery && window.jQuery.ajax) ? window.jQuery.ajax : null;
       if (ajaxFn) {
@@ -1248,63 +1286,24 @@ if (!empty($office_maplink)) {
           url: 'https://crm.insuraa.in/add-demo-lead',
           type: 'POST',
           dataType: 'json',
-          data: {
-            name: name,
-            email: email,
-            mobile: mobile,
-            company: company,
-            city: city,
-            inquiry_type: inquiryType,
-            message: composedMessage
-          },
-          success: function (response) {
-            if (response && response.status) {
-              form.reset();
-              if (reasonSelect) reasonSelect.classList.add('is-placeholder');
-              notifyUser(response.message || 'Thank you! We received your message and will reply within one working day.', 'success');
-            } else {
-              notifyUser((response && response.message) || 'Could not submit your message. Please try again.', 'error');
-            }
-          },
-          error: function () {
-            notifyUser('Something went wrong. Please try again or reach us on WhatsApp.', 'error');
-          },
+          data: payloadData,
           complete: function () {
             setLoading(false);
           }
         });
-      } else {
-        var payload = new URLSearchParams({
-          name: name,
-          email: email,
-          mobile: mobile,
-          company: company,
-          city: city,
-          inquiry_type: inquiryType,
-          message: composedMessage
-        });
-
+      } else if (typeof window.fetch === 'function') {
         fetch('https://crm.insuraa.in/add-demo-lead', {
           method: 'POST',
+          keepalive: true,
           headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-          body: payload.toString()
+          body: new URLSearchParams(payloadData).toString()
         })
-          .then(function (res) { return res.json(); })
-          .then(function (response) {
-            if (response && response.status) {
-              form.reset();
-              if (reasonSelect) reasonSelect.classList.add('is-placeholder');
-              notifyUser(response.message || 'Thank you! We received your message and will reply within one working day.', 'success');
-            } else {
-              notifyUser((response && response.message) || 'Could not submit your message. Please try again.', 'error');
-            }
-          })
-          .catch(function () {
-            notifyUser('Something went wrong. Please try again or reach us on WhatsApp.', 'error');
-          })
+          .catch(function () {})
           .finally(function () {
             setLoading(false);
           });
+      } else {
+        setLoading(false);
       }
     });
   })();

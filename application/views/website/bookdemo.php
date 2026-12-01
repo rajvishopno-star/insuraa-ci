@@ -827,15 +827,15 @@ $wa_url = !empty($wa_digits)
       var cityEl = document.getElementById('bd_city');
       var messageEl = document.getElementById('bd_message');
 
-      var name = nameEl.value.trim();
-      var company = companyEl.value.trim();
-      var email = emailEl.value.trim();
-      var mobile = mobileEl.value.trim();
-      var city = cityEl.value.trim();
+      var name = nameEl ? nameEl.value.trim() : '';
+      var company = companyEl ? companyEl.value.trim() : '';
+      var email = emailEl ? emailEl.value.trim() : '';
+      var mobile = mobileEl ? mobileEl.value.trim() : '';
+      var city = cityEl ? cityEl.value.trim() : '';
       var businessType = businessTypeEl ? businessTypeEl.value.trim() : '';
       var teamSize = teamSizeEl ? teamSizeEl.value.trim() : '';
       var preferredDate = dateEl ? dateEl.value.trim() : '';
-      var rawMessage = messageEl.value.trim();
+      var rawMessage = messageEl ? messageEl.value.trim() : '';
 
       var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       var mobileDigits = mobile.replace(/\D+/g, '');
@@ -864,19 +864,19 @@ $wa_url = !empty($wa_digits)
         mobileEl.focus();
         return;
       }
-      if (!city) {
+      if (cityEl && !city) {
         cityEl.classList.add('is-invalid');
         notifyUser('Please enter your city.', 'error');
         cityEl.focus();
         return;
       }
-      if (!businessType) {
+      if (businessTypeEl && !businessType) {
         businessTypeEl.classList.add('is-invalid');
         notifyUser('Please select your insurance business type.', 'error');
         businessTypeEl.focus();
         return;
       }
-      if (!teamSize) {
+      if (teamSizeEl && !teamSize) {
         teamSizeEl.classList.add('is-invalid');
         notifyUser('Please select the number of agents or employees.', 'error');
         teamSizeEl.focus();
@@ -898,19 +898,52 @@ $wa_url = !empty($wa_digits)
         return;
       }
 
+      var waLines = [
+        'Hello Insuraa Team,',
+        '',
+        'I would like to book a free demo of Insuraa Insurance Management Software.',
+        '',
+        'Name: ' + name,
+        'Mobile Number: ' + mobile,
+        'Email: ' + email,
+        'Company/Agency Name: ' + company
+      ];
+      if (city) {
+        waLines.push('City: ' + city);
+      }
+      if (businessType) {
+        waLines.push('Business Type: ' + businessType);
+      }
+      if (teamSize) {
+        waLines.push('Team Size: ' + teamSize);
+      }
+      if (preferredDate) {
+        waLines.push('Preferred Demo Date: ' + preferredDate);
+      }
+      waLines.push(
+        'Additional Details: ' + rawMessage,
+        '',
+        'Please contact me regarding the demo.'
+      );
+
+      var waNumber = '917016268071';
+      var waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waLines.join('\n'));
+
       var detailsLines = [
         'Source: Book Free Demo Page',
-        'Email: ' + email,
-        'Business Type: ' + businessType,
-        'Team Size: ' + teamSize
+        'Email: ' + email
       ];
+      if (businessType) {
+        detailsLines.push('Business Type: ' + businessType);
+      }
+      if (teamSize) {
+        detailsLines.push('Team Size: ' + teamSize);
+      }
       if (preferredDate) {
         detailsLines.push('Preferred Demo Date: ' + preferredDate);
       }
       detailsLines.push('', rawMessage);
       var composedMessage = detailsLines.join('\n');
-
-      setLoading(true);
 
       var postData = {
         name: name,
@@ -924,6 +957,18 @@ $wa_url = !empty($wa_digits)
         message: composedMessage
       };
 
+      setLoading(true);
+
+      var waWin = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!waWin || waWin.closed || typeof waWin.closed === 'undefined') {
+        window.location.href = waUrl;
+      }
+
+      form.reset();
+      syncSelectPlaceholder(businessTypeEl);
+      syncSelectPlaceholder(teamSizeEl);
+      notifyUser('Redirecting to WhatsApp with your demo details...', 'success');
+
       var ajaxFn = (window.jQuery && window.jQuery.ajax) ? window.jQuery.ajax : null;
       if (ajaxFn) {
         ajaxFn({
@@ -931,46 +976,23 @@ $wa_url = !empty($wa_digits)
           type: 'POST',
           dataType: 'json',
           data: postData,
-          success: function (response) {
-            if (response && response.status) {
-              form.reset();
-              syncSelectPlaceholder(businessTypeEl);
-              syncSelectPlaceholder(teamSizeEl);
-              notifyUser(response.message || 'Demo booked! Our team will contact you within one working day.', 'success');
-            } else {
-              notifyUser((response && response.message) || 'Could not submit your demo request. Please try again.', 'error');
-            }
-          },
-          error: function () {
-            notifyUser('Something went wrong while booking your demo. Please try again or reach us via WhatsApp.', 'error');
-          },
           complete: function () {
             setLoading(false);
           }
         });
-      } else {
+      } else if (typeof window.fetch === 'function') {
         fetch('https://crm.insuraa.in/add-demo-lead', {
           method: 'POST',
+          keepalive: true,
           headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
           body: new URLSearchParams(postData).toString()
         })
-          .then(function (res) { return res.json(); })
-          .then(function (response) {
-            if (response && response.status) {
-              form.reset();
-              syncSelectPlaceholder(businessTypeEl);
-              syncSelectPlaceholder(teamSizeEl);
-              notifyUser(response.message || 'Demo booked! Our team will contact you within one working day.', 'success');
-            } else {
-              notifyUser((response && response.message) || 'Could not submit your demo request. Please try again.', 'error');
-            }
-          })
-          .catch(function () {
-            notifyUser('Something went wrong while booking your demo. Please try again or reach us via WhatsApp.', 'error');
-          })
+          .catch(function () {})
           .finally(function () {
             setLoading(false);
           });
+      } else {
+        setLoading(false);
       }
     });
   })();

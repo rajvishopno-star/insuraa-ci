@@ -148,7 +148,7 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                                         </span>
                                     </a>
 
-                                    <a href="<?php echo base_url('#faq'); ?>"
+                                    <a href="<?php echo base_url('faq'); ?>"
                                         class="ins-mega-item"
                                         role="menuitem">
                                         <span class="ins-mega-icon" aria-hidden="true">
