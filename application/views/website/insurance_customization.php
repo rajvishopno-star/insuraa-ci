@@ -453,7 +453,7 @@ $custom_items = [
           </div>
         </div>
 
-        <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-fp-btn ins-fp-btn--primary">
+        <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
           <span>Talk About Your Requirements</span>
           <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
         </a>

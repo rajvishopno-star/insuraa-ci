@@ -1865,33 +1865,24 @@ $compare_rows = [
               <span class="ins-pr-res-cap" id="insPrEstCap">Up to 1,000 customers</span>
             </div>
 
-            <?php if (!empty($wa_base)): ?>
-              <a id="insPrCalcWaBtn"
-                 class="ins-pr-res-cta"
-                 href="<?php echo $h($wa_base . '?text=' . rawurlencode('Hi Insuraa team, I estimated ~12 hrs/month saved for 450 customers and want details on the Business plan.')); ?>"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                <span>Get plan quote on WhatsApp</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6"></path>
-                </svg>
-              </a>
-              <div class="ins-pr-res-foot">
-                <span>Estimate based on your inputs</span>
-                <a id="insPrCalcPlanLink" href="<?php echo base_url('contact-us?plan=2'); ?>">Proceed with Business →</a>
-              </div>
-            <?php else: ?>
-              <a id="insPrCalcDemoBtn" class="ins-pr-res-cta" href="<?php echo base_url('book-demo'); ?>">
-                <span>Book a free demo</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6"></path>
-                </svg>
-              </a>
-              <div class="ins-pr-res-foot">
-                <span>Estimate based on your inputs</span>
-                <a id="insPrCalcPlanLink" href="<?php echo base_url('contact-us?plan=2'); ?>">Request quote →</a>
-              </div>
-            <?php endif; ?>
+            <?php
+            $estimator_wa_base = 'https://wa.me/917016268071';
+            $estimator_wa_default_msg = 'Hello Insuraa team, I estimated ~12 hrs/month saved for 450 customers (120 policies/month) and would like a quote for the Business (₹9,999) plan.';
+            ?>
+            <a id="insPrCalcWaBtn"
+               class="ins-pr-res-cta"
+               href="<?php echo $h($estimator_wa_base . '?text=' . rawurlencode($estimator_wa_default_msg)); ?>"
+               target="_blank"
+               rel="noopener noreferrer">
+              <span>Get plan quote on WhatsApp</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <div class="ins-pr-res-foot">
+              <span>Estimate based on your inputs</span>
+              <a id="insPrCalcPlanLink" href="<?php echo base_url('contact-us?plan=2'); ?>">Proceed with Business →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1929,7 +1920,7 @@ $compare_rows = [
     var planLink    = document.getElementById('insPrCalcPlanLink');
     var presetBtns  = document.querySelectorAll('.ins-pr-preset-btn');
 
-    var waBase      = <?php echo json_encode($wa_base); ?>;
+    var waBase      = 'https://wa.me/917016268071';
     var contactBase = <?php echo json_encode(base_url('contact-us')); ?>;
     var shownHours  = 12;
     var animFrame   = null;
@@ -2016,8 +2007,8 @@ $compare_rows = [
       estCapEl.textContent  = capLabel;
 
       if (waBtn && waBase) {
-        var msg = 'Hi Insuraa team, I estimated ~' + monthlyHours + ' hrs/month saved for ' +
-          customers.toLocaleString('en-IN') + ' customers (' + policies + ' policies/month) and would like details on ' + planLabel + '.';
+        var msg = 'Hello Insuraa team, I estimated ~' + monthlyHours + ' hrs/month saved for ' +
+          customers.toLocaleString('en-IN') + ' customers (' + policies + ' policies/month) and would like a quote for the ' + planLabel + ' plan.';
         waBtn.href = waBase + '?text=' + encodeURIComponent(msg);
       }
 

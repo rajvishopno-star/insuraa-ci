@@ -495,13 +495,16 @@ if (!$hide_global_faq) {
     gap: 10px;
     height: 56px;
     padding: 0 28px;
+    border: 0;
     border-radius: 9999px;
     background-color: #ffffff;
     color: #0f172a !important;
+    font-family: inherit;
     font-size: 16px;
     font-weight: 600;
     text-decoration: none !important;
     white-space: nowrap;
+    cursor: pointer;
     box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -982,21 +985,230 @@ if (!$hide_global_faq) {
     </p>
 
     <div class="ins-prefooter-actions">
-      <a class="ins-prefooter-btn-primary" href="<?php echo base_url('book-demo'); ?>">
-        <span>Book a free demo</span>
-        <span class="ins-prefooter-btn-arrow" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6"></path>
-          </svg>
-        </span>
-      </a>
+      <?php $is_home_page = (isset($page) && $page === 'Home') || (function_exists('get_instance') && ($ci_hm =& get_instance()) && isset($ci_hm->uri) && trim((string) $ci_hm->uri->uri_string(), '/') === ''); ?>
+      <?php if ($is_home_page): ?>
+        <button type="button"
+                id="insWatchDemoBtn"
+                class="ins-prefooter-btn-primary"
+                aria-haspopup="dialog"
+                aria-controls="insWatchDemoModal">
+          <span>Watch Demo</span>
+          <span class="ins-prefooter-btn-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </span>
+        </button>
+      <?php else: ?>
+        <a class="ins-prefooter-btn-primary" href="<?php echo base_url('book-demo'); ?>">
+          <span>Book a free demo</span>
+          <span class="ins-prefooter-btn-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+      <?php endif; ?>
 
-      <a class="ins-prefooter-btn-secondary" href="<?php echo base_url('features'); ?>">
-        <span>See every feature</span>
+      <a class="ins-prefooter-btn-secondary" href="<?php echo base_url('book-demo'); ?>">
+        <span>Start Free Trail</span>
       </a>
     </div>
   </div>
 </section>
+<?php if ($is_home_page): ?>
+<style>
+  .ins-wd-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(11, 18, 64, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+
+  .ins-wd-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .ins-wd-dialog {
+    width: 100%;
+    max-width: 920px;
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: #0f1424;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.72);
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .ins-wd-modal.is-open .ins-wd-dialog {
+    transform: translateY(0) scale(1);
+  }
+
+  .ins-wd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .ins-wd-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .ins-wd-title::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: var(--secondary-color, #18cb96);
+    flex: none;
+  }
+
+  .ins-wd-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .ins-wd-close:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0f1424;
+  }
+
+  .ins-wd-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000000;
+  }
+
+  .ins-wd-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 575px) {
+    .ins-wd-modal {
+      padding: 12px;
+    }
+
+    .ins-wd-dialog {
+      border-radius: 16px;
+    }
+
+    .ins-wd-bar {
+      padding: 11px 14px;
+    }
+  }
+</style>
+
+<div id="insWatchDemoModal"
+     class="ins-wd-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-hidden="true"
+     aria-labelledby="insWatchDemoTitle">
+  <div class="ins-wd-dialog">
+    <div class="ins-wd-bar">
+      <p id="insWatchDemoTitle" class="ins-wd-title">Insuraa Product Demo</p>
+      <button type="button" id="insWatchDemoClose" class="ins-wd-close" aria-label="Close demo video">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="ins-wd-frame">
+      <iframe id="insWatchDemoIframe"
+              src=""
+              data-embed-src="https://www.youtube.com/embed/bDW25cQSd3A?autoplay=1&amp;rel=0"
+              title="Insuraa Insurance Management Software Demo"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var openBtn  = document.getElementById('insWatchDemoBtn');
+    var modal    = document.getElementById('insWatchDemoModal');
+    var closeBtn = document.getElementById('insWatchDemoClose');
+    var iframe   = document.getElementById('insWatchDemoIframe');
+    if (!openBtn || !modal || !closeBtn || !iframe) return;
+
+    var embedSrc = iframe.getAttribute('data-embed-src') || 'https://www.youtube.com/embed/bDW25cQSd3A';
+    var prevOverflow = '';
+
+    function openModal() {
+      prevOverflow = document.body.style.overflow || '';
+      iframe.setAttribute('src', embedSrc);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      iframe.setAttribute('src', '');
+      document.body.style.overflow = prevOverflow;
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  })();
+</script>
+<?php endif; ?>
 <?php endif; ?>
 
 <!-- Footer Area (Indisell Layout Replicated with Insuraa Brand & Dynamic Content) -->

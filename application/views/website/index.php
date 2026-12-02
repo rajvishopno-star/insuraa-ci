@@ -128,7 +128,7 @@ $tabs = [
         'id' => 'report', 'tab' => 'Report', 'icon' => 'chart',
         'title' => 'Reports and dashboard',
         'text' => 'See the state of the agency on one dashboard, and open the reports you need for policies, premiums, renewals and commission.',
-        'url' => 'insurance-reporting-analytics-software', 'explore' => 'Explore reports',
+        'url' => 'insurance-reports', 'explore' => 'Explore reports',
         'points' => [
             ['Policy register', 'Every policy in one filterable list.'],
             ['Upcoming installments', 'Premiums falling due across the book.'],
