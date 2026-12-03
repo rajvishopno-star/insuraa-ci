@@ -430,59 +430,35 @@ $video_id = 'bDW25cQSd3A';
                 <p class="ih-eyebrow"><?php echo t('home.apps.eyebrow'); ?></p>
                 <h2 id="ih-apps-title" class="ih-display ih-h2"><?php echo t_html('home.apps.title'); ?></h2>
             </div>
-            <ul class="ih-grid-4">
-                <li class="ih-trust"><span class="ih-ico ih-ico--mint"><?php echo $icon('lock', 20); ?></span><h3>Encrypted</h3><p>Data is encrypted with SSL/TLS in transit and AES-256, as set out in the Insuraa data security policy.</p></li>
-                <li class="ih-trust"><span class="ih-ico"><?php echo $icon('shield', 20); ?></span><h3>Access by role</h3><p>Role-based permissions decide what each admin, staff member, agent and sub-agent can view, create, edit or delete.</p></li>
-                <li class="ih-trust"><span class="ih-ico ih-ico--amber"><?php echo $icon('download', 20); ?></span><h3>Your data, exportable</h3><p>Data export is included from the Basic plan, so your customer and policy records stay yours.</p></li>
-                <li class="ih-trust"><span class="ih-ico ih-ico--violet"><?php echo $icon('pin', 20); ?></span><h3>Built in India</h3><p>Developed by Digitalks Techno LLP in Surat for Indian insurance agents, sub-agents and agencies.</p></li>
-            </ul>
-            <div class="ih-center"><a class="ih-link ih-link--ink" href="<?php echo base_url('data-security-policy'); ?>">Read the data security policy <?php echo $arrow; ?></a></div>
-        </div>
-    </section>
-
-    <!-- ======================================================= 14. PLATFORMS -->
-    <section class="ih-section ih-section--sand" id="mobile-apps" aria-labelledby="ih-stack-title">
-        <div class="ih-container">
-            <div class="ih-stack">
-                <div>
-                    <p class="ih-eyebrow">Platforms</p>
-                    <h2 id="ih-stack-title" class="ih-display ih-h2">Works where <b>your team works.</b></h2>
-                    <p class="ih-lead">In the office on the web, in the field on the Insuraa Agent app, and with your customers on the customer app. WhatsApp reminders run through the WhatsApp API.</p>
-                    <div class="ih-actions">
-                        <a class="ih-btn ih-btn--ghost" href="<?php echo base_url('insurance-agent'); ?>">The agent app</a>
-                        <a class="ih-link" href="<?php echo base_url('insurance-customer-app'); ?>">The customer app <?php echo $arrow; ?></a>
+            <div class="ih-apps">
+                <article class="ih-app">
+                    <div class="ih-app-shot">
+                        <img src="<?php echo base_url('assets/website/imgs/solutions/agent-app-dashboard.webp'); ?>" width="444" height="762" loading="lazy" decoding="async" alt="<?php echo t('home.apps.agent_alt'); ?>">
                     </div>
-                </div>
-                <div class="ih-stack-table">
-                    <div class="ih-stack-head"><span>Where Insuraa runs</span><span class="ih-tag ih-tag--mint">Web · Android · iOS</span></div>
-                    <div class="ih-stack-row">
-                        <span class="ih-stack-label">Office</span>
-                        <div class="ih-stack-pills"><span class="ih-stack-pill"><i><?php echo $icon('chart', 14); ?></i>Insuraa web platform</span></div>
-                    </div>
-                    <div class="ih-stack-row">
-                        <span class="ih-stack-label">Agent app</span>
-                        <div class="ih-stack-pills">
-                            <a class="ih-stack-pill" href="<?php echo $h($agent_playstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa Agent app on Google Play"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11 11.4 2.6 2.7-11.1 6.3 8.5-9Zm3.6-3.6 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.9-3 2.9-2.5ZM6.1 1.8l11.1 6.3-2.6 2.7-8.5-9Z"/></svg></i>Google Play</a>
-                            <a class="ih-stack-pill" href="<?php echo $h($agent_appstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa Agent app on the App Store"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.7-4.2ZM14 5.3c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg></i>App Store</a>
+                    <div class="ih-app-text">
+                        <h3><?php echo t('home.apps.agent_title'); ?></h3>
+                        <p><?php echo t('home.apps.agent_text'); ?></p>
+                        <div class="ih-store">
+                            <a class="ih-store-btn" href="<?php echo $h($agent_playstore); ?>" target="_blank" rel="noopener" aria-label="<?php echo t('home.apps.google_play_aria'); ?>">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11 11.4 2.6 2.7-11.1 6.3 8.5-9Zm3.6-3.6 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.9-3 2.9-2.5ZM6.1 1.8l11.1 6.3-2.6 2.7-8.5-9Z"/></svg>
+                                <?php echo t('home.apps.google_play'); ?></a>
+                            <a class="ih-store-btn" href="<?php echo $h($agent_appstore); ?>" target="_blank" rel="noopener" aria-label="<?php echo t('home.apps.app_store_aria'); ?>">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.7-4.2ZM14 5.3c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>
+                                <?php echo t('home.apps.app_store'); ?></a>
                         </div>
+                        <a class="ih-link" href="<?php echo lurl('insurance-agent'); ?>"><?php echo t('home.apps.agent_link'); ?> <?php echo $arrow; ?></a>
                     </div>
-                    <div class="ih-stack-row">
-                        <span class="ih-stack-label">Customer app</span>
-                        <div class="ih-stack-pills">
-                            <?php if (!empty($customer_playstore)): ?><a class="ih-stack-pill" href="<?php echo $h($customer_playstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa customer app on Google Play"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11 11.4 2.6 2.7-11.1 6.3 8.5-9Zm3.6-3.6 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.9-3 2.9-2.5ZM6.1 1.8l11.1 6.3-2.6 2.7-8.5-9Z"/></svg></i>Google Play</a><?php endif; ?>
-                            <?php if (!empty($customer_appstore)): ?><a class="ih-stack-pill" href="<?php echo $h($customer_appstore); ?>" target="_blank" rel="noopener" aria-label="Insuraa customer app on the App Store"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.7-4.2ZM14 5.3c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg></i>App Store</a><?php endif; ?>
-                            <?php if (empty($customer_playstore) && empty($customer_appstore)): ?><a class="ih-stack-pill" href="<?php echo base_url('insurance-customer-app'); ?>"><i><?php echo $icon('phone', 14); ?></i>Customer mobile app</a><?php endif; ?>
-                        </div>
+                </article>
+                <article class="ih-app">
+                    <div class="ih-app-shot">
+                        <img src="<?php echo base_url('assets/website/imgs/solutions/customer-app-policies-762.webp'); ?>" width="444" height="762" loading="lazy" decoding="async" alt="<?php echo t('home.apps.customer_alt'); ?>">
                     </div>
-                    <div class="ih-stack-row">
-                        <span class="ih-stack-label">Messaging</span>
-                        <div class="ih-stack-pills"><a class="ih-stack-pill" href="<?php echo base_url('insurance-whatsapp-automation'); ?>"><i style="color:#1fa855"><?php echo $icon('chat', 14); ?></i>WhatsApp API</a></div>
+                    <div class="ih-app-text">
+                        <h3><?php echo t('home.apps.customer_title'); ?></h3>
+                        <p><?php echo t('home.apps.customer_text'); ?></p>
+                        <a class="ih-link" href="<?php echo lurl('insurance-customer-app'); ?>"><?php echo t('home.apps.customer_link'); ?> <?php echo $arrow; ?></a>
                     </div>
-                    <div class="ih-stack-row">
-                        <span class="ih-stack-label">Your tools</span>
-                        <div class="ih-stack-pills"><a class="ih-stack-pill" href="<?php echo base_url('insurance-customization'); ?>"><i><?php echo $icon('tools', 14); ?></i>Custom integrations on request</a></div>
-                    </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
