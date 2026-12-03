@@ -544,18 +544,71 @@ a.ih-logo-pill:hover { border-color: var(--ih-brand-100); box-shadow: var(--ih-s
 .ih-trust p { margin: 10px 0 0; color: var(--ih-muted); font-size: 14.5px; line-height: 1.6; }
 
 /* ==========================================================================
-   14. Platforms table
+   14. Mobile Apps & Store Download Cards
    ========================================================================== */
-.ih-stack { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 1024px) { .ih-stack { grid-template-columns: .85fr 1.15fr; gap: 56px; } }
-.ih-stack-table { overflow: hidden; border: 1px solid var(--ih-line); border-radius: 24px; background: #fff; }
-.ih-stack-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--ih-line); color: var(--ih-ink-2); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.ih-stack-head .ih-tag { font-size: 11px; letter-spacing: 0; text-transform: none; }
-.ih-stack-row { display: grid; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--ih-line-soft); }
-.ih-stack-row:first-of-type { border-top: 0; }
-@media (min-width: 640px) { .ih-stack-row { grid-template-columns: 150px 1fr; align-items: center; } }
-.ih-stack-label { color: var(--ih-muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.ih-stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ih-apps-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 20px; }
+@media (min-width: 1024px) { .ih-apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+
+.ih-app-card {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: stretch;
+  height: 100%; padding: 24px; border: 1px solid var(--ih-line); border-radius: 28px; background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 20, 36, .02), 0 18px 38px -28px rgba(15, 20, 36, .16);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.ih-app-card:hover { transform: translateY(-3px); border-color: var(--ih-brand-100); box-shadow: var(--ih-shadow); }
+@media (min-width: 600px) { .ih-app-card { grid-template-columns: 184px minmax(0, 1fr); padding: 26px; gap: 26px; } }
+
+.ih-app-visual {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 300px; padding: 14px; border-radius: 20px;
+  border: 1px solid var(--ih-sand-line);
+  background: radial-gradient(80% 70% at 50% 0%, rgba(43, 67, 155, .08), transparent 70%), var(--ih-sand);
+}
+@media (min-width: 600px) { .ih-app-visual { height: 344px; } }
+
+.ih-app-phone {
+  display: block; width: 100%; height: 100%; max-width: 156px; max-height: 312px;
+  object-fit: contain; object-position: center;
+  filter: drop-shadow(0 16px 26px rgba(15, 20, 36, .16));
+}
+
+.ih-app-info { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.ih-app-badge {
+  align-self: flex-start; padding: 4px 11px; border-radius: 999px;
+  background: var(--ih-brand-50); color: var(--ih-brand);
+  font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+}
+.ih-app-badge--mint { background: var(--ih-mint-50); color: var(--ih-mint-ink); }
+
+.ih .ih-app-title { margin: 14px 0 0; color: var(--ih-ink); font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+.ih-app-desc { margin: 10px 0 20px; color: var(--ih-muted); font-size: 14.5px; line-height: 1.62; flex: 1; }
+
+.ih-store-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; }
+@media (max-width: 400px) { .ih-store-row { grid-template-columns: minmax(0, 1fr); } }
+
+.ih-store-badge {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 50px; padding: 8px 12px; border-radius: 13px;
+  border: 1px solid rgba(15, 20, 36, .14); background: var(--ih-ink); color: #fff !important;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.ih-store-badge:hover {
+  background: var(--ih-brand); border-color: var(--ih-brand); color: #fff !important;
+  transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(43, 67, 155, .6);
+}
+.ih-store-badge svg { flex: none; }
+.ih-store-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; text-align: left; }
+.ih-store-text small { font-size: 9.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .78; white-space: nowrap; }
+.ih-store-text strong { font-size: 13.5px; font-weight: 700; white-space: nowrap; margin-top: 2px; }
+
+.ih-app-link { margin-top: 16px; font-size: 14.5px; align-self: flex-start; }
+
+.ih-platform-strip {
+  margin-top: 22px; padding: 16px 20px; border: 1px solid var(--ih-line); border-radius: 20px; background: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px;
+}
+.ih-platform-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ih-platform-label { color: var(--ih-muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .ih-stack-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 8px; border: 1px solid var(--ih-line); border-radius: 999px; background: #fafafa; color: var(--ih-ink); font-size: 14px; font-weight: 700; }
 a.ih-stack-pill:hover { border-color: var(--ih-ink); color: var(--ih-ink); }
 .ih-stack-pill i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--ih-line); font-style: normal; color: var(--ih-ink); }
