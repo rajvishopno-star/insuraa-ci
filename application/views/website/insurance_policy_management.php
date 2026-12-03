@@ -1,27 +1,28 @@
+<?php i18n_load('feat_policy'); /* text: application/language/<language>/feat_policy_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url = base_url('book-demo');
+$demo_url = lurl('book-demo');
 $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 $life_items = [
-    'Policy details',
-    'Customer information',
-    'Premium information',
-    'Policy documents',
-    'Installments',
-    'Policy history',
+    t_raw('feat_policy.001'),
+    t_raw('feat_policy.002'),
+    t_raw('feat_policy.003'),
+    t_raw('feat_policy.004'),
+    t_raw('feat_policy.005'),
+    t_raw('feat_policy.006'),
 ];
 
 $general_items = [
-    'Health Insurance',
-    'Motor Insurance',
-    'Fire Insurance',
-    'Marine Insurance',
-    'Travel Insurance',
-    'Other General Insurance policies',
+    t_raw('feat_policy.007'),
+    t_raw('feat_policy.008'),
+    t_raw('feat_policy.009'),
+    t_raw('feat_policy.010'),
+    t_raw('feat_policy.011'),
+    t_raw('feat_policy.012'),
 ];
 ?>
 <link rel="stylesheet" href="<?php echo base_url('assets/website/css/feature-pages.css?v=' . (@filemtime(FCPATH . 'assets/website/css/feature-pages.css') ?: 1)); ?>" />
@@ -336,26 +337,26 @@ $general_items = [
     <div class="ins-fp-container">
       <div class="ins-fp-hero-grid">
         <div>
-          <p class="ins-fp-eyebrow">Policy Management</p>
+          <p class="ins-fp-eyebrow"><?php echo t_html('feat_policy.013'); ?></p>
           <h1 id="ins-pm-hero-title" class="ins-fp-display ins-fp-hero-title">
-            Complete Insurance <b>Policy Management.</b>
+            <?php echo t_html('feat_policy.014'); ?>
           </h1>
           <p class="ins-fp-lead">
-            Manage your insurance portfolio from one centralized platform instead of relying on spreadsheets, files and disconnected systems.
+            <?php echo t_html('feat_policy.015'); ?>
           </p>
 
           <div class="ins-fp-actions">
-            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
-              <span>Explore Policy Management</span>
+            <a href="<?php echo lurl('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <?php echo t_html('feat_policy.016'); ?>
               <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#policy-lines" class="ins-fp-btn ins-fp-btn--ghost">View policy lines</a>
+            <a href="#policy-lines" class="ins-fp-btn ins-fp-btn--ghost"><?php echo t_html('feat_policy.017'); ?></a>
           </div>
 
-          <ul class="ins-fp-ticks" aria-label="Policy capabilities">
-            <li>Life &amp; General policy lines</li>
-            <li>Stored PDFs &amp; installments</li>
-            <li>Complete policy history</li>
+          <ul class="ins-fp-ticks" aria-label="<?php echo t_html('feat_policy.018'); ?>">
+            <li><?php echo t_html('feat_policy.019'); ?></li>
+            <li><?php echo t_html('feat_policy.020'); ?></li>
+            <li><?php echo t_html('feat_policy.021'); ?></li>
           </ul>
         </div>
 
@@ -428,12 +429,12 @@ $general_items = [
   <section class="ins-fp-sec" id="policy-lines" aria-labelledby="ins-pm-lines-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Supported Portfolio</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_policy.022'); ?></p>
         <h2 id="ins-pm-lines-title" class="ins-fp-display ins-fp-h2">
-          Life and General policies <b>organized together.</b>
+          <?php echo t_html('feat_policy.023'); ?>
         </h2>
         <p class="ins-fp-lead">
-          Track every policy line, customer record, installment mode, and attached PDF inside one clean policy register.
+          <?php echo t_html('feat_policy.024'); ?>
         </p>
       </div>
 
@@ -448,15 +449,16 @@ $general_items = [
                 </svg>
               </span>
               <div>
-                <h2>Life Insurance</h2>
-                <small>Term, Endowment &amp; Long-Term Plans</small>
+                <?php echo t_html('feat_policy.046'); ?>
+
+                <small><?php echo t_html('feat_policy.047'); ?></small>
               </div>
             </div>
-            <span class="ins-fp-tag ins-fp-tag--brand">6 Modules</span>
+            <?php echo t_html('feat_policy.025'); ?>
           </div>
 
           <div class="ins-pm-card-body">
-            <p class="ins-pm-manage-label">Manage:</p>
+            <p class="ins-pm-manage-label"><?php echo t_html('feat_policy.026'); ?></p>
             <ul class="ins-pm-checklist">
               <?php foreach ($life_items as $li): ?>
                 <li><?php echo $h($li); ?></li>
@@ -464,9 +466,7 @@ $general_items = [
             </ul>
 
             <div class="ins-pm-subbar">
-              <span class="ins-pm-pill">Installment Schedules</span>
-              <span class="ins-pm-pill">Policy PDF Vault</span>
-              <span class="ins-pm-pill">Renewal Tracking</span>
+              <?php echo t_html('feat_policy.027'); ?>
             </div>
           </div>
         </article>
@@ -481,15 +481,16 @@ $general_items = [
                 </svg>
               </span>
               <div>
-                <h2>General Insurance</h2>
-                <small>Personal &amp; Commercial Coverage Lines</small>
+                <?php echo t_html('feat_policy.048'); ?>
+
+                <small><?php echo t_html('feat_policy.049'); ?></small>
               </div>
             </div>
-            <span class="ins-fp-tag ins-fp-tag--mint">All Lines</span>
+            <?php echo t_html('feat_policy.028'); ?>
           </div>
 
           <div class="ins-pm-card-body">
-            <p class="ins-pm-manage-label">Manage:</p>
+            <p class="ins-pm-manage-label"><?php echo t_html('feat_policy.029'); ?></p>
             <ul class="ins-pm-checklist">
               <?php foreach ($general_items as $gi): ?>
                 <li><?php echo $h($gi); ?></li>
@@ -497,9 +498,7 @@ $general_items = [
             </ul>
 
             <div class="ins-pm-subbar">
-              <span class="ins-pm-pill">Annual Renewals</span>
-              <span class="ins-pm-pill">Vehicle Docs Validity</span>
-              <span class="ins-pm-pill">Endorsements</span>
+              <?php echo t_html('feat_policy.030'); ?>
             </div>
           </div>
         </article>
@@ -511,32 +510,32 @@ $general_items = [
   <section class="ins-fp-sec ins-fp-sec--sand" aria-labelledby="ins-pm-life-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">End-to-End Flow</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_policy.031'); ?></p>
         <h2 id="ins-pm-life-title" class="ins-fp-display ins-fp-h2">
-          Connected from upload <b>through renewal.</b>
+          <?php echo t_html('feat_policy.032'); ?>
         </h2>
       </div>
 
       <div class="ins-pm-lifecycle">
         <article class="ins-pm-stage-card">
-          <span class="ins-pm-stage-num">01 · Capture</span>
-          <h3>AI PDF Upload</h3>
-          <p>Upload any insurer policy PDF or image to populate core policy details cleanly without manual re-entry.</p>
+          <?php echo t_html('feat_policy.033'); ?>
+          <h3><?php echo t_html('feat_policy.034'); ?></h3>
+          <p><?php echo t_html('feat_policy.035'); ?></p>
         </article>
         <article class="ins-pm-stage-card">
-          <span class="ins-pm-stage-num">02 · Organize</span>
-          <h3>Vault &amp; Client Link</h3>
-          <p>Tie every policy directly to its policyholder profile with stored policy PDFs, receipts, and KYC copies.</p>
+          <?php echo t_html('feat_policy.036'); ?>
+          <h3><?php echo t_html('feat_policy.037'); ?></h3>
+          <p><?php echo t_html('feat_policy.038'); ?></p>
         </article>
         <article class="ins-pm-stage-card">
-          <span class="ins-pm-stage-num">03 · Track</span>
-          <h3>Installments &amp; Buckets</h3>
-          <p>Stay ahead of due dates using 0–7, 8–15, and 16+ day renewal buckets and installment alerts.</p>
+          <?php echo t_html('feat_policy.039'); ?>
+          <h3><?php echo t_html('feat_policy.040'); ?></h3>
+          <p><?php echo t_html('feat_policy.041'); ?></p>
         </article>
         <article class="ins-pm-stage-card">
-          <span class="ins-pm-stage-num">04 · Audit</span>
-          <h3>Full Policy History</h3>
-          <p>Review prior renewals, insurer changes, commission logs, and policy registers anytime from one dashboard.</p>
+          <?php echo t_html('feat_policy.042'); ?>
+          <h3><?php echo t_html('feat_policy.043'); ?></h3>
+          <p><?php echo t_html('feat_policy.044'); ?></p>
         </article>
       </div>
     </div>
@@ -544,8 +543,8 @@ $general_items = [
 
   <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
   <?php $this->load->view('website/_feature_cta', [
-      'cta_sec_url'   => base_url('ai-policy-extraction'),
-      'cta_sec_label' => 'Explore AI policy extraction',
+      'cta_sec_url'   => lurl('ai-policy-extraction'),
+      'cta_sec_label' => t_raw('feat_policy.045'),
   ]); ?>
 </main>
 

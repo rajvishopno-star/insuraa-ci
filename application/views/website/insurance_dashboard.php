@@ -1,3 +1,4 @@
+<?php i18n_load('feat_dashboard'); /* text: application/language/<language>/feat_dashboard_lang.php */ ?>
 <main>
   <style>
     .dash-page {
@@ -394,21 +395,19 @@
           <!-- Left Content -->
           <div class="col-lg-6">
             <span class="dash-badge">
-              <i class="fas fa-th-large"></i> DASHBOARD
-            </span>
+              <i class="fas fa-th-large"></i> <?php echo t_html('feat_dashboard.001'); ?>
 
             <h1>
-              See Your Insurance<br>
-              Business <span class="green-text">at a Glance</span>
+              <?php echo t_html('feat_dashboard.002'); ?>
             </h1>
 
             <p class="hero-desc">
-              Insuraa gives agency owners a centralized dashboard to understand what's happening across their business.
+              <?php echo t_html('feat_dashboard.003'); ?>
             </p>
 
             <div>
-              <a href="<?php echo base_url('contact-us'); ?>" class="btn dash-btn-primary">
-                <i class="fas fa-user-friends"></i> Talk To An Expert
+              <a href="<?php echo lurl('contact-us'); ?>" class="btn dash-btn-primary">
+                <i class="fas fa-user-friends"></i> <?php echo t_html('feat_dashboard.004'); ?>
               </a>
             </div>
           </div>
@@ -430,7 +429,7 @@
 
         <!-- Section Tag -->
         <div class="dash-sec-header">
-          <span class="dash-sec-tag">DASHBOARD METRICS</span>
+          <?php echo t_html('feat_dashboard.005'); ?>
         </div>
 
         <div class="row g-4">
@@ -441,8 +440,8 @@
               <div class="metric-icon-wrap blue">
                 <i class="fas fa-users"></i>
               </div>
-              <h3 class="metric-title">Customers</h3>
-              <p class="metric-subtitle">Total customer portfolio</p>
+              <h3 class="metric-title"><?php echo t_html('feat_dashboard.006'); ?></h3>
+              <p class="metric-subtitle"><?php echo t_html('feat_dashboard.007'); ?></p>
               <div class="metric-value">1,248</div>
 
               <!-- Wave blob -->
@@ -463,8 +462,8 @@
               <div class="metric-icon-wrap green">
                 <i class="fas fa-shield-alt"></i>
               </div>
-              <h3 class="metric-title">Active Policies</h3>
-              <p class="metric-subtitle">Current policy portfolio</p>
+              <h3 class="metric-title"><?php echo t_html('feat_dashboard.008'); ?></h3>
+              <p class="metric-subtitle"><?php echo t_html('feat_dashboard.009'); ?></p>
               <div class="metric-value">1,032</div>
 
               <!-- Wave blob -->
@@ -485,8 +484,8 @@
               <div class="metric-icon-wrap orange">
                 <i class="far fa-calendar-alt"></i>
               </div>
-              <h3 class="metric-title">Upcoming Renewals</h3>
-              <p class="metric-subtitle">Policies requiring attention</p>
+              <h3 class="metric-title"><?php echo t_html('feat_dashboard.010'); ?></h3>
+              <p class="metric-subtitle"><?php echo t_html('feat_dashboard.011'); ?></p>
               <div class="metric-value">456</div>
 
               <!-- Wave blob -->
@@ -507,8 +506,8 @@
               <div class="metric-icon-wrap purple">
                 <i class="fas fa-rupee-sign"></i>
               </div>
-              <h3 class="metric-title">Premium</h3>
-              <p class="metric-subtitle">Premium overview</p>
+              <h3 class="metric-title"><?php echo t_html('feat_dashboard.012'); ?></h3>
+              <p class="metric-subtitle"><?php echo t_html('feat_dashboard.013'); ?></p>
               <div class="metric-value">₹ 4,85,760</div>
 
               <!-- Wave blob -->
@@ -529,8 +528,8 @@
               <div class="metric-icon-wrap teal">
                 <i class="fas fa-chart-line"></i>
               </div>
-              <h3 class="metric-title">Business</h3>
-              <p class="metric-subtitle">New + renewal business</p>
+              <h3 class="metric-title"><?php echo t_html('feat_dashboard.014'); ?></h3>
+              <p class="metric-subtitle"><?php echo t_html('feat_dashboard.015'); ?></p>
               <div class="metric-value">₹ 7,32,450</div>
 
               <!-- Wave blob -->
@@ -551,8 +550,8 @@
               <div class="metric-icon-wrap rose">
                 <i class="fas fa-donate"></i>
               </div>
-              <h3 class="metric-title">Commission</h3>
-              <p class="metric-subtitle">Agency and agent commission</p>
+              <h3 class="metric-title"><?php echo t_html('feat_dashboard.016'); ?></h3>
+              <p class="metric-subtitle"><?php echo t_html('feat_dashboard.017'); ?></p>
               <div class="metric-value">₹ 1,12,430</div>
 
               <!-- Wave blob -->
@@ -580,24 +579,23 @@
 
             <!-- Left CTA text -->
             <div class="col-lg-6">
-              <span class="ai-sec-tag text-white-50">— READY TO GET STARTED</span>
+              <?php echo t_html('feat_dashboard.018'); ?>
               <h2 class="text-white">
-                Ready to Manage Your<br>
-                Insurance Business <span class="green-text">Smarter?</span>
+                <?php echo t_html('feat_dashboard.019'); ?>
               </h2>
 
               <p class="desc">
-                Bring policies, customers, renewals, agents, automation and reporting together with Insuraa.
+                <?php echo t_html('feat_dashboard.020'); ?>
               </p>
 
               <div>
                 <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="btn ai-btn-primary">
-                  Book Your Free Demo <i class="fas fa-arrow-right"></i>
+                  <?php echo t_html('feat_dashboard.021'); ?> <i class="fas fa-arrow-right"></i>
                 </a>
               </div>
 
               <p class="mt-3 text-white-50 small mb-0">
-                See Insuraa in action. Ask about customization.
+                <?php echo t_html('feat_dashboard.022'); ?>
               </p>
             </div>
 

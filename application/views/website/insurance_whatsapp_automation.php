@@ -1,65 +1,66 @@
+<?php i18n_load('feat_whatsapp'); /* text: application/language/<language>/feat_whatsapp_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url = base_url('book-demo');
+$demo_url = lurl('book-demo');
 $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 $wa_examples = [
     [
         'id'      => 'renewal',
         'accent'  => 'mint',
-        'tag'     => '0–7 & 8–15 Day Buckets',
-        'title'   => 'Renewal Reminder',
-        'desc'    => 'Notify customers before their policy renewal date.',
-        'trigger' => 'Auto-triggered before policy expiry',
-        'preview' => 'Hi Aarav, your Health policy (HL-204871) is due for renewal in 5 days. Reply YES or call us to renew seamlessly without losing coverage.',
-        'time'    => '09:30 AM · Delivered ✓✓',
+        'tag'     => t_raw('feat_whatsapp.001'),
+        'title'   => t_raw('feat_whatsapp.002'),
+        'desc'    => t_raw('feat_whatsapp.003'),
+        'trigger' => t_raw('feat_whatsapp.004'),
+        'preview' => t_raw('feat_whatsapp.005'),
+        'time'    => t_raw('feat_whatsapp.006'),
         'icon'    => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     ],
     [
         'id'      => 'birthday',
         'accent'  => 'violet',
-        'tag'     => 'Loyalty Automation',
-        'title'   => 'Birthday Message',
-        'desc'    => 'Send warm birthday wishes to your customers.',
-        'trigger' => 'Scheduled from customer date of birth',
-        'preview' => 'Happy Birthday, Priya! Wishing you health and happiness ahead. Our team at Shah Insurance Advisors is always just a message away.',
-        'time'    => '08:00 AM · Delivered ✓✓',
+        'tag'     => t_raw('feat_whatsapp.007'),
+        'title'   => t_raw('feat_whatsapp.008'),
+        'desc'    => t_raw('feat_whatsapp.009'),
+        'trigger' => t_raw('feat_whatsapp.010'),
+        'preview' => t_raw('feat_whatsapp.011'),
+        'time'    => t_raw('feat_whatsapp.012'),
         'icon'    => '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3M12 8v3M17 8v3"/>',
     ],
     [
         'id'      => 'anniversary',
         'accent'  => 'rose',
-        'tag'     => 'Client Retention',
-        'title'   => 'Anniversary Message',
-        'desc'    => 'Celebrate special moments with your customers.',
-        'trigger' => 'Scheduled on policy or wedding anniversary',
-        'preview' => 'Warm anniversary wishes to you and your family! Thank you for trusting us to protect what matters most to you year after year.',
-        'time'    => '09:00 AM · Delivered ✓✓',
+        'tag'     => t_raw('feat_whatsapp.013'),
+        'title'   => t_raw('feat_whatsapp.014'),
+        'desc'    => t_raw('feat_whatsapp.015'),
+        'trigger' => t_raw('feat_whatsapp.016'),
+        'preview' => t_raw('feat_whatsapp.017'),
+        'time'    => t_raw('feat_whatsapp.018'),
         'icon'    => '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
     ],
     [
         'id'      => 'policy',
         'accent'  => 'brand',
-        'tag'     => 'Document Dispatch',
-        'title'   => 'Policy Notification',
-        'desc'    => 'Share policy updates, documents and important information.',
-        'trigger' => 'Triggered when policy or PDF is saved',
-        'preview' => 'Your renewed Motor Comprehensive policy copy (MT-882410) is ready! Open the attached PDF or view it anytime in your Insuraa Customer App.',
-        'time'    => '11:15 AM · PDF Attached ✓✓',
+        'tag'     => t_raw('feat_whatsapp.019'),
+        'title'   => t_raw('feat_whatsapp.020'),
+        'desc'    => t_raw('feat_whatsapp.021'),
+        'trigger' => t_raw('feat_whatsapp.022'),
+        'preview' => t_raw('feat_whatsapp.023'),
+        'time'    => t_raw('feat_whatsapp.024'),
         'icon'    => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
     ],
     [
         'id'      => 'updates',
         'accent'  => 'amber',
-        'tag'     => 'Agency Broadcasts',
-        'title'   => 'Customer Updates',
-        'desc'    => 'Keep customers informed about new plans, offers and news.',
-        'trigger' => 'Targeted agency update via WhatsApp API',
-        'preview' => 'Important update: Top-up health coverage options are now available ahead of renewal season. Message us if you would like a family review.',
-        'time'    => '04:00 PM · Delivered ✓✓',
+        'tag'     => t_raw('feat_whatsapp.025'),
+        'title'   => t_raw('feat_whatsapp.026'),
+        'desc'    => t_raw('feat_whatsapp.027'),
+        'trigger' => t_raw('feat_whatsapp.028'),
+        'preview' => t_raw('feat_whatsapp.029'),
+        'time'    => t_raw('feat_whatsapp.030'),
         'icon'    => '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
     ],
 ];
@@ -414,26 +415,26 @@ $wa_examples = [
     <div class="ins-fp-container">
       <div class="ins-fp-hero-grid">
         <div>
-          <p class="ins-fp-eyebrow">WhatsApp Automation</p>
+          <p class="ins-fp-eyebrow"><?php echo t_html('feat_whatsapp.031'); ?></p>
           <h1 id="ins-wa-hero-title" class="ins-fp-display ins-fp-hero-title">
-            Turn WhatsApp Into Your Customer Communication <b>Assistant.</b>
+            <?php echo t_html('feat_whatsapp.032'); ?>
           </h1>
           <p class="ins-fp-lead">
-            Connect WhatsApp API with Insuraa to automate important customer communications.
+            <?php echo t_html('feat_whatsapp.033'); ?>
           </p>
 
           <div class="ins-fp-actions">
-            <a href="<?php echo base_url('book-demo'); ?>" class="ins-fp-btn ins-fp-btn--primary">
-              <span>Explore WhatsApp Automation</span>
+            <a href="<?php echo lurl('book-demo'); ?>" class="ins-fp-btn ins-fp-btn--primary">
+              <?php echo t_html('feat_whatsapp.034'); ?>
               <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#automation-examples" class="ins-fp-btn ins-fp-btn--ghost">See automation examples</a>
+            <a href="#automation-examples" class="ins-fp-btn ins-fp-btn--ghost"><?php echo t_html('feat_whatsapp.035'); ?></a>
           </div>
 
-          <ul class="ins-fp-ticks" aria-label="WhatsApp capabilities">
-            <li>Automated renewal alerts</li>
-            <li>Birthday &amp; anniversary wishes</li>
-            <li>Policy updates &amp; documents</li>
+          <ul class="ins-fp-ticks" aria-label="<?php echo t_html('feat_whatsapp.036'); ?>">
+            <li><?php echo t_html('feat_whatsapp.037'); ?></li>
+            <li><?php echo t_html('feat_whatsapp.038'); ?></li>
+            <li><?php echo t_html('feat_whatsapp.039'); ?></li>
           </ul>
         </div>
 
@@ -498,17 +499,17 @@ $wa_examples = [
   <section class="ins-fp-sec ins-fp-sec--sand" id="automation-examples" aria-labelledby="ins-wa-ex-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Automation Examples</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_whatsapp.040'); ?></p>
         <h2 id="ins-wa-ex-title" class="ins-fp-display ins-fp-h2">
-          Automate every key <b>client touchpoint.</b>
+          <?php echo t_html('feat_whatsapp.041'); ?>
         </h2>
         <p class="ins-fp-lead">
-          Select any workflow below to preview how Insuraa keeps customers informed automatically via WhatsApp API.
+          <?php echo t_html('feat_whatsapp.042'); ?>
         </p>
       </div>
 
       <div class="ins-wa-workbench">
-        <div class="ins-wa-list" role="tablist" aria-label="WhatsApp automation types">
+        <div class="ins-wa-list" role="tablist" aria-label="<?php echo t_html('feat_whatsapp.043'); ?>">
           <?php foreach ($wa_examples as $idx => $ex): ?>
             <button type="button"
                     class="ins-wa-item <?php echo $idx === 0 ? 'is-active' : ''; ?>"
@@ -533,15 +534,14 @@ $wa_examples = [
         <div class="ins-wa-preview" aria-live="polite">
           <div class="ins-wa-prev-head">
             <strong id="waPrevTitle"><?php echo $h($wa_examples[0]['title']); ?></strong>
-            <span class="ins-wa-prev-status">WhatsApp API</span>
+            <?php echo t_html('feat_whatsapp.044'); ?>
           </div>
           <p class="ins-wa-prev-trigger" id="waPrevTrigger"><?php echo $h($wa_examples[0]['trigger']); ?></p>
 
           <div class="ins-wa-prev-card">
             <p id="waPrevBody"><?php echo $h($wa_examples[0]['preview']); ?></p>
             <div class="ins-wa-prev-time">
-              <span>Sample message preview</span>
-              <span id="waPrevTime"><?php echo $h($wa_examples[0]['time']); ?></span>
+              <?php echo t_html('feat_whatsapp.045'); ?><?php echo $h($wa_examples[0]['time']); ?></span>
             </div>
           </div>
         </div>
@@ -553,40 +553,37 @@ $wa_examples = [
   <section class="ins-fp-sec" aria-labelledby="ins-wa-cadence-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Communication Flow</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_whatsapp.046'); ?></p>
         <h2 id="ins-wa-cadence-title" class="ins-fp-display ins-fp-h2">
-          Right Message. <b>Right Customer. Right Time.</b>
+          <?php echo t_html('feat_whatsapp.047'); ?>
         </h2>
         <p class="ins-fp-lead">
-          Eliminate manual follow-up gaps by connecting policy dates and customer events directly to WhatsApp alerts.
+          <?php echo t_html('feat_whatsapp.048'); ?>
         </p>
       </div>
 
       <div class="ins-wa-cadence">
         <article class="ins-wa-step">
-          <span class="ins-wa-step-num">01 · Policy &amp; Customer Events</span>
-          <h3>Event detected in Insuraa</h3>
-          <p>Upcoming renewal dates, birthdays, anniversaries, or newly saved policy schedules trigger the workflow.</p>
+          <?php echo t_html('feat_whatsapp.049'); ?>
+          <h3><?php echo t_html('feat_whatsapp.050'); ?></h3>
+          <p><?php echo t_html('feat_whatsapp.051'); ?></p>
         </article>
         <article class="ins-wa-step">
-          <span class="ins-wa-step-num">02 · Smart Personalization</span>
-          <h3>Policy details filled in</h3>
-          <p>Customer name, policy type, renewal due date, and attached documents are matched accurately to each recipient.</p>
+          <?php echo t_html('feat_whatsapp.052'); ?>
+          <h3><?php echo t_html('feat_whatsapp.053'); ?></h3>
+          <p><?php echo t_html('feat_whatsapp.054'); ?></p>
         </article>
         <article class="ins-wa-step">
-          <span class="ins-wa-step-num">03 · Instant Reach</span>
-          <h3>Sent via WhatsApp API</h3>
-          <p>Customers receive timely messages right on WhatsApp so renewals stay on schedule and service feels effortless.</p>
+          <?php echo t_html('feat_whatsapp.055'); ?>
+          <h3><?php echo t_html('feat_whatsapp.056'); ?></h3>
+          <p><?php echo t_html('feat_whatsapp.057'); ?></p>
         </article>
       </div>
 
       <div class="ins-wa-buckets">
-        <strong>Aligned with Insuraa Renewal Buckets:</strong>
+        <?php echo t_html('feat_whatsapp.058'); ?>
         <div class="ins-wa-bucket-pills">
-          <span class="ins-fp-tag ins-fp-tag--rose">0–7 Days Urgent</span>
-          <span class="ins-fp-tag ins-fp-tag--amber">8–15 Days Upcoming</span>
-          <span class="ins-fp-tag ins-fp-tag--brand">16+ Days Planned</span>
-          <span class="ins-fp-tag ins-fp-tag--mint">Birthdays &amp; Anniversaries</span>
+          <?php echo t_html('feat_whatsapp.059'); ?>
         </div>
       </div>
     </div>
@@ -594,8 +591,8 @@ $wa_examples = [
 
   <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
   <?php $this->load->view('website/_feature_cta', [
-      'cta_sec_url'   => base_url('features'),
-      'cta_sec_label' => 'See all features',
+      'cta_sec_url'   => lurl('features'),
+      'cta_sec_label' => t_raw('feat_whatsapp.060'),
   ]); ?>
 </main>
 

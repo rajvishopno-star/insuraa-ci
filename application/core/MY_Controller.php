@@ -8,11 +8,36 @@ class MY_Controller extends CI_Controller
 	}
 }
 
-class Web_Controller extends MY_Controller 
+class Web_Controller extends MY_Controller
 {
-    public function __construct() 
+    public function __construct()
 	{
 	    parent::__construct();
+
+		// Website languages (config/i18n.php, core/MY_URI.php). English pages
+		// are unaffected: no redirect, no extra header.
+		$this->load->helper('i18n');
+		$this->load->helper('ins_icon'); // Insuraa icon system (ins_icon())
+		i18n_load('common');
+
+		if (i18n_lang() !== i18n_config('default'))
+		{
+			// One URL for a language homepage: /gu -> /gu/
+			if ($this->uri->uri_string() === '')
+			{
+				$path = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
+				if (is_string($path) && substr($path, -1) !== '/')
+				{
+					redirect(lurl(''), 'location', 301);
+				}
+			}
+
+			// Preview pages must never be indexed (status 'preview' in config/i18n.php).
+			if ( ! i18n_is_indexable())
+			{
+				$this->output->set_header('X-Robots-Tag: noindex, nofollow');
+			}
+		}
 	}
 	
 	public function web_template($page = null, $data = array())

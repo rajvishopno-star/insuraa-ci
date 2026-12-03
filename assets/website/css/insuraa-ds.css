@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Insuraa design system: tokens and shared primitives (December 2026)
+   Docs: docs/INSURAA_DESIGN_SYSTEM_VISUAL_IDENTITY_AND_SECURITY_AUDIT.md section 11.
+
+   Loaded on every public page, before the page stylesheets (header.php).
+   The three page families (home.css --ih-*, solutions.css unprefixed, feature-pages.css
+   --fp-*) map their own variables to these tokens, so one change here restyles all of
+   them. Values are the ones those families already shared: nothing changes visually
+   when this file is introduced.
+
+   Rules
+   - Colour: navy/blue brand, mint for "done / with Insuraa", red only for "missed /
+     without", amber only for "due soon". No other accent colours on marketing pages.
+   - Type: Manrope; display weight 500 with one bold phrase (<b>) per heading.
+   - Radius: 12 (controls) · 16 (small cards) · 22 (cards) · 28 (panels) · pill (buttons, chips).
+   - One shadow per depth level; never stack two.
+   - Icons: application/helpers/ins_icon_helper.php only (24 grid, 1.75 stroke).
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --ins-ink: #0f1424;
+  --ins-ink-2: #344054;
+  --ins-muted: #5b6478;
+  --ins-line: #e4e7ec;
+  --ins-line-soft: #f2f4f7;
+  --ins-white: #fff;
+  --ins-sand: #f6f5f0;
+  --ins-sand-2: #efede6;
+  --ins-sand-line: #e6e3d9;
+  --ins-navy: #0b1240;
+  --ins-brand: var(--primary-color, #2b439b);
+  --ins-brand-hover: var(--primary-hover, #21347a);
+  --ins-brand-50: #eef2fb;
+  --ins-brand-100: #dbe2f6;
+  --ins-mint: var(--secondary-color, #18cb96);
+  --ins-mint-50: #e8fbf5;
+  --ins-mint-ink: #0b7a5a;
+  --ins-red: #c0262d;
+  --ins-red-50: #fef2f2;
+  --ins-amber: #93460a;
+  --ins-amber-50: #fff6e9;
+
+  /* Type scale (px, mobile → desktop where two values) */
+  --ins-font: var(--font-sans, "Manrope", system-ui, sans-serif);
+  --ins-fs-eyebrow: 12.5px;
+  --ins-fs-small: 14px;
+  --ins-fs-body: 16px;
+  --ins-fs-lead: 18px;
+  --ins-fs-h3: 19px;
+  --ins-fs-h2: clamp(30px, 2.2vw + 22px, 44px);
+  --ins-fs-h1: clamp(36px, 3vw + 26px, 56px);
+  --ins-lh-display: 1.08;
+  --ins-lh-body: 1.6;
+
+  /* Spacing (4px base) */
+  --ins-s-1: 4px;  --ins-s-2: 8px;  --ins-s-3: 12px; --ins-s-4: 16px; --ins-s-5: 20px;
+  --ins-s-6: 24px; --ins-s-8: 32px; --ins-s-10: 40px; --ins-s-14: 56px; --ins-s-18: 72px;
+  --ins-section-y: 72px;
+
+  /* Shape and depth */
+  --ins-r-sm: 12px;
+  --ins-r-md: 16px;
+  --ins-r-lg: 22px;
+  --ins-r-xl: 28px;
+  --ins-r-pill: 999px;
+  --ins-shadow-sm: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px -12px rgba(16, 24, 40, .12);
+  --ins-shadow-md: 0 1px 2px rgba(16, 24, 40, .04), 0 18px 42px -20px rgba(15, 20, 36, .16);
+  --ins-shadow-lg: 0 28px 64px -30px rgba(15, 20, 36, .28);
+  --ins-focus: 0 0 0 3px #fff, 0 0 0 5px var(--ins-brand);
+
+  /* Icons */
+  --ins-icon-tint: .14;
+}
+@media (max-width: 639px) { :root { --ins-section-y: 56px; } }
+
+/* ---------- Icons ---------- */
+.ins-i { display: inline-block; flex: none; vertical-align: middle; }
+.ins-i .a { fill-opacity: var(--ins-icon-tint); }
+.ins-tile {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 13px;
+  background: var(--ins-brand-50); color: var(--ins-brand);
+}
+.ins-tile--sm { width: 36px; height: 36px; border-radius: 10px; }
+.ins-tile--mint { background: var(--ins-mint-50); color: var(--ins-mint-ink); }
+.ins-tile--red { background: var(--ins-red-50); color: var(--ins-red); }
+.ins-tile--solid { background: var(--ins-brand); color: #fff; --ins-icon-tint: .22; }
+.ins-tile--navy { background: rgba(255, 255, 255, .08); color: #fff; --ins-icon-tint: .2; }
+
+/* ---------- Status badges (sample-data screens and mock-ups) ---------- */
+.ins-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+  border-radius: var(--ins-r-pill); font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap;
+  background: var(--ins-line-soft); color: var(--ins-ink-2);
+}
+.ins-badge--ok { background: var(--ins-mint-50); color: var(--ins-mint-ink); }
+.ins-badge--warn { background: var(--ins-amber-50); color: var(--ins-amber); }
+.ins-badge--danger { background: var(--ins-red-50); color: var(--ins-red); }
+.ins-badge--brand { background: var(--ins-brand-50); color: var(--ins-brand); }
+.ins-badge--sample { background: #fff; border: 1px dashed var(--ins-line); color: var(--ins-muted); font-weight: 600; }
+
+/* ---------- Visually hidden ---------- */
+.ins-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ins-anim, .ins-anim * { animation: none !important; transition: none !important; }
+}

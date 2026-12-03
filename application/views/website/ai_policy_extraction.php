@@ -1,11 +1,12 @@
+<?php i18n_load('feat_ai'); /* text: application/language/<language>/feat_ai_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url     = base_url('book-demo');
-$features_url = base_url('features');
-$policies_url = base_url('insurance-policy-management');
+$demo_url     = lurl('book-demo');
+$features_url = lurl('features');
+$policies_url = lurl('insurance-policy-management');
 
 $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -14,36 +15,36 @@ $workflow_steps = [
     [
         'num'    => '01',
         'accent' => 'brand',
-        'title'  => 'Upload Policy',
-        'desc'   => 'Upload your insurance policy document in PDF or image format.',
+        'title'  => t_raw('feat_ai.001'),
+        'desc'   => t_raw('feat_ai.002'),
         'icon'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
     ],
     [
         'num'    => '02',
         'accent' => 'mint',
-        'title'  => 'AI Reads Document',
-        'desc'   => 'Our AI scans and understands the document content.',
+        'title'  => t_raw('feat_ai.003'),
+        'desc'   => t_raw('feat_ai.004'),
         'icon'   => '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
     ],
     [
         'num'    => '03',
         'accent' => 'violet',
-        'title'  => 'Extract Policy Information',
-        'desc'   => 'Relevant policy data is extracted with high accuracy.',
+        'title'  => t_raw('feat_ai.005'),
+        'desc'   => t_raw('feat_ai.006'),
         'icon'   => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
     ],
     [
         'num'    => '04',
         'accent' => 'amber',
-        'title'  => 'Add to Insuraa',
-        'desc'   => 'Information is added to your Insuraa system automatically.',
+        'title'  => t_raw('feat_ai.007'),
+        'desc'   => t_raw('feat_ai.008'),
         'icon'   => '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
     ],
     [
         'num'    => '05',
         'accent' => 'brand',
-        'title'  => 'Manage & Track Policy',
-        'desc'   => 'View, manage and track policies from your dashboard.',
+        'title'  => t_raw('feat_ai.009'),
+        'desc'   => t_raw('feat_ai.010'),
         'icon'   => '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     ],
 ];
@@ -51,16 +52,16 @@ $workflow_steps = [
 /* ---------- Band 2 Right Matrix: 11 Policy Fields Read ---------- */
 $field_groups = [
     [
-        'group'  => 'Policyholder & Contact',
-        'fields' => ['Policy Holder Name', 'Phone Number', 'Email Address', 'Postal Address', 'Date of Birth'],
+        'group'  => t_raw('feat_ai.011'),
+        'fields' => [t_raw('feat_ai.012'), t_raw('feat_ai.013'), t_raw('feat_ai.014'), t_raw('feat_ai.015'), t_raw('feat_ai.016')],
     ],
     [
-        'group'  => 'Policy & Insurer',
-        'fields' => ['Policy Number', 'Policy Type', 'Insurer Name'],
+        'group'  => t_raw('feat_ai.017'),
+        'fields' => [t_raw('feat_ai.018'), t_raw('feat_ai.019'), t_raw('feat_ai.020')],
     ],
     [
-        'group'  => 'Dates & Premium',
-        'fields' => ['Policy Start Date', 'Policy End Date', 'Total Premium Amount'],
+        'group'  => t_raw('feat_ai.021'),
+        'fields' => [t_raw('feat_ai.022'), t_raw('feat_ai.023'), t_raw('feat_ai.024')],
     ],
 ];
 
@@ -68,16 +69,16 @@ $field_groups = [
 $benefits_top = [
     [
         'accent' => 'brand',
-        'tag'    => 'Zero Manual Typing',
-        'title'  => 'Reduce repetitive data entry',
-        'desc'   => 'Stop re-typing policy numbers, dates, insurer names, and premium values from PDF schedules—review pre-filled fields instead.',
+        'tag'    => t_raw('feat_ai.025'),
+        'title'  => t_raw('feat_ai.026'),
+        'desc'   => t_raw('feat_ai.027'),
         'icon'   => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     ],
     [
         'accent' => 'mint',
-        'tag'    => 'Team Productivity',
-        'title'  => 'Save team time',
-        'desc'   => 'Free your agency staff from tedious back-office entry so they can focus on client servicing, renewals, and new business.',
+        'tag'    => t_raw('feat_ai.028'),
+        'title'  => t_raw('feat_ai.029'),
+        'desc'   => t_raw('feat_ai.030'),
         'icon'   => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
     ],
 ];
@@ -85,20 +86,20 @@ $benefits_top = [
 $benefits_bottom = [
     [
         'accent' => 'violet',
-        'title'  => 'Reduce manual work',
-        'desc'   => 'Minimize copy-paste mistakes and formatting errors before committing records.',
+        'title'  => t_raw('feat_ai.031'),
+        'desc'   => t_raw('feat_ai.032'),
         'icon'   => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
     ],
     [
         'accent' => 'amber',
-        'title'  => 'Faster policy onboarding',
-        'desc'   => 'Bring new Life and General policies onto your platform in moments after issuance.',
+        'title'  => t_raw('feat_ai.033'),
+        'desc'   => t_raw('feat_ai.034'),
         'icon'   => '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
     ],
     [
         'accent' => 'brand',
-        'title'  => 'Centralized policy records',
-        'desc'   => 'Link every extracted schedule straight to its customer profile, renewals, and reports.',
+        'title'  => t_raw('feat_ai.035'),
+        'desc'   => t_raw('feat_ai.036'),
         'icon'   => '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
     ],
 ];
@@ -1566,26 +1567,26 @@ $benefits_bottom = [
     <div class="ins-ai-container">
       <div class="ins-ai-hero-grid">
         <div>
-          <p class="ins-ai-eyebrow">AI-Powered Policy Extraction</p>
+          <p class="ins-ai-eyebrow"><?php echo t_html('feat_ai.037'); ?></p>
           <h1 id="ins-ai-hero-title" class="ins-ai-display ins-ai-hero-title">
-            Stop Entering Policy Data <b>Manually.</b>
+            <?php echo t_html('feat_ai.038'); ?>
           </h1>
           <p class="ins-ai-lead">
-            Upload an insurance policy document and let Insuraa's AI-powered policy extraction system read the document and capture relevant policy information.
+            <?php echo t_html('feat_ai.039'); ?>
           </p>
 
           <div class="ins-ai-actions">
-            <a href="<?php echo base_url('book-demo'); ?>" class="ins-ai-btn ins-ai-btn--primary">
-              <span>Explore AI Policy Extraction</span>
+            <a href="<?php echo lurl('book-demo'); ?>" class="ins-ai-btn ins-ai-btn--primary">
+              <?php echo t_html('feat_ai.040'); ?>
               <span class="ins-ai-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#workflow" class="ins-ai-btn ins-ai-btn--ghost">See 5-step workflow</a>
+            <a href="#workflow" class="ins-ai-btn ins-ai-btn--ghost"><?php echo t_html('feat_ai.041'); ?></a>
           </div>
 
-          <ul class="ins-ai-ticks" aria-label="AI extraction highlights">
-            <li>PDF &amp; image policy upload</li>
-            <li>11 key policy fields captured</li>
-            <li>Review &amp; save to CRM</li>
+          <ul class="ins-ai-ticks" aria-label="<?php echo t_html('feat_ai.042'); ?>">
+            <li><?php echo t_html('feat_ai.043'); ?></li>
+            <li><?php echo t_html('feat_ai.044'); ?></li>
+            <li><?php echo t_html('feat_ai.045'); ?></li>
           </ul>
         </div>
 
@@ -1675,12 +1676,12 @@ $benefits_bottom = [
   <section class="ins-ai-sec ins-ai-sec--sand" id="workflow" aria-labelledby="ins-ai-workflow-title">
     <div class="ins-ai-container">
       <div class="ins-ai-head">
-        <p class="ins-ai-eyebrow">Workflow</p>
+        <p class="ins-ai-eyebrow"><?php echo t_html('feat_ai.046'); ?></p>
         <h2 id="ins-ai-workflow-title" class="ins-ai-display ins-ai-h2">
-          From Document to Digital — In <b>5 Simple Steps.</b>
+          <?php echo t_html('feat_ai.047'); ?>
         </h2>
         <p class="ins-ai-lead">
-          Our AI-powered system makes policy extraction fast, accurate and effortless.
+          <?php echo t_html('feat_ai.048'); ?>
         </p>
       </div>
 
@@ -1706,11 +1707,11 @@ $benefits_bottom = [
 
         <aside class="ins-ai-matrix" aria-labelledby="ins-ai-matrix-title">
           <div class="ins-ai-matrix-head">
-            <h3 id="ins-ai-matrix-title">Captured policy fields</h3>
-            <span class="ins-ai-matrix-count">11 Fields Read</span>
+            <h3 id="ins-ai-matrix-title"><?php echo t_html('feat_ai.049'); ?></h3>
+            <?php echo t_html('feat_ai.050'); ?>
           </div>
           <p class="ins-ai-matrix-sub">
-            Upload Life, Health, Motor, Fire, Marine, or Travel schedules. Insuraa reads key policy details so you review once and save directly to the customer record.
+            <?php echo t_html('feat_ai.051'); ?>
           </p>
 
           <div class="ins-ai-field-groups">
@@ -1727,9 +1728,9 @@ $benefits_bottom = [
           </div>
 
           <div class="ins-ai-matrix-foot">
-            <span>Supports PDF &amp; policy image uploads</span>
+            <?php echo t_html('feat_ai.052'); ?>
             <a class="ins-ai-matrix-link" href="<?php echo $policies_url; ?>">
-              <span>Policy management</span>
+              <?php echo t_html('feat_ai.053'); ?>
               <?php echo $arrow_svg; ?>
             </a>
           </div>
@@ -1742,21 +1743,21 @@ $benefits_bottom = [
   <section class="ins-ai-sec" aria-labelledby="ins-ai-benefits-title">
     <div class="ins-ai-container">
       <div class="ins-ai-head">
-        <p class="ins-ai-eyebrow">Benefits</p>
+        <p class="ins-ai-eyebrow"><?php echo t_html('feat_ai.054'); ?></p>
         <h2 id="ins-ai-benefits-title" class="ins-ai-display ins-ai-h2">
-          Why Choose <b>AI Policy Extraction?</b>
+          <?php echo t_html('feat_ai.055'); ?>
         </h2>
         <p class="ins-ai-lead">
-          Save time, reduce errors and work smarter with Insuraa's intelligent policy extraction.
+          <?php echo t_html('feat_ai.056'); ?>
         </p>
       </div>
 
       <div class="ins-ai-compare">
         <div class="ins-ai-compare-grid">
           <div>
-            <h3>Same policy PDFs. <b>Fraction of the effort.</b></h3>
+            <h3><?php echo t_html('feat_ai.057'); ?></h3>
             <p>
-              Replace repetitive line-by-line typing and spreadsheet formatting with automated document parsing, clean verification, and direct CRM linking.
+              <?php echo t_html('feat_ai.058'); ?>
             </p>
           </div>
 
@@ -1823,39 +1824,34 @@ $benefits_bottom = [
         <div>
           <div class="ins-ai-cta-pill">
             <span class="ins-ai-cta-pill-dot" aria-hidden="true"></span>
-            <span>AI-Ready Insurance Workspace</span>
+            <?php echo t_html('feat_ai.059'); ?>
           </div>
           <h2 id="ins-ai-cta-title">
-            Ready to Manage Your Insurance Business <span>Smarter?</span>
+            <?php echo t_html('feat_ai.060'); ?>
           </h2>
           <p class="ins-ai-cta-desc">
-            Bring policies, customers, renewals, agents, automation and reporting together with Insuraa.
+            <?php echo t_html('feat_ai.061'); ?>
           </p>
-          <div class="ins-ai-cta-badges" aria-label="AI extraction highlights">
+          <div class="ins-ai-cta-badges" aria-label="<?php echo t_html('feat_ai.062'); ?>">
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              PDF &amp; Image Upload
-            </span>
-            <span>
+              <?php echo t_html('feat_ai.063'); ?>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              Auto-Filled Fields
-            </span>
-            <span>
+              <?php echo t_html('feat_ai.064'); ?>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              Review &amp; Save in CRM
-            </span>
+              <?php echo t_html('feat_ai.065'); ?>
           </div>
           <div class="ins-ai-actions">
             <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-ai-btn ins-ai-btn--light">
-              <span>Book Your Free Demo</span>
+              <?php echo t_html('feat_ai.066'); ?>
               <span class="ins-ai-cta-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="<?php echo $features_url; ?>" class="ins-ai-btn ins-ai-btn--outline-light">Explore all features</a>
+            <a href="<?php echo $features_url; ?>" class="ins-ai-btn ins-ai-btn--outline-light"><?php echo t_html('feat_ai.067'); ?></a>
           </div>
-          <p class="ins-ai-cta-note">See Insuraa in action. Ask about customization.</p>
+          <p class="ins-ai-cta-note"><?php echo t_html('feat_ai.068'); ?></p>
         </div>
 
-        <div class="ins-ai-cta-stage" role="img" aria-label="Illustrative AI policy extraction preview: uploading a policy PDF automatically extracts policyholder, policy number, renewal date, and premium into Insuraa.">
+        <div class="ins-ai-cta-stage" role="img" aria-label="<?php echo t_html('feat_ai.069'); ?>">
           <div class="ins-ai-cta-stage-top" aria-hidden="true">
             <div class="ins-ai-cta-dots"><i></i><i></i><i></i></div>
             <span>AI Policy-to-CRM Pipeline</span>

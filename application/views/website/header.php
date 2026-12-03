@@ -1,5 +1,15 @@
+<?php
+// Website language (config/i18n.php). English pages: lang="en-IN", indexable,
+// canonical = current_url(), no hreflang until another language is live.
+$i18n_on = function_exists('i18n_language');
+$i18n_lang_cfg = $i18n_on ? i18n_language() : null;
+$i18n_html_lang = $i18n_lang_cfg ? $i18n_lang_cfg['html_lang'] : 'en-IN';
+$i18n_og_locale = $i18n_lang_cfg ? $i18n_lang_cfg['og_locale'] : 'en_IN';
+$i18n_indexable = $i18n_on ? i18n_is_indexable() : true;
+$i18n_alternates = $i18n_on ? i18n_alternates() : array();
+?>
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="<?php echo htmlspecialchars($i18n_html_lang, ENT_QUOTES, 'UTF-8'); ?>">
 
 <head>
     <meta charset="UTF-8" />
@@ -70,10 +80,28 @@
                 'telephone' => $ld_phone,
                 'contactType' => 'sales',
                 'areaServed' => 'IN',
+                // Languages the website is offered in (docs/seo Blueprint 14.2). Confirm with sales.
+                'availableLanguage' => ['en', 'gu', 'hi'],
             ]];
         }
         if (!empty($ld_same_as)) {
             $ld_org['sameAs'] = array_values(array_unique($ld_same_as));
+        }
+
+        // The Organization node is identical in every language. Page-level nodes
+        // (WebPage, SoftwareApplication text, FAQPage, VideoObject) follow the page language.
+        $ld_page_url = $i18n_on ? i18n_current_url() : $ld_home;
+        $ld_site_langs = ['en-IN'];
+        if ($i18n_on) {
+            foreach ((array) i18n_config('languages') as $ld_code => $ld_lang) {
+                if ($ld_code !== i18n_config('default') && i18n_status($ld_code) === 'live') {
+                    $ld_site_langs[] = $ld_lang['hreflang'];
+                }
+            }
+        }
+        $ld_features = [];
+        for ($ld_i = 1; $ld_i <= 9; $ld_i++) {
+            $ld_features[] = t_raw('home.schema.feature' . $ld_i);
         }
 
         $ld_graph = [
@@ -86,18 +114,19 @@
                     'url' => $ld_home,
                     'name' => 'Insuraa',
                     'publisher' => ['@id' => $ld_home . '#organization'],
-                    'inLanguage' => 'en-IN',
+                    'inLanguage' => count($ld_site_langs) > 1 ? $ld_site_langs : 'en-IN',
                 ],
                 [
                     '@type' => 'WebPage',
-                    '@id' => $ld_home . '#webpage',
-                    'url' => $ld_home,
+                    '@id' => $ld_page_url . '#webpage',
+                    'url' => $ld_page_url,
                     'name' => (string)($mtitle ?? ''),
                     'description' => (string)($mdiscription ?? ''),
                     'isPartOf' => ['@id' => $ld_home . '#website'],
                     'about' => ['@id' => $ld_home . '#software'],
                     'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $og_image ?? base_url('assets/preview.png')],
-                    'inLanguage' => 'en-IN',
+                    'video' => ['@id' => $ld_page_url . '#video'],
+                    'inLanguage' => $i18n_html_lang,
                 ],
                 [
                     '@type' => 'SoftwareApplication',
@@ -107,42 +136,50 @@
                     'applicationCategory' => 'BusinessApplication',
                     'applicationSubCategory' => 'Insurance agency management software',
                     'operatingSystem' => 'Web, Android, iOS',
-                    'description' => 'Insurance management software for insurance agents, sub-agents and agencies in India: policy management, AI policy extraction, renewal management, commission reports and WhatsApp automation.',
-                    'featureList' => [
-                        'Insurance CRM with one profile per customer',
-                        'Life and General insurance policy management',
-                        'AI policy extraction from PDF or image policy documents',
-                        'Renewal buckets for 0-7, 8-15 and 16+ days and expired policies',
-                        'Premium calendar',
-                        'Agent and sub-agent commission reports',
-                        'Role-based permissions for agents and sub-agents',
-                        'WhatsApp API renewal reminders',
-                        'Agent mobile app and customer mobile app',
-                    ],
+                    'description' => t_raw('home.schema.description'),
+                    'featureList' => $ld_features,
                     'publisher' => ['@id' => $ld_home . '#organization'],
-                    'offers' => [
-                        [
-                            '@type' => 'Offer',
-                            'name' => 'Basic',
-                            'description' => 'Up to 100 customers',
-                            'price' => '4999',
-                            'priceCurrency' => 'INR',
-                            'url' => base_url('pricing'),
-                        ],
-                        [
-                            '@type' => 'Offer',
-                            'name' => 'Business',
-                            'description' => 'Up to 1,000 customers',
-                            'price' => '9999',
-                            'priceCurrency' => 'INR',
-                            'url' => base_url('pricing'),
-                        ],
-                    ],
+                    // No offers: no prices are shown on the homepage, and /pricing is
+                    // not marked up until pricing is confirmed (plan Q1).
+                ],
+                [
+                    // The demo video shown on the homepage (lite player, section 6).
+                    '@type' => 'VideoObject',
+                    '@id' => $ld_page_url . '#video',
+                    'name' => 'Insurance Management Made Simple | Insuraa (Part 1)',
+                    'description' => t_raw('home.video.schema_description'),
+                    'thumbnailUrl' => base_url('assets/website/imgs/home/insuraa-demo-video-thumbnail-1280.webp'),
+                    'uploadDate' => '2026-09-26T05:42:44-07:00',
+                    'duration' => 'PT10M17S',
+                    'embedUrl' => 'https://www.youtube.com/embed/bDW25cQSd3A',
+                    'contentUrl' => 'https://www.youtube.com/watch?v=bDW25cQSd3A',
+                    'publisher' => ['@id' => $ld_home . '#organization'],
                 ],
             ],
         ];
         ?>
         <script type="application/ld+json"><?php echo json_encode($ld_graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
+
+    <?php } elseif ($i18n_on && i18n_lang() !== i18n_config('default')) {
+        // Gujarati / Hindi pages other than the homepage: one page node in the page
+        // language, linked to the site-wide entities. (The English-only blocks below
+        // describe English URLs and are not output on these pages.)
+        $ld_home = base_url();
+        $ld_page_url = i18n_current_url();
+        $ld_page = [
+            '@context' => 'https://schema.org',
+            '@type' => ($this->uri->uri_string() === 'contact-us') ? 'ContactPage' : 'WebPage',
+            '@id' => $ld_page_url . '#webpage',
+            'url' => $ld_page_url,
+            'name' => (string)($mtitle ?? ''),
+            'description' => (string)($mdiscription ?? ''),
+            'isPartOf' => ['@id' => $ld_home . '#website'],
+            'about' => ['@id' => $ld_home . '#software'],
+            'publisher' => ['@id' => $ld_home . '#organization'],
+            'inLanguage' => $i18n_html_lang,
+        ];
+    ?>
+        <script type="application/ld+json"><?php echo json_encode($ld_page, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
 
     <?php } elseif ($current_url == base_url('about-us')) { ?>
 
@@ -293,9 +330,11 @@
                 "mainEntity" => $faq_items
             ];
             if ($is_home_page) {
-                // Same @id space as the homepage @graph above.
-                $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => base_url() . '#faq', 'isPartOf' => ['@id' => base_url() . '#webpage'], 'mainEntity' => $faq_items];
+                // Same @id space as the homepage @graph above (page URL in the page language).
+                $faq_page_url = isset($ld_page_url) ? $ld_page_url : base_url();
+                $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => $faq_page_url . '#faq', 'isPartOf' => ['@id' => $faq_page_url . '#webpage'], 'mainEntity' => $faq_items];
             }
+            $faq_schema['inLanguage'] = $i18n_html_lang;
             echo "<!-- FAQ Schema: generated from the FAQs rendered on this page -->\n";
             echo "<script type=\"application/ld+json\">\n";
             // JSON_HEX_TAG keeps CMS text from closing the <script> element early.
@@ -306,11 +345,18 @@
     ?>
 
     <meta name="author" content="Insuraa">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="<?php echo $i18n_indexable ? 'index, follow' : 'noindex, nofollow'; ?>">
 
-    <?php $safe_current_url = htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8'); ?>
+    <?php
+    // Self-referencing canonical in the page's own language (never to English).
+    // $current_url stays current_url() for the page-schema checks above.
+    $safe_current_url = htmlspecialchars($i18n_on ? i18n_current_url() : $current_url, ENT_QUOTES, 'UTF-8');
+    ?>
     <!-- FIX 1: canonical hardcoded home URL na badle vaastvik current page URL -->
     <link rel="canonical" href="<?php echo $safe_current_url; ?>" />
+    <?php foreach ($i18n_alternates as $i18n_hreflang => $i18n_href): ?>
+    <link rel="alternate" hreflang="<?php echo htmlspecialchars($i18n_hreflang, ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo htmlspecialchars($i18n_href, ENT_QUOTES, 'UTF-8'); ?>" />
+    <?php endforeach; ?>
 
     <?php
     // Pages may pass a dedicated 1200x630 share image; others keep the default.
@@ -318,7 +364,14 @@
     ?>
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale" content="<?php echo htmlspecialchars($i18n_og_locale, ENT_QUOTES, 'UTF-8'); ?>" />
+    <?php if (!empty($i18n_alternates)) {
+        foreach (i18n_config('languages') as $i18n_code => $i18n_l) {
+            if ($i18n_l['og_locale'] !== $i18n_og_locale && isset($i18n_alternates[$i18n_l['hreflang']])) { ?>
+    <meta property="og:locale:alternate" content="<?php echo htmlspecialchars($i18n_l['og_locale'], ENT_QUOTES, 'UTF-8'); ?>" />
+    <?php }
+        }
+    } ?>
     <!-- FIX 1: og:url pan hardcoded home na badle vaastvik current page URL -->
     <meta property="og:url" content="<?php echo $safe_current_url; ?>" />
     <meta property="og:title" content="<?php echo $safe_mtitle; ?>" />
@@ -327,7 +380,7 @@
     <?php if (!empty($og_image_width) && !empty($og_image_height)) { ?>
     <meta property="og:image:width" content="<?php echo (int)$og_image_width; ?>" />
     <meta property="og:image:height" content="<?php echo (int)$og_image_height; ?>" />
-    <meta property="og:image:alt" content="Insuraa: insurance management software for agents and agencies in India" />
+    <meta property="og:image:alt" content="<?php echo htmlspecialchars((string)($og_image_alt ?? 'Insuraa: insurance management software for agents and agencies in India'), ENT_QUOTES, 'UTF-8'); ?>" />
     <?php } ?>
     <meta property="og:site_name" content="Insuraa" />
 
@@ -362,6 +415,9 @@
         href="<?php echo base_url(); ?>assets/website/css/responsive.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/responsive.css') ?: 1; ?>" />
     <link rel="stylesheet"
         href="<?php echo base_url(); ?>assets/website/css/navbar-indisell.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/navbar-indisell.css') ?: 1; ?>" />
+    <?php /* Design tokens and shared primitives: every public page, before the page stylesheets. */ ?>
+    <link rel="stylesheet"
+        href="<?php echo base_url(); ?>assets/website/css/insuraa-ds.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/insuraa-ds.css') ?: 1; ?>" />
     <?php if ($is_home_page) { ?>
     <link rel="preload" as="font" type="font/woff2" crossorigin
         href="<?php echo base_url('assets/website/fonts/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2'); ?>" />
@@ -1558,6 +1614,23 @@
             src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
 
+<?php if ($i18n_on && i18n_lang() !== i18n_config('default')):
+    // Gujarati / Hindi pages only: Noto Sans for the Indic script, declared under the
+    // same "Manrope" family so every existing font-family rule picks it up. Latin
+    // text stays Manrope. English pages never load these files.
+    $i18n_font = (i18n_lang() === 'gu')
+        ? ['noto-sans-gujarati-var.woff2', 'U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839']
+        : ['noto-sans-devanagari-var.woff2', 'U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF'];
+    $i18n_font_url = base_url('assets/website/fonts/' . $i18n_font[0]);
+?>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php echo htmlspecialchars($i18n_font_url, ENT_QUOTES, 'UTF-8'); ?>" />
+    <style>
+        @font-face { font-family: Manrope; font-style: normal; font-weight: 100 900; font-display: swap; src: url("<?php echo htmlspecialchars($i18n_font_url, ENT_QUOTES, 'UTF-8'); ?>") format("woff2"); unicode-range: <?php echo $i18n_font[1]; ?>; }
+        html:lang(gu-IN) body, html:lang(hi-IN) body { line-height: 1.7; }
+        html:lang(gu-IN) .ins-nav-link, html:lang(hi-IN) .ins-nav-link,
+        html:lang(gu-IN) .ins-btn-demo, html:lang(hi-IN) .ins-btn-demo { letter-spacing: 0; }
+    </style>
+<?php endif; ?>
 </head>
 
 <body>
@@ -1575,8 +1648,12 @@
     </div>
 
     <!-- Header Area -->
+    <?php if (!$i18n_indexable): /* status 'preview' in config/i18n.php */ ?>
+    <div role="note" style="position:fixed;left:12px;bottom:12px;z-index:10060;max-width:min(360px,calc(100vw - 110px));background:#fff4d6;color:#5c4200;border:1px solid #f0c48a;border-radius:12px;box-shadow:0 8px 24px rgba(15,20,36,.18);font:600 13px/1.5 var(--font-sans, sans-serif);padding:8px 12px;"><?php echo t('common.lang.preview_notice'); ?></div>
+    <?php endif; ?>
     <?php $this->load->view('website/_navbar'); ?>
 
+    <?php if (!function_exists('i18n_lang') || i18n_lang() === i18n_config('default')): /* legacy calendar widget, opened only by old English templates */ ?>
     <div id="bookingModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content">
@@ -1727,6 +1804,8 @@
         </div>
     </div>
 
+    <?php endif; ?>
+
     <!-- Book Free Demo Modal -->
     <div id="demoContactModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
         role="dialog" aria-modal="true" aria-labelledby="demoContactModalTitle">
@@ -1735,40 +1814,40 @@
             <div class="demo-modal-box">
                 <div class="demo-modal-header">
                     <?php /* Not a heading: the modal sits before the page's H1 in the source (docs/seo T-09). */ ?>
-                    <p class="demo-modal-title" id="demoContactModalTitle">Book Free Demo</p>
+                    <p class="demo-modal-title" id="demoContactModalTitle"><?php echo t('common.demo.title'); ?></p>
                     <button type="button" class="demo-modal-close" data-bs-dismiss="modal"
-                        aria-label="Close">&times;</button>
+                        aria-label="<?php echo t('common.demo.close'); ?>">&times;</button>
                 </div>
 
                 <form id="demoContactForm">
                     <div class="demo-form-group">
-                        <label for="demo_name" class="visually-hidden">Your name</label>
-                        <input type="text" id="demo_name" class="demo-form-control" placeholder="Your Name"
+                        <label for="demo_name" class="visually-hidden"><?php echo t('common.demo.name_label'); ?></label>
+                        <input type="text" id="demo_name" class="demo-form-control" placeholder="<?php echo t('common.demo.name_ph'); ?>"
                             autocomplete="name" required>
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_mobile" class="visually-hidden">Mobile number</label>
-                        <input type="tel" id="demo_mobile" class="demo-form-control" placeholder="Mobile Number"
+                        <label for="demo_mobile" class="visually-hidden"><?php echo t('common.demo.mobile_label'); ?></label>
+                        <input type="tel" id="demo_mobile" class="demo-form-control" placeholder="<?php echo t('common.demo.mobile_ph'); ?>"
                             autocomplete="tel" inputmode="tel" required>
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_company" class="visually-hidden">Agency or company name (optional)</label>
+                        <label for="demo_company" class="visually-hidden"><?php echo t('common.demo.company_label'); ?></label>
                         <input type="text" id="demo_company" class="demo-form-control"
-                            placeholder="Agency / Company Name (optional)" autocomplete="organization">
+                            placeholder="<?php echo t('common.demo.company_ph'); ?>" autocomplete="organization">
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_city" class="visually-hidden">City (optional)</label>
-                        <input type="text" id="demo_city" class="demo-form-control" placeholder="City (optional)"
+                        <label for="demo_city" class="visually-hidden"><?php echo t('common.demo.city_label'); ?></label>
+                        <input type="text" id="demo_city" class="demo-form-control" placeholder="<?php echo t('common.demo.city_ph'); ?>"
                             autocomplete="address-level2">
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_message" class="visually-hidden">Message (optional)</label>
+                        <label for="demo_message" class="visually-hidden"><?php echo t('common.demo.message_label'); ?></label>
                         <textarea id="demo_message" class="demo-form-control" rows="3"
-                            placeholder="What would you like to see? (optional)"></textarea>
+                            placeholder="<?php echo t('common.demo.message_ph'); ?>"></textarea>
                     </div>
 
                     <button type="submit" class="demo-whatsapp-btn">
-                        <i class="fas fa-paper-plane me-2"></i> Send Inquiry
+                        <i class="fas fa-paper-plane me-2" aria-hidden="true"></i> <?php echo t('common.demo.submit'); ?>
                     </button>
                 </form>
             </div>
@@ -2007,6 +2086,7 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
     <script>
+        var insDemoMsgs = { required: <?php echo json_encode(t_raw('common.demo.required'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, success: <?php echo json_encode(t_raw('common.demo.success'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, error: <?php echo json_encode(t_raw('common.demo.error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, useServerText: <?php echo (!function_exists('i18n_lang') || i18n_lang() === i18n_config('default')) ? 'true' : 'false'; ?> };
         $(document).on('submit', '#demoContactForm', function (e) {
             e.preventDefault();
 
@@ -2017,7 +2097,7 @@
             var message = $('#demo_message').val().trim();
 
             if (!name || !mobile) {
-                showToast('Please enter your name and mobile number.', 'error');
+                showToast(insDemoMsgs.required, 'error');
                 return;
             }
 
@@ -2031,14 +2111,14 @@
                         var modalInstance = bootstrap.Modal.getInstance(document.getElementById('demoContactModal'));
                         if (modalInstance) modalInstance.hide();
                         $('#demoContactForm')[0].reset();
-                        showToast(response.message, 'success');
+                        showToast(insDemoMsgs.useServerText && response.message ? response.message : insDemoMsgs.success, 'success');
                     } else {
-                        showToast(response.message, 'error');
+                        showToast(insDemoMsgs.useServerText && response.message ? response.message : insDemoMsgs.error, 'error');
                     }
                 },
                 error: function (xhr) {
                     console.log(xhr.responseText);
-                    showToast('Something went wrong. Please try again.', 'error');
+                    showToast(insDemoMsgs.error, 'error');
                 }
             });
         });

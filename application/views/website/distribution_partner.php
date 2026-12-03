@@ -1,3 +1,4 @@
+<?php i18n_load('partner'); /* text: application/language/<language>/partner_lang.php */ ?>
 <?php
 $dp_emails = [];
 if (!empty($setting['email'])) {
@@ -1004,34 +1005,33 @@ if (!empty($setting['mobile'])) {
         <div class="ins-dp-hero-inner">
           <span class="ins-dp-eyebrow">
             <span class="ins-dp-eyebrow-dot" aria-hidden="true"></span>
-            Partner programme
-          </span>
+            <?php echo t_html('partner.001'); ?>
 
           <h1 class="ins-dp-hero-title">
-            The platform every Indian insurance agency needs. <b>Refer them, grow together.</b>
+            <?php echo t_html('partner.002'); ?>
           </h1>
 
           <p class="ins-dp-hero-desc">
-            Introduce insurance agents, advisors, brokers and agencies to <strong>Insuraa CRM</strong> and <strong>AI Policy Extraction + WhatsApp Renewals</strong> — and build a recurring revenue stream on every agency you onboard.
+            <?php echo t_html('partner.003'); ?>
           </p>
 
           <div class="ins-dp-hero-actions">
             <a href="#dp-apply" class="ins-dp-btn-primary">
-              <span>Apply to the programme</span>
+              <?php echo t_html('partner.004'); ?>
               <span class="ins-dp-btn-arrow-circle" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M13 6l6 6-6 6"></path>
                 </svg>
               </span>
             </a>
-            <a href="<?php echo base_url('book-demo'); ?>" class="ins-dp-btn-outline">
-              <span>Talk to us first</span>
+            <a href="<?php echo lurl('book-demo'); ?>" class="ins-dp-btn-outline">
+              <?php echo t_html('partner.005'); ?>
             </a>
           </div>
 
-          <p class="ins-dp-hero-meta">Low infrastructure · product &amp; sales support · recurring revenue opportunity</p>
+          <p class="ins-dp-hero-meta"><?php echo t_html('partner.006'); ?></p>
           <p class="ins-dp-hero-sublink">
-            Want to review the software first? <a href="<?php echo base_url('features'); ?>">Explore Insuraa features</a>
+            <?php echo t_html('partner.007'); ?> <a href="<?php echo lurl('features'); ?>"><?php echo t_html('partner.008'); ?></a>
           </p>
         </div>
       </div>
@@ -1045,12 +1045,11 @@ if (!empty($setting['mobile'])) {
         <div class="ins-dp-sec-eyebrow-wrap">
           <span class="ins-dp-eyebrow">
             <span class="ins-dp-eyebrow-dot" aria-hidden="true"></span>
-            Three ways in
-          </span>
+            <?php echo t_html('partner.009'); ?>
         </div>
-        <h2 class="ins-dp-sec-title">Pick your lane.</h2>
+        <h2 class="ins-dp-sec-title"><?php echo t_html('partner.010'); ?></h2>
         <p class="ins-dp-sec-desc">
-          Whether you work directly with agents, run an insurance consulting network, or advise agencies on technology — partner with Insuraa on terms built for long-term growth.
+          <?php echo t_html('partner.011'); ?>
         </p>
       </div>
 
@@ -1065,31 +1064,37 @@ if (!empty($setting['mobile'])) {
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-card-h3">Agents &amp; agency partners</h3>
+          <h3 class="ins-dp-card-h3"><?php echo t_html('partner.047'); ?></h3>
           <p class="ins-dp-card-p">
-            Insurance advisors, development officers, and agency leaders who already know agents and IMFs needing digital policy and renewal tracking.
+            <?php echo t_html('partner.048'); ?>
+
           </p>
           <ul class="ins-dp-track-list">
             <li>
               <svg style="color: var(--primary-color, #2b439b);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Recurring revenue share on every agency onboarded
+              <?php echo t_html('partner.049'); ?>
+
             </li>
             <li>
               <svg style="color: var(--primary-color, #2b439b);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Dedicated distributor panel to track leads &amp; demos
+              <?php echo t_html('partner.050'); ?>
+
             </li>
             <li>
               <svg style="color: var(--primary-color, #2b439b);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Live product walkthroughs handled by our team
+              <?php echo t_html('partner.051'); ?>
+
             </li>
             <li>
               <svg style="color: var(--primary-color, #2b439b);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Complete onboarding &amp; data import assistance
+              <?php echo t_html('partner.052'); ?>
+
             </li>
           </ul>
           <div class="ins-dp-track-cta-wrap">
             <a href="#dp-apply" data-dp-track="Agents & Agency Partner" class="ins-dp-track-cta" style="color: var(--primary-color, #2b439b);">
-              <span>Apply as an agency partner</span>
+              <?php echo t_html('partner.053'); ?>
+
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
           </div>
@@ -1107,31 +1112,37 @@ if (!empty($setting['mobile'])) {
               <path d="M2 7h20v5H2z"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-card-h3">Consultants &amp; referral partners</h3>
+          <h3 class="ins-dp-card-h3"><?php echo t_html('partner.054'); ?></h3>
           <p class="ins-dp-card-p">
-            Financial advisors, CA firms, trainers and business consultants connected with insurance professionals across cities in India.
+            <?php echo t_html('partner.055'); ?>
+
           </p>
           <ul class="ins-dp-track-list">
             <li>
               <svg style="color: #0f8f69;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Earn ongoing payouts as long as clients renew
+              <?php echo t_html('partner.056'); ?>
+
             </li>
             <li>
               <svg style="color: #0f8f69;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Zero coding, hosting or infrastructure required
+              <?php echo t_html('partner.057'); ?>
+
             </li>
             <li>
               <svg style="color: #0f8f69;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Ready brochures, demo decks &amp; sales resources
+              <?php echo t_html('partner.058'); ?>
+
             </li>
             <li>
               <svg style="color: #0f8f69;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Fast demo turnaround with transparent lead status
+              <?php echo t_html('partner.059'); ?>
+
             </li>
           </ul>
           <div class="ins-dp-track-cta-wrap">
             <a href="#dp-apply" data-dp-track="Consultant & Referral Partner" class="ins-dp-track-cta" style="color: #0f8f69;">
-              <span>Apply as a referral partner</span>
+              <?php echo t_html('partner.060'); ?>
+
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
           </div>
@@ -1146,31 +1157,37 @@ if (!empty($setting['mobile'])) {
               <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-card-h3">Brokers &amp; strategic partners</h3>
+          <h3 class="ins-dp-card-h3"><?php echo t_html('partner.061'); ?></h3>
           <p class="ins-dp-card-p">
-            Insurance broking houses, IT/software vendors and regional distributors seeking city partnerships and scalable CRM rollouts.
+            <?php echo t_html('partner.062'); ?>
+
           </p>
           <ul class="ins-dp-track-list">
             <li>
               <svg style="color: #7c3aed;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Unified Life, Health, Motor &amp; Investment workflows
+              <?php echo t_html('partner.063'); ?>
+
             </li>
             <li>
               <svg style="color: #7c3aed;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Sub-agent commission tracking &amp; role permissions
+              <?php echo t_html('partner.064'); ?>
+
             </li>
             <li>
               <svg style="color: #7c3aed;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Territory / city partner alignment opportunities
+              <?php echo t_html('partner.065'); ?>
+
             </li>
             <li>
               <svg style="color: #7c3aed;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-              Priority partner training &amp; technical support
+              <?php echo t_html('partner.066'); ?>
+
             </li>
           </ul>
           <div class="ins-dp-track-cta-wrap">
             <a href="#dp-apply" data-dp-track="Broker & Strategic Partner" class="ins-dp-track-cta" style="color: #7c3aed;">
-              <span>Start a strategic partnership</span>
+              <?php echo t_html('partner.067'); ?>
+
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
           </div>
@@ -1186,12 +1203,11 @@ if (!empty($setting['mobile'])) {
         <div class="ins-dp-sec-eyebrow-wrap">
           <span class="ins-dp-eyebrow">
             <span class="ins-dp-eyebrow-dot" aria-hidden="true"></span>
-            How the partnership works
-          </span>
+            <?php echo t_html('partner.012'); ?>
         </div>
-        <h2 class="ins-dp-sec-title">You build relationships. We power the platform.</h2>
+        <h2 class="ins-dp-sec-title"><?php echo t_html('partner.013'); ?></h2>
         <p class="ins-dp-sec-desc">
-          Focus on introducing insurance agencies and advisors in your network while Insuraa delivers live demos, onboarding, cloud hosting and ongoing technical support.
+          <?php echo t_html('partner.014'); ?>
         </p>
       </div>
 
@@ -1204,9 +1220,10 @@ if (!empty($setting['mobile'])) {
               <path d="M9 15h6"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">Dedicated partner panel</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.068'); ?></h3>
           <p class="ins-dp-info-p">
-            Manage introduced leads, demo schedules and closed agency subscriptions transparently from a single distributor view.
+            <?php echo t_html('partner.069'); ?>
+
           </p>
         </div>
 
@@ -1217,9 +1234,10 @@ if (!empty($setting['mobile'])) {
               <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">Recurring revenue model</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.070'); ?></h3>
           <p class="ins-dp-info-p">
-            Build long-term income from recurring agency renewals rather than one-off referrals that disappear next quarter.
+            <?php echo t_html('partner.071'); ?>
+
           </p>
         </div>
 
@@ -1230,9 +1248,10 @@ if (!empty($setting['mobile'])) {
               <path d="M7 14l3-3 3 3 4-5"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">Co-selling &amp; live demos</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.072'); ?></h3>
           <p class="ins-dp-info-p">
-            Submit an agency lead and our product specialists run a tailored 20-minute walkthrough showing their exact workflows.
+            <?php echo t_html('partner.073'); ?>
+
           </p>
         </div>
 
@@ -1243,15 +1262,16 @@ if (!empty($setting['mobile'])) {
               <path d="M9 12l2 2 4-4"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">Marketing &amp; city support</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.074'); ?></h3>
           <p class="ins-dp-info-p">
-            Get pitch decks, training sessions, and territory clarity so you can grow your distribution business confidently.
+            <?php echo t_html('partner.075'); ?>
+
           </p>
         </div>
       </div>
 
       <p class="ins-dp-sand-footnote">
-        Commercial commission terms and city/territory arrangements are confirmed clearly in writing during partner onboarding.
+        <?php echo t_html('partner.015'); ?>
       </p>
     </div>
   </section>
@@ -1263,12 +1283,11 @@ if (!empty($setting['mobile'])) {
         <div class="ins-dp-sec-eyebrow-wrap">
           <span class="ins-dp-eyebrow">
             <span class="ins-dp-eyebrow-dot" aria-hidden="true"></span>
-            Why it works
-          </span>
+            <?php echo t_html('partner.016'); ?>
         </div>
-        <h2 class="ins-dp-sec-title">Give agencies a platform they rely on daily.</h2>
+        <h2 class="ins-dp-sec-title"><?php echo t_html('partner.017'); ?></h2>
         <p class="ins-dp-sec-desc">
-          Partnerships thrive when agencies see immediate value — automated policy PDF entry, zero missed renewals on WhatsApp, and clear sub-agent commission reports.
+          <?php echo t_html('partner.018'); ?>
         </p>
       </div>
 
@@ -1279,9 +1298,10 @@ if (!empty($setting['mobile'])) {
               <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">Fast agency onboarding</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.076'); ?></h3>
           <p class="ins-dp-info-p">
-            AI policy PDF extraction imports policies in seconds with guided CSV onboarding — no painful months-long setup.
+            <?php echo t_html('partner.077'); ?>
+
           </p>
         </div>
 
@@ -1293,9 +1313,10 @@ if (!empty($setting['mobile'])) {
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">Built for every team size</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.078'); ?></h3>
           <p class="ins-dp-info-p">
-            Serves solo advisors, multi-branch agencies, IMFs and brokers with mobile apps and role-based team permissions.
+            <?php echo t_html('partner.079'); ?>
+
           </p>
         </div>
 
@@ -1306,9 +1327,10 @@ if (!empty($setting['mobile'])) {
               <path d="M9 12l2 2 4-4"></path>
             </svg>
           </span>
-          <h3 class="ins-dp-info-h3">High retention product</h3>
+          <h3 class="ins-dp-info-h3"><?php echo t_html('partner.080'); ?></h3>
           <p class="ins-dp-info-p">
-            Once an agency automates WhatsApp renewal reminders and commission tracking inside Insuraa, they stay year after year.
+            <?php echo t_html('partner.081'); ?>
+
           </p>
         </div>
       </div>
@@ -1322,10 +1344,9 @@ if (!empty($setting['mobile'])) {
         <div class="ins-dp-sec-eyebrow-wrap">
           <span class="ins-dp-eyebrow">
             <span class="ins-dp-eyebrow-dot" aria-hidden="true"></span>
-            Getting started
-          </span>
+            <?php echo t_html('partner.019'); ?>
         </div>
-        <h2 class="ins-dp-sec-title">From application to recurring growth.</h2>
+        <h2 class="ins-dp-sec-title"><?php echo t_html('partner.020'); ?></h2>
       </div>
 
       <div class="ins-dp-timeline-wrap">
@@ -1334,9 +1355,9 @@ if (!empty($setting['mobile'])) {
           <div class="ins-dp-step-item">
             <span class="ins-dp-step-badge">1</span>
             <div class="ins-dp-step-body">
-              <h3 class="ins-dp-step-title">Apply</h3>
+              <h3 class="ins-dp-step-title"><?php echo t_html('partner.021'); ?></h3>
               <p class="ins-dp-step-desc">
-                Submit the partner application form below. Our partner team reviews every request within one working day.
+                <?php echo t_html('partner.022'); ?>
               </p>
             </div>
           </div>
@@ -1344,9 +1365,9 @@ if (!empty($setting['mobile'])) {
           <div class="ins-dp-step-item">
             <span class="ins-dp-step-badge">2</span>
             <div class="ins-dp-step-body">
-              <h3 class="ins-dp-step-title">Onboard</h3>
+              <h3 class="ins-dp-step-title"><?php echo t_html('partner.023'); ?></h3>
               <p class="ins-dp-step-desc">
-                Complete your product briefing, agree on commercial terms, and receive partner resources &amp; demo support access.
+                <?php echo t_html('partner.024'); ?>
               </p>
             </div>
           </div>
@@ -1354,9 +1375,9 @@ if (!empty($setting['mobile'])) {
           <div class="ins-dp-step-item">
             <span class="ins-dp-step-badge">3</span>
             <div class="ins-dp-step-body">
-              <h3 class="ins-dp-step-title">Introduce</h3>
+              <h3 class="ins-dp-step-title"><?php echo t_html('partner.025'); ?></h3>
               <p class="ins-dp-step-desc">
-                Connect agents, brokers or financial advisors in your city — our specialists conduct live walkthroughs with your leads.
+                <?php echo t_html('partner.026'); ?>
               </p>
             </div>
           </div>
@@ -1368,9 +1389,9 @@ if (!empty($setting['mobile'])) {
               </svg>
             </span>
             <div class="ins-dp-step-body">
-              <h3 class="ins-dp-step-title">Grow</h3>
+              <h3 class="ins-dp-step-title"><?php echo t_html('partner.027'); ?></h3>
               <p class="ins-dp-step-desc">
-                As agencies go live and renew on Insuraa CRM, your recurring partner revenue scales steadily across your market.
+                <?php echo t_html('partner.028'); ?>
               </p>
             </div>
           </div>
@@ -1387,13 +1408,12 @@ if (!empty($setting['mobile'])) {
         <div class="ins-dp-sec-eyebrow-wrap">
           <span class="ins-dp-eyebrow">
             <span class="ins-dp-eyebrow-dot" aria-hidden="true"></span>
-            Questions
-          </span>
+            <?php echo t_html('partner.029'); ?>
         </div>
-        <h2 class="ins-dp-sec-title">The things partners actually ask.</h2>
+        <h2 class="ins-dp-sec-title"><?php echo t_html('partner.030'); ?></h2>
         <?php if (!empty($dp_primary_email)): ?>
           <p class="ins-dp-sec-desc">
-            Anything else — write to <a href="mailto:<?php echo htmlspecialchars($dp_primary_email, ENT_QUOTES, 'UTF-8'); ?>" style="font-weight: 600; color: var(--primary-color, #2b439b); text-decoration: none;"><?php echo htmlspecialchars($dp_primary_email, ENT_QUOTES, 'UTF-8'); ?></a>, and our team replies.
+            <?php echo t_html('partner.031'); ?> <a href="mailto:<?php echo htmlspecialchars($dp_primary_email, ENT_QUOTES, 'UTF-8'); ?>" style="font-weight: 600; color: var(--primary-color, #2b439b); text-decoration: none;"><?php echo htmlspecialchars($dp_primary_email, ENT_QUOTES, 'UTF-8'); ?></a><?php echo t_html('partner.032'); ?>
           </p>
         <?php endif; ?>
       </div>
@@ -1401,61 +1421,61 @@ if (!empty($setting['mobile'])) {
       <div class="ins-dp-faq-list">
         <details class="ins-dp-faq-item">
           <summary class="ins-dp-faq-summary">
-            <span>What is the Insuraa Distribution Partner Program?</span>
+            <?php echo t_html('partner.033'); ?>
             <span class="ins-dp-faq-toggle" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
             </span>
           </summary>
           <p class="ins-dp-faq-a">
-            It is a partner program that enables individuals and businesses with insurance industry networks to introduce Insuraa's AI-powered insurance management software to insurance professionals and build a recurring software distribution business.
+            <?php echo t_html('partner.034'); ?>
           </p>
         </details>
 
         <details class="ins-dp-faq-item">
           <summary class="ins-dp-faq-summary">
-            <span>Who can become an Insuraa Distribution Partner?</span>
+            <?php echo t_html('partner.035'); ?>
             <span class="ins-dp-faq-toggle" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
             </span>
           </summary>
           <p class="ins-dp-faq-a">
-            Insurance professionals, agency owners, brokers, financial advisors, business consultants, software/IT professionals and entrepreneurs with relevant insurance networks can apply.
+            <?php echo t_html('partner.036'); ?>
           </p>
         </details>
 
         <details class="ins-dp-faq-item">
           <summary class="ins-dp-faq-summary">
-            <span>Do I need to develop software or have technical knowledge?</span>
+            <?php echo t_html('partner.037'); ?>
             <span class="ins-dp-faq-toggle" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
             </span>
           </summary>
           <p class="ins-dp-faq-a">
-            No. Insuraa provides the complete cloud platform, product demos, onboarding and technical support. Product training is provided so partners can focus on relationships and growing their network.
+            <?php echo t_html('partner.038'); ?>
           </p>
         </details>
 
         <details class="ins-dp-faq-item">
           <summary class="ins-dp-faq-summary">
-            <span>What tools and marketing support do partners get?</span>
+            <?php echo t_html('partner.039'); ?>
             <span class="ins-dp-faq-toggle" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
             </span>
           </summary>
           <p class="ins-dp-faq-a">
-            Partners can receive access to distributor tools for managing leads, demos and closed deals along with ready marketing collateral and sales decks to present Insuraa effectively.
+            <?php echo t_html('partner.040'); ?>
           </p>
         </details>
 
         <details class="ins-dp-faq-item">
           <summary class="ins-dp-faq-summary">
-            <span>How does the revenue model and city exclusivity work?</span>
+            <?php echo t_html('partner.041'); ?>
             <span class="ins-dp-faq-toggle" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
             </span>
           </summary>
           <p class="ins-dp-faq-a">
-            Partners earn under the agreed recurring commission/revenue-sharing structure. Exact commercial terms and city or territory exclusivity are confirmed during partner onboarding.
+            <?php echo t_html('partner.042'); ?>
           </p>
         </details>
       </div>
@@ -1469,20 +1489,20 @@ if (!empty($setting['mobile'])) {
       <div aria-hidden="true" class="ins-dp-cta-ring-sm"></div>
       <div aria-hidden="true" class="ins-dp-cta-ring-lg"></div>
 
-      <h2 class="ins-dp-cta-title">Send us your first insurance agency.</h2>
+      <h2 class="ins-dp-cta-title"><?php echo t_html('partner.043'); ?></h2>
       <p class="ins-dp-cta-desc">
-        Applications are reviewed personally, usually within a business day. Connect with our team and launch your city partnership.
+        <?php echo t_html('partner.044'); ?>
       </p>
 
       <div class="ins-dp-cta-actions">
         <a href="#dp-apply" class="ins-dp-cta-btn-white">
-          <span>Apply to the programme</span>
+          <?php echo t_html('partner.045'); ?>
           <span class="ins-dp-btn-arrow-circle" style="background: rgba(15, 20, 36, 0.08);" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </span>
         </a>
-        <a href="<?php echo base_url('features'); ?>" class="ins-dp-cta-btn-ghost">
-          <span>See what you&#x27;d be introducing</span>
+        <a href="<?php echo lurl('features'); ?>" class="ins-dp-cta-btn-ghost">
+          <?php echo t_html('partner.046'); ?>
         </a>
       </div>
     </div>

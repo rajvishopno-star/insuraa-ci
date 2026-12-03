@@ -1,0 +1,54 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+/* /insurance-agent, Hindi. Source: english/feat_agentapp_lang.php. NEEDS NATIVE-SPEAKER REVIEW. */
+
+$lang['feat_agentapp.001'] = 'ग्राहक सूची';
+$lang['feat_agentapp.002'] = 'मेरे ग्राहक';
+$lang['feat_agentapp.003'] = 'अपने ग्राहकों की जानकारी आसानी से देखें और मैनेज करें।';
+$lang['feat_agentapp.004'] = 'मोबाइल पर खोजी जा सकने वाली संपर्क प्रोफ़ाइल और पॉलिसी लिंक';
+$lang['feat_agentapp.005'] = 'पॉलिसी वॉल्ट';
+$lang['feat_agentapp.006'] = 'पॉलिसी';
+$lang['feat_agentapp.007'] = 'पॉलिसी की जानकारी, स्टेटस और डॉक्यूमेंट जाँचें।';
+$lang['feat_agentapp.008'] = 'लाइफ़ और जनरल पॉलिसी शेड्यूल कहीं से भी';
+$lang['feat_agentapp.009'] = 'रिन्यूअल';
+$lang['feat_agentapp.010'] = 'आने वाले रिन्यूअल ट्रैक करें और कोई तारीख न चूकें।';
+$lang['feat_agentapp.011'] = '0–7 दिन और 8–15 दिन के अलर्ट';
+$lang['feat_agentapp.012'] = 'लीड';
+$lang['feat_agentapp.013'] = 'नई लीड देखें और फ़ॉलो-अप करें।';
+$lang['feat_agentapp.014'] = 'फ़ील्ड पाइपलाइन सक्रिय';
+$lang['feat_agentapp.015'] = 'कमीशन';
+$lang['feat_agentapp.016'] = 'अपनी कमीशन कमाई रियल टाइम में ट्रैक करें।';
+$lang['feat_agentapp.017'] = 'भुगतान का लाइव व्यू';
+$lang['feat_agentapp.018'] = 'रिपोर्ट';
+$lang['feat_agentapp.019'] = 'अपने प्रदर्शन की झटपट रिपोर्ट देखें।';
+$lang['feat_agentapp.020'] = 'प्रदर्शन की झलक';
+$lang['feat_agentapp.021'] = 'सूचनाएँ';
+$lang['feat_agentapp.022'] = 'ताज़ा अलर्ट और बदलावों से अपडेट रहें।';
+$lang['feat_agentapp.023'] = 'तुरंत पुश अपडेट';
+$lang['feat_agentapp.024'] = 'एजेंट ऐप';
+$lang['feat_agentapp.025'] = 'अपने एजेंटों को <b>मोबाइल पर बिज़नेस का अनुभव</b> दें।';
+$lang['feat_agentapp.026'] = 'आपके एजेंटों को हर काम के लिए ऑफ़िस के कंप्यूटर पर निर्भर रहने की ज़रूरत नहीं। उन्हें एक खास मोबाइल अनुभव से ज़रूरी ग्राहक और पॉलिसी जानकारी दें।';
+$lang['feat_agentapp.027'] = '<span>एजेंट ऐप देखें</span>';
+$lang['feat_agentapp.028'] = '7 मॉड्यूल देखें';
+$lang['feat_agentapp.029'] = 'एजेंट मोबाइल की मुख्य बातें';
+$lang['feat_agentapp.030'] = 'फ़ोन पर ग्राहक और पॉलिसी PDF';
+$lang['feat_agentapp.031'] = 'आने वाले रिन्यूअल और लीड ट्रैकिंग';
+$lang['feat_agentapp.032'] = 'रियल टाइम में कमीशन दिखे';
+$lang['feat_agentapp.033'] = 'एजेंट ऐप फ़ीचर';
+$lang['feat_agentapp.034'] = 'एजेंटों को <b>फ़ील्ड में</b> जो चाहिए, सब कुछ।';
+$lang['feat_agentapp.035'] = 'स्वतंत्र सलाहकारों और सब-एजेंटों को ग्राहक, पॉलिसी, लीड, रिन्यूअल और कमाई मोबाइल पर तुरंत उपलब्ध कराएँ।';
+$lang['feat_agentapp.036'] = 'टीम तालमेल';
+$lang['feat_agentapp.037'] = 'स्वतंत्र एजेंटों <b>और सब-एजेंट टीमों के लिए बना।</b>';
+$lang['feat_agentapp.038'] = '<small>01 · फ़ील्ड वर्क</small>';
+$lang['feat_agentapp.039'] = 'ऑफ़िस के बाहर से काम करें';
+$lang['feat_agentapp.040'] = 'ग्राहक से मुलाकात के दौरान ही पॉलिसीधारक की जानकारी, पॉलिसी डॉक्यूमेंट और आने वाले रिन्यूअल जाँचें।';
+$lang['feat_agentapp.041'] = '<small>02 · रोल अनुमतियाँ</small>';
+$lang['feat_agentapp.042'] = 'नियंत्रित डेटा एक्सेस';
+$lang['feat_agentapp.043'] = 'सब-एजेंट पूरी एजेंसी के रिकॉर्ड देखे बिना सिर्फ़ उन्हें सौंपे गए ग्राहक, लीड और कमाई देखते हैं।';
+$lang['feat_agentapp.044'] = '<small>03 · पारदर्शी भुगतान</small>';
+$lang['feat_agentapp.045'] = 'साफ़ कमीशन ट्रैकिंग';
+$lang['feat_agentapp.046'] = 'कमीशन तुरंत दिखने से एजेंट प्रेरित रहते हैं, और ऑफ़िस को महीने के अंत में स्प्रेडशीट मिलानी नहीं पड़ती।';
+$lang['feat_agentapp.047'] = 'एजेंसी रिपोर्ट देखें';
+$lang['feat_agentapp.meta.title'] = 'इंश्योरेंस एजेंट ऐप - Insuraa';
+$lang['feat_agentapp.meta.description'] = 'Insuraa के इंश्योरेंस एजेंट ऐप और यह आपके कामकाज को कैसे आसान बनाता है, इसके बारे में जानें।';
