@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <?php $this->load->view('website/_gt_head'); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <?php
@@ -70,10 +71,19 @@
                 'telephone' => $ld_phone,
                 'contactType' => 'sales',
                 'areaServed' => 'IN',
+                // Languages the website is offered in (docs/seo Blueprint 14.2). Confirm with sales.
+                'availableLanguage' => ['en', 'gu', 'hi'],
             ]];
         }
         if (!empty($ld_same_as)) {
             $ld_org['sameAs'] = array_values(array_unique($ld_same_as));
+        }
+
+        $ld_page_url = current_url();
+        $ld_site_langs = ['en-IN'];
+        $ld_features = [];
+        for ($ld_i = 1; $ld_i <= 9; $ld_i++) {
+            $ld_features[] = t_raw('home.schema.feature' . $ld_i);
         }
 
         $ld_graph = [
@@ -86,17 +96,18 @@
                     'url' => $ld_home,
                     'name' => 'Insuraa',
                     'publisher' => ['@id' => $ld_home . '#organization'],
-                    'inLanguage' => 'en-IN',
+                    'inLanguage' => count($ld_site_langs) > 1 ? $ld_site_langs : 'en-IN',
                 ],
                 [
                     '@type' => 'WebPage',
-                    '@id' => $ld_home . '#webpage',
-                    'url' => $ld_home,
+                    '@id' => $ld_page_url . '#webpage',
+                    'url' => $ld_page_url,
                     'name' => (string)($mtitle ?? ''),
                     'description' => (string)($mdiscription ?? ''),
                     'isPartOf' => ['@id' => $ld_home . '#website'],
                     'about' => ['@id' => $ld_home . '#software'],
                     'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $og_image ?? base_url('assets/preview.png')],
+                    'video' => ['@id' => $ld_page_url . '#video'],
                     'inLanguage' => 'en-IN',
                 ],
                 [
@@ -107,37 +118,24 @@
                     'applicationCategory' => 'BusinessApplication',
                     'applicationSubCategory' => 'Insurance agency management software',
                     'operatingSystem' => 'Web, Android, iOS',
-                    'description' => 'Insurance management software for insurance agents, sub-agents and agencies in India: policy management, AI policy extraction, renewal management, commission reports and WhatsApp automation.',
-                    'featureList' => [
-                        'Insurance CRM with one profile per customer',
-                        'Life and General insurance policy management',
-                        'AI policy extraction from PDF or image policy documents',
-                        'Renewal buckets for 0-7, 8-15 and 16+ days and expired policies',
-                        'Premium calendar',
-                        'Agent and sub-agent commission reports',
-                        'Role-based permissions for agents and sub-agents',
-                        'WhatsApp API renewal reminders',
-                        'Agent mobile app and customer mobile app',
-                    ],
+                    'description' => t_raw('home.schema.description'),
+                    'featureList' => $ld_features,
                     'publisher' => ['@id' => $ld_home . '#organization'],
-                    'offers' => [
-                        [
-                            '@type' => 'Offer',
-                            'name' => 'Basic',
-                            'description' => 'Up to 100 customers',
-                            'price' => '4999',
-                            'priceCurrency' => 'INR',
-                            'url' => base_url('pricing'),
-                        ],
-                        [
-                            '@type' => 'Offer',
-                            'name' => 'Business',
-                            'description' => 'Up to 1,000 customers',
-                            'price' => '9999',
-                            'priceCurrency' => 'INR',
-                            'url' => base_url('pricing'),
-                        ],
-                    ],
+                    // No offers: no prices are shown on the homepage, and /pricing is
+                    // not marked up until pricing is confirmed (plan Q1).
+                ],
+                [
+                    // The demo video shown on the homepage (lite player, section 6).
+                    '@type' => 'VideoObject',
+                    '@id' => $ld_page_url . '#video',
+                    'name' => 'Insurance Management Made Simple | Insuraa (Part 1)',
+                    'description' => t_raw('home.video.schema_description'),
+                    'thumbnailUrl' => base_url('assets/website/imgs/home/insuraa-demo-video-thumbnail-1280.webp'),
+                    'uploadDate' => '2026-09-26T05:42:44-07:00',
+                    'duration' => 'PT10M17S',
+                    'embedUrl' => 'https://www.youtube.com/embed/bDW25cQSd3A',
+                    'contentUrl' => 'https://www.youtube.com/watch?v=bDW25cQSd3A',
+                    'publisher' => ['@id' => $ld_home . '#organization'],
                 ],
             ],
         ];
@@ -293,9 +291,11 @@
                 "mainEntity" => $faq_items
             ];
             if ($is_home_page) {
-                // Same @id space as the homepage @graph above.
-                $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => base_url() . '#faq', 'isPartOf' => ['@id' => base_url() . '#webpage'], 'mainEntity' => $faq_items];
+                // Same @id space as the homepage @graph above (page URL in the page language).
+                $faq_page_url = isset($ld_page_url) ? $ld_page_url : base_url();
+                $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => $faq_page_url . '#faq', 'isPartOf' => ['@id' => $faq_page_url . '#webpage'], 'mainEntity' => $faq_items];
             }
+            $faq_schema['inLanguage'] = 'en-IN';
             echo "<!-- FAQ Schema: generated from the FAQs rendered on this page -->\n";
             echo "<script type=\"application/ld+json\">\n";
             // JSON_HEX_TAG keeps CMS text from closing the <script> element early.
@@ -308,7 +308,9 @@
     <meta name="author" content="Insuraa">
     <meta name="robots" content="index, follow">
 
-    <?php $safe_current_url = htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8'); ?>
+    <?php
+    $safe_current_url = htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8');
+    ?>
     <!-- FIX 1: canonical hardcoded home URL na badle vaastvik current page URL -->
     <link rel="canonical" href="<?php echo $safe_current_url; ?>" />
 
@@ -327,7 +329,7 @@
     <?php if (!empty($og_image_width) && !empty($og_image_height)) { ?>
     <meta property="og:image:width" content="<?php echo (int)$og_image_width; ?>" />
     <meta property="og:image:height" content="<?php echo (int)$og_image_height; ?>" />
-    <meta property="og:image:alt" content="Insuraa: insurance management software for agents and agencies in India" />
+    <meta property="og:image:alt" content="<?php echo htmlspecialchars((string)($og_image_alt ?? 'Insuraa: insurance management software for agents and agencies in India'), ENT_QUOTES, 'UTF-8'); ?>" />
     <?php } ?>
     <meta property="og:site_name" content="Insuraa" />
 
@@ -362,6 +364,9 @@
         href="<?php echo base_url(); ?>assets/website/css/responsive.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/responsive.css') ?: 1; ?>" />
     <link rel="stylesheet"
         href="<?php echo base_url(); ?>assets/website/css/navbar-indisell.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/navbar-indisell.css') ?: 1; ?>" />
+    <?php /* Design tokens and shared primitives: every public page, before the page stylesheets. */ ?>
+    <link rel="stylesheet"
+        href="<?php echo base_url(); ?>assets/website/css/insuraa-ds.css?v=<?php echo @filemtime(FCPATH . 'assets/website/css/insuraa-ds.css') ?: 1; ?>" />
     <?php if ($is_home_page) { ?>
     <link rel="preload" as="font" type="font/woff2" crossorigin
         href="<?php echo base_url('assets/website/fonts/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2'); ?>" />
@@ -1577,6 +1582,7 @@
     <!-- Header Area -->
     <?php $this->load->view('website/_navbar'); ?>
 
+    <?php /* Legacy calendar widget (opened only by old templates). */ ?>
     <div id="bookingModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content">
@@ -1735,40 +1741,40 @@
             <div class="demo-modal-box">
                 <div class="demo-modal-header">
                     <?php /* Not a heading: the modal sits before the page's H1 in the source (docs/seo T-09). */ ?>
-                    <p class="demo-modal-title" id="demoContactModalTitle">Book Free Demo</p>
+                    <p class="demo-modal-title" id="demoContactModalTitle"><?php echo t('common.demo.title'); ?></p>
                     <button type="button" class="demo-modal-close" data-bs-dismiss="modal"
-                        aria-label="Close">&times;</button>
+                        aria-label="<?php echo t('common.demo.close'); ?>">&times;</button>
                 </div>
 
                 <form id="demoContactForm">
                     <div class="demo-form-group">
-                        <label for="demo_name" class="visually-hidden">Your name</label>
-                        <input type="text" id="demo_name" class="demo-form-control" placeholder="Your Name"
+                        <label for="demo_name" class="visually-hidden"><?php echo t('common.demo.name_label'); ?></label>
+                        <input type="text" id="demo_name" class="demo-form-control" placeholder="<?php echo t('common.demo.name_ph'); ?>"
                             autocomplete="name" required>
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_mobile" class="visually-hidden">Mobile number</label>
-                        <input type="tel" id="demo_mobile" class="demo-form-control" placeholder="Mobile Number"
+                        <label for="demo_mobile" class="visually-hidden"><?php echo t('common.demo.mobile_label'); ?></label>
+                        <input type="tel" id="demo_mobile" class="demo-form-control" placeholder="<?php echo t('common.demo.mobile_ph'); ?>"
                             autocomplete="tel" inputmode="tel" required>
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_company" class="visually-hidden">Agency or company name (optional)</label>
+                        <label for="demo_company" class="visually-hidden"><?php echo t('common.demo.company_label'); ?></label>
                         <input type="text" id="demo_company" class="demo-form-control"
-                            placeholder="Agency / Company Name (optional)" autocomplete="organization">
+                            placeholder="<?php echo t('common.demo.company_ph'); ?>" autocomplete="organization">
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_city" class="visually-hidden">City (optional)</label>
-                        <input type="text" id="demo_city" class="demo-form-control" placeholder="City (optional)"
+                        <label for="demo_city" class="visually-hidden"><?php echo t('common.demo.city_label'); ?></label>
+                        <input type="text" id="demo_city" class="demo-form-control" placeholder="<?php echo t('common.demo.city_ph'); ?>"
                             autocomplete="address-level2">
                     </div>
                     <div class="demo-form-group">
-                        <label for="demo_message" class="visually-hidden">Message (optional)</label>
+                        <label for="demo_message" class="visually-hidden"><?php echo t('common.demo.message_label'); ?></label>
                         <textarea id="demo_message" class="demo-form-control" rows="3"
-                            placeholder="What would you like to see? (optional)"></textarea>
+                            placeholder="<?php echo t('common.demo.message_ph'); ?>"></textarea>
                     </div>
 
                     <button type="submit" class="demo-whatsapp-btn">
-                        <i class="fas fa-paper-plane me-2"></i> Send Inquiry
+                        <i class="fas fa-paper-plane me-2" aria-hidden="true"></i> <?php echo t('common.demo.submit'); ?>
                     </button>
                 </form>
             </div>
@@ -2007,6 +2013,7 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
     <script>
+        var insDemoMsgs = { required: <?php echo json_encode(t_raw('common.demo.required'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, success: <?php echo json_encode(t_raw('common.demo.success'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, error: <?php echo json_encode(t_raw('common.demo.error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, useServerText: true };
         $(document).on('submit', '#demoContactForm', function (e) {
             e.preventDefault();
 
@@ -2017,7 +2024,7 @@
             var message = $('#demo_message').val().trim();
 
             if (!name || !mobile) {
-                showToast('Please enter your name and mobile number.', 'error');
+                showToast(insDemoMsgs.required, 'error');
                 return;
             }
 
@@ -2031,14 +2038,14 @@
                         var modalInstance = bootstrap.Modal.getInstance(document.getElementById('demoContactModal'));
                         if (modalInstance) modalInstance.hide();
                         $('#demoContactForm')[0].reset();
-                        showToast(response.message, 'success');
+                        showToast(insDemoMsgs.useServerText && response.message ? response.message : insDemoMsgs.success, 'success');
                     } else {
-                        showToast(response.message, 'error');
+                        showToast(insDemoMsgs.useServerText && response.message ? response.message : insDemoMsgs.error, 'error');
                     }
                 },
                 error: function (xhr) {
                     console.log(xhr.responseText);
-                    showToast('Something went wrong. Please try again.', 'error');
+                    showToast(insDemoMsgs.error, 'error');
                 }
             });
         });

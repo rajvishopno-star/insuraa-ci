@@ -1,8 +1,9 @@
+<?php i18n_load('feat_cta'); /* text: application/language/<language>/feat_cta_lang.php */ ?>
 <?php
-$cta_eyebrow   = $cta_eyebrow ?? 'Ready To Get Started';
-$cta_sec_url   = $cta_sec_url ?? base_url('features');
-$cta_sec_label = $cta_sec_label ?? 'Explore all features';
-$demo_url      = base_url('book-demo');
+$cta_eyebrow   = $cta_eyebrow ?? t_raw('feat_cta.001');
+$cta_sec_url   = $cta_sec_url ?? lurl('features');
+$cta_sec_label = $cta_sec_label ?? t_raw('feat_cta.002');
+$demo_url      = lurl('book-demo');
 $arrow_svg     = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 $check_svg     = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 ?>
@@ -15,29 +16,27 @@ $check_svg     = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" st
           <span><?php echo htmlspecialchars($cta_eyebrow, ENT_QUOTES, 'UTF-8'); ?></span>
         </p>
         <h2 id="ins-fp-cta-title">
-          Ready to Manage Your Insurance Business <span>Smarter?</span>
+          <?php echo t_html('feat_cta.003'); ?>
         </h2>
         <p class="ins-fp-cta-desc">
-          Bring policies, customers, renewals, agents, automation and reporting together with Insuraa.
+          <?php echo t_html('feat_cta.004'); ?>
         </p>
-        <div class="ins-fp-cta-badges" aria-label="Platform highlights">
-          <span><?php echo $check_svg; ?> Policies &amp; Renewals</span>
-          <span><?php echo $check_svg; ?> WhatsApp &amp; Mobile Apps</span>
-          <span><?php echo $check_svg; ?> Reports &amp; Commission</span>
+        <div class="ins-fp-cta-badges" aria-label="<?php echo t_html('feat_cta.005'); ?>">
+          <span><?php echo $check_svg; ?> <?php echo t_html('feat_cta.006'); ?><?php echo $check_svg; ?> <?php echo t_html('feat_cta.007'); ?><?php echo $check_svg; ?> <?php echo t_html('feat_cta.008'); ?>
         </div>
         <div class="ins-fp-actions">
           <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-fp-btn ins-fp-btn--light">
-            <span>Book Your Free Demo</span>
+            <?php echo t_html('feat_cta.009'); ?>
             <span class="ins-fp-cta-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
           </a>
           <a href="<?php echo htmlspecialchars($cta_sec_url, ENT_QUOTES, 'UTF-8'); ?>" class="ins-fp-btn ins-fp-btn--outline-light">
             <?php echo htmlspecialchars($cta_sec_label, ENT_QUOTES, 'UTF-8'); ?>
           </a>
         </div>
-        <p class="ins-fp-cta-note">See Insuraa in action. Ask about customization.</p>
+        <p class="ins-fp-cta-note"><?php echo t_html('feat_cta.010'); ?></p>
       </div>
 
-      <div class="ins-fp-cta-stage" role="img" aria-label="Illustrative Insuraa connected insurance platform workspace showing policy records, WhatsApp reminders, mobile apps, renewals, and reports.">
+      <div class="ins-fp-cta-stage" role="img" aria-label="<?php echo t_html('feat_cta.011'); ?>">
         <div class="ins-fp-cta-stage-top" aria-hidden="true">
           <div class="ins-fp-cta-dots"><i></i><i></i><i></i></div>
           <span>Insuraa Connected Platform</span>

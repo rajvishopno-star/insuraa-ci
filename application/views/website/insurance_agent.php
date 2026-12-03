@@ -1,26 +1,27 @@
+<?php i18n_load('feat_agentapp'); /* text: application/language/<language>/feat_agentapp_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url = base_url('book-demo');
+$demo_url = lurl('book-demo');
 $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 $top_features = [
     [
         'accent' => 'mint',
-        'tag'    => 'Client Directory',
-        'title'  => 'My Clients',
-        'desc'   => 'View and manage your customer details easily.',
-        'meta'   => 'Searchable contact profiles & policy links on mobile',
+        'tag'    => t_raw('feat_agentapp.001'),
+        'title'  => t_raw('feat_agentapp.002'),
+        'desc'   => t_raw('feat_agentapp.003'),
+        'meta'   => t_raw('feat_agentapp.004'),
         'icon'   => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
     ],
     [
         'accent' => 'brand',
-        'tag'    => 'Policy Vault',
-        'title'  => 'Policies',
-        'desc'   => 'Check policy details, status and documents.',
-        'meta'   => 'Life & General policy schedules accessible on the go',
+        'tag'    => t_raw('feat_agentapp.005'),
+        'title'  => t_raw('feat_agentapp.006'),
+        'desc'   => t_raw('feat_agentapp.007'),
+        'meta'   => t_raw('feat_agentapp.008'),
         'icon'   => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
     ],
 ];
@@ -28,23 +29,23 @@ $top_features = [
 $mid_features = [
     [
         'accent' => 'violet',
-        'title'  => 'Renewals',
-        'desc'   => 'Track upcoming renewals and never miss a date.',
-        'pill'   => '0–7d & 8–15d alerts',
+        'title'  => t_raw('feat_agentapp.009'),
+        'desc'   => t_raw('feat_agentapp.010'),
+        'pill'   => t_raw('feat_agentapp.011'),
         'icon'   => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     ],
     [
         'accent' => 'rose',
-        'title'  => 'Leads',
-        'desc'   => 'View and follow up on new leads.',
-        'pill'   => 'Field pipeline active',
+        'title'  => t_raw('feat_agentapp.012'),
+        'desc'   => t_raw('feat_agentapp.013'),
+        'pill'   => t_raw('feat_agentapp.014'),
         'icon'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
     ],
     [
         'accent' => 'amber',
-        'title'  => 'Commission',
-        'desc'   => 'Track your commission earnings in real time.',
-        'pill'   => 'Live payout view',
+        'title'  => t_raw('feat_agentapp.015'),
+        'desc'   => t_raw('feat_agentapp.016'),
+        'pill'   => t_raw('feat_agentapp.017'),
         'icon'   => '<path d="M6 4h12M6 9h12M9 4c4 0 6 2 6 5s-2 5-6 5H6l8 7"/>',
     ],
 ];
@@ -52,16 +53,16 @@ $mid_features = [
 $bot_features = [
     [
         'accent' => 'mint',
-        'title'  => 'Reports',
-        'desc'   => 'Access quick reports on your performance.',
-        'pill'   => 'Performance snapshot',
+        'title'  => t_raw('feat_agentapp.018'),
+        'desc'   => t_raw('feat_agentapp.019'),
+        'pill'   => t_raw('feat_agentapp.020'),
         'icon'   => '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     ],
     [
         'accent' => 'brand',
-        'title'  => 'Notifications',
-        'desc'   => 'Stay updated with the latest alerts and changes.',
-        'pill'   => 'Instant push updates',
+        'title'  => t_raw('feat_agentapp.021'),
+        'desc'   => t_raw('feat_agentapp.022'),
+        'pill'   => t_raw('feat_agentapp.023'),
         'icon'   => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     ],
 ];
@@ -433,26 +434,26 @@ $bot_features = [
     <div class="ins-fp-container">
       <div class="ins-fp-hero-grid">
         <div>
-          <p class="ins-fp-eyebrow">Agent App</p>
+          <p class="ins-fp-eyebrow"><?php echo t_html('feat_agentapp.024'); ?></p>
           <h1 id="ins-ag-hero-title" class="ins-fp-display ins-fp-hero-title">
-            Give Your Agents a <b>Mobile Business Experience.</b>
+            <?php echo t_html('feat_agentapp.025'); ?>
           </h1>
           <p class="ins-fp-lead">
-            Your agents don't need to depend on the office desktop for every task. Give them access to relevant customer and policy information through a dedicated mobile experience.
+            <?php echo t_html('feat_agentapp.026'); ?>
           </p>
 
           <div class="ins-fp-actions">
-            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
-              <span>Explore Agent App</span>
+            <a href="<?php echo lurl('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <?php echo t_html('feat_agentapp.027'); ?>
               <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#agent-features" class="ins-fp-btn ins-fp-btn--ghost">Explore 7 modules</a>
+            <a href="#agent-features" class="ins-fp-btn ins-fp-btn--ghost"><?php echo t_html('feat_agentapp.028'); ?></a>
           </div>
 
-          <ul class="ins-fp-ticks" aria-label="Agent mobile highlights">
-            <li>Customers &amp; policy PDFs on phone</li>
-            <li>Upcoming renewals &amp; lead tracking</li>
-            <li>Real-time commission visibility</li>
+          <ul class="ins-fp-ticks" aria-label="<?php echo t_html('feat_agentapp.029'); ?>">
+            <li><?php echo t_html('feat_agentapp.030'); ?></li>
+            <li><?php echo t_html('feat_agentapp.031'); ?></li>
+            <li><?php echo t_html('feat_agentapp.032'); ?></li>
           </ul>
         </div>
 
@@ -523,12 +524,12 @@ $bot_features = [
   <section class="ins-fp-sec" id="agent-features" aria-labelledby="ins-ag-feat-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Agent App Features</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_agentapp.033'); ?></p>
         <h2 id="ins-ag-feat-title" class="ins-fp-display ins-fp-h2">
-          Everything agents need <b>in the field.</b>
+          <?php echo t_html('feat_agentapp.034'); ?>
         </h2>
         <p class="ins-fp-lead">
-          Equip individual advisors and sub-agents with instant mobile access to clients, policies, leads, renewals, and earnings.
+          <?php echo t_html('feat_agentapp.035'); ?>
         </p>
       </div>
 
@@ -597,27 +598,27 @@ $bot_features = [
   <section class="ins-fp-sec ins-fp-sec--sand" aria-labelledby="ins-ag-sync-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Team Alignment</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_agentapp.036'); ?></p>
         <h2 id="ins-ag-sync-title" class="ins-fp-display ins-fp-h2">
-          Built for independent agents <b>and sub-agent teams.</b>
+          <?php echo t_html('feat_agentapp.037'); ?>
         </h2>
       </div>
 
       <div class="ins-ag-sync-grid">
         <article class="ins-ag-sync-tile">
-          <small>01 · Field Work</small>
-          <h3>Act outside the office</h3>
-          <p>Check policyholder info, policy documents, and upcoming renewals directly during client meetings.</p>
+          <?php echo t_html('feat_agentapp.038'); ?>
+          <h3><?php echo t_html('feat_agentapp.039'); ?></h3>
+          <p><?php echo t_html('feat_agentapp.040'); ?></p>
         </article>
         <article class="ins-ag-sync-tile">
-          <small>02 · Role Permissions</small>
-          <h3>Controlled data access</h3>
-          <p>Sub-agents view their assigned clients, leads, and earnings safely without exposing agency-wide records.</p>
+          <?php echo t_html('feat_agentapp.041'); ?>
+          <h3><?php echo t_html('feat_agentapp.042'); ?></h3>
+          <p><?php echo t_html('feat_agentapp.043'); ?></p>
         </article>
         <article class="ins-ag-sync-tile">
-          <small>03 · Transparent Payouts</small>
-          <h3>Clear commission tracking</h3>
-          <p>Agents stay motivated with instant commission visibility while the office avoids month-end spreadsheet reconciliation.</p>
+          <?php echo t_html('feat_agentapp.044'); ?>
+          <h3><?php echo t_html('feat_agentapp.045'); ?></h3>
+          <p><?php echo t_html('feat_agentapp.046'); ?></p>
         </article>
       </div>
     </div>
@@ -625,7 +626,7 @@ $bot_features = [
 
   <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
   <?php $this->load->view('website/_feature_cta', [
-      'cta_sec_url'   => base_url('insurance-reports'),
-      'cta_sec_label' => 'Explore agency reports',
+      'cta_sec_url'   => lurl('insurance-reports'),
+      'cta_sec_label' => t_raw('feat_agentapp.047'),
   ]); ?>
 </main>

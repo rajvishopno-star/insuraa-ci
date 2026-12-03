@@ -1,0 +1,52 @@
+# Insuraa
+
+> Insuraa is insurance management software for insurance agents, sub-agents and agencies in India, built by Digitalks Techno LLP in Surat, Gujarat. It keeps Life and General insurance policies, customers, renewals, commission and reports in one web platform, with an agent app and a customer app for Android and iOS.
+
+Key facts (as stated on insuraa.in):
+- Insurance lines: Life, Health, Motor, Fire, Marine, Travel and Home.
+- Renewals are grouped into due in 0–7, 8–15 and 16+ days, plus expired policies; a premium calendar tracks installments.
+- AI policy extraction reads details (policy holder, policy number, type, insurer, dates, premium) from an uploaded policy PDF or image; the user reviews them before saving.
+- WhatsApp reminders and wishes (renewal, policy expired, life insurance installment, birthday, anniversary, lead reminder) are sent through the WhatsApp Business API once it is connected.
+- Agents and sub-agents with role-based permissions; commission recorded per policy and reported per agent.
+- Customer and policy data can be imported and exported in Excel format.
+- Independent software; not affiliated with LIC or any insurance company.
+- Contact: contact@insuraa.in · WhatsApp and phone +91 88667 79008 · free demo at https://insuraa.in/book-demo
+
+## Main pages
+
+- [Home](https://insuraa.in/): what Insuraa is, how it works, core capabilities, apps, FAQ
+- [Features](https://insuraa.in/features): every product feature in one place
+- [Book a free demo](https://insuraa.in/book-demo): request a live walkthrough
+- [Pricing](https://insuraa.in/pricing): plans and what each includes
+- [Contact](https://insuraa.in/contact-us): sales, support and partnership contacts
+- [About](https://insuraa.in/about-us): the company behind Insuraa
+
+## Solutions
+
+- [All solutions](https://insuraa.in/solutions): overview by business, insurance line and goal
+- [Independent agents](https://insuraa.in/insurance-agent-software): software for individual insurance agents and advisors
+- [Agencies and sub-agents](https://insuraa.in/insurance-agency-management-software): agency management with roles and permissions
+- [Life and LIC agents](https://insuraa.in/life-insurance-crm-software): installments and premium due dates for life policies
+- [Health insurance](https://insuraa.in/health-insurance-crm-software): members, documents and renewals
+- [Motor insurance](https://insuraa.in/motor-insurance-crm-software): motor renewals and vehicle documents
+- [General and commercial insurance](https://insuraa.in/general-insurance-agency-software): fire, marine, travel and other lines
+- [Insurance CRM](https://insuraa.in/insurance-crm-software): leads and customers, from enquiry to every policy
+- [Renewal management](https://insuraa.in/insurance-renewal-management-software): renewal buckets, reminders and follow-up
+- [Commission management](https://insuraa.in/insurance-commission-management-software): commission by policy, agent and sub-agent
+
+## Features
+
+- [AI policy extraction](https://insuraa.in/ai-policy-extraction): read policy details from a PDF or image
+- [Agent app](https://insuraa.in/insurance-agent): the Insuraa Agent app for Android and iOS
+- [Customer app](https://insuraa.in/insurance-customer-app): policies and documents for an agency's customers
+- [Customisation](https://insuraa.in/insurance-customization): custom workflows, reports and modules
+
+## Trust and resources
+
+- [Data security policy](https://insuraa.in/data-security-policy): how customer data is protected
+- [Customers](https://insuraa.in/happy-clients): agencies and advisors using Insuraa
+- [Blog](https://insuraa.in/blog): guides for insurance agents
+
+## Languages
+
+The website is in English. A language button in the site header shows pages in Hindi, Gujarati and other Indian languages using Google Translate (machine translation).

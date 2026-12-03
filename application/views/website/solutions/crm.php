@@ -1,36 +1,37 @@
+<?php i18n_load('sol_crm'); /* text: application/language/<language>/sol_crm_lang.php */ ?>
 <?php
 /** Solutions > Leads & customers (/insurance-crm-software) */
 include __DIR__ . '/_kit.php';
 
 /* Stage names follow the product's lead board. */
 $board = [
-    'Pending' => [['Isha Demo', 'Health', '11 Mar', 'Team A'], ['Sample Stores', 'Fire', '12 Mar', 'Team B'], ['Dev Demo', 'Motor', '12 Mar', 'Team A']],
-    'Call Later' => [['Nila Demo', 'Life', '15 Mar', 'Team B'], ['Arun Demo', 'Motor', '16 Mar', 'Team A']],
-    'Schedule Meeting' => [['Tara Demo', 'Health', '13 Mar', 'Team A'], ['Sample Clinic', 'Fire', '14 Mar', 'Team B']],
-    'Hold' => [['Vivan Demo', 'Life', '28 Mar', 'Team A']],
-    'Done' => [['Asha Demo', 'Health', '9 Mar', 'Team B'], ['Rohan Demo', 'Motor', '8 Mar', 'Team A']],
+    'Pending' => [[t_raw('sol_crm.001'), t_raw('sol_crm.002'), t_raw('sol_crm.003'), t_raw('sol_crm.004')], [t_raw('sol_crm.005'), t_raw('sol_crm.006'), t_raw('sol_crm.007'), t_raw('sol_crm.008')], [t_raw('sol_crm.009'), t_raw('sol_crm.010'), t_raw('sol_crm.011'), t_raw('sol_crm.012')]],
+    'Call Later' => [[t_raw('sol_crm.013'), t_raw('sol_crm.014'), t_raw('sol_crm.015'), t_raw('sol_crm.016')], [t_raw('sol_crm.017'), t_raw('sol_crm.018'), t_raw('sol_crm.019'), t_raw('sol_crm.020')]],
+    'Schedule Meeting' => [[t_raw('sol_crm.021'), t_raw('sol_crm.022'), t_raw('sol_crm.023'), t_raw('sol_crm.024')], [t_raw('sol_crm.025'), t_raw('sol_crm.026'), t_raw('sol_crm.027'), t_raw('sol_crm.028')]],
+    'Hold' => [[t_raw('sol_crm.029'), t_raw('sol_crm.030'), t_raw('sol_crm.031'), t_raw('sol_crm.032')]],
+    'Done' => [[t_raw('sol_crm.033'), t_raw('sol_crm.034'), t_raw('sol_crm.035'), t_raw('sol_crm.036')], [t_raw('sol_crm.037'), t_raw('sol_crm.038'), t_raw('sol_crm.039'), t_raw('sol_crm.040')]],
 ];
 
 $compare = [
-    ['Enquiries', 'Rows in a sheet', 'Deals in a sales pipeline', 'Leads by stage and insurance type'],
-    ['After the sale', 'Another sheet for policies', 'The deal is usually closed', 'The customer, their policies and renewals continue'],
-    ['Family', 'Usually separate rows', 'Contacts or accounts', 'Family details on the customer record'],
-    ['Policy documents', 'Folders and chats', 'General attachments', 'Stored with the policy and customer'],
-    ['Due dates', 'Checked by hand', 'General reminders', 'Renewal lists and a premium calendar'],
+    [t_raw('sol_crm.041'), t_raw('sol_crm.042'), t_raw('sol_crm.043'), t_raw('sol_crm.044')],
+    [t_raw('sol_crm.045'), t_raw('sol_crm.046'), t_raw('sol_crm.047'), t_raw('sol_crm.048')],
+    [t_raw('sol_crm.049'), t_raw('sol_crm.050'), t_raw('sol_crm.051'), t_raw('sol_crm.052')],
+    [t_raw('sol_crm.053'), t_raw('sol_crm.054'), t_raw('sol_crm.055'), t_raw('sol_crm.056')],
+    [t_raw('sol_crm.057'), t_raw('sol_crm.058'), t_raw('sol_crm.059'), t_raw('sol_crm.060')],
 ];
 ?>
 <main class="sol sol-v2 sol-crm" id="main-content">
 
     <section class="sol-hero sol-hero--stack" aria-labelledby="sol-title">
         <div class="sol-wrap">
-            <?php echo $sol_crumbs('Leads & customers'); ?>
+            <?php echo $sol_crumbs(t_raw('sol_crm.061')); ?>
             <div class="sol-hero-row">
                 <div>
-                    <div class="sol-v2-eyebrow">Pipeline &amp; 360° customer record</div>
-                    <h1 id="sol-title">Insurance CRM Software for <b>Agents and Agencies</b></h1>
+                    <div class="sol-v2-eyebrow"><?php echo t_html('sol_crm.062'); ?></div>
+                    <h1 id="sol-title"><?php echo t_html('sol_crm.063'); ?></h1>
                 </div>
                 <div>
-                    <p class="sol-lede">An enquiry should not disappear into a chat. Insuraa gives each lead a stage and a next step, then keeps the customer, their family and every policy together after the sale.</p>
+                    <p class="sol-lede"><?php echo t_html('sol_crm.064'); ?></p>
                     <?php echo $sol_actions(); ?>
                 </div>
             </div>
@@ -38,11 +39,10 @@ $compare = [
                 <div class="sol-panel" style="padding:0; overflow:hidden;">
                     <div class="sol-v2-chrome" style="margin:0; border-radius:0;">
                         <div class="sol-v2-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                        <b>Lead Board · 5 Stages</b>
-                        <span class="sol-sample">Sample data</span>
+                        <?php echo t_html('sol_crm.065'); ?>
                     </div>
-                    <div class="sol-scroll sol-board-scroll" style="border:0; border-radius:0; box-shadow:none;" tabindex="0" role="region" aria-label="Sample lead board, scrolls sideways on small screens">
-                        <div class="sol-board" id="mock-leads" role="img" aria-label="Illustration of the Insuraa lead board with sample data. Five columns: Pending, Call Later, Schedule Meeting, Hold and Done.">
+                    <div class="sol-scroll sol-board-scroll" style="border:0; border-radius:0; box-shadow:none;" tabindex="0" role="region" aria-label="<?php echo t_html('sol_crm.066'); ?>">
+                        <div class="sol-board" id="mock-leads" role="img" aria-label="<?php echo t_html('sol_crm.067'); ?>">
                             <?php foreach ($board as $stage => $cards): ?>
                                 <div class="sol-board-col" aria-hidden="true">
                                     <div class="sol-board-head"><span><?php echo $h($stage); ?></span><b><?php echo count($cards); ?></b></div>
@@ -54,7 +54,7 @@ $compare = [
                         </div>
                     </div>
                 </div>
-                <figcaption>Illustrative lead board with sample data. Stages match the Insuraa web app.</figcaption>
+                <figcaption><?php echo t_html('sol_crm.068'); ?></figcaption>
             </figure>
         </div>
     </section>
@@ -63,15 +63,13 @@ $compare = [
         <div class="sol-wrap">
             <div class="sol-v2-answer-card sol-answer-grid">
                 <div>
-                    <div class="sol-v2-eyebrow">Overview</div>
-                    <h2 id="sol-what">What is an <b>insurance CRM</b>?</h2>
+                    <div class="sol-v2-eyebrow"><?php echo t_html('sol_crm.069'); ?></div>
+                    <h2 id="sol-what"><?php echo t_html('sol_crm.070'); ?></h2>
                 </div>
                 <div>
-                    <p class="sol-answer-text">An insurance CRM is software that helps an agent or agency manage enquiries, customers and the policies those customers hold. Insuraa’s CRM is built for insurance agents, sub-agents and agencies in India, so a lead can become a customer record with Life and General insurance policies, family details, documents and follow-ups.</p>
+                    <p class="sol-answer-text"><?php echo t_html('sol_crm.071'); ?></p>
                     <div class="sol-v2-answer-tags">
-                        <span class="sol-v2-tag">5-Stage Lead Board</span>
-                        <span class="sol-v2-tag sol-v2-tag--mint">Family &amp; Claim Records</span>
-                        <span class="sol-v2-tag">Tasks &amp; Follow-ups</span>
+                        <?php echo t_html('sol_crm.072'); ?>
                     </div>
                 </div>
             </div>
@@ -81,15 +79,15 @@ $compare = [
     <section class="sol-section sol-section--sand" aria-labelledby="sol-path">
         <div class="sol-wrap">
             <div class="sol-head">
-                <div class="sol-v2-eyebrow">Enquiry workflow</div>
-                <h2 id="sol-path">From first enquiry to <b>long-term customer</b></h2>
-                <p>One process, from the first conversation to the policy.</p>
+                <div class="sol-v2-eyebrow"><?php echo t_html('sol_crm.073'); ?></div>
+                <h2 id="sol-path"><?php echo t_html('sol_crm.074'); ?></h2>
+                <p><?php echo t_html('sol_crm.075'); ?></p>
             </div>
             <ol class="sol-path">
-                <li><h3>Capture</h3><p>Add a lead with its product and source, or import a list. Leads can be exported too.</p></li>
-                <li><h3>Work the stage</h3><p>Move it between Pending, Call Later, Schedule Meeting, Hold and Done as the conversation develops.</p></li>
-                <li><h3>Quote</h3><p>For Health and Motor, prepare a quotation and share it with the customer.</p></li>
-                <li><h3>Convert</h3><p>Turn the lead into a customer and add the policy to their record.</p></li>
+                <li><h3><?php echo t_html('sol_crm.076'); ?></h3><p><?php echo t_html('sol_crm.077'); ?></p></li>
+                <li><h3><?php echo t_html('sol_crm.078'); ?></h3><p><?php echo t_html('sol_crm.079'); ?></p></li>
+                <li><h3><?php echo t_html('sol_crm.080'); ?></h3><p><?php echo t_html('sol_crm.081'); ?></p></li>
+                <li><h3><?php echo t_html('sol_crm.082'); ?></h3><p><?php echo t_html('sol_crm.083'); ?></p></li>
             </ol>
         </div>
     </section>
@@ -97,7 +95,7 @@ $compare = [
     <section class="sol-section" aria-labelledby="sol-record">
         <div class="sol-wrap sol-split">
             <figure>
-                <div class="sol-profile" id="mock-customer" role="img" aria-label="Illustration of a customer record with sample data, showing policies, family and documents.">
+                <div class="sol-profile" id="mock-customer" role="img" aria-label="<?php echo t_html('sol_crm.084'); ?>">
                     <div class="sol-profile-top" aria-hidden="true"><span>AD</span><div><b>Asha Demo</b><small>Individual · Group code DEMO-07</small></div><i class="sol-sample">Sample data</i></div>
                     <div class="sol-profile-tabs" aria-hidden="true"><span>Policy history</span><span>Premium calendar</span><span>Client portfolio</span></div>
                     <div class="sol-profile-cols" aria-hidden="true">
@@ -105,17 +103,17 @@ $compare = [
                         <div><h4>Family details</h4><p><span>Members</span><b>3</b></p><h4>Documents</h4><p><span>Health policy</span><b>PDF</b></p><p><span>Motor policy</span><b>PDF</b></p></div>
                     </div>
                 </div>
-                <figcaption>Illustrative customer record with sample data.</figcaption>
+                <figcaption><?php echo t_html('sol_crm.085'); ?></figcaption>
             </figure>
             <div>
-                <div class="sol-v2-eyebrow">Single client dossier</div>
-                <h2 id="sol-record">One customer, the <b>complete insurance view</b></h2>
-                <p>When a customer calls, the answer is on one screen instead of in three places.</p>
+                <div class="sol-v2-eyebrow"><?php echo t_html('sol_crm.086'); ?></div>
+                <h2 id="sol-record"><?php echo t_html('sol_crm.087'); ?></h2>
+                <p><?php echo t_html('sol_crm.088'); ?></p>
                 <ul class="sol-list">
-                    <li><b>Policies by type.</b> Life, Health, Motor and other lines, with history.</li>
-                    <li><b>Family.</b> Family details linked to the same customer.</li>
-                    <li><b>Documents.</b> Policy files and customer papers with the record.</li>
-                    <li><b>Claims.</b> A claim’s status and documents, tracked for your reference.</li>
+                    <li><?php echo t_html('sol_crm.089'); ?></li>
+                    <li><?php echo t_html('sol_crm.090'); ?></li>
+                    <li><?php echo t_html('sol_crm.091'); ?></li>
+                    <li><?php echo t_html('sol_crm.092'); ?></li>
                 </ul>
                 <?php echo $sol_link('insurance-policy-management', 'Explore policy management'); ?>
             </div>
@@ -125,42 +123,42 @@ $compare = [
     <section class="sol-section sol-section--sand" aria-labelledby="sol-compare">
         <div class="sol-wrap">
             <div class="sol-head">
-                <div class="sol-v2-eyebrow">Fit comparison</div>
-                <h2 id="sol-compare">Insurance CRM, <b>general CRM or Excel?</b></h2>
-                <p>They solve different problems. The right choice depends on how much happens after the first sale.</p>
+                <div class="sol-v2-eyebrow"><?php echo t_html('sol_crm.093'); ?></div>
+                <h2 id="sol-compare"><?php echo t_html('sol_crm.094'); ?></h2>
+                <p><?php echo t_html('sol_crm.095'); ?></p>
             </div>
-            <div class="sol-v2-table-card sol-scroll" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+            <div class="sol-v2-table-card sol-scroll" tabindex="0" role="region" aria-label="<?php echo t_html('sol_crm.096'); ?>">
                 <table class="sol-table sol-table--compare">
-                    <caption class="sol-sr">Comparison of Excel, a general sales CRM and Insuraa’s insurance CRM</caption>
-                    <thead><tr><th scope="col">What you manage</th><th scope="col">Excel or a diary</th><th scope="col">General sales CRM</th><th scope="col">Insuraa</th></tr></thead>
+                    <caption class="sol-sr"><?php echo t_html('sol_crm.097'); ?></caption>
+                    <thead><tr><th scope="col"><?php echo t_html('sol_crm.098'); ?></th><th scope="col"><?php echo t_html('sol_crm.099'); ?></th><th scope="col"><?php echo t_html('sol_crm.100'); ?></th><th scope="col"><?php echo t_html('sol_crm.101'); ?></th></tr></thead>
                     <tbody><?php foreach ($compare as $r): ?><tr><th scope="row"><?php echo $h($r[0]); ?></th><td><?php echo $h($r[1]); ?></td><td><?php echo $h($r[2]); ?></td><td><?php echo $h($r[3]); ?></td></tr><?php endforeach; ?></tbody>
                 </table>
             </div>
-            <p class="sol-aside"><b>When Excel is enough:</b> you handle a small, stable list alone, rarely share it, and can check every due date without help. General CRMs vary, and some can be configured for insurance.</p>
+            <p class="sol-aside"><?php echo t_html('sol_crm.102'); ?></p>
         </div>
     </section>
 
     <section class="sol-section" aria-labelledby="sol-next">
         <div class="sol-wrap sol-split sol-split--top">
             <div class="sol-sticky">
-                <div class="sol-v2-eyebrow">Follow-up discipline</div>
-                <h2 id="sol-next">Every conversation ends with a <b>next step</b></h2>
-                <p>Follow-ups are where most enquiries are won or forgotten. Insuraa keeps the next action visible.</p>
+                <div class="sol-v2-eyebrow"><?php echo t_html('sol_crm.103'); ?></div>
+                <h2 id="sol-next"><?php echo t_html('sol_crm.104'); ?></h2>
+                <p><?php echo t_html('sol_crm.105'); ?></p>
                 <?php echo $sol_link('insurance-whatsapp-automation', 'Explore WhatsApp automation'); ?>
             </div>
             <dl class="sol-defs">
-                <div><dt>Follow-ups</dt><dd>Past interactions and the next action on the customer record.</dd></div>
-                <div><dt>Tasks</dt><dd>A task has a user, customer, priority, status and date.</dd></div>
-                <div><dt>Lead reminder</dt><dd>An editable WhatsApp template, sent once the WhatsApp API is connected.</dd></div>
-                <div><dt>Calendar</dt><dd>Lead reminders beside birthdays and anniversaries on the dashboard.</dd></div>
+                <div><dt><?php echo t_html('sol_crm.106'); ?></dt><dd><?php echo t_html('sol_crm.107'); ?></dd></div>
+                <div><dt><?php echo t_html('sol_crm.108'); ?></dt><dd><?php echo t_html('sol_crm.109'); ?></dd></div>
+                <div><dt><?php echo t_html('sol_crm.110'); ?></dt><dd><?php echo t_html('sol_crm.111'); ?></dd></div>
+                <div><dt><?php echo t_html('sol_crm.112'); ?></dt><dd><?php echo t_html('sol_crm.113'); ?></dd></div>
             </dl>
         </div>
     </section>
 
     <?php echo $sol_related([
-        ['insurance-agent-software', 'Independent agents', 'Run your own book from the office or your phone.'],
-        ['insurance-agency-management-software', 'Agencies & sub-agents', 'Share leads and customers with the right access.'],
-        ['insurance-renewal-management-software', 'Renewals & retention', 'What happens when the first policy year ends.'],
-        ['ai-policy-extraction', 'AI policy extraction', 'Fill in a policy from its document, then check and save.'],
+        ['insurance-agent-software', t_raw('sol_crm.114'), t_raw('sol_crm.115')],
+        ['insurance-agency-management-software', t_raw('sol_crm.116'), t_raw('sol_crm.117')],
+        ['insurance-renewal-management-software', t_raw('sol_crm.118'), t_raw('sol_crm.119')],
+        ['ai-policy-extraction', t_raw('sol_crm.120'), t_raw('sol_crm.121')],
     ]); ?>
 </main>

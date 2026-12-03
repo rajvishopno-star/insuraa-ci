@@ -835,30 +835,30 @@ if (!$hide_global_faq) {
       <div class="ins-faq-left">
         <span class="ins-faq-eyebrow">
           <span class="ins-faq-dot" aria-hidden="true"></span>
-          FAQ
+          <?php echo t('common.faq.eyebrow'); ?>
         </span>
         <h2 class="ins-faq-title">
           <?php if (!empty($faq_heading)): /* trusted HTML set in the controller */ ?>
             <?php echo $faq_heading; ?>
           <?php elseif (isset($page) && $page === 'Home'): ?>
-            Frequently asked questions <b>about Insuraa.</b>
+            <?php echo t_html('common.faq.title_home'); ?>
           <?php elseif (isset($page) && $page === 'Pricing'): ?>
-            Frequently asked questions <b>about pricing.</b>
+            <?php echo t_html('common.faq.title_pricing'); ?>
           <?php else: ?>
-            The questions every demo <b>starts with.</b>
+            <?php echo t_html('common.faq.title_default'); ?>
           <?php endif; ?>
         </h2>
         <p class="ins-faq-desc">
-          <?php echo !empty($faq_intro) ? htmlspecialchars($faq_intro, ENT_QUOTES, 'UTF-8') : 'Short answers here. Need full details on policy imports, WhatsApp renewals, permissions, or plans? Our team is happy to walk you through.'; ?>
+          <?php echo !empty($faq_intro) ? htmlspecialchars($faq_intro, ENT_QUOTES, 'UTF-8') : t_raw('common.faq.intro_default'); ?>
         </p>
         <div class="ins-faq-actions">
           <?php if (count($footer_faqs) > 5): ?>
             <button type="button" class="ins-faq-btn-outline" id="insFaqToggleAll" aria-expanded="false">
-              <span>Browse the full FAQ</span>
+              <span><?php echo t('common.faq.browse'); ?></span>
             </button>
           <?php endif; ?>
-          <a class="ins-faq-btn-soft" href="<?php echo base_url('contact-us'); ?>">
-            <span>Ask a human</span>
+          <a class="ins-faq-btn-soft" href="<?php echo lurl('contact-us'); ?>">
+            <span><?php echo t('common.faq.ask'); ?></span>
           </a>
         </div>
       </div>
@@ -904,7 +904,7 @@ if (!$hide_global_faq) {
         });
         btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         var label = btn.querySelector('span');
-        if (label) label.textContent = expanded ? 'Browse the full FAQ' : 'Show fewer FAQs';
+        if (label) label.textContent = expanded ? <?php echo json_encode(t_raw('common.faq.browse'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?> : <?php echo json_encode(t_raw('common.faq.fewer'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;
       });
     }
 
@@ -969,246 +969,47 @@ if (!$hide_global_faq) {
 <?php endif; ?>
 
 <?php if (!$hide_global_cta): ?>
-<!-- Pre-Footer CTA Section (Indisell Reference Replicated with Insuraa Branding & Actions) -->
-<section class="ins-prefooter-outer">
+<?php
+// Closing call to action (all pages). Pages may pass $cta_heading / $cta_text.
+// No free-trial claim: Insuraa offers a free demo (docs/seo Blueprint 17 #13).
+$cta_wa_number = preg_replace('/\D/', '', (string) ($setting['whatsapp'] ?? ''));
+if ($cta_wa_number === '') { $cta_wa_number = '918866779008'; }
+$cta_wa_href = 'https://wa.me/' . $cta_wa_number . '?text=' . rawurlencode(t_raw('common.wa.prefill'));
+?>
+<section class="ins-prefooter-outer" aria-labelledby="insPrefooterTitle">
   <div class="ins-prefooter-card">
     <div aria-hidden="true" class="ins-prefooter-glow"></div>
-    <div aria-hidden="true" class="ins-prefooter-ring-sm"></div>
-    <div aria-hidden="true" class="ins-prefooter-ring-lg"></div>
 
-    <h2 class="ins-prefooter-title">
-      <?php echo !empty($cta_heading) ? htmlspecialchars($cta_heading, ENT_QUOTES, 'UTF-8') : 'Ready to unlock your agency&#x27;s next stage of growth?'; ?>
+    <h2 class="ins-prefooter-title" id="insPrefooterTitle">
+      <?php echo htmlspecialchars(!empty($cta_heading) ? $cta_heading : t_raw('common.cta.title_default'), ENT_QUOTES, 'UTF-8'); ?>
     </h2>
 
     <p class="ins-prefooter-desc">
-      <?php echo !empty($cta_text) ? htmlspecialchars($cta_text, ENT_QUOTES, 'UTF-8') : 'See Insuraa live — manage policies, AI document extraction, sub-agents, and WhatsApp renewals from one unified platform.'; ?>
+      <?php echo htmlspecialchars(!empty($cta_text) ? $cta_text : t_raw('common.cta.text_default'), ENT_QUOTES, 'UTF-8'); ?>
     </p>
 
     <div class="ins-prefooter-actions">
-      <?php $is_home_page = (isset($page) && $page === 'Home') || (function_exists('get_instance') && ($ci_hm =& get_instance()) && isset($ci_hm->uri) && trim((string) $ci_hm->uri->uri_string(), '/') === ''); ?>
-      <?php if ($is_home_page): ?>
-        <button type="button"
-                id="insWatchDemoBtn"
-                class="ins-prefooter-btn-primary"
-                aria-haspopup="dialog"
-                aria-controls="insWatchDemoModal">
-          <span>Watch Demo</span>
-          <span class="ins-prefooter-btn-arrow" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="6 4 20 12 6 20 6 4"></polygon>
-            </svg>
-          </span>
-        </button>
-      <?php else: ?>
-        <a class="ins-prefooter-btn-primary" href="<?php echo base_url('book-demo'); ?>">
-          <span>Book a free demo</span>
-          <span class="ins-prefooter-btn-arrow" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6"></path>
-            </svg>
-          </span>
-        </a>
-      <?php endif; ?>
-
-      <a class="ins-prefooter-btn-secondary" href="<?php echo base_url('book-demo'); ?>">
-        <span>Start Free Trail</span>
+      <a class="ins-prefooter-btn-primary" href="<?php echo lurl('book-demo'); ?>">
+        <span><?php echo t('common.cta.book_demo'); ?></span>
+        <span class="ins-prefooter-btn-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </span>
       </a>
+      <a class="ins-prefooter-btn-secondary" href="<?php echo htmlspecialchars($cta_wa_href, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        <span><?php echo t('common.cta.whatsapp'); ?></span>
+      </a>
+      <?php if (!empty($primary_mobile)): ?>
+      <a class="ins-prefooter-btn-secondary" href="tel:<?php echo htmlspecialchars($primary_mobile_href, ENT_QUOTES, 'UTF-8'); ?>">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span><?php echo t('common.cta.call', ['phone' => $primary_mobile]); ?></span>
+      </a>
+      <?php endif; ?>
     </div>
   </div>
 </section>
-<?php if ($is_home_page): ?>
-<style>
-  .ins-wd-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 10050;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    background: rgba(11, 18, 64, 0.78);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.22s ease, visibility 0.22s ease;
-  }
-
-  .ins-wd-modal.is-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .ins-wd-dialog {
-    width: 100%;
-    max-width: 920px;
-    border-radius: 22px;
-    overflow: hidden;
-    background-color: #0f1424;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.72);
-    transform: translateY(12px) scale(0.98);
-    transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-
-  .ins-wd-modal.is-open .ins-wd-dialog {
-    transform: translateY(0) scale(1);
-  }
-
-  .ins-wd-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: rgba(255, 255, 255, 0.03);
-  }
-
-  .ins-wd-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0;
-    font-family: var(--font-sans, "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .ins-wd-title::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 9999px;
-    background-color: var(--secondary-color, #18cb96);
-    flex: none;
-  }
-
-  .ins-wd-close {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-  }
-
-  .ins-wd-close:hover {
-    background-color: #ffffff;
-    border-color: #ffffff;
-    color: #0f1424;
-  }
-
-  .ins-wd-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-color: #000000;
-  }
-
-  .ins-wd-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-
-  @media (max-width: 575px) {
-    .ins-wd-modal {
-      padding: 12px;
-    }
-
-    .ins-wd-dialog {
-      border-radius: 16px;
-    }
-
-    .ins-wd-bar {
-      padding: 11px 14px;
-    }
-  }
-</style>
-
-<div id="insWatchDemoModal"
-     class="ins-wd-modal"
-     role="dialog"
-     aria-modal="true"
-     aria-hidden="true"
-     aria-labelledby="insWatchDemoTitle">
-  <div class="ins-wd-dialog">
-    <div class="ins-wd-bar">
-      <p id="insWatchDemoTitle" class="ins-wd-title">Insuraa Product Demo</p>
-      <button type="button" id="insWatchDemoClose" class="ins-wd-close" aria-label="Close demo video">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <path d="M18 6 6 18M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-    <div class="ins-wd-frame">
-      <iframe id="insWatchDemoIframe"
-              src=""
-              data-embed-src="https://www.youtube.com/embed/bDW25cQSd3A?autoplay=1&amp;rel=0"
-              title="Insuraa Insurance Management Software Demo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
-    </div>
-  </div>
-</div>
-
-<script>
-  (function () {
-    var openBtn  = document.getElementById('insWatchDemoBtn');
-    var modal    = document.getElementById('insWatchDemoModal');
-    var closeBtn = document.getElementById('insWatchDemoClose');
-    var iframe   = document.getElementById('insWatchDemoIframe');
-    if (!openBtn || !modal || !closeBtn || !iframe) return;
-
-    var embedSrc = iframe.getAttribute('data-embed-src') || 'https://www.youtube.com/embed/bDW25cQSd3A';
-    var prevOverflow = '';
-
-    function openModal() {
-      prevOverflow = document.body.style.overflow || '';
-      iframe.setAttribute('src', embedSrc);
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      closeBtn.focus();
-    }
-
-    function closeModal() {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      iframe.setAttribute('src', '');
-      document.body.style.overflow = prevOverflow;
-      openBtn.focus();
-    }
-
-    openBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeModal();
-      }
-    });
-  })();
-</script>
-<?php endif; ?>
 <?php endif; ?>
 
 <!-- Footer Area (Indisell Layout Replicated with Insuraa Brand & Dynamic Content) -->
@@ -1219,12 +1020,9 @@ if (!$hide_global_faq) {
       <div class="ins-footer-trust-inner">
         <span class="ins-footer-trust-item">
           <span class="ins-footer-trust-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="M9 12l2 2 4-4"></path>
-            </svg>
+            <?php echo ins_icon('team', 15); ?>
           </span>
-          <a href="<?php echo base_url('data-security-policy'); ?>">Data encrypted with SSL/TLS &amp; AES-256</a>
+          <a href="<?php echo lurl('insurance-agency-management-software'); ?>"><?php echo t('common.footer.trust1'); ?></a>
         </span>
         <span class="ins-footer-trust-item">
           <span class="ins-footer-trust-icon" aria-hidden="true">
@@ -1233,7 +1031,7 @@ if (!$hide_global_faq) {
               <path d="M5 10v10h14V10"></path>
             </svg>
           </span>
-          All-in-one Life, Health &amp; General CRM
+          <?php echo t('common.footer.trust2'); ?>
         </span>
         <span class="ins-footer-trust-item">
           <span class="ins-footer-trust-icon" aria-hidden="true">
@@ -1241,7 +1039,7 @@ if (!$hide_global_faq) {
               <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
             </svg>
           </span>
-          WhatsApp-native renewal reminders
+          <?php echo t('common.footer.trust3'); ?>
         </span>
       </div>
     </div>
@@ -1249,16 +1047,16 @@ if (!$hide_global_faq) {
     <!-- Main 5-Column Footer Content -->
     <div class="ins-footer-main">
       <div>
-        <a class="ins-footer-logo-link" href="<?php echo base_url(); ?>" aria-label="Insuraa home">
+        <a class="ins-footer-logo-link" href="<?php echo lurl(''); ?>" aria-label="<?php echo t('common.nav.home_aria'); ?>">
           <img src="<?php echo htmlspecialchars($footer_logo_src, ENT_QUOTES, 'UTF-8'); ?>" alt="Insuraa" width="136" height="34" loading="lazy" decoding="async">
         </a>
 
         <p class="ins-footer-desc">
-          Insuraa is insurance management software for agents, sub-agents and agencies in India. Built by Digitalks Techno LLP, Surat.
+          <?php echo t('common.footer.desc'); ?>
         </p>
 
         <?php if (!empty($primary_email) || !empty($primary_mobile) || !empty($setting['address'])): ?>
-          <div class="ins-footer-reach">Reach us at</div>
+          <div class="ins-footer-reach"><?php echo t('common.footer.reach'); ?></div>
 
           <?php if (!empty($primary_email)): ?>
             <a href="mailto:<?php echo htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8'); ?>" class="ins-footer-contact-link">
@@ -1292,59 +1090,59 @@ if (!$hide_global_faq) {
       </div>
 
       <div class="ins-footer-cols">
-        <nav aria-label="Features">
-          <div class="ins-footer-col-title">Features</div>
+        <nav aria-label="<?php echo t('common.footer.col_features'); ?>">
+          <div class="ins-footer-col-title"><?php echo t('common.footer.col_features'); ?></div>
           <ul class="ins-footer-nav-list">
-            <li><a href="<?php echo base_url('ai-policy-extraction'); ?>">AI Policy Extraction</a></li>
-            <li><a href="<?php echo base_url('insurance-policy-management'); ?>">Policy Management</a></li>
-            <li><a href="<?php echo base_url('insurance-whatsapp-automation'); ?>">WhatsApp Automation</a></li>
-            <li><a href="<?php echo base_url('insurance-reports'); ?>">Reports &amp; Analytics</a></li>
-            <li><a href="<?php echo base_url('insurance-dashboard'); ?>">Business Dashboard</a></li>
-            <li><a href="<?php echo base_url('insurance-agent'); ?>">Agent App</a></li>
-            <li><a href="<?php echo base_url('insurance-customer-app'); ?>">Customer App</a></li>
-            <li><a href="<?php echo base_url('insurance-customization'); ?>">Customisation</a></li>
-            <li><a href="<?php echo base_url('insurance-software'); ?>">Insurance Software</a></li>
-            <li><a href="<?php echo base_url('features'); ?>">All Features</a></li>
+            <li><a href="<?php echo lurl('ai-policy-extraction'); ?>"><?php echo t('common.footer.l_ai'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-policy-management'); ?>"><?php echo t('common.footer.l_policy'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-whatsapp-automation'); ?>"><?php echo t('common.footer.l_whatsapp'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-reports'); ?>"><?php echo t('common.footer.l_reports'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-dashboard'); ?>"><?php echo t('common.footer.l_dashboard'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-agent'); ?>"><?php echo t('common.footer.l_agent'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-customer-app'); ?>"><?php echo t('common.footer.l_customer'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-customization'); ?>"><?php echo t('common.footer.l_custom'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-software'); ?>"><?php echo t('common.footer.l_software'); ?></a></li>
+            <li><a href="<?php echo lurl('features'); ?>"><?php echo t('common.footer.l_all_features'); ?></a></li>
           </ul>
         </nav>
 
-        <nav aria-label="Solutions">
-          <div class="ins-footer-col-title">Solutions</div>
+        <nav aria-label="<?php echo t('common.footer.col_solutions'); ?>">
+          <div class="ins-footer-col-title"><?php echo t('common.footer.col_solutions'); ?></div>
           <ul class="ins-footer-nav-list">
-            <li><a href="<?php echo base_url('insurance-agent-software'); ?>">Independent Agents</a></li>
-            <li><a href="<?php echo base_url('insurance-agency-management-software'); ?>">Agencies &amp; Sub-Agents</a></li>
-            <li><a href="<?php echo base_url('life-insurance-crm-software'); ?>">Life &amp; LIC Agents</a></li>
-            <li><a href="<?php echo base_url('health-insurance-crm-software'); ?>">Health Insurance</a></li>
-            <li><a href="<?php echo base_url('motor-insurance-crm-software'); ?>">Motor Insurance</a></li>
-            <li><a href="<?php echo base_url('general-insurance-agency-software'); ?>">General &amp; Commercial</a></li>
-            <li><a href="<?php echo base_url('insurance-crm-software'); ?>">Leads &amp; Customers</a></li>
-            <li><a href="<?php echo base_url('insurance-renewal-management-software'); ?>">Renewals &amp; Retention</a></li>
-            <li><a href="<?php echo base_url('insurance-commission-management-software'); ?>">Commission Tracking</a></li>
-            <li><a href="<?php echo base_url('solutions'); ?>">All Solutions</a></li>
+            <li><a href="<?php echo lurl('insurance-agent-software'); ?>"><?php echo t('common.footer.l_agents'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-agency-management-software'); ?>"><?php echo t('common.footer.l_agencies'); ?></a></li>
+            <li><a href="<?php echo lurl('life-insurance-crm-software'); ?>"><?php echo t('common.footer.l_life'); ?></a></li>
+            <li><a href="<?php echo lurl('health-insurance-crm-software'); ?>"><?php echo t('common.footer.l_health'); ?></a></li>
+            <li><a href="<?php echo lurl('motor-insurance-crm-software'); ?>"><?php echo t('common.footer.l_motor'); ?></a></li>
+            <li><a href="<?php echo lurl('general-insurance-agency-software'); ?>"><?php echo t('common.footer.l_general'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-crm-software'); ?>"><?php echo t('common.footer.l_crm'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-renewal-management-software'); ?>"><?php echo t('common.footer.l_renewals'); ?></a></li>
+            <li><a href="<?php echo lurl('insurance-commission-management-software'); ?>"><?php echo t('common.footer.l_commission'); ?></a></li>
+            <li><a href="<?php echo lurl('solutions'); ?>"><?php echo t('common.footer.l_all_solutions'); ?></a></li>
           </ul>
         </nav>
 
-        <nav aria-label="Resources">
-          <div class="ins-footer-col-title">Resources</div>
+        <nav aria-label="<?php echo t('common.footer.col_resources'); ?>">
+          <div class="ins-footer-col-title"><?php echo t('common.footer.col_resources'); ?></div>
           <ul class="ins-footer-nav-list">
-            <li><a href="<?php echo base_url('pricing'); ?>">Pricing</a></li>
-            <li><a href="<?php echo base_url('happy-clients'); ?>">Customers</a></li>
-            <li><a href="<?php echo base_url('blog'); ?>">Blog</a></li>
-            <li><a href="<?php echo base_url('why-insuraa'); ?>">Why Insuraa</a></li>
-            <li><a href="<?php echo base_url('referral-program'); ?>">Referral Program</a></li>
+            <li><a href="<?php echo lurl('pricing'); ?>"><?php echo t('common.footer.l_pricing'); ?></a></li>
+            <li><a href="<?php echo lurl('happy-clients'); ?>"><?php echo t('common.footer.l_customers'); ?></a></li>
+            <li><a href="<?php echo lurl('blog'); ?>"><?php echo t('common.footer.l_blog'); ?></a></li>
+            <li><a href="<?php echo lurl('why-insuraa'); ?>"><?php echo t('common.footer.l_why'); ?></a></li>
+            <li><a href="<?php echo lurl('referral-program'); ?>"><?php echo t('common.footer.l_referral'); ?></a></li>
           </ul>
         </nav>
 
-        <nav aria-label="Company">
-          <div class="ins-footer-col-title">Company</div>
+        <nav aria-label="<?php echo t('common.footer.col_company'); ?>">
+          <div class="ins-footer-col-title"><?php echo t('common.footer.col_company'); ?></div>
           <ul class="ins-footer-nav-list">
-            <li><a href="<?php echo base_url('about-us'); ?>">About Us</a></li>
-            <li><a href="<?php echo base_url('contact-us'); ?>">Contact Us</a></li>
-            <li><a href="<?php echo base_url('book-demo'); ?>">Book a Demo</a></li>
-            <li><a href="<?php echo base_url('privacy-policy'); ?>">Privacy Policy</a></li>
-            <li><a href="<?php echo base_url('terms-conditions'); ?>">Terms &amp; Conditions</a></li>
-            <li><a href="<?php echo base_url('refund-cancellation-policy'); ?>">Refund &amp; Cancellation</a></li>
-            <li><a href="<?php echo base_url('data-security-policy'); ?>">Data Security Policy</a></li>
+            <li><a href="<?php echo lurl('about-us'); ?>"><?php echo t('common.footer.l_about'); ?></a></li>
+            <li><a href="<?php echo lurl('contact-us'); ?>"><?php echo t('common.footer.l_contact'); ?></a></li>
+            <li><a href="<?php echo lurl('book-demo'); ?>"><?php echo t('common.footer.l_demo'); ?></a></li>
+            <li><a href="<?php echo lurl('privacy-policy'); ?>"><?php echo t('common.footer.l_privacy'); ?></a></li>
+            <li><a href="<?php echo lurl('terms-conditions'); ?>"><?php echo t('common.footer.l_terms'); ?></a></li>
+            <li><a href="<?php echo lurl('refund-cancellation-policy'); ?>"><?php echo t('common.footer.l_refund'); ?></a></li>
+            <li><a href="<?php echo lurl('data-security-policy'); ?>"><?php echo t('common.footer.l_security'); ?></a></li>
           </ul>
         </nav>
       </div>
@@ -1359,12 +1157,12 @@ if (!$hide_global_faq) {
     <div class="ins-footer-bottom">
       <div class="ins-footer-bottom-inner">
         <span class="ins-footer-bottom-links">
-          <a href="<?php echo base_url('privacy-policy'); ?>">Privacy</a>
-          <a href="<?php echo base_url('terms-conditions'); ?>">Terms</a>
-          <a href="<?php echo base_url('refund-cancellation-policy'); ?>">Refunds</a>
+          <a href="<?php echo lurl('privacy-policy'); ?>"><?php echo t('common.footer.b_privacy'); ?></a>
+          <a href="<?php echo lurl('terms-conditions'); ?>"><?php echo t('common.footer.b_terms'); ?></a>
+          <a href="<?php echo lurl('refund-cancellation-policy'); ?>"><?php echo t('common.footer.b_refunds'); ?></a>
 
           <?php if (!empty($setting['facebook'])): ?>
-            <a href="<?php echo htmlspecialchars($setting['facebook'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="Insuraa on Facebook" class="ins-footer-social">
+            <a href="<?php echo htmlspecialchars($setting['facebook'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo t('common.footer.on_facebook'); ?>" class="ins-footer-social">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.69 4.54-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"></path>
               </svg>
@@ -1372,7 +1170,7 @@ if (!$hide_global_faq) {
           <?php endif; ?>
 
           <?php if (!empty($setting['instagram'])): ?>
-            <a href="<?php echo htmlspecialchars($setting['instagram'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="Insuraa on Instagram" class="ins-footer-social">
+            <a href="<?php echo htmlspecialchars($setting['instagram'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo t('common.footer.on_instagram'); ?>" class="ins-footer-social">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"></path>
               </svg>
@@ -1380,18 +1178,19 @@ if (!$hide_global_faq) {
           <?php endif; ?>
 
           <?php if (!empty($setting['youtube'])): ?>
-            <a href="<?php echo htmlspecialchars($setting['youtube'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="Insuraa on YouTube" class="ins-footer-social">
+            <a href="<?php echo htmlspecialchars($setting['youtube'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo t('common.footer.on_youtube'); ?>" class="ins-footer-social">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
               </svg>
             </a>
           <?php endif; ?>
 
-          <span>Built for Indian Insurance Agencies</span>
+          <span><?php echo t('common.footer.built_for'); ?></span>
         </span>
 
+
         <span class="ins-footer-copyright">
-          &copy; <?php echo date('Y'); ?> Digitalks Techno LLP. Insuraa is a product of
+          <?php echo t('common.footer.copyright', ['year' => date('Y')]); ?>
           <a href="https://digitalkstechno.com/" target="_blank" rel="noopener noreferrer">Digitalks Techno LLP</a>.
         </span>
       </div>
@@ -1561,14 +1360,20 @@ if (!$hide_global_faq) {
   </a>
 </div>-->
 
+<?php
+$float_wa_number = preg_replace('/\D/', '', (string) ($setting['whatsapp'] ?? ''));
+if ($float_wa_number === '') { $float_wa_number = '918866779008'; }
+?>
 <div class="floating_btn">
-    <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+    <a href="<?php echo htmlspecialchars('https://wa.me/' . $float_wa_number . '?text=' . rawurlencode(t_raw('common.wa.prefill')), ENT_QUOTES, 'UTF-8'); ?>"
+       target="_blank" rel="noopener" aria-label="<?php echo t('common.wa.float_label'); ?>">
         <div class="contact_icon">
-            <i class="fab fa-whatsapp my-float"></i>
+            <i class="fab fa-whatsapp my-float" aria-hidden="true"></i>
         </div>
     </a>
 </div>
 
+<?php $this->load->view('website/_google_translate'); ?>
 
 </body>
 

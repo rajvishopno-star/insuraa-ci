@@ -496,16 +496,16 @@ $wa_url = !empty($wa_digits)
         <div class="ins-bd-eyebrow-wrap">
           <span class="ins-bd-eyebrow">
             <span class="ins-bd-eyebrow-dot" aria-hidden="true"></span>
-            Book a demo
+            <?php echo t('bookdemo.eyebrow'); ?>
           </span>
         </div>
 
         <h1 class="ins-bd-title">
-          See Insuraa on your <b>agency.</b>
+          <?php echo t_html('bookdemo.title'); ?>
         </h1>
 
         <p class="ins-bd-subtitle">
-          Twenty minutes: we walk you through live policy management, AI PDF extraction, automated WhatsApp renewals, and sub-agent commission tracking. No commitment.
+          <?php echo t('bookdemo.subtitle'); ?>
         </p>
       </div>
 
@@ -515,7 +515,7 @@ $wa_url = !empty($wa_digits)
         <form id="bookFreeDemoForm" class="ins-bd-form-card" novalidate>
           <div class="ins-bd-row-2">
             <div class="ins-bd-field">
-              <label class="ins-bd-label" for="bd_name">Full name *</label>
+              <label class="ins-bd-label" for="bd_name"><?php echo t('bookdemo.f.name'); ?></label>
               <input
                 id="bd_name"
                 name="name"
@@ -528,7 +528,7 @@ $wa_url = !empty($wa_digits)
             </div>
 
             <div class="ins-bd-field">
-              <label class="ins-bd-label" for="bd_company">Company / agency name *</label>
+              <label class="ins-bd-label" for="bd_company"><?php echo t('bookdemo.f.company'); ?></label>
               <input
                 id="bd_company"
                 name="company"
@@ -543,7 +543,7 @@ $wa_url = !empty($wa_digits)
 
           <div class="ins-bd-row-2">
             <div class="ins-bd-field">
-              <label class="ins-bd-label" for="bd_email">Email address *</label>
+              <label class="ins-bd-label" for="bd_email"><?php echo t('bookdemo.f.email'); ?></label>
               <input
                 id="bd_email"
                 name="email"
@@ -556,7 +556,7 @@ $wa_url = !empty($wa_digits)
             </div>
 
             <div class="ins-bd-field">
-              <label class="ins-bd-label" for="bd_mobile">Mobile number *</label>
+              <label class="ins-bd-label" for="bd_mobile"><?php echo t('bookdemo.f.mobile'); ?></label>
               <input
                 id="bd_mobile"
                 name="mobile"
@@ -584,24 +584,24 @@ $wa_url = !empty($wa_digits)
             </div> -->
 
             <div class="ins-bd-field">
-              <label class="ins-bd-label" for="bd_business_type">Insurance business type *</label>
+              <label class="ins-bd-label" for="bd_business_type"><?php echo t('bookdemo.f.type'); ?></label>
               <select
                 id="bd_business_type"
                 name="business_type"
                 class="ins-bd-select is-placeholder"
                 required
               >
-                <option value="" disabled selected>Select business type…</option>
-                <option value="Independent Insurance Advisor">Independent Insurance Advisor / POSP</option>
-                <option value="Multi-Agent Insurance Agency">Multi-Agent Insurance Agency</option>
-                <option value="IMF (Insurance Marketing Firm)">IMF (Insurance Marketing Firm)</option>
-                <option value="Insurance Broking Firm">Insurance Broking Firm</option>
-                <option value="Life, Health & Motor Specialist">Life, Health &amp; Motor Specialist</option>
-                <option value="Insurance, Investment & Loan Advisory">Insurance, Investment &amp; Loan Advisory</option>
+                <option value="" disabled selected><?php echo t('bookdemo.f.type_ph'); ?></option>
+                <option value="Independent Insurance Advisor"><?php echo t('bookdemo.f.type1'); ?></option>
+                <option value="Multi-Agent Insurance Agency"><?php echo t('bookdemo.f.type2'); ?></option>
+                <option value="IMF (Insurance Marketing Firm)"><?php echo t('bookdemo.f.type3'); ?></option>
+                <option value="Insurance Broking Firm"><?php echo t('bookdemo.f.type4'); ?></option>
+                <option value="Life, Health & Motor Specialist"><?php echo t('bookdemo.f.type5'); ?></option>
+                <option value="Insurance, Investment & Loan Advisory"><?php echo t('bookdemo.f.type6'); ?></option>
               </select>
             </div>
              <div class="ins-bd-field">
-              <label class="ins-bd-label" for="bd_date">Preferred demo date</label>
+              <label class="ins-bd-label" for="bd_date"><?php echo t('bookdemo.f.date'); ?></label>
               <input
                 id="bd_date"
                 name="preferred_date"
@@ -634,13 +634,13 @@ $wa_url = !empty($wa_digits)
           </div>
 
           <div class="ins-bd-field">
-            <label class="ins-bd-label" for="bd_message">Message / requirements *</label>
+            <label class="ins-bd-label" for="bd_message"><?php echo t('bookdemo.f.message'); ?></label>
             <textarea
               id="bd_message"
               name="message"
               class="ins-bd-textarea"
               rows="3"
-              placeholder="Write a Message..."
+              placeholder="<?php echo t('bookdemo.f.message_ph'); ?>"
               required
             ></textarea>
           </div>
@@ -660,43 +660,43 @@ $wa_url = !empty($wa_digits)
 
           <button type="submit" id="bookDemoSubmitBtn" class="ins-bd-submit">
             <span class="ins-bd-spinner" aria-hidden="true"></span>
-            <span class="ins-bd-submit-label">Book free demo</span>
+            <span class="ins-bd-submit-label"><?php echo t('bookdemo.f.submit'); ?></span>
             <svg class="ins-bd-submit-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"></path>
             </svg>
           </button>
 
           <p class="ins-bd-note">
-            We only use this to contact you about your demo. No spam, ever.
+            <?php echo t('bookdemo.f.note'); ?>
           </p>
         </form>
 
         <!-- Right Sidebar -->
         <aside class="ins-bd-aside">
           <div class="ins-bd-side-card">
-            <div class="ins-bd-side-title">What happens next</div>
+            <div class="ins-bd-side-title"><?php echo t('bookdemo.next.title'); ?></div>
             <ol class="ins-bd-steps">
               <li>
                 <b>1.</b>
-                <span>We reply within a working day.</span>
+                <span><?php echo t('bookdemo.next.s1'); ?></span>
               </li>
               <li>
                 <b>2.</b>
-                <span>A 20-minute walkthrough tailored to your agency.</span>
+                <span><?php echo t('bookdemo.next.s2'); ?></span>
               </li>
               <li>
                 <b>3.</b>
-                <span>See AI PDF policy extraction, WhatsApp renewals &amp; CRM live.</span>
+                <span><?php echo t('bookdemo.next.s3'); ?></span>
               </li>
               <li>
                 <b>4.</b>
-                <span>Go live when the time savings convince you.</span>
+                <span><?php echo t('bookdemo.next.s4'); ?></span>
               </li>
             </ol>
           </div>
 
           <div class="ins-bd-side-card">
-            <div class="ins-bd-side-title">Direct</div>
+            <div class="ins-bd-side-title"><?php echo t('bookdemo.direct.title'); ?></div>
 
             <div class="ins-bd-direct-links">
               <!-- <?php foreach ($emails as $email): ?>
@@ -706,7 +706,7 @@ $wa_url = !empty($wa_digits)
               <?php endforeach; ?> -->
               <div class="email-num">
                 <a href="mailto:contact@insuraa.in"> contact@insuraa.in</a> <br>
-               <a href="+91 7016268071">+91 7016268071</a>
+               <a href="tel:+917016268071">+91 7016268071</a>
               </div>
 
               <!-- <?php foreach ($mobiles as $mobile):
@@ -719,7 +719,7 @@ $wa_url = !empty($wa_digits)
             </div>
 
             <p class="ins-bd-direct-note">
-              Or WhatsApp us — fastest for agencies and existing customers.
+              <?php echo t('bookdemo.direct.note'); ?>
             </p>
 
             <!-- <?php if (!empty($wa_url)): ?>
@@ -800,11 +800,11 @@ $wa_url = !empty($wa_digits)
       submitBtn.disabled = loading;
       if (loading) {
         submitBtn.classList.add('is-loading');
-        if (submitLabel) submitLabel.textContent = 'Booking your demo...';
+        if (submitLabel) submitLabel.textContent = <?php echo json_encode(t_raw('bookdemo.f.submitting'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         if (submitArrow) submitArrow.style.display = 'none';
       } else {
         submitBtn.classList.remove('is-loading');
-        if (submitLabel) submitLabel.textContent = 'Book free demo';
+        if (submitLabel) submitLabel.textContent = <?php echo json_encode(t_raw('bookdemo.f.submit'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         if (submitArrow) submitArrow.style.display = '';
       }
     }
@@ -842,43 +842,43 @@ $wa_url = !empty($wa_digits)
 
       if (!name) {
         nameEl.classList.add('is-invalid');
-        notifyUser('Please enter your full name.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.name'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         nameEl.focus();
         return;
       }
       if (!company) {
         companyEl.classList.add('is-invalid');
-        notifyUser('Please enter your agency or company name.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.company'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         companyEl.focus();
         return;
       }
       if (!email || !emailValid) {
         emailEl.classList.add('is-invalid');
-        notifyUser('Please enter a valid email address.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.email'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         emailEl.focus();
         return;
       }
       if (!mobile || mobileDigits.length < 10) {
         mobileEl.classList.add('is-invalid');
-        notifyUser('Please enter a valid 10-digit mobile number.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.mobile'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         mobileEl.focus();
         return;
       }
       if (cityEl && !city) {
         cityEl.classList.add('is-invalid');
-        notifyUser('Please enter your city.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.city'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         cityEl.focus();
         return;
       }
       if (businessTypeEl && !businessType) {
         businessTypeEl.classList.add('is-invalid');
-        notifyUser('Please select your insurance business type.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.type'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         businessTypeEl.focus();
         return;
       }
       if (teamSizeEl && !teamSize) {
         teamSizeEl.classList.add('is-invalid');
-        notifyUser('Please select the number of agents or employees.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.team'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         teamSizeEl.focus();
         return;
       }
@@ -886,44 +886,44 @@ $wa_url = !empty($wa_digits)
         var todayIso = new Date().toISOString().split('T')[0];
         if (preferredDate < todayIso) {
           dateEl.classList.add('is-invalid');
-          notifyUser('Please select today or a future date for your demo.', 'error');
+          notifyUser(<?php echo json_encode(t_raw('bookdemo.v.date'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
           dateEl.focus();
           return;
         }
       }
       if (!rawMessage) {
         messageEl.classList.add('is-invalid');
-        notifyUser('Please enter your requirements or message.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('bookdemo.v.message'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         messageEl.focus();
         return;
       }
 
       var waLines = [
-        'Hello Insuraa Team,',
+        <?php echo json_encode(t_raw('bookdemo.wa.hello'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
         '',
-        'I would like to book a free demo of Insuraa Insurance Management Software.',
+        <?php echo json_encode(t_raw('bookdemo.wa.intro'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
         '',
-        'Name: ' + name,
-        'Mobile Number: ' + mobile,
-        'Email: ' + email,
-        'Company/Agency Name: ' + company
+        <?php echo json_encode(t_raw('bookdemo.wa.name'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + name,
+        <?php echo json_encode(t_raw('bookdemo.wa.mobile'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + mobile,
+        <?php echo json_encode(t_raw('bookdemo.wa.email'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + email,
+        <?php echo json_encode(t_raw('bookdemo.wa.company'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + company
       ];
       if (city) {
-        waLines.push('City: ' + city);
+        waLines.push(<?php echo json_encode(t_raw('bookdemo.wa.city'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + city);
       }
       if (businessType) {
-        waLines.push('Business Type: ' + businessType);
+        waLines.push(<?php echo json_encode(t_raw('bookdemo.wa.type'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + businessType);
       }
       if (teamSize) {
-        waLines.push('Team Size: ' + teamSize);
+        waLines.push(<?php echo json_encode(t_raw('bookdemo.wa.team'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + teamSize);
       }
       if (preferredDate) {
-        waLines.push('Preferred Demo Date: ' + preferredDate);
+        waLines.push(<?php echo json_encode(t_raw('bookdemo.wa.date'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + preferredDate);
       }
       waLines.push(
-        'Additional Details: ' + rawMessage,
+        <?php echo json_encode(t_raw('bookdemo.wa.details'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + rawMessage,
         '',
-        'Please contact me regarding the demo.'
+        <?php echo json_encode(t_raw('bookdemo.wa.close'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>
       );
 
       var waNumber = '917016268071';
@@ -967,7 +967,7 @@ $wa_url = !empty($wa_digits)
       form.reset();
       syncSelectPlaceholder(businessTypeEl);
       syncSelectPlaceholder(teamSizeEl);
-      notifyUser('Redirecting to WhatsApp with your demo details...', 'success');
+      notifyUser(<?php echo json_encode(t_raw('bookdemo.v.redirect'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'success');
 
       var ajaxFn = (window.jQuery && window.jQuery.ajax) ? window.jQuery.ajax : null;
       if (ajaxFn) {

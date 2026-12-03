@@ -1,30 +1,31 @@
+<?php i18n_load('feat_reports'); /* text: application/language/<language>/feat_reports_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url = base_url('book-demo');
+$demo_url = lurl('book-demo');
 $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 $general_reports = [
-    'Policy Register',
-    'Policy History',
-    'Vehicle Documents Validity',
-    'Upcoming Renewal',
-    'Premium Calendar',
-    'Client Portfolio',
+    t_raw('feat_reports.001'),
+    t_raw('feat_reports.002'),
+    t_raw('feat_reports.003'),
+    t_raw('feat_reports.004'),
+    t_raw('feat_reports.005'),
+    t_raw('feat_reports.006'),
 ];
 
 $life_reports = [
-    'Life Insurance Report',
-    'Upcoming Installments',
+    t_raw('feat_reports.007'),
+    t_raw('feat_reports.008'),
 ];
 
 $business_reports = [
-    'Business Summary',
-    'New & Renew Business',
-    'Commission Report',
-    'Agent Commission Report',
+    t_raw('feat_reports.009'),
+    t_raw('feat_reports.010'),
+    t_raw('feat_reports.011'),
+    t_raw('feat_reports.012'),
 ];
 ?>
 <link rel="stylesheet" href="<?php echo base_url('assets/website/css/feature-pages.css?v=' . (@filemtime(FCPATH . 'assets/website/css/feature-pages.css') ?: 1)); ?>" />
@@ -323,26 +324,26 @@ $business_reports = [
     <div class="ins-fp-container">
       <div class="ins-fp-hero-grid">
         <div>
-          <p class="ins-fp-eyebrow">Reports</p>
+          <p class="ins-fp-eyebrow"><?php echo t_html('feat_reports.013'); ?></p>
           <h1 id="ins-rp-hero-title" class="ins-fp-display ins-fp-hero-title">
-            Powerful Reports for Better Business <b>Decisions.</b>
+            <?php echo t_html('feat_reports.014'); ?>
           </h1>
           <p class="ins-fp-lead">
-            Get detailed and easy-to-understand reports to track your policies, customers, renewals, premiums, new business, renewal business and commissions — all in one place.
+            <?php echo t_html('feat_reports.015'); ?>
           </p>
 
           <div class="ins-fp-actions">
-            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
-              <span>Explore Reports</span>
+            <a href="<?php echo lurl('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <?php echo t_html('feat_reports.016'); ?>
               <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#report-categories" class="ins-fp-btn ins-fp-btn--ghost">Browse 3 report groups</a>
+            <a href="#report-categories" class="ins-fp-btn ins-fp-btn--ghost"><?php echo t_html('feat_reports.017'); ?></a>
           </div>
 
-          <ul class="ins-fp-ticks" aria-label="Reporting highlights">
-            <li>Policy registers &amp; validity tracking</li>
-            <li>New vs renewal business</li>
-            <li>Agency &amp; agent commission reports</li>
+          <ul class="ins-fp-ticks" aria-label="<?php echo t_html('feat_reports.018'); ?>">
+            <li><?php echo t_html('feat_reports.019'); ?></li>
+            <li><?php echo t_html('feat_reports.020'); ?></li>
+            <li><?php echo t_html('feat_reports.021'); ?></li>
           </ul>
         </div>
 
@@ -389,12 +390,12 @@ $business_reports = [
   <section class="ins-fp-sec ins-fp-sec--sand" id="report-categories" aria-labelledby="ins-rp-cat-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Reporting Suite</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_reports.022'); ?></p>
         <h2 id="ins-rp-cat-title" class="ins-fp-display ins-fp-h2">
-          Structured reports across <b>every agency metric.</b>
+          <?php echo t_html('feat_reports.023'); ?>
         </h2>
         <p class="ins-fp-lead">
-          Access operational policy registers, upcoming life installments, and clear business &amp; commission summaries in seconds.
+          <?php echo t_html('feat_reports.024'); ?>
         </p>
       </div>
 
@@ -409,11 +410,12 @@ $business_reports = [
                 </svg>
               </span>
               <div>
-                <h2>General Reports</h2>
-                <small>Policy Registers &amp; Validity Tracking</small>
+                <?php echo t_html('feat_reports.026'); ?>
+
+                <small><?php echo t_html('feat_reports.027'); ?></small>
               </div>
             </div>
-            <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-rp-arrow" aria-label="Explore General Reports">
+            <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-rp-arrow" <?php echo t_html('feat_reports.028'); ?>>
               <?php echo $arrow_svg; ?>
             </a>
           </div>
@@ -436,11 +438,12 @@ $business_reports = [
                   </svg>
                 </span>
                 <div>
-                  <h2>Life Insurance Reports</h2>
-                  <small>Installments &amp; Policy Schedules</small>
+                  <?php echo t_html('feat_reports.029'); ?>
+
+                  <small><?php echo t_html('feat_reports.030'); ?></small>
                 </div>
               </div>
-              <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-rp-arrow" aria-label="Explore Life Insurance Reports">
+              <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-rp-arrow" <?php echo t_html('feat_reports.031'); ?>>
                 <?php echo $arrow_svg; ?>
               </a>
             </div>
@@ -461,11 +464,12 @@ $business_reports = [
                   </svg>
                 </span>
                 <div>
-                  <h2>Business Reports</h2>
-                  <small>Growth &amp; Commission Earnings</small>
+                  <?php echo t_html('feat_reports.032'); ?>
+
+                  <small><?php echo t_html('feat_reports.033'); ?></small>
                 </div>
               </div>
-              <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-rp-arrow" aria-label="Explore Business Reports">
+              <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-rp-arrow" <?php echo t_html('feat_reports.034'); ?>>
                 <?php echo $arrow_svg; ?>
               </a>
             </div>
@@ -486,7 +490,8 @@ $business_reports = [
           </svg>
         </span>
         <p>
-          <strong>Insuraa insurance agency reports</strong> help businesses track policies, customers, renewals, premiums, new business, renewal business and commissions from one centralized reporting system.
+          <?php echo t_html('feat_reports.035'); ?>
+
         </p>
       </div>
     </div>
@@ -494,7 +499,7 @@ $business_reports = [
 
   <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
   <?php $this->load->view('website/_feature_cta', [
-      'cta_sec_url'   => base_url('insurance-policy-management'),
-      'cta_sec_label' => 'Explore policy management',
+      'cta_sec_url'   => lurl('insurance-policy-management'),
+      'cta_sec_label' => t_raw('feat_reports.025'),
   ]); ?>
 </main>

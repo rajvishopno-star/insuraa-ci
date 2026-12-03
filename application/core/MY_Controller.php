@@ -8,11 +8,16 @@ class MY_Controller extends CI_Controller
 	}
 }
 
-class Web_Controller extends MY_Controller 
+class Web_Controller extends MY_Controller
 {
-    public function __construct() 
+    public function __construct()
 	{
 	    parent::__construct();
+
+		// Website copy (application/language/english, helpers/i18n_helper.php).
+		$this->load->helper('i18n');
+		$this->load->helper('ins_icon'); // Insuraa icon system (ins_icon())
+		i18n_load('common');
 	}
 	
 	public function web_template($page = null, $data = array())

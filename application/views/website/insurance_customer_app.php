@@ -1,53 +1,54 @@
+<?php i18n_load('feat_customerapp'); /* text: application/language/<language>/feat_customerapp_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url      = base_url('book-demo');
-$customers_url = base_url('happy-clients');
+$demo_url      = lurl('book-demo');
+$customers_url = lurl('happy-clients');
 $arrow_svg     = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 $app_features = [
     [
         'accent' => 'mint',
-        'title'  => 'My Policies',
-        'desc'   => 'View all your active and past policies in one place.',
-        'screen' => '4 active policies across Health, Motor & Life with instant policy summary.',
+        'title'  => t_raw('feat_customerapp.001'),
+        'desc'   => t_raw('feat_customerapp.002'),
+        'screen' => t_raw('feat_customerapp.003'),
         'icon'   => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
     ],
     [
         'accent' => 'violet',
-        'title'  => 'Documents',
-        'desc'   => 'Access your policy documents, receipts and more.',
-        'screen' => 'Download verified policy PDFs and premium payment receipts 24/7.',
+        'title'  => t_raw('feat_customerapp.004'),
+        'desc'   => t_raw('feat_customerapp.005'),
+        'screen' => t_raw('feat_customerapp.006'),
         'icon'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     ],
     [
         'accent' => 'brand',
-        'title'  => 'Renewals',
-        'desc'   => 'Track upcoming renewals and never miss a date.',
-        'screen' => 'See upcoming renewal dates and due premiums clearly on one calendar.',
+        'title'  => t_raw('feat_customerapp.007'),
+        'desc'   => t_raw('feat_customerapp.008'),
+        'screen' => t_raw('feat_customerapp.009'),
         'icon'   => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     ],
     [
         'accent' => 'amber',
-        'title'  => 'Notifications',
-        'desc'   => 'Get the latest updates and important alerts.',
-        'screen' => 'Receive instant renewal reminders and policy endorsement alerts.',
+        'title'  => t_raw('feat_customerapp.010'),
+        'desc'   => t_raw('feat_customerapp.011'),
+        'screen' => t_raw('feat_customerapp.012'),
         'icon'   => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     ],
     [
         'accent' => 'rose',
-        'title'  => 'Support',
-        'desc'   => 'Contact your agency for quick help.',
-        'screen' => 'One-tap call or message straight to your trusted insurance advisor.',
+        'title'  => t_raw('feat_customerapp.013'),
+        'desc'   => t_raw('feat_customerapp.014'),
+        'screen' => t_raw('feat_customerapp.015'),
         'icon'   => '<path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
     ],
     [
         'accent' => 'mint',
-        'title'  => 'Customer Information',
-        'desc'   => 'View and manage your personal details.',
-        'screen' => 'Review contact info, family members, and nominee records securely.',
+        'title'  => t_raw('feat_customerapp.016'),
+        'desc'   => t_raw('feat_customerapp.017'),
+        'screen' => t_raw('feat_customerapp.018'),
         'icon'   => '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     ],
 ];
@@ -375,24 +376,24 @@ $app_features = [
     <div class="ins-fp-container">
       <div class="ins-fp-hero-grid">
         <div>
-          <p class="ins-fp-eyebrow">Customer App</p>
+          <p class="ins-fp-eyebrow"><?php echo t_html('feat_customerapp.019'); ?></p>
           <h1 id="ins-ca-hero-title" class="ins-fp-display ins-fp-hero-title">
-            Give Customers Their Own <b>Insurance App.</b>
+            <?php echo t_html('feat_customerapp.020'); ?>
           </h1>
           <p class="ins-fp-lead">
-            Help customers access their insurance information and stay connected with your agency through a dedicated customer mobile experience.
+            <?php echo t_html('feat_customerapp.021'); ?>
           </p>
 
           <div class="ins-ca-tagline">
-            <span>Your agency in your customer's pocket.</span>
+            <?php echo t_html('feat_customerapp.022'); ?>
           </div>
 
           <div class="ins-fp-actions">
-            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
-              <span>Explore Customer App</span>
+            <a href="<?php echo lurl('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <?php echo t_html('feat_customerapp.023'); ?>
               <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#app-features" class="ins-fp-btn ins-fp-btn--ghost">See app features</a>
+            <a href="#app-features" class="ins-fp-btn ins-fp-btn--ghost"><?php echo t_html('feat_customerapp.024'); ?></a>
           </div>
         </div>
 
@@ -457,20 +458,19 @@ $app_features = [
   <section class="ins-fp-sec ins-fp-sec--sand" id="app-features" aria-labelledby="ins-ca-feat-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">Possible Features</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_customerapp.025'); ?></p>
         <h2 id="ins-ca-feat-title" class="ins-fp-display ins-fp-h2">
-          Self-service for policyholders, <b>zero hassle for your team.</b>
+          <?php echo t_html('feat_customerapp.026'); ?>
         </h2>
         <p class="ins-fp-lead">
-          Explore what customers can view and manage directly inside the mobile app.
+          <?php echo t_html('feat_customerapp.027'); ?>
         </p>
       </div>
 
       <div class="ins-ca-showcase">
         <div class="ins-ca-screen-panel" aria-live="polite">
           <div class="ins-ca-sp-top">
-            <strong>Customer App View</strong>
-            <span class="ins-fp-tag ins-fp-tag--mint">Mobile Ready</span>
+            <?php echo t_html('feat_customerapp.028'); ?>
           </div>
           <div class="ins-ca-sp-box">
             <strong id="caScreenTitle"><?php echo $h($app_features[0]['title']); ?></strong>
@@ -478,7 +478,7 @@ $app_features = [
           </div>
         </div>
 
-        <div class="ins-ca-grid-6" role="tablist" aria-label="Customer app modules">
+        <div class="ins-ca-grid-6" role="tablist" aria-label="<?php echo t_html('feat_customerapp.029'); ?>">
           <?php foreach ($app_features as $idx => $feat): ?>
             <button type="button"
                     class="ins-ca-feat <?php echo $idx === 0 ? 'is-active' : ''; ?>"
@@ -508,11 +508,11 @@ $app_features = [
               <rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>
             </svg>
           </span>
-          <h2 id="ins-ca-pocket-title">Your agency in your <span>customer's pocket.</span></h2>
+          <h2 id="ins-ca-pocket-title"><?php echo t_html('feat_customerapp.032'); ?></h2>
         </div>
 
         <a href="<?php echo $customers_url; ?>" class="ins-fp-btn ins-fp-btn--primary">
-          <span>See customer management</span>
+          <?php echo t_html('feat_customerapp.030'); ?>
           <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
         </a>
       </div>
@@ -521,8 +521,8 @@ $app_features = [
 
   <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
   <?php $this->load->view('website/_feature_cta', [
-      'cta_sec_url'   => base_url('insurance-agent'),
-      'cta_sec_label' => 'Explore Agent App',
+      'cta_sec_url'   => lurl('insurance-agent'),
+      'cta_sec_label' => t_raw('feat_customerapp.031'),
   ]); ?>
 </main>
 

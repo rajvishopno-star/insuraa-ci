@@ -1,46 +1,47 @@
+<?php i18n_load('feat_custom'); /* text: application/language/<language>/feat_custom_lang.php */ ?>
 <?php
 $h = function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$demo_url = base_url('book-demo');
+$demo_url = lurl('book-demo');
 $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 $custom_items = [
     [
         'accent' => 'brand',
-        'title'  => 'Custom Reports',
-        'desc'   => 'Need specialized reports for specific business lines, sales teams, or financial tracking? We build custom report formats for your business.',
+        'title'  => t_raw('feat_custom.001'),
+        'desc'   => t_raw('feat_custom.002'),
         'icon'   => '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
     ],
     [
         'accent' => 'mint',
-        'title'  => 'Custom Integrations',
-        'desc'   => 'Connect Insuraa with existing tools, accounting systems, third-party platforms, custom WhatsApp APIs, or external databases.',
+        'title'  => t_raw('feat_custom.003'),
+        'desc'   => t_raw('feat_custom.004'),
         'icon'   => '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
     ],
     [
         'accent' => 'violet',
-        'title'  => 'Custom Modules',
-        'desc'   => 'Require a specialized module specific to your insurance niche? We construct dedicated modules built to your exact specifications.',
+        'title'  => t_raw('feat_custom.005'),
+        'desc'   => t_raw('feat_custom.006'),
         'icon'   => '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
     ],
     [
         'accent' => 'amber',
-        'title'  => 'Mobile App Features',
-        'desc'   => 'Custom agent mobile app features including branded interfaces, specialized field tools, and tailored agent workflows.',
+        'title'  => t_raw('feat_custom.007'),
+        'desc'   => t_raw('feat_custom.008'),
         'icon'   => '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
     ],
     [
         'accent' => 'mint',
-        'title'  => 'Communication Automation',
-        'desc'   => 'Custom message templates, multi-channel alert sequences, and automated reminders configured for your customer communication flow.',
+        'title'  => t_raw('feat_custom.009'),
+        'desc'   => t_raw('feat_custom.010'),
         'icon'   => '<path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
     ],
     [
         'accent' => 'brand',
-        'title'  => 'Role & Permission Structures',
-        'desc'   => 'Configure complex staff, manager, agent, and branch permission levels aligned with your organizational hierarchy.',
+        'title'  => t_raw('feat_custom.011'),
+        'desc'   => t_raw('feat_custom.012'),
         'icon'   => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
     ],
 ];
@@ -319,23 +320,23 @@ $custom_items = [
     <div class="ins-fp-container">
       <div class="ins-fp-hero-grid">
         <div>
-          <p class="ins-fp-eyebrow">Customization</p>
+          <p class="ins-fp-eyebrow"><?php echo t_html('feat_custom.013'); ?></p>
           <h1 id="ins-cu-hero-title" class="ins-fp-display ins-fp-hero-title">
-            Not Just Ready-Made Software. Built Around <b>Your Business.</b>
+            <?php echo t_html('feat_custom.014'); ?>
           </h1>
           <p class="ins-fp-lead">
-            Every insurance agency operates differently. Standard off-the-shelf software often forces you to change your processes to fit the software.
+            <?php echo t_html('feat_custom.015'); ?>
           </p>
           <p class="ins-fp-lead" style="margin-top:12px;">
-            With Insuraa, the software adapts to you. We provide custom development and tailored workflows so the platform fits your exact business needs, operational rules, and reporting structures.
+            <?php echo t_html('feat_custom.016'); ?>
           </p>
 
           <div class="ins-fp-actions">
-            <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
-              <span>Explore Customization</span>
+            <a href="<?php echo lurl('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+              <?php echo t_html('feat_custom.017'); ?>
               <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
-            <a href="#custom-capabilities" class="ins-fp-btn ins-fp-btn--ghost">See what we customize</a>
+            <a href="#custom-capabilities" class="ins-fp-btn ins-fp-btn--ghost"><?php echo t_html('feat_custom.018'); ?></a>
           </div>
         </div>
 
@@ -391,12 +392,12 @@ $custom_items = [
   <section class="ins-fp-sec ins-fp-sec--sand" id="custom-capabilities" aria-labelledby="ins-cu-cap-title">
     <div class="ins-fp-container">
       <div class="ins-fp-head">
-        <p class="ins-fp-eyebrow">We Can Customize</p>
+        <p class="ins-fp-eyebrow"><?php echo t_html('feat_custom.019'); ?></p>
         <h2 id="ins-cu-cap-title" class="ins-fp-display ins-fp-h2">
-          Tailored Solutions for <b>Your Unique Workflow.</b>
+          <?php echo t_html('feat_custom.020'); ?>
         </h2>
         <p class="ins-fp-lead">
-          From custom reports to full feature development — we build what your business needs.
+          <?php echo t_html('feat_custom.021'); ?>
         </p>
       </div>
 
@@ -407,9 +408,11 @@ $custom_items = [
               <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 5.5M12 11.5l5.5 5.5"/>
             </svg>
           </span>
-          <h3>Custom Workflows</h3>
+          <?php echo t_html('feat_custom.024'); ?>
+
           <p>
-            Modify policy creation, approval stages, status movement, and endorsement processes to match how your office operates.
+            <?php echo t_html('feat_custom.025'); ?>
+
           </p>
 
           <div class="ins-cu-stages" aria-hidden="true">
@@ -448,13 +451,14 @@ $custom_items = [
             </svg>
           </span>
           <div>
-            <h3 id="ins-cu-req-title">Your Business. Your Workflow. <b>Your Insuraa.</b></h3>
-            <p>Tell us what custom features or integrations your agency needs.</p>
+            <h3 id="ins-cu-req-title"><?php echo t_html('feat_custom.026'); ?></h3>
+            <?php echo t_html('feat_custom.027'); ?>
+
           </div>
         </div>
 
-        <a href="<?php echo base_url('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
-          <span>Talk About Your Requirements</span>
+        <a href="<?php echo lurl('book-demo'); ?>"  class="ins-fp-btn ins-fp-btn--primary">
+          <?php echo t_html('feat_custom.022'); ?>
           <span class="ins-fp-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
         </a>
       </div>
@@ -463,8 +467,8 @@ $custom_items = [
 
   <!-- ===== 4. Shared Home-Styled CTA Banner ===== -->
   <?php $this->load->view('website/_feature_cta', [
-      'cta_sec_url'   => base_url('pricing'),
-      'cta_sec_label' => 'View Advanced plan',
+      'cta_sec_url'   => lurl('pricing'),
+      'cta_sec_label' => t_raw('feat_custom.023'),
   ]); ?>
 </main>
 

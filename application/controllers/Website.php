@@ -161,12 +161,21 @@ class Website extends Web_Controller
             return;
         }
 
-        // Title, description and H1 follow docs/seo (Blueprint 7.1 / 10.5).
-        $this->data['mtitle'] = "Insurance Management Software for Indian Agents & Agencies | Insuraa";
-        $this->data['mdiscription'] = "Manage Life and General insurance policies, renewals, customers, sub-agents and commissions in one place. AI policy extraction and WhatsApp reminders. Book a free demo.";
-        $this->data['og_image'] = base_url('assets/website/imgs/insuraa-og-1200x630.jpg');
+        // Text in application/language/<language>/home_lang.php (title and H1
+        // follow docs/seo Blueprint 7.1 / 10.5; description shortened to <= 155).
+        i18n_load('home');
+        $this->data['mtitle'] = t_raw('home.meta.title');
+        $this->data['mdiscription'] = t_raw('home.meta.description');
+        $this->data['og_image'] = base_url('assets/website/imgs/og/insuraa-og-en-1200x630.jpg');
         $this->data['og_image_width'] = 1200;
         $this->data['og_image_height'] = 630;
+        $this->data['og_image_alt'] = t_raw('home.meta.og_alt');
+
+        // FAQ heading and closing call to action rendered by footer.php.
+        $this->data['faq_heading'] = t_html('home.faq.title');
+        $this->data['faq_intro'] = t_raw('home.faq.intro');
+        $this->data['cta_heading'] = t_raw('home.cta.title');
+        $this->data['cta_text'] = t_raw('home.cta.text');
 
         $this->load->model('customer_mobile_app_model');
         $this->load->model('agent_mobile_app_model');
@@ -192,40 +201,15 @@ class Website extends Web_Controller
      */
     private function home_faqs()
     {
-        return [
-            [
-                'question' => 'What is Insuraa?',
-                'answer'   => 'Insuraa is insurance management software for insurance agents, sub-agents and agencies in India. It keeps policies, customers, renewals, commissions and reports in one web platform, with Android and iOS apps for agents and a mobile app for their customers. Insuraa is built by Digitalks Techno LLP in Surat.',
-            ],
-            [
-                'question' => 'Which insurance types does Insuraa support?',
-                'answer'   => 'Life insurance and General insurance, including Health, Motor, Fire, Marine and Travel policies. Each policy is stored with its documents, premium, installments and renewal history.',
-            ],
-            [
-                'question' => 'How does AI policy extraction work?',
-                'answer'   => 'Upload a policy document as a PDF or image. Insuraa reads it and fills in details such as the policy holder, policy number, policy type, insurer, start and end dates and premium amount, so you do not have to type them. You review the details and save.',
-            ],
-            [
-                'question' => 'Can Insuraa remind customers about renewals?',
-                'answer'   => 'Yes. Renewals are grouped into 0 to 7 days, 8 to 15 days, 16 days and more, and expired policies. When you connect the WhatsApp API, Insuraa can send renewal reminders, birthday and anniversary wishes and policy updates to your customers.',
-            ],
-            [
-                'question' => 'Can I manage sub-agents and control what they see?',
-                'answer'   => 'Yes. Admins create agents and sub-agents and set role-based permissions that decide what each person can view, create, edit or delete.',
-            ],
-            [
-                'question' => 'Does Insuraa track commissions?',
-                'answer'   => 'Yes. Commission reports show the commission earned by the agency and by each agent or sub-agent.',
-            ],
-            [
-                'question' => 'How much does Insuraa cost?',
-                'answer'   => 'The Basic plan costs ₹4,999 and covers up to 100 customers. The Business plan costs ₹9,999 and covers up to 1,000 customers. The Advanced plan is priced to your requirements. The pricing page lists what each plan includes.',
-            ],
-            [
-                'question' => 'Can Insuraa be customised for my agency?',
-                'answer'   => 'Yes. On top of the standard platform, Insuraa builds custom workflows, report formats, integrations with your existing tools, dedicated modules and agent app features.',
-            ],
-        ];
+        // Strings: application/language/<language>/home_lang.php (home.faq.q1..q8 / a1..a8).
+        $faqs = [];
+        for ($i = 1; $i <= 8; $i++) {
+            $faqs[] = [
+                "question" => t_raw("home.faq.q" . $i),
+                "answer"   => t_raw("home.faq.a" . $i),
+            ];
+        }
+        return $faqs;
     }
 
     // private function check_dynamic_route($slug)
@@ -282,66 +266,18 @@ class Website extends Web_Controller
     /** Solutions > Leads & customers */
     public function insurance_crm_software()
     {
-        $this->solution_page('insurance-crm-software', 'crm', [
-            'mtitle' => "Insurance CRM Software for Agents & Agencies in India | Insuraa",
-            'mdiscription' => "Manage insurance leads, customers, families, policies and follow-ups in one place. Insuraa is an insurance CRM for agents, sub-agents and agencies in India.",
-            'crumb' => "Leads & customers",
-            'faqs' => $this->faq_rows([
-                ["Who is Insuraa’s CRM for?", "It is for insurance agents, sub-agents and agencies in India that want enquiries, customers, family details, policies, documents and follow-ups in one place, across Life and General insurance."],
-                ["How is an insurance CRM different from a sales CRM?", "A general sales CRM is usually organised around closing a deal. An insurance CRM continues after the sale, with policies, renewal dates, premium due dates and documents linked to the customer."],
-                ["Do I need a CRM if I already use Excel?", "Excel can be enough for a small list that one person maintains. A CRM helps when several people share customers, when due dates need daily attention or when documents are hard to find."],
-                ["Which lead stages does Insuraa use?", "The lead board has five stages: Pending, Call Later, Schedule Meeting, Hold and Done."],
-                ["Can I import leads from Excel?", "Yes. Leads can be imported and exported, and the Excel Manager works with lead, customer and policy data."],
-                ["Can I create quotations in Insuraa?", "Yes, for Health and Motor insurance. Other policy types can be recorded and tracked, but quotations are described only for these two."],
-            ]),
-            'faq_heading' => "Insurance CRM, <b>answered.</b>",
-            'faq_intro' => "Short answers about leads, customers and follow-ups in Insuraa.",
-            'cta_heading' => "See your leads and customers in one place.",
-            'cta_text' => "Book a free demo and walk through the lead board, the customer record and follow-ups.",
-        ]);
+        $this->solution_page('insurance-crm-software', 'crm', $this->solution_meta('crm'));
     }
     /** Solutions > Independent agents */
     public function insurance_agent_software()
     {
-        $this->solution_page('insurance-agent-software', 'agents', [
-            'mtitle' => "Insurance Agent Software: Policies, Renewals & Clients | Insuraa",
-            'mdiscription' => "Software for independent insurance agents and advisors in India. Keep clients, policies, documents, renewal dates and follow-ups together on web and mobile.",
-            'crumb' => "Independent agents",
-            'faqs' => $this->faq_rows([
-                ["What software do insurance agents use?", "Agents often start with a diary, spreadsheets and messaging apps. Insurance agent software such as Insuraa replaces these with one place for clients, policies, documents, renewal dates and follow-ups."],
-                ["Can I move my records from Excel?", "Yes. Insuraa has an Excel Manager for importing and exporting customer, policy and report data. You can also add policies from their documents with AI policy extraction."],
-                ["Is there a mobile app for agents?", "Yes. The Insuraa Agent app is available for Android and iOS. It shows clients, policies, renewals, leads, commission and reports."],
-                ["Can my clients see their own policies?", "Yes. The customer app lets clients view policies, open documents, check renewal dates and contact you."],
-                ["Can LIC agents and POSPs use Insuraa?", "Yes. Independent agents, advisors and POSPs can use it to organise clients, policies and renewals. Insuraa is not affiliated with LIC or any other insurer. POSP training and certification are not part of the features described here."],
-                ["Does AI policy extraction save details without checking?", "No. It fills in the form from the policy document, and you review the details before saving."],
-            ]),
-            'faq_heading' => "For independent agents, <b>answered.</b>",
-            'faq_intro' => "Short answers for agents and advisors who run their own book.",
-            'cta_heading' => "See your book of business in Insuraa.",
-            'cta_text' => "Book a free demo and walk through a working day: renewals, customers, documents and the agent app.",
-        ]);
+        $this->solution_page('insurance-agent-software', 'agents', $this->solution_meta('agents'));
     }
 
     /** Solutions > Agencies & sub-agents */
     public function insurance_agency_management_software()
     {
-        $this->solution_page('insurance-agency-management-software', 'agencies', [
-            'mtitle' => "Insurance Agency Management Software with Sub-Agent Control | Insuraa",
-            'mdiscription' => "Manage an insurance agency’s customers, policies, staff, agents and sub-agents in one place, with role permissions, tasks, renewals and commission reports.",
-            'crumb' => "Agencies & sub-agents",
-            'faqs' => $this->faq_rows([
-                ["How do I manage insurance sub-agents?", "Add sub-agents under your agents, link them to customer and policy records, choose their permissions and review their commission in the sub-agent commission report."],
-                ["Can I control what each person can do?", "Yes. Role-based permissions control access to areas of the software and actions such as viewing, creating, editing and managing information."],
-                ["Can a sub-agent see other people’s customers?", "Access depends on the permissions you give the role. Ask to see your exact structure in a demo before you decide how to set it up."],
-                ["Can the owner see the whole agency?", "Yes. The dashboard shows policies, customers, renewals and leads, and reports cover insurers, new and renewal business, and agent commission."],
-                ["Is Insuraa suitable for IMFs and broking firms?", "They can use it to organise customers, policies, renewals, teams and commission. Regulatory filing and broker compliance are not part of the features described here, so ask our team about specific needs."],
-                ["Can Insuraa be customised for our agency?", "Yes. Workflows, reports, modules, permissions and integrations can be customised on request."],
-            ]),
-            'faq_heading' => "Running an agency, <b>answered.</b>",
-            'faq_intro' => "Short answers about teams, access and reporting in Insuraa.",
-            'cta_heading' => "See how your team would work in Insuraa.",
-            'cta_text' => "Book a free demo and walk through roles, sub-agents, tasks and the reports an owner needs.",
-        ]);
+        $this->solution_page('insurance-agency-management-software', 'agencies', $this->solution_meta('agencies'));
     }
     public function insurance_policy_management_software()
     {
@@ -382,23 +318,7 @@ class Website extends Web_Controller
     /** Solutions > Commission tracking */
     public function insurance_commission_management_software()
     {
-        $this->solution_page('insurance-commission-management-software', 'commission', [
-            'mtitle' => "Insurance Commission Tracking Software for Agencies | Insuraa",
-            'mdiscription' => "Record and track insurance commission by policy, agent and sub-agent. Compare expected and received income and share commission reports as PDF.",
-            'crumb' => "Commission tracking",
-            'faqs' => $this->faq_rows([
-                ["How do I track insurance commission in Insuraa?", "Commission is recorded against policies and shown in the commission, agent commission and sub-agent commission reports. Insurance income can be recorded with expected and received amounts."],
-                ["How is sub-agent commission calculated?", "It depends on your agreement. For example, if a policy earns ₹6,000 and the agreed share is 40%, the share is ₹2,400 and ₹3,600 stays with the agency. Confirm how your own rates are set up during a demo."],
-                ["Can I compare expected and received income?", "Yes. The insurance income list shows the expected amount, the received amount and the difference, along with the bank and date."],
-                ["Can agents see their own commission?", "Yes. The Insuraa Agent app includes commission, and the agency can control access through role permissions."],
-                ["Can I share a commission report?", "Yes. The agent commission report can be filtered by insurance type, agent and status, and generated as a PDF."],
-                ["How should I handle payments and TDS?", "Use your own payment and tax process. The commission features described here record and report amounts, and they are not tax advice."],
-            ]),
-            'faq_heading' => "Commission tracking, <b>answered.</b>",
-            'faq_intro' => "Short answers about recording, comparing and reporting commission in Insuraa.",
-            'cta_heading' => "See your commission reports in Insuraa.",
-            'cta_text' => "Book a free demo and walk through commission records, agent reports and expected against received income.",
-        ]);
+        $this->solution_page('insurance-commission-management-software', 'commission', $this->solution_meta('commission'));
     }
     public function insurance_crm_for_agents()
     {
@@ -487,125 +407,37 @@ class Website extends Web_Controller
     /** Solutions > Renewals & retention */
     public function insurance_renewal_management_software()
     {
-        $this->solution_page('insurance-renewal-management-software', 'renewals', [
-            'mtitle' => "Insurance Renewal Management & Reminder Software | Insuraa",
-            'mdiscription' => "Track upcoming and expired insurance policies, premium due dates and follow-ups in one place. WhatsApp renewal reminders for agents and agencies in India.",
-            'crumb' => 'Renewal management',
-            'faqs' => $this->renewals_faqs(),
-            'faq_heading' => 'Renewal management, <b>answered.</b>',
-            'faq_intro' => 'Short answers about tracking and following up on renewals in Insuraa. Our team can show you the rest on your own workflow.',
-            'cta_heading' => 'See your renewal list in Insuraa.',
-            'cta_text' => 'Book a free demo and walk through upcoming renewals, expired policies, the premium calendar and WhatsApp reminders.',
-        ]);
+        $this->solution_page('insurance-renewal-management-software', 'renewals', $this->solution_meta('renewals'));
     }
 
     /** Solutions > Life & LIC agents */
     public function life_insurance_crm_software()
     {
-        $this->solution_page('life-insurance-crm-software', 'life', [
-            'mtitle' => "Life Insurance CRM for LIC & Life Insurance Agents | Insuraa",
-            'mdiscription' => "Track life insurance policies, installments, riders, due dates and documents for every customer. For LIC and private life insurance agents in India.",
-            'crumb' => "Life & LIC agents",
-            'faqs' => $this->faq_rows([
-                ["How can an LIC agent track premium due dates?", "Record each life policy with its installments. Insuraa shows paid and unpaid installments on the policy, pending life payments on the dashboard and upcoming installments in a report."],
-                ["Does Insuraa connect to LIC?", "This page does not describe any connection to LIC systems. Insuraa is independent software and is not affiliated with LIC or any other insurer."],
-                ["Can I record riders?", "Yes. A life policy shows its riders and additional benefits, along with the number of active riders."],
-                ["Can customers be reminded about installments?", "Yes. There is an editable WhatsApp template for life insurance installments, which works once the WhatsApp API is connected."],
-                ["Can I manage life and general policies together?", "Yes. Life, Health, Motor, Fire, Marine, Travel and Home policies can be kept under the same customer."],
-                ["Can my customers see their life policies?", "Yes. The customer app shows policies, documents and upcoming installments."],
-            ]),
-            'faq_heading' => "Life insurance, <b>answered.</b>",
-            'faq_intro' => "Short answers for agents who manage life policies.",
-            'cta_heading' => "See your life policies in Insuraa.",
-            'cta_text' => "Book a free demo and walk through installments, riders, reminders and the customer record.",
-        ]);
+        $this->solution_page('life-insurance-crm-software', 'life', $this->solution_meta('life'));
     }
 
     /** Solutions > Health insurance */
     public function health_insurance_crm_software()
     {
-        $this->solution_page('health-insurance-crm-software', 'health', [
-            'mtitle' => "Health Insurance CRM for Agents & Agencies | Insuraa",
-            'mdiscription' => "Manage health policies, family members, documents, quotations, renewals and claim status in one place. Built for health insurance agents and agencies in India.",
-            'crumb' => "Health insurance",
-            'faqs' => $this->faq_rows([
-                ["How do agents manage family floater renewals?", "Keep the policy and the family details under one customer, then work from the renewal lists as the end date approaches."],
-                ["Can I track a client’s claim?", "Yes. You can record a claim’s amount, date, status and documents. The insurer decides and settles the claim."],
-                ["Can I create health quotations?", "Yes. Health quotations can be created and shared, including for a family floater."],
-                ["Can I see whether a policy was ported?", "Yes. The health policy list shows the plan type, for example fresh, port or renewal."],
-                ["Can families open their own documents?", "Yes. In the customer app they can see policies, documents and renewal dates."],
-                ["Does Insuraa recommend a health plan?", "This page does not describe plan recommendations. Choosing cover remains a conversation between the customer and a licensed insurance professional."],
-            ]),
-            'faq_heading' => "Health insurance, <b>answered.</b>",
-            'faq_intro' => "Short answers about families, quotations, renewals and claims.",
-            'cta_heading' => "See a health customer in Insuraa.",
-            'cta_text' => "Book a free demo and walk through family details, quotations, documents and renewals.",
-        ]);
+        $this->solution_page('health-insurance-crm-software', 'health', $this->solution_meta('health'));
     }
 
     /** Solutions > Motor insurance */
     public function motor_insurance_crm_software()
     {
-        $this->solution_page('motor-insurance-crm-software', 'motor', [
-            'mtitle' => "Motor Insurance CRM & Renewal Software for Agents | Insuraa",
-            'mdiscription' => "Track vehicles, motor policies, expiry dates, NCB and vehicle document validity. Follow up before renewal with a motor insurance CRM for agents in India.",
-            'crumb' => "Motor insurance",
-            'faqs' => $this->faq_rows([
-                ["How do agents track motor policy expiry?", "Each motor policy has an end date. Insuraa sorts policies into 0–7 days, 8–15 days, 16 or more days and expired, so agents can follow up in order."],
-                ["Which vehicle dates can I track?", "The policy end date and vehicle PUC events, along with a vehicle document validity report."],
-                ["Which motor details are stored?", "Vehicle details, manufacture year, NCB, OD, TP and total premium, insurer, plan, policy number and dates."],
-                ["Can I create motor quotations?", "Yes. Motor quotations can be created and shared with the customer."],
-                ["Does Insuraa look up RC or challan details?", "RC and challan lookups are not part of the features described here. Vehicle details are entered or filled in from the policy document for you to check."],
-                ["Can I manage two-wheelers and cars?", "Yes. Motor records can include private cars, two-wheelers and other vehicle types."],
-            ]),
-            'faq_heading' => "Motor insurance, <b>answered.</b>",
-            'faq_intro' => "Short answers about vehicles, dates and renewals.",
-            'cta_heading' => "See your motor renewals in Insuraa.",
-            'cta_text' => "Book a free demo and walk through vehicle records, expiry lists and motor quotations.",
-        ]);
+        $this->solution_page('motor-insurance-crm-software', 'motor', $this->solution_meta('motor'));
     }
 
     /** Solutions > General & commercial */
     public function general_insurance_agency_software()
     {
-        $this->solution_page('general-insurance-agency-software', 'general', [
-            'mtitle' => "General Insurance Agency Software: Fire, Marine & More | Insuraa",
-            'mdiscription' => "Manage Fire, Marine, Travel and Home insurance policies for individual and corporate clients, with documents, end dates and insurer-wise business reports.",
-            'crumb' => "General & commercial",
-            'faqs' => $this->faq_rows([
-                ["Which general insurance lines can I manage?", "Health, Motor, Fire, Marine, Travel and Home policies, alongside Life insurance."],
-                ["Can one client hold several policies?", "Yes. Policies of different types are kept under the same customer, with a portfolio, history and premium calendar."],
-                ["Can I separate corporate and individual clients?", "Yes. A customer can be marked as individual or corporate."],
-                ["Can I see business by insurance company?", "Yes. The business summary register shows policies and premium by insurer, for new and renewal business, with Excel export."],
-                ["Can I create Fire or Marine quotations?", "Quotations are described only for Health and Motor. Fire and Marine policies can be recorded and tracked."],
-                ["Is this page for Health and Motor too?", "Those lines have their own pages, because families and vehicles need different details. All of them work in the same system."],
-            ]),
-            'faq_heading' => "General insurance, <b>answered.</b>",
-            'faq_intro' => "Short answers about lines of business, clients and reports.",
-            'cta_heading' => "See your business clients in Insuraa.",
-            'cta_text' => "Book a free demo and walk through a client with several policies, and the insurer-wise summary.",
-        ]);
+        $this->solution_page('general-insurance-agency-software', 'general', $this->solution_meta('general'));
     }
 
     /** Solutions > Solutions */
     public function solutions()
     {
-        $this->solution_page('solutions', 'hub', [
-            'mtitle' => "Insurance Software Solutions for Agents & Agencies | Insuraa",
-            'mdiscription' => "Find the right Insuraa setup by business, insurance line or goal: agents, agencies, life, health, motor, general, leads, renewals and commission.",
-            'crumb' => "Solutions",
-            'faqs' => $this->faq_rows([
-                ["What is the difference between Solutions and Features?", "Solutions are organised around who you are or what you want to achieve. Features describe individual capabilities, such as AI policy extraction or the agent app."],
-                ["Do I have to choose only one solution?", "No. The pages describe different ways of using one platform, so an agency can sell several lines and work on several goals."],
-                ["Is Insuraa for individual agents or for agencies?", "Both. Independent agents can run their own book, and agencies can add staff, agents and sub-agents with role permissions."],
-                ["Which types of insurance does Insuraa cover?", "Life, Health, Motor, Fire, Marine, Travel and Home."],
-                ["Can customers buy insurance on Insuraa?", "Insuraa is software for insurance agents and agencies to manage customers and policies. Insurers issue the policies."],
-            ]),
-            'faq_heading' => "Choosing a solution, <b>answered.</b>",
-            'faq_intro' => "Short answers to help you find the right starting point.",
-            'cta_heading' => "Not sure where you fit?",
-            'cta_text' => "Book a free demo, describe how you work and see the parts of Insuraa that match.",
-        ]);
+        $this->solution_page('solutions', 'hub', $this->solution_meta('hub'));
     }
 
     /** City/state, POSP and broker variants: 301 to the matching Solutions page. */
@@ -665,6 +497,30 @@ class Website extends Web_Controller
         redirect(base_url($slug) . ($query !== '' ? '?' . $query : ''), 'location', 301);
     }
 
+    /**
+     * Title, description, breadcrumb, FAQs and closing CTA of a Solutions page,
+     * from application/language/<language>/sol_<view>_lang.php (sol_<view>.meta.*).
+     */
+    private function solution_meta($view)
+    {
+        $p = 'sol_' . $view;
+        i18n_load($p);
+        $meta = [];
+        foreach (['mtitle', 'mdiscription', 'crumb', 'faq_heading', 'faq_intro', 'cta_heading', 'cta_text'] as $k) {
+            if ($this->lang->line("$p.meta.$k", FALSE) !== FALSE) {
+                $meta[$k] = t_raw("$p.meta.$k");
+            }
+        }
+        $meta['faqs'] = [];
+        for ($i = 1; $this->lang->line(sprintf('%s.meta.faq%02d_q', $p, $i), FALSE) !== FALSE; $i++) {
+            $meta['faqs'][] = [
+                'question' => t_raw(sprintf('%s.meta.faq%02d_q', $p, $i)),
+                'answer'   => t_raw(sprintf('%s.meta.faq%02d_a', $p, $i)),
+            ];
+        }
+        return $meta;
+    }
+
     /** [question, answer] pairs to the FAQ row format used by header.php and footer.php. */
     private function faq_rows($pairs)
     {
@@ -680,39 +536,7 @@ class Website extends Web_Controller
     }
 
     /** Plain text only. Every answer describes a capability listed in docs/solutions 7.1. */
-    private function renewals_faqs()
-    {
-        return [
-            [
-                'question' => 'How do I track insurance renewals in Insuraa?',
-                'answer'   => 'Add each policy with its end date, by hand or with AI policy extraction. Insuraa groups policies that are due in 0–7 days, 8–15 days and 16 or more days, and keeps expired policies in a separate list.',
-            ],
-            [
-                'question' => 'Does Insuraa send renewal reminders automatically?',
-                'answer'   => 'Yes, once the WhatsApp API is connected. Insuraa has editable WhatsApp templates for policy renewal, policy expiry and life insurance installments, and each one can be switched on or off.',
-            ],
-            [
-                'question' => 'What happens when a policy expires?',
-                'answer'   => 'It appears as expired, separate from upcoming renewals, so your team can still follow up. You can then update the policy status to reflect the outcome.',
-            ],
-            [
-                'question' => 'When should I remind a customer about a renewal?',
-                'answer'   => 'A simple routine is to make first contact when a policy is 16 or more days away, confirm details at 8–15 days and call within the last 7 days. This is general guidance; adjust it to your insurers and customers.',
-            ],
-            [
-                'question' => 'Which types of insurance can I track?',
-                'answer'   => 'Insuraa manages Life, Health, Motor, Fire, Marine, Travel and Home insurance policies.',
-            ],
-            [
-                'question' => 'Can my agents and sub-agents follow up on renewals?',
-                'answer'   => 'Yes. You can add agents and sub-agents, give each role its own permissions and assign tasks. The Insuraa Agent app shows customers, policies and upcoming renewals on Android and iOS.',
-            ],
-            [
-                'question' => 'Does Insuraa issue the renewed policy?',
-                'answer'   => 'No. Insuraa helps you track and follow up on renewals. The insurer issues the policy. Insuraa is independent software and is not affiliated with LIC or any other insurer.',
-            ],
-        ];
-    }
+    // renewals FAQs: application/language/<language>/sol_renewals_lang.php (sol_renewals.meta.faqNN_*)
 
     /** WebPage + BreadcrumbList JSON-LD for a Solutions page (no offers, ratings or reviews). */
     private function solution_schema($slug, $title, $description, $crumb)
@@ -921,8 +745,9 @@ class Website extends Web_Controller
 
     public function bookdemo()
     {
-        $this->data['mtitle'] = "Book a Free Demo | Insurance Management Software – Insuraa";
-        $this->data['mdiscription'] = "Book a free 20-minute live walkthrough of Insuraa Insurance Management Software. See AI policy extraction, WhatsApp renewal reminders, and agency CRM.";
+        i18n_load('bookdemo');
+        $this->data['mtitle'] = t_raw('bookdemo.meta.title');
+        $this->data['mdiscription'] = t_raw('bookdemo.meta.description');
         $this->data['mkeyword'] = "Book demo Insuraa, Insurance management software demo, Insurance CRM demo, Insurance agent software India";
 
         $this->data['page'] = 'bookdemo';
@@ -1114,8 +939,9 @@ class Website extends Web_Controller
 
         $this->data['setting'] = $this->settings_model->get_settings();
 
-        $this->data['mtitle'] = "Contact Us - Insuraa";
-        $this->data['mdiscription'] = "Get in touch with Insuraa for inquiries, support, and partnership opportunities.";
+        i18n_load('contact');
+        $this->data['mtitle'] = t_raw('contact.meta.title');
+        $this->data['mdiscription'] = t_raw('contact.meta.description');
         $this->data['mkeyword'] = "Contact Insuraa, Insurance software support, Get help, Insurance CRM assistance";
 
         $this->data['page'] = 'contactus';
@@ -1178,8 +1004,9 @@ class Website extends Web_Controller
 
     public function referral_program()
     {
-        $this->data['mtitle'] = "Join & Earn with Insuraa's Referral Program";
-        $this->data['mdiscription'] = "Refer friends to Insuraa and earn exciting rewards! Join our referral program today and enjoy exclusive benefits.";
+        i18n_load('referral');
+        $this->data['mtitle'] = t_raw('referral.meta.title');
+        $this->data['mdiscription'] = t_raw('referral.meta.description');
         $this->data['mkeyword'] = "Referral program, Earn rewards, Invite & earn, Insuraa referral benefits";
 
         $this->data['page'] = 'referral_program';
@@ -1363,8 +1190,9 @@ class Website extends Web_Controller
     public function ai_policy_extraction()
     {
 
-        $data['mtitle'] = "AI Policy Extraction - Insuraa";
-        $data['mdiscription'] = "Read about our AI policy extraction capabilities and how they can benefit your insurance operations.";
+        i18n_load('feat_ai');
+        $data['mtitle'] = t_raw('feat_ai.meta.title');
+        $data['mdiscription'] = t_raw('feat_ai.meta.description');
         $data['mkeyword'] = "AI policy extraction, Insurance software, Data analysis";
       
         $this->web_template('website/ai_policy_extraction', $data);
@@ -1373,8 +1201,9 @@ class Website extends Web_Controller
     public function insurance_policy_management()
     {
 
-        $data['mtitle'] = "Insurance Policy Management - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance policy management solutions and how they can streamline your operations.";
+        i18n_load('feat_policy');
+        $data['mtitle'] = t_raw('feat_policy.meta.title');
+        $data['mdiscription'] = t_raw('feat_policy.meta.description');
         $data['mkeyword'] = "Insurance policy management, Insurance software, Policy administration";
       
         $this->web_template('website/insurance_policy_management', $data);
@@ -1399,8 +1228,9 @@ class Website extends Web_Controller
     public function insurance_whatsapp_automation()
     {
 
-        $data['mtitle'] = "Insurance WhatsApp Automation - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance WhatsApp automation solutions and how they can streamline your operations.";
+        i18n_load('feat_whatsapp');
+        $data['mtitle'] = t_raw('feat_whatsapp.meta.title');
+        $data['mdiscription'] = t_raw('feat_whatsapp.meta.description');
         $data['mkeyword'] = "Insurance WhatsApp automation, Insurance software, Customer communication";
       
         $this->web_template('website/insurance_whatsapp_automation', $data);
@@ -1409,8 +1239,9 @@ class Website extends Web_Controller
     public function insurance_reports()
     {
 
-        $data['mtitle'] = "Insurance Reports - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance reports solutions and how they can streamline your operations.";
+        i18n_load('feat_reports');
+        $data['mtitle'] = t_raw('feat_reports.meta.title');
+        $data['mdiscription'] = t_raw('feat_reports.meta.description');
         $data['mkeyword'] = "Insurance reports, Insurance software, Business intelligence";
       
         $this->web_template('website/insurance_reports', $data);
@@ -1419,8 +1250,9 @@ class Website extends Web_Controller
     public function insurance_customization()
     {
 
-        $data['mtitle'] = "Insurance Customization - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance customization solutions and how they can streamline your operations.";
+        i18n_load('feat_custom');
+        $data['mtitle'] = t_raw('feat_custom.meta.title');
+        $data['mdiscription'] = t_raw('feat_custom.meta.description');
         $data['mkeyword'] = "Insurance customization, Insurance software, Tailored solutions";
       
         $this->web_template('website/insurance_customization', $data);
@@ -1429,8 +1261,9 @@ class Website extends Web_Controller
     public function insurance_dashboard()
     {
 
-        $data['mtitle'] = "Insurance Dashboard - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance dashboard solutions and how they can streamline your operations.";
+        i18n_load('feat_dashboard');
+        $data['mtitle'] = t_raw('feat_dashboard.meta.title');
+        $data['mdiscription'] = t_raw('feat_dashboard.meta.description');
         $data['mkeyword'] = "Insurance dashboard, Insurance software, Business intelligence";
       
         $this->web_template('website/insurance_dashboard', $data);
@@ -1439,8 +1272,9 @@ class Website extends Web_Controller
     public function insurance_agent()
     {
 
-        $data['mtitle'] = "Insurance Agent - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance agent solutions and how they can streamline your operations.";
+        i18n_load('feat_agentapp');
+        $data['mtitle'] = t_raw('feat_agentapp.meta.title');
+        $data['mdiscription'] = t_raw('feat_agentapp.meta.description');
         $data['mkeyword'] = "Insurance agent, Insurance software, Agent management";
       
         $this->web_template('website/insurance_agent', $data);
@@ -1449,8 +1283,9 @@ class Website extends Web_Controller
     public function insurance_customer_app()
     {
 
-        $data['mtitle'] = "Insurance Customer App - Insuraa";
-        $data['mdiscription'] = "Learn about our comprehensive insurance customer app solutions and how they can streamline your operations.";
+        i18n_load('feat_customerapp');
+        $data['mtitle'] = t_raw('feat_customerapp.meta.title');
+        $data['mdiscription'] = t_raw('feat_customerapp.meta.description');
         $data['mkeyword'] = "Insurance customer app, Insurance software, Customer management";
       
         $this->web_template('website/insurance_customer_app', $data);
@@ -1492,8 +1327,9 @@ class Website extends Web_Controller
     }
     public function distribution_partner()
     {
-        $data['mtitle'] = "Insuraa Distribution Partner Program | Build Your Insurance-Tech Business";
-        $data['mdiscription'] = "Become an Insuraa Distribution Partner. Introduce AI-powered insurance management software to insurance agents and agencies and build a recurring revenue business.";
+        i18n_load('partner');
+        $data['mtitle'] = t_raw('partner.meta.title');
+        $data['mdiscription'] = t_raw('partner.meta.description');
         $data['mkeyword'] = "Insuraa distribution partner, insurance software partner program, insurance software reseller, insurance software distributor India";
         $data['page'] = 'distribution_partner';
 

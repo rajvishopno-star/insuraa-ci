@@ -751,16 +751,16 @@ if (!empty($office_maplink)) {
           <div class="ins-cu-eyebrow-wrap">
             <span class="ins-cu-eyebrow">
               <span class="ins-cu-eyebrow-dot" aria-hidden="true"></span>
-              Contact us
+              <?php echo t('contact.eyebrow'); ?>
             </span>
           </div>
 
           <h1 class="ins-cu-hero-title">
-            Talk to a <b>human.</b>
+            <?php echo t_html('contact.title'); ?>
           </h1>
 
           <p class="ins-cu-hero-desc">
-            Sales, support, partnerships or anything else — pick the fastest route below, or send a message and we reply within a working day.
+            <?php echo t('contact.desc'); ?>
           </p>
         </div>
       </div>
@@ -771,18 +771,18 @@ if (!empty($office_maplink)) {
   <div class="ins-cu-cards-outer">
     <div class="ins-cu-cards-grid">
       <!-- Card 1: Sales / Book a Demo -->
-      <a class="ins-cu-card" href="<?php echo base_url('book-demo'); ?>">
+      <a class="ins-cu-card" href="<?php echo lurl('book-demo'); ?>">
         <span class="ins-cu-card-icon ins-cu-card-icon--primary" aria-hidden="true">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path>
           </svg>
         </span>
-        <span class="ins-cu-card-title">Sales — see it for your agency</span>
+        <span class="ins-cu-card-title"><?php echo t('contact.c1.title'); ?></span>
         <span class="ins-cu-card-desc">
-          A 20-minute walkthrough of AI policy extraction, renewals and sub-agent CRM. No commitment.
+          <?php echo t('contact.c1.desc'); ?>
         </span>
         <span class="ins-cu-card-cta">
-          <span>Book a demo</span>
+          <span><?php echo t('contact.c1.cta'); ?></span>
           <svg class="ins-cu-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
@@ -796,12 +796,12 @@ if (!empty($office_maplink)) {
             <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
           </svg>
         </span>
-        <span class="ins-cu-card-title">Support — active agencies</span>
+        <span class="ins-cu-card-title"><?php echo t('contact.c2.title'); ?></span>
         <span class="ins-cu-card-desc">
-          Existing Insuraa users: WhatsApp is fastest, or email us with your agency name and query.
+          <?php echo t('contact.c2.desc'); ?>
         </span>
         <span class="ins-cu-card-cta">
-          <span><?php echo !empty($support_email) ? htmlspecialchars($support_email, ENT_QUOTES, 'UTF-8') : 'Contact support'; ?></span>
+          <span><?php echo !empty($support_email) ? htmlspecialchars($support_email, ENT_QUOTES, 'UTF-8') : t('contact.c2.cta'); ?></span>
           <svg class="ins-cu-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
@@ -809,7 +809,7 @@ if (!empty($office_maplink)) {
       </a>
 
       <!-- Card 3: Partnerships -->
-      <a class="ins-cu-card" href="<?php echo base_url('distribution-partner'); ?>">
+      <a class="ins-cu-card" href="<?php echo lurl('distribution-partner'); ?>">
         <span class="ins-cu-card-icon ins-cu-card-icon--purple" aria-hidden="true">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -817,12 +817,12 @@ if (!empty($office_maplink)) {
             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
           </svg>
         </span>
-        <span class="ins-cu-card-title">Partnerships</span>
+        <span class="ins-cu-card-title"><?php echo t('contact.c3.title'); ?></span>
         <span class="ins-cu-card-desc">
-          Insurance consultants, agencies and technology partners — apply quickly, clear recurring terms.
+          <?php echo t('contact.c3.desc'); ?>
         </span>
         <span class="ins-cu-card-cta">
-          <span>Apply as a partner</span>
+          <span><?php echo t('contact.c3.cta'); ?></span>
           <svg class="ins-cu-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
@@ -830,19 +830,19 @@ if (!empty($office_maplink)) {
       </a>
 
       <!-- Card 4: Security, privacy & press -->
-      <a class="ins-cu-card" href="<?php echo !empty($primary_email) ? 'mailto:' . htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8') : base_url('data-security-policy'); ?>">
+      <a class="ins-cu-card" href="<?php echo !empty($primary_email) ? 'mailto:' . htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8') : lurl('data-security-policy'); ?>">
         <span class="ins-cu-card-icon ins-cu-card-icon--orange" aria-hidden="true">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <path d="M9 12l2 2 4-4"></path>
           </svg>
         </span>
-        <span class="ins-cu-card-title">Security, privacy &amp; press</span>
+        <span class="ins-cu-card-title"><?php echo t('contact.c4.title'); ?></span>
         <span class="ins-cu-card-desc">
-          Data security enquiries, privacy compliance requests, or general business &amp; media questions.
+          <?php echo t('contact.c4.desc'); ?>
         </span>
         <span class="ins-cu-card-cta">
-          <span><?php echo !empty($primary_email) ? htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8') : 'Data security policy'; ?></span>
+          <span><?php echo !empty($primary_email) ? htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8') : t('contact.c4.cta'); ?></span>
           <svg class="ins-cu-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
@@ -858,13 +858,13 @@ if (!empty($office_maplink)) {
         <!-- Left Column: Form -->
         <div>
           <h2 class="ins-cu-form-heading">
-            Send a <b>message.</b>
+            <?php echo t_html('contact.form.heading'); ?>
           </h2>
 
           <form id="contactDemoForm" class="ins-cu-form-card" novalidate>
             <div class="ins-cu-row-2">
               <div class="ins-cu-field">
-                <label class="ins-cu-label" for="contact_name">Your name *</label>
+                <label class="ins-cu-label" for="contact_name"><?php echo t('contact.f.name'); ?></label>
                 <input
                   id="contact_name"
                   name="name"
@@ -877,7 +877,7 @@ if (!empty($office_maplink)) {
               </div>
 
               <div class="ins-cu-field">
-                <label class="ins-cu-label" for="contact_email">Email *</label>
+                <label class="ins-cu-label" for="contact_email"><?php echo t('contact.f.email'); ?></label>
                 <input
                   id="contact_email"
                   name="email"
@@ -892,7 +892,7 @@ if (!empty($office_maplink)) {
 
             <div class="ins-cu-row-2">
               <div class="ins-cu-field">
-                <label class="ins-cu-label" for="contact_number">Mobile number *</label>
+                <label class="ins-cu-label" for="contact_number"><?php echo t('contact.f.mobile'); ?></label>
                 <input
                   id="contact_number"
                   name="mobile"
@@ -905,7 +905,7 @@ if (!empty($office_maplink)) {
               </div>
 
               <div class="ins-cu-field">
-                <label class="ins-cu-label" for="contact_company">Agency / company name *</label>
+                <label class="ins-cu-label" for="contact_company"><?php echo t('contact.f.company'); ?></label>
                 <input
                   id="contact_company"
                   name="company"
@@ -920,7 +920,7 @@ if (!empty($office_maplink)) {
 
             <div class="ins-cu-row-2">
               <div class="ins-cu-field">
-                <label class="ins-cu-label" for="contact_city">City *</label>
+                <label class="ins-cu-label" for="contact_city"><?php echo t('contact.f.city'); ?></label>
                 <input
                   id="contact_city"
                   name="city"
@@ -933,33 +933,33 @@ if (!empty($office_maplink)) {
               </div>
 
               <div class="ins-cu-field">
-                <label class="ins-cu-label" for="contact_reason">What can we help with? *</label>
+                <label class="ins-cu-label" for="contact_reason"><?php echo t('contact.f.reason'); ?></label>
                 <select
                   id="contact_reason"
                   name="inquiry_type"
                   class="ins-cu-select is-placeholder"
                   required
                 >
-                  <option value="" disabled selected>Select a reason…</option>
-                  <option value="Live Software Demo">Insurance software walkthrough / book a demo</option>
-                  <option value="AI Policy Extraction & CRM">AI Policy PDF extraction &amp; CRM</option>
-                  <option value="WhatsApp Renewal Automation">WhatsApp renewal reminders &amp; automation</option>
-                  <option value="Pricing & Plans">Pricing &amp; plans</option>
-                  <option value="Business Partnership">Business partnership / distributor</option>
-                  <option value="Customer Support">Support (existing customer)</option>
-                  <option value="Other">Something else</option>
+                  <option value="" disabled selected><?php echo t('contact.f.reason_ph'); ?></option>
+                  <option value="Live Software Demo"><?php echo t('contact.f.r1'); ?></option>
+                  <option value="AI Policy Extraction & CRM"><?php echo t('contact.f.r2'); ?></option>
+                  <option value="WhatsApp Renewal Automation"><?php echo t('contact.f.r3'); ?></option>
+                  <option value="Pricing & Plans"><?php echo t('contact.f.r4'); ?></option>
+                  <option value="Business Partnership"><?php echo t('contact.f.r5'); ?></option>
+                  <option value="Customer Support"><?php echo t('contact.f.r6'); ?></option>
+                  <option value="Other"><?php echo t('contact.f.r7'); ?></option>
                 </select>
               </div>
             </div>
 
             <div class="ins-cu-field">
-              <label class="ins-cu-label" for="contact_message">Message *</label>
+              <label class="ins-cu-label" for="contact_message"><?php echo t('contact.f.message'); ?></label>
               <textarea
                 id="contact_message"
                 name="message"
                 class="ins-cu-textarea"
                 rows="3"
-                placeholder="Tell us about your agency, policy volume, or how we can help..."
+                placeholder="<?php echo t('contact.f.message_ph'); ?>"
                 required
               ></textarea>
             </div>
@@ -979,11 +979,11 @@ if (!empty($office_maplink)) {
 
             <button type="submit" id="contactSubmitBtn" class="ins-cu-submit">
               <span class="ins-cu-spinner" aria-hidden="true"></span>
-              <span class="ins-cu-submit-label">Send message</span>
+              <span class="ins-cu-submit-label"><?php echo t('contact.f.submit'); ?></span>
             </button>
 
             <p class="ins-cu-note">
-              We only use this to contact you about your enquiry. No spam, ever.
+              <?php echo t('contact.f.note'); ?>
             </p>
           </form>
         </div>
@@ -992,7 +992,7 @@ if (!empty($office_maplink)) {
         <aside class="ins-cu-aside">
           <!-- Card 1: Direct -->
           <div class="ins-cu-side-card">
-            <div class="ins-cu-side-eyebrow">Direct</div>
+            <div class="ins-cu-side-eyebrow"><?php echo t('contact.direct.title'); ?></div>
 
             <?php if (!empty($primary_email)): ?>
               <a href="mailto:<?php echo htmlspecialchars($primary_email, ENT_QUOTES, 'UTF-8'); ?>" class="ins-cu-direct-primary">
@@ -1021,7 +1021,7 @@ if (!empty($office_maplink)) {
             <?php endif; ?>
 
             <p class="ins-cu-direct-note">
-              WhatsApp on our support line — fastest for existing agencies.
+              <?php echo t('contact.direct.note'); ?>
             </p>
 
             <!-- <?php if (!empty($wa_url)): ?>
@@ -1038,7 +1038,7 @@ if (!empty($office_maplink)) {
                     <path d="M20 6 9 17l-5-5"></path>
                   </svg>
                 </span>
-                <span>Replies within one working day</span>
+                <span><?php echo t('contact.direct.check1'); ?></span>
               </span>
               <span class="ins-cu-check-item">
                 <span class="ins-cu-check-badge" aria-hidden="true">
@@ -1046,7 +1046,7 @@ if (!empty($office_maplink)) {
                     <path d="M20 6 9 17l-5-5"></path>
                   </svg>
                 </span>
-                <span>Mon–Sat, 10:00–19:00 IST</span>
+                <span><?php echo t('contact.direct.check2'); ?></span>
               </span>
               <span class="ins-cu-check-item">
                 <span class="ins-cu-check-badge" aria-hidden="true">
@@ -1054,7 +1054,7 @@ if (!empty($office_maplink)) {
                     <path d="M20 6 9 17l-5-5"></path>
                   </svg>
                 </span>
-                <span>Insurance product specialists answer</span>
+                <span><?php echo t('contact.direct.check3'); ?></span>
               </span>
             </div>
           </div>
@@ -1062,7 +1062,7 @@ if (!empty($office_maplink)) {
           <!-- Card 2: Registered Office -->
           <?php if (!empty($office_address)): ?>
             <div class="ins-cu-side-card ins-cu-side-card--sand">
-              <div class="ins-cu-side-eyebrow">Registered office</div>
+              <div class="ins-cu-side-eyebrow"><?php echo t('contact.office.title'); ?></div>
               <p class="ins-cu-office-title">Insuraa · Digitalks Techno LLP</p>
               <address class="ins-cu-office-address">
                 <?php echo htmlspecialchars($office_address, ENT_QUOTES, 'UTF-8'); ?>
@@ -1074,26 +1074,26 @@ if (!empty($office_maplink)) {
                 </a>
               <?php endif; ?> -->
               <p class="ins-cu-office-sub">
-                By appointment — most conversations happen on a call or WhatsApp.
+                <?php echo t('contact.office.note'); ?>
               </p>
             </div>
           <?php endif; ?>
 
           <!-- Card 3: Before You Write -->
           <div class="ins-cu-side-card">
-            <div class="ins-cu-side-eyebrow">Before you write</div>
+            <div class="ins-cu-side-eyebrow"><?php echo t('contact.before.title'); ?></div>
             <ul class="ins-cu-before-list">
               <li>
-                <a class="ins-cu-before-link" href="#faq">FAQ &rarr;</a>
-                <span class="ins-cu-before-desc">setup, policy imports, billing, renewals</span>
+                <a class="ins-cu-before-link" href="#faq"><?php echo t('contact.before.faq'); ?> &rarr;</a>
+                <span class="ins-cu-before-desc"><?php echo t('contact.before.faq_desc'); ?></span>
               </li>
               <li>
-                <a class="ins-cu-before-link" href="<?php echo base_url('book-demo'); ?>">Book a demo &rarr;</a>
-                <span class="ins-cu-before-desc">see Insuraa live on a 20-minute call</span>
+                <a class="ins-cu-before-link" href="<?php echo lurl('book-demo'); ?>"><?php echo t('contact.before.demo'); ?> &rarr;</a>
+                <span class="ins-cu-before-desc"><?php echo t('contact.before.demo_desc'); ?></span>
               </li>
               <li>
-                <a class="ins-cu-before-link" href="<?php echo base_url('data-security-policy'); ?>">Security &rarr;</a>
-                <span class="ins-cu-before-desc">how we protect your agency &amp; client data</span>
+                <a class="ins-cu-before-link" href="<?php echo lurl('data-security-policy'); ?>"><?php echo t('contact.before.security'); ?> &rarr;</a>
+                <span class="ins-cu-before-desc"><?php echo t('contact.before.security_desc'); ?></span>
               </li>
             </ul>
           </div>
@@ -1153,10 +1153,10 @@ if (!empty($office_maplink)) {
       submitBtn.disabled = loading;
       if (loading) {
         submitBtn.classList.add('is-loading');
-        if (submitLabel) submitLabel.textContent = 'Sending message...';
+        if (submitLabel) submitLabel.textContent = <?php echo json_encode(t_raw('contact.f.submitting'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
       } else {
         submitBtn.classList.remove('is-loading');
-        if (submitLabel) submitLabel.textContent = 'Send message';
+        if (submitLabel) submitLabel.textContent = <?php echo json_encode(t_raw('contact.f.submit'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
       }
     }
 
@@ -1197,61 +1197,61 @@ if (!empty($office_maplink)) {
 
       if (!name) {
         nameEl.classList.add('is-invalid');
-        notifyUser('Please enter your name.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.name'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         nameEl.focus();
         return;
       }
       if (!email || !emailValid) {
         emailEl.classList.add('is-invalid');
-        notifyUser('Please enter a valid email address.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.email'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         emailEl.focus();
         return;
       }
       if (!mobile || mobileDigits.length < 10) {
         mobileEl.classList.add('is-invalid');
-        notifyUser('Please enter a valid 10-digit mobile number.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.mobile'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         mobileEl.focus();
         return;
       }
       if (!company) {
         companyEl.classList.add('is-invalid');
-        notifyUser('Please enter your agency or company name.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.company'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         companyEl.focus();
         return;
       }
       if (!city) {
         cityEl.classList.add('is-invalid');
-        notifyUser('Please enter your city.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.city'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         cityEl.focus();
         return;
       }
       if (!inquiryType) {
         reasonSelect.classList.add('is-invalid');
-        notifyUser('Please select what we can help with.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.reason'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         reasonSelect.focus();
         return;
       }
       if (!rawMessage) {
         messageEl.classList.add('is-invalid');
-        notifyUser('Please enter your message.', 'error');
+        notifyUser(<?php echo json_encode(t_raw('contact.v.message'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'error');
         messageEl.focus();
         return;
       }
 
       var waLines = [
-        'Hello Insuraa Team,',
+        <?php echo json_encode(t_raw('contact.wa.hello'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
         '',
-        'I am contacting you through the Insuraa website.',
+        <?php echo json_encode(t_raw('contact.wa.intro'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
         '',
-        'Name: ' + name,
-        'Mobile Number: ' + mobile,
-        'Email: ' + email,
-        'Company/Agency Name: ' + company,
-        'City: ' + city,
-        'Subject: ' + inquiryType,
-        'Message: ' + rawMessage,
+        <?php echo json_encode(t_raw('contact.wa.name'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + name,
+        <?php echo json_encode(t_raw('contact.wa.mobile'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + mobile,
+        <?php echo json_encode(t_raw('contact.wa.email'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + email,
+        <?php echo json_encode(t_raw('contact.wa.company'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + company,
+        <?php echo json_encode(t_raw('contact.wa.city'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + city,
+        <?php echo json_encode(t_raw('contact.wa.subject'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + inquiryType,
+        <?php echo json_encode(t_raw('contact.wa.message'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + ': ' + rawMessage,
         '',
-        'Please get back to me.'
+        <?php echo json_encode(t_raw('contact.wa.close'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>
       ];
 
       var waNumber = '917016268071';
@@ -1268,7 +1268,7 @@ if (!empty($office_maplink)) {
 
       form.reset();
       if (reasonSelect) reasonSelect.classList.add('is-placeholder');
-      notifyUser('Redirecting to WhatsApp with your message...', 'success');
+      notifyUser(<?php echo json_encode(t_raw('contact.v.redirect'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, 'success');
 
       var payloadData = {
         name: name,

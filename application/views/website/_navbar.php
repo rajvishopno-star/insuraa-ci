@@ -18,30 +18,30 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 <div class="ins-header-wrap" id="insHeaderWrap">
     <!-- Top Announcement Bar -->
     <div class="ins-topbar">
-        <a href="<?php echo base_url('book-demo'); ?>" class="ins-topbar-link">
+        <a href="<?php echo lurl('book-demo'); ?>" class="ins-topbar-link">
             <span class="ins-topbar-sparkle" aria-hidden="true">✨</span>
             <span class="ins-topbar-text">
-                <b>Book a live demo</b><span class="ins-topbar-desc"> — AI-Powered Insurance CRM walkthrough in 20 minutes, free</span>
+                <b><?php echo t('common.top.title'); ?></b><span class="ins-topbar-desc"><?php echo t('common.top.desc'); ?></span>
             </span>
-            <span class="ins-topbar-cta">Book a demo →</span>
+            <span class="ins-topbar-cta"><?php echo t('common.top.cta'); ?></span>
         </a>
     </div>
 
     <!-- Main Sticky Glassmorphic Header -->
     <header class="header-area ins-header sticky-nav" id="insHeader">
         <div class="ins-nav-container">
-            <a class="ins-brand header_logo" href="<?php echo base_url(); ?>" aria-label="Insuraa home">
+            <a class="ins-brand header_logo" href="<?php echo lurl(''); ?>" aria-label="<?php echo t('common.nav.home_aria'); ?>">
                 <img class="main_logo"
                     src="<?= !empty($setting['header_logo']) ? base_url($setting['header_logo']) : base_url('assets/insuraa.png'); ?>"
                     alt="Insuraa" width="118" height="34">
             </a>
 
-            <nav class="ins-nav" aria-label="Main">
+            <nav class="ins-nav" aria-label="<?php echo t('common.nav.main_aria'); ?>">
                 <div class="ins-dropdown-item" data-ins-dropdown="0">
                     <button type="button"
                         class="ins-nav-link <?php echo $is_features_active ? 'active' : ''; ?>"
                         aria-expanded="false" aria-controls="insMenuFeatures">
-                        <span>Features</span>
+                        <span><?php echo t('common.nav.features'); ?></span>
                         <svg class="ins-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"></path>
                         </svg>
@@ -49,13 +49,13 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                     <div class="ins-mega-menu" id="insMenuFeatures">
                         <div class="ins-mega-card">
                             <div class="ins-mega-body">
-                                <div class="ins-mega-col-title">What Insuraa does</div>
+                                <div class="ins-mega-col-title"><?php echo t('common.nav.what_title'); ?></div>
                                 <div class="ins-mega-grid">
                                     <?php foreach ($ins_nav_features as $item) echo $ins_nav_item($item, $segment); ?>
                                 </div>
                             </div>
-                            <a href="<?php echo base_url('features'); ?>" class="ins-mega-footer">
-                                <span>All features</span>
+                            <a href="<?php echo lurl('features'); ?>" class="ins-mega-footer">
+                                <span><?php echo t('common.nav.all_features'); ?></span>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 12h14M13 6l6 6-6 6"></path>
                                 </svg>
@@ -68,7 +68,7 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                     <button type="button"
                         class="ins-nav-link <?php echo $is_solution_active ? 'active' : ''; ?>"
                         aria-expanded="false" aria-controls="insMenuSolutions">
-                        <span>Solutions</span>
+                        <span><?php echo t('common.nav.solutions'); ?></span>
                         <svg class="ins-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"></path>
                         </svg>
@@ -78,15 +78,15 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                             <div class="ins-mega-body ins-mega-body--cols-3">
                                 <?php foreach ($ins_nav_solutions as $group => $items): ?>
                                     <div>
-                                        <div class="ins-mega-col-title"><?php echo $group; ?></div>
+                                        <div class="ins-mega-col-title"><?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?></div>
                                         <div class="ins-mega-grid ins-mega-grid--single">
                                             <?php foreach ($items as $item) echo $ins_nav_item($item, $segment); ?>
                                         </div>
                                     </div>
                                 <?php endforeach; ?>
                             </div>
-                            <a href="<?php echo base_url('solutions'); ?>" class="ins-mega-footer">
-                                <span>All solutions</span>
+                            <a href="<?php echo lurl('solutions'); ?>" class="ins-mega-footer">
+                                <span><?php echo t('common.nav.all_solutions'); ?></span>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 12h14M13 6l6 6-6 6"></path>
                                 </svg>
@@ -95,18 +95,18 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                     </div>
                 </div>
 
-                <a href="<?php echo base_url('pricing'); ?>"
-                    class="ins-nav-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>">Pricing</a>
+                <a href="<?php echo lurl('pricing'); ?>"
+                    class="ins-nav-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>"><?php echo t('common.nav.pricing'); ?></a>
 
-                <a href="<?php echo base_url('happy-clients'); ?>"
-                    class="ins-nav-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>">Customer</a>
+                <a href="<?php echo lurl('happy-clients'); ?>"
+                    class="ins-nav-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>"><?php echo t('common.nav.customers'); ?></a>
 
                 <div class="ins-dropdown-item" data-ins-dropdown="2">
                     <button type="button"
                         class="ins-nav-link <?php echo $is_resources_active ? 'active' : ''; ?>"
                         aria-expanded="false"
                         aria-haspopup="menu">
-                        <span>Resources</span>
+                        <span><?php echo t('common.nav.resources'); ?></span>
                         <svg class="ins-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"></path>
                         </svg>
@@ -115,9 +115,9 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                     <div class="ins-mega-menu ins-mega-menu--resources" role="menu">
                         <div class="ins-mega-card">
                             <div class="ins-mega-body">
-                                <div class="ins-mega-col-title">Learn</div>
+                                <div class="ins-mega-col-title"><?php echo t('common.nav.learn'); ?></div>
                                 <div class="ins-mega-grid ins-mega-grid--single">
-                                    <a href="<?php echo base_url('blog'); ?>"
+                                    <a href="<?php echo lurl('blog'); ?>"
                                         class="ins-mega-item <?php echo ($segment == 'blog' || $segment == 'blogs') ? 'active' : ''; ?>"
                                         role="menuitem">
                                         <span class="ins-mega-icon" aria-hidden="true">
@@ -127,12 +127,12 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                                             </svg>
                                         </span>
                                         <span class="ins-mega-text">
-                                            <span class="ins-mega-item-title">Blog</span>
-                                            <span class="ins-mega-item-desc">Insurance CRM guides, product updates &amp; insights</span>
+                                            <span class="ins-mega-item-title"><?php echo t('common.nav.blog'); ?></span>
+                                            <span class="ins-mega-item-desc"><?php echo t('common.nav.blog_desc'); ?></span>
                                         </span>
                                     </a>
 
-                                    <a href="<?php echo base_url('about-us'); ?>"
+                                    <a href="<?php echo lurl('about-us'); ?>"
                                         class="ins-mega-item <?php echo ($segment == 'about-us') ? 'active' : ''; ?>"
                                         role="menuitem">
                                         <span class="ins-mega-icon" aria-hidden="true">
@@ -143,12 +143,12 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                                             </svg>
                                         </span>
                                         <span class="ins-mega-text">
-                                            <span class="ins-mega-item-title">About Us</span>
-                                            <span class="ins-mega-item-desc">Our story and mission for Indian agencies</span>
+                                            <span class="ins-mega-item-title"><?php echo t('common.nav.about'); ?></span>
+                                            <span class="ins-mega-item-desc"><?php echo t('common.nav.about_desc'); ?></span>
                                         </span>
                                     </a>
 
-                                    <a href="<?php echo base_url('faq'); ?>"
+                                    <a href="<?php echo lurl('faq'); ?>"
                                         class="ins-mega-item"
                                         role="menuitem">
                                         <span class="ins-mega-icon" aria-hidden="true">
@@ -159,8 +159,8 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                                             </svg>
                                         </span>
                                         <span class="ins-mega-text">
-                                            <span class="ins-mega-item-title">FAQ</span>
-                                            <span class="ins-mega-item-desc">Policy imports, WhatsApp renewals, pricing &amp; setup</span>
+                                            <span class="ins-mega-item-title"><?php echo t('common.nav.faq'); ?></span>
+                                            <span class="ins-mega-item-desc"><?php echo t('common.nav.faq_desc'); ?></span>
                                         </span>
                                     </a>
                                 </div>
@@ -172,15 +172,16 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 
             <!-- Desktop Right Actions -->
             <div class="ins-nav-right">
-                <a href="<?php echo base_url('contact-us'); ?>"
-                    class="ins-nav-text-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">Contact us</a>
+                <div class="ins-gt-slot" data-gt-slot="desktop"></div>
+                <a href="<?php echo lurl('contact-us'); ?>"
+                    class="ins-nav-text-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>"><?php echo t('common.nav.contact'); ?></a>
 
-                <a href="<?php echo base_url('distribution-partner'); ?>"
-                    class="ins-btn-outline">Partner with us</a>
+                <a href="<?php echo lurl('distribution-partner'); ?>"
+                    class="ins-btn-outline"><?php echo t('common.nav.partner'); ?></a>
 
-                <a href="<?php echo base_url('book-demo'); ?>"
+                <a href="<?php echo lurl('book-demo'); ?>"
                     class="ins-btn-demo <?php echo ($segment == 'book-demo') ? 'active' : ''; ?>">
-                    <span>Book Free Demo</span>
+                    <span><?php echo t('common.nav.book_demo'); ?></span>
                     <span class="ins-btn-demo-arrow" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M13 6l6 6-6 6"></path>
@@ -191,14 +192,15 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 
             <!-- Mobile / Tablet Right Actions -->
             <div class="ins-mobile-controls">
-                <a href="<?php echo base_url('book-demo'); ?>"
+                <div class="ins-gt-slot" data-gt-slot="mobile"></div>
+                <a href="<?php echo lurl('book-demo'); ?>"
                     class="ins-btn-demo ins-mobile-bar-cta">
-                    <span>Book Free Demo</span>
+                    <span><?php echo t('common.nav.book_demo'); ?></span>
                 </a>
                 <button type="button"
                     class="ins-mobile-toggle"
                     id="insMobileToggle"
-                    aria-label="Open menu"
+                    aria-label="<?php echo t('common.nav.open_menu'); ?>"
                     aria-expanded="false">
                     <svg id="insIconOpen" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <path d="M3 6h18M3 12h18M3 18h18"></path>
@@ -212,21 +214,21 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 
         <!-- Mobile Drawer -->
         <div class="ins-mobile-drawer" id="insMobileDrawer">
-            <nav class="ins-mobile-nav" aria-label="Mobile">
+            <nav class="ins-mobile-nav" aria-label="<?php echo t('common.nav.mobile_aria'); ?>">
                 <div>
                     <button type="button"
                         class="ins-mobile-accordion-btn"
                         data-ins-mobile-acc="features"
                         aria-controls="insMobileFeatures"
                         aria-expanded="false">
-                        <span>Features</span>
+                        <span><?php echo t('common.nav.features'); ?></span>
                         <svg class="ins-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"></path>
                         </svg>
                     </button>
                     <div class="ins-mobile-sub" id="insMobileFeatures" data-ins-mobile-panel="features">
                         <?php foreach ($ins_nav_features as $item) echo $ins_nav_item($item, $segment, true); ?>
-                        <a href="<?php echo base_url('features'); ?>" class="ins-mobile-sub-all">All features →</a>
+                        <a href="<?php echo lurl('features'); ?>" class="ins-mobile-sub-all"><?php echo t('common.nav.all_features'); ?> →</a>
                     </div>
                 </div>
 
@@ -236,46 +238,46 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
                         data-ins-mobile-acc="solutions"
                         aria-controls="insMobileSolutions"
                         aria-expanded="false">
-                        <span>Solutions</span>
+                        <span><?php echo t('common.nav.solutions'); ?></span>
                         <svg class="ins-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"></path>
                         </svg>
                     </button>
                     <div class="ins-mobile-sub" id="insMobileSolutions" data-ins-mobile-panel="solutions">
                         <?php foreach ($ins_nav_solutions as $group => $items): ?>
-                            <div class="ins-mobile-sub-label"><?php echo $group; ?></div>
+                            <div class="ins-mobile-sub-label"><?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?></div>
                             <?php foreach ($items as $item) echo $ins_nav_item($item, $segment, true); ?>
                         <?php endforeach; ?>
-                        <a href="<?php echo base_url('solutions'); ?>" class="ins-mobile-sub-all">All solutions →</a>
+                        <a href="<?php echo lurl('solutions'); ?>" class="ins-mobile-sub-all"><?php echo t('common.nav.all_solutions'); ?> →</a>
                     </div>
                 </div>
 
-                <a href="<?php echo base_url('pricing'); ?>"
-                    class="ins-mobile-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>">Pricing</a>
+                <a href="<?php echo lurl('pricing'); ?>"
+                    class="ins-mobile-link <?php echo ($segment == 'pricing') ? 'active' : ''; ?>"><?php echo t('common.nav.pricing'); ?></a>
 
-                <a href="<?php echo base_url('happy-clients'); ?>"
-                    class="ins-mobile-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>">Customer</a>
+                <a href="<?php echo lurl('happy-clients'); ?>"
+                    class="ins-mobile-link <?php echo ($segment == 'happy-clients') ? 'active' : ''; ?>"><?php echo t('common.nav.customers'); ?></a>
 
           
 
-                <a href="<?php echo base_url('distribution-partner'); ?>"
-                    class="ins-mobile-link <?php echo ($segment == 'distribution-partner') ? 'active' : ''; ?>">Partner with us</a>
+                <a href="<?php echo lurl('distribution-partner'); ?>"
+                    class="ins-mobile-link <?php echo ($segment == 'distribution-partner') ? 'active' : ''; ?>"><?php echo t('common.nav.partner'); ?></a>
 
-                <a href="<?php echo base_url('contact-us'); ?>"
-                    class="ins-mobile-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>">Contact us</a>
+                <a href="<?php echo lurl('contact-us'); ?>"
+                    class="ins-mobile-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>"><?php echo t('common.nav.contact'); ?></a>
 
                 <div class="ins-mobile-actions">
-                    <a href="<?php echo base_url('book-demo'); ?>"
+                    <a href="<?php echo lurl('book-demo'); ?>"
                         class="ins-btn-demo"
                         data-ins-close-drawer>
-                        <span>Book Free Demo</span>
+                        <span><?php echo t('common.nav.book_demo'); ?></span>
                         <span class="ins-btn-demo-arrow" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M5 12h14M13 6l6 6-6 6"></path>
                             </svg>
                         </span>
                     </a>
-                    <a href="<?php echo base_url('distribution-partner'); ?>" class="ins-btn-outline">Partner with us</a>
+                    <a href="<?php echo lurl('distribution-partner'); ?>" class="ins-btn-outline"><?php echo t('common.nav.partner'); ?></a>
                 </div>
             </nav>
         </div>
@@ -364,7 +366,7 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
             if (mobileDrawer) mobileDrawer.classList.toggle('is-open', mobileOpen);
             if (mobileToggle) {
                 mobileToggle.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
-                mobileToggle.setAttribute('aria-label', mobileOpen ? 'Close menu' : 'Open menu');
+                mobileToggle.setAttribute('aria-label', mobileOpen ? <?php echo json_encode(t_raw('common.nav.close_menu'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?> : <?php echo json_encode(t_raw('common.nav.open_menu'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>);
             }
             if (iconOpen && iconClose) {
                 iconOpen.style.display = mobileOpen ? 'none' : 'block';

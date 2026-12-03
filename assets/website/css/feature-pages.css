@@ -3,28 +3,28 @@
    Scoped strictly to .ins-fp containers so unrelated pages stay unaffected.
    ========================================================================== */
 .ins-fp {
-  --fp-ink: #0f1424;
-  --fp-ink-2: #344054;
-  --fp-muted: #5b6478;
-  --fp-line: #e4e7ec;
-  --fp-line-soft: #f2f4f7;
-  --fp-sand: #f6f5f0;
-  --fp-sand-line: #e6e3d9;
+  --fp-ink: var(--ins-ink, #0f1424);
+  --fp-ink-2: var(--ins-ink-2, #344054);
+  --fp-muted: var(--ins-muted, #5b6478);
+  --fp-line: var(--ins-line, #e4e7ec);
+  --fp-line-soft: var(--ins-line-soft, #f2f4f7);
+  --fp-sand: var(--ins-sand, #f6f5f0);
+  --fp-sand-line: var(--ins-sand-line, #e6e3d9);
   --fp-brand: var(--primary-color, #2b439b);
   --fp-brand-hover: var(--primary-hover, #21347a);
-  --fp-brand-50: #eef2fb;
-  --fp-brand-100: #dbe2f6;
+  --fp-brand-50: var(--ins-brand-50, #eef2fb);
+  --fp-brand-100: var(--ins-brand-100, #dbe2f6);
   --fp-brand-bright: #3f5bd6;
   --fp-mint: var(--secondary-color, #18cb96);
-  --fp-mint-50: #e8fbf5;
-  --fp-mint-ink: #0b7a5a;
+  --fp-mint-50: var(--ins-mint-50, #e8fbf5);
+  --fp-mint-ink: var(--ins-mint-ink, #0b7a5a);
   --fp-violet: #6d3fd4;
   --fp-violet-50: #f3effe;
   --fp-amber: #b45309;
   --fp-amber-50: #fff7ed;
-  --fp-rose: #c0262d;
-  --fp-rose-50: #fef2f2;
-  --fp-navy: #0b1240;
+  --fp-rose: var(--ins-red, #c0262d);
+  --fp-rose-50: var(--ins-red-50, #fef2f2);
+  --fp-navy: var(--ins-navy, #0b1240);
   --fp-radius: 24px;
   --fp-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 14px 36px -14px rgba(16, 24, 40, 0.14);
   color: var(--fp-ink-2);
