@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <?php $this->load->view('website/_gt_head'); ?>
 
     <?php
     $current_url = current_url();

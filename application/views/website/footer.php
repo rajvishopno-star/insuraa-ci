@@ -50,11 +50,6 @@ $is_customer_page = (isset($page) && $page === 'Customer')
   || ($ci_pol_seg === 'happy-clients');
 $hide_global_faq = $is_bookdemo_page || $is_partner_page || $is_features_page || $is_about_page || $is_faq_page || $is_policy_page || $is_customer_page;
 $hide_global_cta = $is_bookdemo_page || $is_partner_page;
-// FAQs stored in the database are English only: on Gujarati/Hindi pages show
-// the FAQ block only when the page passes its own translated $faqs.
-if (!$hide_global_faq && empty($faqs) && function_exists('i18n_lang') && i18n_lang() !== i18n_config('default')) {
-  $hide_global_faq = true;
-}
 
 $footer_faqs = [];
 if (!$hide_global_faq) {
@@ -1193,7 +1188,6 @@ $cta_wa_href = 'https://wa.me/' . $cta_wa_number . '?text=' . rawurlencode(t_raw
           <span><?php echo t('common.footer.built_for'); ?></span>
         </span>
 
-        <?php $this->load->view('website/_lang_switcher', array('ls_variant' => 'footer')); ?>
 
         <span class="ins-footer-copyright">
           <?php echo t('common.footer.copyright', ['year' => date('Y')]); ?>
@@ -1379,6 +1373,7 @@ if ($float_wa_number === '') { $float_wa_number = '918866779008'; }
     </a>
 </div>
 
+<?php $this->load->view('website/_google_translate'); ?>
 
 </body>
 

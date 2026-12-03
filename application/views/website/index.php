@@ -7,9 +7,8 @@
  * 4 how it works · 5 core capabilities · 6 demo video · 7 apps ·
  * 8 built for India + trust · 9 FAQ and closing CTA (rendered by footer.php).
  *
- * All text comes from application/language/<language>/home_lang.php through t()/t_html().
- * All internal links go through lurl() so Gujarati/Hindi pages link to their own
- * language when that page exists. Product visuals are real Insuraa screens or the
+ * All text comes from application/language/english/home_lang.php through t()/t_html().
+ * Product visuals are real Insuraa screens or the
  * "Sample data" recreations of them (application/tools/images/build-images.js).
  * Copy rules: shipped features only; no prices, counts, ratings or testimonials.
  */
@@ -134,21 +133,26 @@ $video_id = 'bDW25cQSd3A';
                         <p id="ih-logos-title"><?php echo t('home.logos.title'); ?></p>
                         <a class="ih-link" href="<?php echo lurl('happy-clients'); ?>"><?php echo t('home.logos.link'); ?> <?php echo $arrow; ?></a>
                     </div>
-                    <ul class="ih-logo-row">
-                        <?php foreach ($client_logos as $logo): ?>
-                            <li>
-                                <?php if ($logo['link'] !== ''): ?>
-                                    <a class="ih-logo-pill" href="<?php echo $h($logo['link']); ?>" target="_blank" rel="noopener">
-                                        <img src="<?php echo $h($logo['src']); ?>" alt="<?php echo $h($logo['alt']); ?>" width="120" height="38" loading="lazy" decoding="async">
-                                    </a>
-                                <?php else: ?>
-                                    <span class="ih-logo-pill">
-                                        <img src="<?php echo $h($logo['src']); ?>" alt="<?php echo $h($logo['alt']); ?>" width="120" height="38" loading="lazy" decoding="async">
-                                    </span>
-                                <?php endif; ?>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
+                    <?php
+                    // Scrolling logo strip: the list is printed twice so the loop is seamless; the copy is
+                    // hidden from screen readers and keyboard. Speed scales with the number of logos.
+                    $logo_list = function ($copy) use ($client_logos, $h) {
+                        $tab = $copy ? ' tabindex="-1"' : '';
+                        $out = '<ul class="ih-logo-row"' . ($copy ? ' aria-hidden="true"' : '') . '>';
+                        foreach ($client_logos as $logo) {
+                            $img = '<img src="' . $h($logo['src']) . '" alt="' . ($copy ? '' : $h($logo['alt'])) . '" width="120" height="38" loading="lazy" decoding="async">';
+                            $out .= '<li>' . ($logo['link'] !== ''
+                                ? '<a class="ih-logo-pill" href="' . $h($logo['link']) . '" target="_blank" rel="noopener"' . $tab . '>' . $img . '</a>'
+                                : '<span class="ih-logo-pill">' . $img . '</span>') . '</li>';
+                        }
+                        return $out . '</ul>';
+                    };
+                    ?>
+                    <div class="ih-marquee" style="--ih-marquee-dur: <?php echo max(20, count($client_logos) * 3); ?>s">
+                        <?php echo $logo_list(false); ?>
+                        <?php echo $logo_list(true); ?>
+                        <?php if (count($client_logos) < 10) { echo $logo_list(true); } // few logos: a third copy keeps wide screens filled ?>
+                    </div>
                 </div>
             </div>
         </section>
@@ -447,7 +451,7 @@ $video_id = 'bDW25cQSd3A';
                 </article>
                 <article class="ih-app">
                     <div class="ih-app-shot">
-                        <img src="<?php echo base_url('assets/website/imgs/solutions/customer-app-policies.webp'); ?>" width="444" height="672" loading="lazy" decoding="async" alt="<?php echo t('home.apps.customer_alt'); ?>">
+                        <img src="<?php echo base_url('assets/website/imgs/solutions/customer-app-policies-762.webp'); ?>" width="444" height="762" loading="lazy" decoding="async" alt="<?php echo t('home.apps.customer_alt'); ?>">
                     </div>
                     <div class="ih-app-text">
                         <h3><?php echo t('home.apps.customer_title'); ?></h3>
@@ -486,25 +490,12 @@ $video_id = 'bDW25cQSd3A';
                 </ul>
             </nav>
 
-            <div class="ih-trust-box">
-                <h3><?php echo t('home.india.trust_title'); ?></h3>
-                <?php /* Only facts that can be checked: role permissions and Excel export are shown in the
-                         product screens on this page. No security or certification claims (see the
-                         design-system audit, section 5). */ ?>
-                <ul class="ih-grid-3">
-                    <?php foreach ([['team', 't2'], ['sheet', 't3'], ['location', 't4']] as $tt): ?>
-                        <li class="ih-trust">
-                            <span class="ih-ico ih-ico--mint"><?php echo $icon($tt[0], 18); ?></span>
-                            <p><b><?php echo t('home.india.' . $tt[1] . '_title'); ?></b> <?php echo t('home.india.' . $tt[1] . '_text'); ?></p>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-                <ul class="ih-trust-links">
-                    <li><a class="ih-link" href="<?php echo lurl('happy-clients'); ?>"><?php echo t('home.india.link_customers'); ?> <?php echo $arrow; ?></a></li>
-                    <li><a class="ih-link" href="<?php echo lurl('about-us'); ?>"><?php echo t('home.india.link_about'); ?> <?php echo $arrow; ?></a></li>
-                    <li><a class="ih-link" href="<?php echo lurl('blog'); ?>"><?php echo t('home.india.link_blog'); ?> <?php echo $arrow; ?></a></li>
-                </ul>
-            </div>
+            <?php /* "Your agency stays in control" box removed on request (Dec 2026); its links stay for internal linking. */ ?>
+            <ul class="ih-trust-links">
+                <li><a class="ih-link" href="<?php echo lurl('happy-clients'); ?>"><?php echo t('home.india.link_customers'); ?> <?php echo $arrow; ?></a></li>
+                <li><a class="ih-link" href="<?php echo lurl('about-us'); ?>"><?php echo t('home.india.link_about'); ?> <?php echo $arrow; ?></a></li>
+                <li><a class="ih-link" href="<?php echo lurl('blog'); ?>"><?php echo t('home.india.link_blog'); ?> <?php echo $arrow; ?></a></li>
+            </ul>
         </div>
     </section>
 

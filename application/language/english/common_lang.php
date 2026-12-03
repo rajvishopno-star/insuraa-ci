@@ -2,15 +2,8 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
-| Shared website strings (header, footer, forms, modals). ENGLISH IS THE SOURCE.
-| Every key here must also exist in gujarati/ and hindi/ (check:
-| php application/tools/i18n_check.php). Glossary: docs/INSURAA_I18N_GLOSSARY.md.
+| Shared website strings (header, footer, forms, modals).
 */
-
-// Language switcher
-$lang['common.lang.switcher_label'] = 'Language';
-$lang['common.lang.english_only']   = 'English only';
-$lang['common.lang.preview_notice'] = 'Preview for review: this language is not public yet.';
 
 // FAQ component (footer.php)
 $lang['common.faq.eyebrow']       = 'FAQ';

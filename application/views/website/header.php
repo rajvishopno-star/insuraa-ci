@@ -1,18 +1,9 @@
-<?php
-// Website language (config/i18n.php). English pages: lang="en-IN", indexable,
-// canonical = current_url(), no hreflang until another language is live.
-$i18n_on = function_exists('i18n_language');
-$i18n_lang_cfg = $i18n_on ? i18n_language() : null;
-$i18n_html_lang = $i18n_lang_cfg ? $i18n_lang_cfg['html_lang'] : 'en-IN';
-$i18n_og_locale = $i18n_lang_cfg ? $i18n_lang_cfg['og_locale'] : 'en_IN';
-$i18n_indexable = $i18n_on ? i18n_is_indexable() : true;
-$i18n_alternates = $i18n_on ? i18n_alternates() : array();
-?>
 <!DOCTYPE html>
-<html lang="<?php echo htmlspecialchars($i18n_html_lang, ENT_QUOTES, 'UTF-8'); ?>">
+<html lang="en-IN">
 
 <head>
     <meta charset="UTF-8" />
+    <?php $this->load->view('website/_gt_head'); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <?php
@@ -88,17 +79,8 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
             $ld_org['sameAs'] = array_values(array_unique($ld_same_as));
         }
 
-        // The Organization node is identical in every language. Page-level nodes
-        // (WebPage, SoftwareApplication text, FAQPage, VideoObject) follow the page language.
-        $ld_page_url = $i18n_on ? i18n_current_url() : $ld_home;
+        $ld_page_url = current_url();
         $ld_site_langs = ['en-IN'];
-        if ($i18n_on) {
-            foreach ((array) i18n_config('languages') as $ld_code => $ld_lang) {
-                if ($ld_code !== i18n_config('default') && i18n_status($ld_code) === 'live') {
-                    $ld_site_langs[] = $ld_lang['hreflang'];
-                }
-            }
-        }
         $ld_features = [];
         for ($ld_i = 1; $ld_i <= 9; $ld_i++) {
             $ld_features[] = t_raw('home.schema.feature' . $ld_i);
@@ -126,7 +108,7 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
                     'about' => ['@id' => $ld_home . '#software'],
                     'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $og_image ?? base_url('assets/preview.png')],
                     'video' => ['@id' => $ld_page_url . '#video'],
-                    'inLanguage' => $i18n_html_lang,
+                    'inLanguage' => 'en-IN',
                 ],
                 [
                     '@type' => 'SoftwareApplication',
@@ -159,27 +141,6 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
         ];
         ?>
         <script type="application/ld+json"><?php echo json_encode($ld_graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
-
-    <?php } elseif ($i18n_on && i18n_lang() !== i18n_config('default')) {
-        // Gujarati / Hindi pages other than the homepage: one page node in the page
-        // language, linked to the site-wide entities. (The English-only blocks below
-        // describe English URLs and are not output on these pages.)
-        $ld_home = base_url();
-        $ld_page_url = i18n_current_url();
-        $ld_page = [
-            '@context' => 'https://schema.org',
-            '@type' => ($this->uri->uri_string() === 'contact-us') ? 'ContactPage' : 'WebPage',
-            '@id' => $ld_page_url . '#webpage',
-            'url' => $ld_page_url,
-            'name' => (string)($mtitle ?? ''),
-            'description' => (string)($mdiscription ?? ''),
-            'isPartOf' => ['@id' => $ld_home . '#website'],
-            'about' => ['@id' => $ld_home . '#software'],
-            'publisher' => ['@id' => $ld_home . '#organization'],
-            'inLanguage' => $i18n_html_lang,
-        ];
-    ?>
-        <script type="application/ld+json"><?php echo json_encode($ld_page, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
 
     <?php } elseif ($current_url == base_url('about-us')) { ?>
 
@@ -334,7 +295,7 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
                 $faq_page_url = isset($ld_page_url) ? $ld_page_url : base_url();
                 $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => $faq_page_url . '#faq', 'isPartOf' => ['@id' => $faq_page_url . '#webpage'], 'mainEntity' => $faq_items];
             }
-            $faq_schema['inLanguage'] = $i18n_html_lang;
+            $faq_schema['inLanguage'] = 'en-IN';
             echo "<!-- FAQ Schema: generated from the FAQs rendered on this page -->\n";
             echo "<script type=\"application/ld+json\">\n";
             // JSON_HEX_TAG keeps CMS text from closing the <script> element early.
@@ -345,18 +306,13 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
     ?>
 
     <meta name="author" content="Insuraa">
-    <meta name="robots" content="<?php echo $i18n_indexable ? 'index, follow' : 'noindex, nofollow'; ?>">
+    <meta name="robots" content="index, follow">
 
     <?php
-    // Self-referencing canonical in the page's own language (never to English).
-    // $current_url stays current_url() for the page-schema checks above.
-    $safe_current_url = htmlspecialchars($i18n_on ? i18n_current_url() : $current_url, ENT_QUOTES, 'UTF-8');
+    $safe_current_url = htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8');
     ?>
     <!-- FIX 1: canonical hardcoded home URL na badle vaastvik current page URL -->
     <link rel="canonical" href="<?php echo $safe_current_url; ?>" />
-    <?php foreach ($i18n_alternates as $i18n_hreflang => $i18n_href): ?>
-    <link rel="alternate" hreflang="<?php echo htmlspecialchars($i18n_hreflang, ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo htmlspecialchars($i18n_href, ENT_QUOTES, 'UTF-8'); ?>" />
-    <?php endforeach; ?>
 
     <?php
     // Pages may pass a dedicated 1200x630 share image; others keep the default.
@@ -364,14 +320,7 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
     ?>
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="<?php echo htmlspecialchars($i18n_og_locale, ENT_QUOTES, 'UTF-8'); ?>" />
-    <?php if (!empty($i18n_alternates)) {
-        foreach (i18n_config('languages') as $i18n_code => $i18n_l) {
-            if ($i18n_l['og_locale'] !== $i18n_og_locale && isset($i18n_alternates[$i18n_l['hreflang']])) { ?>
-    <meta property="og:locale:alternate" content="<?php echo htmlspecialchars($i18n_l['og_locale'], ENT_QUOTES, 'UTF-8'); ?>" />
-    <?php }
-        }
-    } ?>
+    <meta property="og:locale" content="en_IN" />
     <!-- FIX 1: og:url pan hardcoded home na badle vaastvik current page URL -->
     <meta property="og:url" content="<?php echo $safe_current_url; ?>" />
     <meta property="og:title" content="<?php echo $safe_mtitle; ?>" />
@@ -1614,23 +1563,6 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
             src="https://www.facebook.com/tr?id=1988532788377674&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
 
-<?php if ($i18n_on && i18n_lang() !== i18n_config('default')):
-    // Gujarati / Hindi pages only: Noto Sans for the Indic script, declared under the
-    // same "Manrope" family so every existing font-family rule picks it up. Latin
-    // text stays Manrope. English pages never load these files.
-    $i18n_font = (i18n_lang() === 'gu')
-        ? ['noto-sans-gujarati-var.woff2', 'U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839']
-        : ['noto-sans-devanagari-var.woff2', 'U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF'];
-    $i18n_font_url = base_url('assets/website/fonts/' . $i18n_font[0]);
-?>
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php echo htmlspecialchars($i18n_font_url, ENT_QUOTES, 'UTF-8'); ?>" />
-    <style>
-        @font-face { font-family: Manrope; font-style: normal; font-weight: 100 900; font-display: swap; src: url("<?php echo htmlspecialchars($i18n_font_url, ENT_QUOTES, 'UTF-8'); ?>") format("woff2"); unicode-range: <?php echo $i18n_font[1]; ?>; }
-        html:lang(gu-IN) body, html:lang(hi-IN) body { line-height: 1.7; }
-        html:lang(gu-IN) .ins-nav-link, html:lang(hi-IN) .ins-nav-link,
-        html:lang(gu-IN) .ins-btn-demo, html:lang(hi-IN) .ins-btn-demo { letter-spacing: 0; }
-    </style>
-<?php endif; ?>
 </head>
 
 <body>
@@ -1648,12 +1580,9 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
     </div>
 
     <!-- Header Area -->
-    <?php if (!$i18n_indexable): /* status 'preview' in config/i18n.php */ ?>
-    <div role="note" style="position:fixed;left:12px;bottom:12px;z-index:10060;max-width:min(360px,calc(100vw - 110px));background:#fff4d6;color:#5c4200;border:1px solid #f0c48a;border-radius:12px;box-shadow:0 8px 24px rgba(15,20,36,.18);font:600 13px/1.5 var(--font-sans, sans-serif);padding:8px 12px;"><?php echo t('common.lang.preview_notice'); ?></div>
-    <?php endif; ?>
     <?php $this->load->view('website/_navbar'); ?>
 
-    <?php if (!function_exists('i18n_lang') || i18n_lang() === i18n_config('default')): /* legacy calendar widget, opened only by old English templates */ ?>
+    <?php /* Legacy calendar widget (opened only by old templates). */ ?>
     <div id="bookingModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content">
@@ -1803,8 +1732,6 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
             </div>
         </div>
     </div>
-
-    <?php endif; ?>
 
     <!-- Book Free Demo Modal -->
     <div id="demoContactModal" class="modal fade" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
@@ -2086,7 +2013,7 @@ $i18n_alternates = $i18n_on ? i18n_alternates() : array();
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
     <script>
-        var insDemoMsgs = { required: <?php echo json_encode(t_raw('common.demo.required'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, success: <?php echo json_encode(t_raw('common.demo.success'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, error: <?php echo json_encode(t_raw('common.demo.error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, useServerText: <?php echo (!function_exists('i18n_lang') || i18n_lang() === i18n_config('default')) ? 'true' : 'false'; ?> };
+        var insDemoMsgs = { required: <?php echo json_encode(t_raw('common.demo.required'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, success: <?php echo json_encode(t_raw('common.demo.success'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, error: <?php echo json_encode(t_raw('common.demo.error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, useServerText: true };
         $(document).on('submit', '#demoContactForm', function (e) {
             e.preventDefault();
 

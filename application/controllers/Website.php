@@ -166,7 +166,7 @@ class Website extends Web_Controller
         i18n_load('home');
         $this->data['mtitle'] = t_raw('home.meta.title');
         $this->data['mdiscription'] = t_raw('home.meta.description');
-        $this->data['og_image'] = base_url('assets/website/imgs/og/insuraa-og-' . i18n_lang() . '-1200x630.jpg');
+        $this->data['og_image'] = base_url('assets/website/imgs/og/insuraa-og-en-1200x630.jpg');
         $this->data['og_image_width'] = 1200;
         $this->data['og_image_height'] = 630;
         $this->data['og_image_alt'] = t_raw('home.meta.og_alt');
@@ -942,12 +942,6 @@ class Website extends Web_Controller
         i18n_load('contact');
         $this->data['mtitle'] = t_raw('contact.meta.title');
         $this->data['mdiscription'] = t_raw('contact.meta.description');
-        // English keeps the FAQs stored in the database. Gujarati/Hindi pages use
-        // the translated homepage FAQs (the "FAQ" link on this page points to them).
-        if (i18n_lang() !== i18n_config('default')) {
-            i18n_load('home');
-            $this->data['faqs'] = $this->home_faqs();
-        }
         $this->data['mkeyword'] = "Contact Insuraa, Insurance software support, Get help, Insurance CRM assistance";
 
         $this->data['page'] = 'contactus';

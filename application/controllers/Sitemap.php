@@ -33,13 +33,8 @@ class Sitemap extends CI_Controller
     {
         $this->output->set_content_type('application/xml; charset=UTF-8');
 
-        // Language alternates (config/i18n.php): only languages set to 'live'.
-        // While no language is live the output is exactly as before.
-        $this->load->helper(['url', 'i18n']);
-        $xhtml = $this->_live_languages() ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : '';
-
         $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' . $xhtml . '>' . "\n\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n\n";
 
         $xml .= $this->_static_pages();
         $xml .= $this->_company_pages();
@@ -92,64 +87,15 @@ class Sitemap extends CI_Controller
             $pri  = $page[1];
             $freq = $page[2];
 
-            $alternates = $this->_alternates($loc);
-            if (empty($alternates)) {
-                $out .= $this->_url(
-                    rtrim($this->base, '/') . $loc,
-                    $this->today,
-                    $freq,
-                    $pri
-                );
-                continue;
-            }
-
-            // One <url> per language version, each listing every alternate (reciprocal).
-            foreach ($alternates as $hreflang => $href) {
-                if ($hreflang === 'x-default') {
-                    continue;
-                }
-                $out .= $this->_url($href, $this->today, $freq, $pri, $alternates);
-            }
+            $out .= $this->_url(
+                rtrim($this->base, '/') . $loc,
+                $this->today,
+                $freq,
+                $pri
+            );
         }
 
         return $out . "\n";
-    }
-
-    /** Language codes whose status is 'live' in config/i18n.php. */
-    private function _live_languages()
-    {
-        $live = [];
-        foreach ((array) i18n_config('status') as $code => $state) {
-            if ($state === 'live') {
-                $live[] = $code;
-            }
-        }
-        return $live;
-    }
-
-    /**
-     * hreflang => absolute URL for a static page ($loc like '/' or '/book-demo'),
-     * plus 'x-default' (English). Empty when the page exists only in English.
-     */
-    private function _alternates($loc)
-    {
-        $uri = trim($loc, '/');
-        $base = rtrim($this->base, '/');
-        $languages = (array) i18n_config('languages');
-        $default = i18n_config('default');
-        $out = [$languages[$default]['hreflang'] => $base . $loc];
-
-        foreach ($this->_live_languages() as $code) {
-            if (isset($languages[$code]) && i18n_has_page($code, $uri)) {
-                $out[$languages[$code]['hreflang']] = $base . '/' . $code . '/' . $uri;
-            }
-        }
-
-        if (count($out) < 2) {
-            return [];
-        }
-        $out['x-default'] = $base . $loc;
-        return $out;
     }
 
     // ── 2. Company pages (from tbl companies) ───────────────────────
@@ -267,19 +213,13 @@ class Sitemap extends CI_Controller
     }
 
     // ── Helper: single <url> block ────────────────────────────────
-    private function _url($loc, $lastmod, $changefreq, $priority, $alternates = [])
+    private function _url($loc, $lastmod, $changefreq, $priority)
     {
-        $links = '';
-        foreach ($alternates as $hreflang => $href) {
-            $links .= '    <xhtml:link rel="alternate" hreflang="' . $hreflang . '" href="' . htmlspecialchars($href, ENT_QUOTES | ENT_XML1, 'UTF-8') . '"/>' . "\n";
-        }
-
         return "  <url>\n"
             . "    <loc>{$loc}</loc>\n"
             . "    <lastmod>{$lastmod}</lastmod>\n"
             . "    <changefreq>{$changefreq}</changefreq>\n"
             . "    <priority>{$priority}</priority>\n"
-            . $links
             . "  </url>\n";
     }
 }

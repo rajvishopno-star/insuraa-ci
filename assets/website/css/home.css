@@ -3,7 +3,6 @@
    Plan: docs/INSURAA_HOMEPAGE_REDESIGN_PLAN.md. Brand: --primary-color #2b439b,
    --secondary-color #18cb96. Loaded on the homepage only (header.php, $page === 'Home').
    All selectors are scoped to .ih so nothing leaks into other pages.
-   Gujarati / Hindi adjustments are at the end (:lang(gu), :lang(hi)).
    ========================================================================== */
 
 .ih {
@@ -148,7 +147,16 @@
 @media (min-width: 900px) { .ih-logos-label { border-bottom: 0; border-right: 1px solid var(--ih-line); } }
 .ih-logos-label p { margin: 0; color: var(--ih-ink); font-size: 15px; font-weight: 700; line-height: 1.35; }
 .ih-logos-label a { margin-top: 4px; font-size: 14px; }
-.ih .ih-logo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 16px; }
+/* Scrolling client logos: two identical lists slide left; the second one is aria-hidden. */
+.ih-marquee { display: flex; min-width: 0; overflow: hidden; padding: 16px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.ih .ih-logo-row { display: flex; flex: none; flex-wrap: nowrap; gap: 10px; margin: 0; padding: 0 10px 0 0; list-style: none; animation: ih-marquee var(--ih-marquee-dur, 40s) linear infinite; }
+.ih-marquee:hover .ih-logo-row, .ih-marquee:focus-within .ih-logo-row { animation-play-state: paused; }
+@keyframes ih-marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ih-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding: 16px; }
+  .ih .ih-logo-row { animation: none; }
+  .ih .ih-logo-row[aria-hidden="true"] { display: none; }
+}
 .ih-logo-pill { display: grid; place-items: center; width: 132px; height: 54px; padding: 8px 14px; border: 1px solid var(--ih-line); border-radius: 999px; background: #fff; }
 a.ih-logo-pill:hover { border-color: var(--ih-brand-100); box-shadow: var(--ih-shadow); }
 .ih-logo-pill img { width: auto; max-width: 100%; height: auto; max-height: 36px; object-fit: contain; }
@@ -350,7 +358,8 @@ a.ih-logo-pill:hover { border-color: var(--ih-brand-100); box-shadow: var(--ih-s
 @media (min-width: 900px) { .ih-apps { grid-template-columns: 1fr 1fr; } }
 .ih-app { display: grid; gap: 20px; align-items: center; padding: 20px; border: 1px solid var(--ih-sand-line); border-radius: 24px; background: #fff; }
 @media (min-width: 560px) { .ih-app { grid-template-columns: 200px 1fr; } }
-.ih-app-shot { max-width: 230px; margin: 0 auto; }
+.ih-app-shot { width: 100%; max-width: 200px; margin: 0 auto; }
+.ih-app-shot img { display: block; width: 100%; height: auto; }
 .ih .ih-app h3 { margin: 0; color: var(--ih-ink); font-size: 21px; font-weight: 800; line-height: 1.25; }
 .ih-app p { margin: 8px 0 14px; color: var(--ih-muted); font-size: 15.5px; line-height: 1.6; }
 .ih-store { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -382,26 +391,12 @@ a.ih-logo-pill:hover { border-color: var(--ih-brand-100); box-shadow: var(--ih-s
 .ih-trust .ih-ico { width: 36px; height: 36px; border-radius: 10px; }
 .ih-trust p { margin: 0; color: var(--ih-muted); font-size: 14.5px; line-height: 1.55; }
 .ih-trust b { display: block; color: var(--ih-ink); font-size: 15px; }
-.ih .ih-trust-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 20px; }
+.ih .ih-trust-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 28px; }
 
 /* Shared footer components directly after the homepage */
 .ih ~ .ins-faq-section { padding-top: 72px; padding-bottom: 72px; }
 .ih ~ .ins-prefooter-outer { padding-top: 0; padding-bottom: 72px; }
 .ih ~ .ins-footer-outer { padding-top: 0; }
-
-/* ==========================================================================
-   Gujarati and Hindi: longer words, taller scripts, no tight tracking
-   ========================================================================== */
-.ih:lang(gu), .ih:lang(hi) { line-height: 1.75; }
-.ih:lang(gu) .ih-display, .ih:lang(hi) .ih-display { letter-spacing: 0; line-height: 1.32; }
-.ih:lang(gu) .ih-eyebrow, .ih:lang(hi) .ih-eyebrow { letter-spacing: .02em; text-transform: none; font-size: 14px; }
-.ih:lang(gu) .ih-hero-title, .ih:lang(hi) .ih-hero-title { font-size: 32px; }
-@media (min-width: 640px) { .ih:lang(gu) .ih-hero-title, .ih:lang(hi) .ih-hero-title { font-size: 44px; } }
-@media (min-width: 1200px) { .ih:lang(gu) .ih-hero-title, .ih:lang(hi) .ih-hero-title { font-size: 48px; } }
-.ih:lang(gu) .ih-h2, .ih:lang(hi) .ih-h2 { font-size: 27px; }
-@media (min-width: 640px) { .ih:lang(gu) .ih-h2, .ih:lang(hi) .ih-h2 { font-size: 36px; } }
-.ih:lang(gu) .ih-btn, .ih:lang(hi) .ih-btn { white-space: normal; text-align: center; line-height: 1.35; padding-top: 10px; padding-bottom: 10px; }
-.ih:lang(gu) .ih-cap-title, .ih:lang(hi) .ih-cap-title { line-height: 1.35; letter-spacing: 0; }
 
 /* ==========================================================================
    Motion

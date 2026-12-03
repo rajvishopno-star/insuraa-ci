@@ -172,7 +172,7 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 
             <!-- Desktop Right Actions -->
             <div class="ins-nav-right">
-                <?php $this->load->view('website/_lang_switcher', array('ls_variant' => 'desktop')); ?>
+                <div class="ins-gt-slot" data-gt-slot="desktop"></div>
                 <a href="<?php echo lurl('contact-us'); ?>"
                     class="ins-nav-text-link <?php echo ($segment == 'contact-us') ? 'active' : ''; ?>"><?php echo t('common.nav.contact'); ?></a>
 
@@ -192,6 +192,7 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
 
             <!-- Mobile / Tablet Right Actions -->
             <div class="ins-mobile-controls">
+                <div class="ins-gt-slot" data-gt-slot="mobile"></div>
                 <a href="<?php echo lurl('book-demo'); ?>"
                     class="ins-btn-demo ins-mobile-bar-cta">
                     <span><?php echo t('common.nav.book_demo'); ?></span>
@@ -214,7 +215,6 @@ $is_resources_active = in_array($segment, ['blog', 'blogs', 'about-us'], true);
         <!-- Mobile Drawer -->
         <div class="ins-mobile-drawer" id="insMobileDrawer">
             <nav class="ins-mobile-nav" aria-label="<?php echo t('common.nav.mobile_aria'); ?>">
-                <?php $this->load->view('website/_lang_switcher', array('ls_variant' => 'mobile')); ?>
                 <div>
                     <button type="button"
                         class="ins-mobile-accordion-btn"

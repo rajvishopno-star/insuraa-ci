@@ -20,7 +20,6 @@ const sharp = require('sharp');
 const ROOT = path.resolve(__dirname, '../../..');
 const SRC = path.join(ROOT, 'assets/website/imgs/solutions');
 const REAL = path.join(ROOT, 'assets/insuraa/new_image');
-const FONTS = path.join(ROOT, 'assets/website/fonts');
 const OUT = path.join(ROOT, 'assets/website/imgs/home');
 const OUT_OG = path.join(ROOT, 'assets/website/imgs/og');
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -34,8 +33,6 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(OUT_OG, { recursive: true });
 
 const page = (w, h, body, extraCss = '') => `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:NotoGu;src:url('${fileUrl(path.join(FONTS, 'noto-sans-gujarati-var.woff2'))}') format('woff2');font-weight:100 900}
-@font-face{font-family:NotoHi;src:url('${fileUrl(path.join(FONTS, 'noto-sans-devanagari-var.woff2'))}') format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${w}px;height:${h}px;background:transparent;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif}
 .marker{position:absolute;display:grid;place-items:center;border-radius:50%;background:${BRAND};color:#fff;font-weight:700;
@@ -134,11 +131,9 @@ function cropHtml(srcFile, crop, markers = []) {
       <div style="margin-left:12px;width:0;height:0;border-left:54px solid #fff;border-top:34px solid transparent;border-bottom:34px solid transparent"></div></div>`);
   log.push(...await encode(await render(browser, 1280, 720, thumbHtml), { dir: OUT, name: 'insuraa-demo-video-thumbnail' }, [640, 1280], { webpQ: 76 }));
 
-  // 5. OPEN GRAPH (1200x630) per language: H1 + real screens. JPEG for widest crawler support + WebP.
+  // 5. OPEN GRAPH (1200x630): H1 + real screens. JPEG for widest crawler support + WebP.
   const og = {
     en: { font: "'Segoe UI',Arial", title: 'Insurance Management Software for Agents and Agencies in India' },
-    gu: { font: "NotoGu,'Segoe UI'", title: 'ભારતના એજન્ટ અને એજન્સીઓ માટે ઇન્શ્યોરન્સ મેનેજમેન્ટ સોફ્ટવેર' },
-    hi: { font: "NotoHi,'Segoe UI'", title: 'भारत में एजेंट और एजेंसियों के लिए इंश्योरेंस मैनेजमेंट सॉफ्टवेयर' },
   };
   const heroData = 'data:image/png;base64,' + heroPng.toString('base64');
   for (const [lang, o] of Object.entries(og)) {
@@ -146,7 +141,7 @@ function cropHtml(srcFile, crop, markers = []) {
       <div style="position:absolute;left:0;top:0;width:10px;height:630px;background:${MINT}"></div>
       <div style="position:absolute;left:64px;top:64px;width:560px;font-family:${o.font}">
         <div style="font:800 34px 'Segoe UI',Arial;color:${BRAND};letter-spacing:-.5px">Insuraa</div>
-        <div style="margin-top:34px;font-family:${o.font};font-size:${lang === 'en' ? 50 : 46}px;line-height:${lang === 'en' ? 1.12 : 1.38};font-weight:700;color:#0f1424">${o.title}</div>
+        <div style="margin-top:34px;font-family:${o.font};font-size:50px;line-height:1.12;font-weight:700;color:#0f1424">${o.title}</div>
         <div style="margin-top:30px;font:600 24px 'Segoe UI',Arial;color:#344054">insuraa.in</div>
       </div>
       <img src="${heroData}" style="position:absolute;right:-40px;bottom:-30px;width:640px">`);

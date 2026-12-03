@@ -49,4 +49,4 @@ Key facts (as stated on insuraa.in):
 
 ## Languages
 
-The website is in English. Gujarati (/gu/) and Hindi (/hi/) versions of key pages are being reviewed and will be listed here when they are published.
+The website is in English. A language button in the site header shows pages in Hindi, Gujarati and other Indian languages using Google Translate (machine translation).
