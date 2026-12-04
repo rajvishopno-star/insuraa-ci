@@ -589,7 +589,7 @@
               </p>
 
               <div>
-                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="btn ai-btn-primary">
+                <a href="<?php echo lurl('book-demo'); ?>" class="btn ai-btn-primary">
                   <?php echo t_html('feat_dashboard.021'); ?> <i class="fas fa-arrow-right"></i>
                 </a>
               </div>

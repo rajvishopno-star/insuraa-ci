@@ -25,7 +25,7 @@ $check_svg     = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" st
           <span><?php echo $check_svg; ?> <?php echo t_html('feat_cta.006'); ?><?php echo $check_svg; ?> <?php echo t_html('feat_cta.007'); ?><?php echo $check_svg; ?> <?php echo t_html('feat_cta.008'); ?>
         </div>
         <div class="ins-fp-actions">
-          <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-fp-btn ins-fp-btn--light">
+          <a href="<?php echo $demo_url; ?>" class="ins-fp-btn ins-fp-btn--light">
             <?php echo t_html('feat_cta.009'); ?>
             <span class="ins-fp-cta-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
           </a>

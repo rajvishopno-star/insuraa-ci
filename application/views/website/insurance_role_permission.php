@@ -460,7 +460,7 @@
                             </p>
 
                             <div>
-                                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#demoContactModal"
+                                <a href="<?php echo lurl('book-demo'); ?>"
                                     class="btn ai-btn-primary">
                                     Book Your Free Demo <i class="fas fa-arrow-right"></i>
                                 </a>

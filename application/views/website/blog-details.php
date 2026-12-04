@@ -958,7 +958,7 @@ $arrow_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
             <span class="ins-bd-inline-eyebrow">Built for insurance agents &amp; agencies</span>
             <p class="ins-bd-inline-title">See policies, renewals and CRM working together in a live walkthrough.</p>
             <div class="ins-bd-inline-actions">
-              <a class="ins-bd-btn-light" href="<?php echo base_url('book-demo'); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+              <a class="ins-bd-btn-light" href="<?php echo base_url('book-demo'); ?>">
                 <span>Book a free demo</span>
               </a>
               <a class="ins-bd-btn-outline" href="<?php echo base_url('features'); ?>">

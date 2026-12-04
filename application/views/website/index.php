@@ -38,7 +38,7 @@ $picture = function ($base, $w, $hgt, $alt, $mobile = null, $lazy = true) use ($
     return $out . '</picture>';
 };
 
-$demo_href = lurl('book-demo'); // crawlable fallback; the button opens the demo form modal
+$demo_href = lurl('book-demo');
 
 /* ---------- Client logos (admin: Home slider) ---------- */
 $client_logos = [];
@@ -96,7 +96,7 @@ $video_id = 'bDW25cQSd3A';
                     <h1 id="ih-hero-title" class="ih-display ih-hero-title"><?php echo t_html('home.hero.title'); ?></h1>
                     <p class="ih-hero-copy"><?php echo t('home.hero.lead'); ?></p>
                     <div class="ih-actions">
-                        <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal">
+                        <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>">
                             <?php echo t('home.hero.cta_demo'); ?> <span class="ih-btn-arrow"><?php echo $arrow; ?></span>
                         </a>
                         <a class="ih-btn ih-btn--ghost" href="#demo-video" data-ih-play-video>
@@ -303,7 +303,7 @@ $video_id = 'bDW25cQSd3A';
             </table>
             <p class="ih-note"><?php echo t('home.compare.footnote'); ?></p>
             <div class="ih-center">
-                <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal"><?php echo t('home.hero.cta_demo'); ?> <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
+                <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>"><?php echo t('home.hero.cta_demo'); ?> <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
             </div>
         </div>
     </section>
@@ -363,7 +363,7 @@ $video_id = 'bDW25cQSd3A';
                                     <li><a class="ih-link" href="<?php echo lurl($l[0]); ?>"><?php echo t('home.cap.' . $l[1]); ?> <?php echo $arrow; ?></a></li>
                                 <?php endforeach; ?>
                             </ul>
-                            <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal"><?php echo t('home.hero.cta_demo'); ?> <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
+                            <a class="ih-btn ih-btn--primary" href="<?php echo $h($demo_href); ?>"><?php echo t('home.hero.cta_demo'); ?> <span class="ih-btn-arrow"><?php echo $arrow; ?></span></a>
                         </div>
 
                         <?php if ($c['img']): ?>

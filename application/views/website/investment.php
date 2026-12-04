@@ -128,7 +128,7 @@
                     </li>
                 </ul>
             </div>
-            <a href="<?php echo base_url('contact-us');?>" class="btn btn-red">Book Demo</a>
+            <a href="<?php echo base_url('book-demo');?>" class="btn btn-red">Book Demo</a>
           </div>
           <div class="produ">
             <img src="<?php echo base_url();?>assets/website/imgs/i2.png" alt="" />

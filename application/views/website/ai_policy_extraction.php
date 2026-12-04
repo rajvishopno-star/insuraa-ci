@@ -1842,7 +1842,7 @@ $benefits_bottom = [
               <?php echo t_html('feat_ai.065'); ?>
           </div>
           <div class="ins-ai-actions">
-            <a href="<?php echo $demo_url; ?>" data-bs-toggle="modal" data-bs-target="#demoContactModal" class="ins-ai-btn ins-ai-btn--light">
+            <a href="<?php echo $demo_url; ?>" class="ins-ai-btn ins-ai-btn--light">
               <?php echo t_html('feat_ai.066'); ?>
               <span class="ins-ai-cta-btn-arrow" aria-hidden="true"><?php echo $arrow_svg; ?></span>
             </a>
