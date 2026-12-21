@@ -165,7 +165,7 @@ $supplemental_faqs = [
     'pricing' => [
         [
             'What pricing plans are available?',
-            'Insuraa offers three plans: Basic at ₹4,999 (up to 100 customers), Business at ₹9,999 (up to 1,000 customers with team collaboration and automated follow-ups), and Advanced (custom pricing with branded software/app, API integrations, and a dedicated manager).',
+            'Insuraa offers three plans: Basic at ₹4,999 (up to 100 customers), Business at ₹14,999 (up to 1,000 customers with team collaboration and automated follow-ups), and Advanced at ₹24,999 (custom software/app, API integrations, and a dedicated manager).',
         ],
         [
             'Can I upgrade my subscription?',

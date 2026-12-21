@@ -54,7 +54,7 @@ $pricing_plans = [
         'id'       => 'business',
         'name'     => 'Business',
         'tagline'  => 'Wider capacity, leads, and automation built for growing insurance agencies.',
-        'price'    => '₹9,999',
+        'price'    => '₹14,999',
         'cap'      => 'Up to 1,000 customers · Team workflow',
         'featured' => true,
         'badge'    => 'Most popular',
@@ -75,7 +75,7 @@ $pricing_plans = [
         'id'       => 'advanced',
         'name'     => 'Advanced',
         'tagline'  => 'Custom software, branded mobile app, and APIs built around your workflows.',
-        'price'    => 'Custom',
+        'price'    => '₹24,999',
         'cap'      => 'Tailored customer scale · Multi-user',
         'featured' => false,
         'badge'    => 'Enterprise',
@@ -1676,10 +1676,10 @@ $compare_rows = [
               <th class="is-feature-col">Capability</th>
               <th class="is-center">Basic (₹4,999)</th>
               <th class="is-center is-biz-col">
-                Business (₹9,999)
+                Business (₹14,999)
                 <span class="ins-pr-table-pill">Popular</span>
               </th>
-              <th class="is-center">Advanced (Custom)</th>
+              <th class="is-center">Advanced (₹24,999)</th>
             </tr>
           </thead>
           <tbody>
@@ -1752,7 +1752,7 @@ $compare_rows = [
 
         <div class="ins-pr-fit-card">
           <div>
-            <span class="ins-pr-fit-pill">Advanced · Custom</span>
+            <span class="ins-pr-fit-pill">Advanced · ₹24,999</span>
             <h3 class="ins-pr-fit-title">Pick Advanced if…</h3>
             <p class="ins-pr-fit-copy">
               You manage a multi-team book needing your own branded software &amp; app, granular roles, custom API integrations, and a dedicated manager.
@@ -1860,14 +1860,14 @@ $compare_rows = [
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
                 </svg>
-                <span>Fit: <strong class="ins-pr-res-plan-name" id="insPrEstPlan">Business (₹9,999)</strong></span>
+                <span>Fit: <strong class="ins-pr-res-plan-name" id="insPrEstPlan">Business (₹14,999)</strong></span>
               </span>
               <span class="ins-pr-res-cap" id="insPrEstCap">Up to 1,000 customers</span>
             </div>
 
             <?php
             $estimator_wa_base = 'https://wa.me/917016268071';
-            $estimator_wa_default_msg = 'Hello Insuraa team, I estimated ~12 hrs/month saved for 450 customers (120 policies/month) and would like a quote for the Business (₹9,999) plan.';
+            $estimator_wa_default_msg = 'Hello Insuraa team, I estimated ~12 hrs/month saved for 450 customers (120 policies/month) and would like a quote for the Business (₹14,999) plan.';
             ?>
             <a id="insPrCalcWaBtn"
                class="ins-pr-res-cta"
@@ -1987,7 +1987,7 @@ $compare_rows = [
       estDaysEl.textContent = '~' + workdays + ' workdays';
 
       var planName  = 'Business';
-      var planLabel = 'Business (₹9,999)';
+      var planLabel = 'Business (₹14,999)';
       var capLabel  = 'Up to 1,000 customers';
       var planId    = 2;
 
@@ -1998,7 +1998,7 @@ $compare_rows = [
         planId    = 1;
       } else if (customers > 1000) {
         planName  = 'Advanced';
-        planLabel = 'Advanced (Custom)';
+        planLabel = 'Advanced (₹24,999)';
         capLabel  = 'Custom agency scale';
         planId    = 3;
       }

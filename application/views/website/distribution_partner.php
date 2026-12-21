@@ -1388,6 +1388,7 @@ if (!empty($setting['mobile'])) {
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
+            
             <div class="ins-dp-step-body">
               <h3 class="ins-dp-step-title"><?php echo t_html('partner.027'); ?></h3>
               <p class="ins-dp-step-desc">

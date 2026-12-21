@@ -795,7 +795,7 @@ class Website extends Web_Controller
         $this->data['faqs'] = [
             [
                 'question' => 'Which plan should I start with as a solo insurance agent?',
-                'answer'   => 'Start with the Basic plan at ₹4,999 if you manage up to 100 customers and want structured customer profiles, policy documents, data export, and a clean dashboard. If you actively manage leads, sub-agents, or up to 1,000 customers, Business at ₹9,999 gives you team collaboration, WhatsApp reminders, and automated follow-ups.',
+                'answer'   => 'Start with the Basic plan at ₹4,999 if you manage up to 100 customers and want structured customer profiles, policy documents, data export, and a clean dashboard. If you actively manage leads, sub-agents, or up to 1,000 customers, Business at ₹14,999 gives you team collaboration, WhatsApp reminders, and automated follow-ups.',
             ],
             [
                 'question' => 'Can I upgrade from Basic to Business as my agency grows?',
@@ -803,7 +803,7 @@ class Website extends Web_Controller
             ],
             [
                 'question' => 'What is included in the Advanced custom plan?',
-                'answer'   => 'Advanced is tailored for established agencies and networks needing multi-user role permissions, AI-powered insights, custom API integrations, personalized reports, custom branding or their own mobile app, and a dedicated account manager.',
+                'answer'   => 'Advanced (₹24,999) is tailored for established agencies and networks needing multi-user role permissions, AI-powered insights, custom API integrations, personalized reports, custom branding or their own mobile app, and a dedicated account manager.',
             ],
             [
                 'question' => 'Is my customer and policy data safe and exportable?',

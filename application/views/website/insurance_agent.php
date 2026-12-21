@@ -425,6 +425,7 @@ $bot_features = [
     font-size: 14px;
     line-height: 1.55;
     color: var(--fp-muted);
+    
   }
 </style>
 
