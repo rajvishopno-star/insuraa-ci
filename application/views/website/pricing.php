@@ -27,69 +27,100 @@ if (strlen($wa_digits) === 10) {
 }
 $wa_base = !empty($wa_digits) ? ('https://wa.me/' . $wa_digits) : '';
 
-/* ---------- Verified Insuraa plans (mirrors index.php & legacy pricing.php) ---------- */
+/* ---------- Centralized Insuraa Pricing Plans Config ---------- */
 $pricing_plans = [
     [
-        'id'       => 'basic',
-        'name'     => 'Basic',
-        'tagline'  => 'Essential CRM & policy storage for individual advisors getting organised.',
-        'price'    => '₹4,999',
-        'cap'      => 'Up to 100 customers · Single user',
-        'featured' => false,
-        'badge'    => 'Starter',
-        'cta'      => 'Choose Basic',
-        'url'      => base_url('contact-us?plan=1'),
-        'features' => [
-            '100 Customers Add',
-            'Manage Customers & Policies',
-            'Customer Documents Storage',
-            'Public Agent Profile',
-            'Basic Dashboard & Analytics',
-            'Data Export & Secure Cloud',
-            'Regular Platform Updates',
-            'Email Support',
+        'id'               => 'starter',
+        'name'             => 'Starter',
+        'tagline'          => 'Simple digital CRM and policy records for new individual advisors.',
+        'cap'              => 'Up to 250 customers · Single user',
+        'featured'         => false,
+        'badge'            => '1 Year Plan',
+        'has_tabs'         => false,
+        'default_duration' => '1y',
+        'durations'        => [
+            '1y' => ['label' => '1 Year', 'price' => '₹2,499'],
+        ],
+        'features'         => [
+            ['label' => 'Policy Limit',       'type' => 'badge', 'value' => '250'],
+            ['label' => 'AI Credits',         'type' => 'badge', 'value' => '250'],
+            ['label' => 'Reports',            'type' => 'check'],
+            ['label' => 'Sub-Agents',         'type' => 'cross'],
+            ['label' => 'Mobile Application', 'type' => 'cross'],
+            ['label' => 'AI Limit Add-on',    'type' => 'text',  'value' => '₹1.5 per additional'],
         ],
     ],
     [
-        'id'       => 'business',
-        'name'     => 'Business',
-        'tagline'  => 'Wider capacity, leads, and automation built for growing insurance agencies.',
-        'price'    => '₹14,999',
-        'cap'      => 'Up to 1,000 customers · Team workflow',
-        'featured' => true,
-        'badge'    => 'Most popular',
-        'cta'      => 'Choose Business',
-        'url'      => base_url('contact-us?plan=2'),
-        'features' => [
-            'Everything in Basic',
-            'Up to 1,000 Customers Add',
-            'Customer Leads & Follow-ups',
-            'Promote by Insuraa',
-            'Team Collaboration & CRM Sync',
-            'Advanced Analytics & Reports',
-            'Marketing Tools & Reminders',
-            'Priority Support',
+        'id'               => 'basic',
+        'name'             => 'Basic',
+        'tagline'          => 'Essential CRM & policy storage for individual advisors getting organised.',
+        'cap'              => 'Up to 1000 customers · Single user',
+        'featured'         => false,
+        'badge'            => 'Popular Plan',
+        'has_tabs'         => false,
+        'default_duration' => '1y',
+        'durations'        => [
+            '1y' => ['label' => '1 Year', 'price' => '₹4,999'],
+        ],
+        'features'         => [
+            ['label' => 'Policy Limit',       'type' => 'badge', 'value' => '1,000'],
+            ['label' => 'AI Credits',         'type' => 'badge', 'value' => '1,000'],
+            ['label' => 'Sub-Agents',         'type' => 'badge', 'value' => '10'],
+            ['label' => 'Reports',            'type' => 'check'],
+            ['label' => 'Mobile Application', 'type' => 'check'],
+            ['label' => 'AI Limit Add-on',    'type' => 'text',  'value' => '₹1.5 per additional '],
         ],
     ],
     [
-        'id'       => 'advanced',
-        'name'     => 'Advanced',
-        'tagline'  => 'Custom software, branded mobile app, and APIs built around your workflows.',
-        'price'    => '₹24,999',
-        'cap'      => 'Tailored customer scale · Multi-user',
-        'featured' => false,
-        'badge'    => 'Enterprise',
-        'cta'      => 'Talk to us about Advanced',
-        'url'      => base_url('contact-us?plan=3'),
-        'features' => [
-            'Everything in Business',
-            'Customized Software & Branded App',
-            'AI-Powered Insights & Extraction',
-            'Multi-User Access & Roles',
-            'Custom API Integrations',
-            'Personalized Reports & Branding',
-            'Advanced Security Controls',
-            'Dedicated Account Manager',
+        'id'               => 'business',
+        'name'             => 'Standard',
+        'tagline'          => 'Wider capacity, leads, and automation built for growing insurance agencies.',
+        'cap'              => 'Up to 1 Lakh Customers & Policies',
+        'featured'         => false,
+        'enterprise'       => false,
+        'badge'            => 'Most Popular',
+        'has_tabs'         => true,
+        'default_duration' => '6m',
+        'durations'        => [
+            '6m' => ['label' => '6 Months', 'price' => '₹7,999',  'period' => '/ 6 Months'],
+            '1y' => ['label' => '1 Year',   'price' => '₹14,999', 'period' => '+ GST / Year'],
+        ],
+        'features'         => [
+            ['label' => 'Policy Limit',          'type' => 'badge', 'value' => 'Up to 1 Lakh'],
+            ['label' => 'Customers',             'type' => 'badge', 'value' => 'Up to 1 Lakh'],
+            ['label' => 'Agents, Users & Staff', 'type' => 'badge', 'value' => 'Up to 1,000'],
+              ['label' => 'AI Limit',              'type' => 'badge', 'value' => '1,000'],
+            ['label' => 'Mobile Application',    'type' => 'check'],
+            ['label' => 'White-label Website',   'type' => 'check'],
+          
+            ['label' => 'AI Limit Add-on',       'type' => 'text',  'value' => '₹1.5 per additional '],
+        ],
+    ],
+    [
+        'id'               => 'advanced',
+        'name'             => 'Premium',
+        'tagline'          => 'Custom software, branded mobile app, and APIs built around your workflows.',
+        'cap'              => 'Official WhatsApp API · 2,000 AI Limit',
+        'featured'         => false,
+        'enterprise'       => false,
+        'badge'            => 'Enterprise',
+        'has_tabs'         => true,
+        'default_duration' => '6m',
+        'durations'        => [
+            '6m' => ['label' => '6 Months', 'price' => '₹13,999', 'period' => '/ 6 Months'],
+            '1y' => ['label' => '1 Year',   'price' => '₹24,999', 'period' => '+ GST / Year'],
+        ],
+        'features'         => [
+            ['label' => 'Policy Limit',          'type' => 'badge', 'value' => 'Up to 1 Lakh'],
+            ['label' => 'Customers',             'type' => 'badge', 'value' => 'Up to 1 Lakh'],
+            ['label' => 'Agents, Users & Staff', 'type' => 'badge', 'value' => 'Up to 1,000'],
+               ['label' => 'AI Limit',              'type' => 'badge', 'value' => '2,000'],
+            ['label' => 'Mobile Application',    'type' => 'check'],
+            ['label' => 'White-label Website',   'type' => 'check'],
+              ['label' => 'Official WhatsApp API', 'type' => 'check'],
+         
+          
+            ['label' => 'AI Limit Add-on',       'type' => 'text',  'value' => '₹1.5 per additional '],
         ],
     ],
 ];
@@ -378,7 +409,7 @@ $compare_rows = [
     letter-spacing: 0.02em;
   }
 
-  /* ===== 2. Upgraded SaaS Pricing Cards ===== */
+  /* ===== 2. Premium Four-Card SaaS Pricing Section ===== */
   .ins-pr-cards-sec {
     padding: 16px 0 64px;
     background-color: #ffffff;
@@ -390,6 +421,10 @@ $compare_rows = [
     }
   }
 
+  .ins-pr-cards-sec .ins-pr-container {
+    max-width: 1340px;
+  }
+
   .ins-pr-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -397,10 +432,23 @@ $compare_rows = [
     align-items: stretch;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 640px) {
     .ins-pr-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ins-pr-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ins-pr-grid {
+      gap: 22px;
     }
   }
 
@@ -408,56 +456,35 @@ $compare_rows = [
     position: relative;
     display: flex;
     flex-direction: column;
+    height: 100%;
     overflow: hidden;
-    padding: 30px;
-    border-radius: 28px;
-    border: 1px solid var(--pr-sand-line);
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
     background-color: #ffffff;
-    box-shadow: 0 2px 6px rgba(15, 20, 36, 0.03), 0 18px 40px -24px rgba(15, 20, 36, 0.12);
-    transition: transform 0.28s var(--pr-ease), box-shadow 0.28s var(--pr-ease), border-color 0.28s var(--pr-ease);
-  }
-
-  @media (min-width: 640px) {
-    .ins-pr-card {
-      padding: 34px;
-    }
+    box-shadow: 0 1px 3px rgba(15, 20, 36, 0.04), 0 10px 24px -18px rgba(15, 20, 36, 0.12);
+    transition: box-shadow 0.22s ease, border-color 0.22s ease;
   }
 
   .ins-pr-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(43, 67, 155, 0.28);
-    box-shadow: 0 26px 56px -26px rgba(15, 20, 36, 0.18);
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 20, 36, 0.06), 0 14px 30px -18px rgba(43, 67, 155, 0.16);
   }
 
-  .ins-pr-card.is-featured {
-    background-color: var(--pr-navy);
-    border: 1px solid rgba(24, 203, 150, 0.35);
-    color: #ffffff;
-    box-shadow: 0 32px 70px -26px rgba(11, 18, 64, 0.56);
+  /* Clean Simple Card Header */
+  .ins-pr-card-head {
+    position: relative;
+    padding: 22px 20px 16px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #edf1f7;
   }
 
-  .ins-pr-card.is-featured::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(70% 50% at 95% 0%, rgba(24, 203, 150, 0.18), transparent 65%),
-      radial-gradient(60% 45% at 0% 100%, rgba(43, 67, 155, 0.28), transparent 65%);
-  }
-
-  @media (min-width: 900px) {
-    .ins-pr-card.is-featured {
-      transform: translateY(-8px);
-    }
-
-    .ins-pr-card.is-featured:hover {
-      transform: translateY(-12px);
-      border-color: rgba(24, 203, 150, 0.65);
+  @media (min-width: 1240px) {
+    .ins-pr-card-head {
+      padding: 24px 22px 18px;
     }
   }
 
-  .ins-pr-card > * {
+  .ins-pr-card-head-inner {
     position: relative;
   }
 
@@ -465,79 +492,168 @@ $compare_rows = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+    min-height: 28px;
   }
 
   .ins-pr-plan-name {
     margin: 0;
-    font-size: 21px;
+    font-size: 19.5px;
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.025em;
     color: var(--pr-ink);
   }
 
-  .ins-pr-card.is-featured .ins-pr-plan-name {
-    color: #ffffff;
-  }
-
   .ins-pr-plan-badge {
     display: inline-flex;
     align-items: center;
-    padding: 4px 11px;
+    flex-shrink: 0;
+    padding: 4px 10px;
     border-radius: 9999px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.055em;
     text-transform: uppercase;
-    background-color: var(--pr-sand);
-    color: var(--pr-muted);
-    border: 1px solid var(--pr-sand-line);
-  }
-
-  .ins-pr-card.is-featured .ins-pr-plan-badge {
-    background-color: var(--pr-mint);
-    color: var(--pr-navy);
-    border-color: transparent;
+    background-color: var(--pr-brand-50);
+    color: var(--pr-brand);
+    border: 1px solid var(--pr-brand-100);
+    white-space: nowrap;
   }
 
   .ins-pr-plan-tagline {
     margin: 10px 0 0;
-    font-size: 14.5px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.5;
     color: var(--pr-muted);
-    min-height: 45px;
+    min-height: 60px;
   }
 
-  .ins-pr-card.is-featured .ins-pr-plan-tagline {
-    color: rgba(255, 255, 255, 0.74);
+  .ins-pr-card-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 22px;
   }
 
+  @media (min-width: 1240px) {
+    .ins-pr-card-body {
+      padding: 20px 22px 24px;
+    }
+  }
+
+  /* Duration Selector & Reserved Fixed Row */
+  .ins-pr-duration-row {
+    height: 40px;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .ins-pr-duration-fixed {
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    background-color: var(--pr-brand-50);
+    border: 1px solid #dbe4f8;
+    color: var(--pr-brand);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ins-pr-duration-tabs {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px;
+    border-radius: 9999px;
+    background-color: var(--pr-brand-50);
+    border: 1px solid #dbe4f8;
+  }
+
+  .ins-pr-duration-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: #3a4970;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.22s var(--pr-ease), color 0.22s var(--pr-ease), box-shadow 0.22s var(--pr-ease);
+  }
+
+  .ins-pr-duration-tab:hover:not(.is-active) {
+    background-color: rgba(43, 67, 155, 0.08);
+    color: var(--pr-brand);
+  }
+
+  .ins-pr-duration-tab.is-active {
+    background-color: var(--pr-brand);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -3px rgba(43, 67, 155, 0.52);
+  }
+
+  .ins-pr-duration-tab:focus-visible {
+    outline: 2px solid var(--pr-brand);
+    outline-offset: 2px;
+  }
+
+  /* Price Focal Block */
   .ins-pr-price-box {
-    margin-top: 22px;
-    padding: 18px 18px;
-    border-radius: 18px;
-    background-color: var(--pr-sand);
-    border: 1px solid var(--pr-sand-line);
+    padding: 18px 0 16px;
+    border-bottom: 1px solid #edf1f7;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
-  .ins-pr-card.is-featured .ins-pr-price-box {
-    background-color: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.12);
+  .ins-pr-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 
   .ins-pr-price {
-    display: block;
-    font-size: 46px;
+    display: inline-block;
+    font-size: clamp(30px, 2.3vw, 37px);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
     color: var(--pr-ink);
+    transition: opacity 0.18s ease, transform 0.18s ease;
   }
 
-  .ins-pr-card.is-featured .ins-pr-price {
-    color: #ffffff;
+  .ins-pr-price.is-switching {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+
+  .ins-pr-price-period {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--pr-muted-2);
+    white-space: nowrap;
   }
 
   .ins-pr-cap {
@@ -545,17 +661,23 @@ $compare_rows = [
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: var(--pr-ok);
+    line-height: 1.35;
+    color: var(--pr-brand);
+    white-space: nowrap;
   }
 
-  .ins-pr-card.is-featured .ins-pr-cap {
-    color: var(--pr-mint);
+  .ins-pr-cap-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--pr-mint);
+    flex: none;
   }
 
   .ins-pr-list-label {
-    margin: 22px 0 12px;
+    margin: 16px 0 11px;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -563,93 +685,265 @@ $compare_rows = [
     color: var(--pr-muted-2);
   }
 
-  .ins-pr-card.is-featured .ins-pr-list-label {
-    color: rgba(255, 255, 255, 0.55);
-  }
-
   .ins-pr-feat-list {
     margin: 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 11px;
+    gap: 10px;
     flex: 1;
+    align-content: start;
   }
 
   .ins-pr-feat-item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    font-size: 14px;
+    gap: 9px;
+    font-size: 13.5px;
     line-height: 1.45;
     color: var(--pr-ink-2);
   }
 
-  .ins-pr-card.is-featured .ins-pr-feat-item {
-    color: rgba(255, 255, 255, 0.9);
-  }
-
   .ins-pr-feat-icon {
     flex: none;
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     margin-top: 1px;
     border-radius: 9999px;
     display: grid;
     place-items: center;
-    background-color: var(--pr-mint-50);
-    color: var(--pr-ok);
+    background-color: var(--pr-brand-50);
+    color: var(--pr-brand);
   }
 
-  .ins-pr-card.is-featured .ins-pr-feat-icon {
-    background-color: rgba(24, 203, 150, 0.2);
-    color: var(--pr-mint);
+  .ins-pr-feat-item--spec {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 26px;
   }
 
-  .ins-pr-card-btn {
-    margin-top: 28px;
+  .ins-pr-feat-label {
+    font-weight: 500;
+    color: var(--pr-ink-2);
+  }
+
+  .ins-pr-feat-val {
+    margin-left: auto;
+    text-align: right;
+    font-weight: 500;
+    color: var(--pr-ink-2);
+  }
+
+  .ins-pr-feat-qty {
+    flex: none;
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 50px;
-    width: 100%;
-    padding: 0 22px;
-    border-radius: 14px;
-    font-size: 14.5px;
+    min-width: 48px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 9999px;
+    background-color: var(--pr-brand-50);
+    border: 1px solid var(--pr-brand-100);
+    color: var(--pr-brand);
+    font-size: 12px;
     font-weight: 700;
-    text-decoration: none !important;
-    transition: all 0.24s var(--pr-ease);
-    border: 1px solid var(--pr-brand);
-    background-color: #ffffff;
-    color: var(--pr-brand) !important;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
-  .ins-pr-card-btn svg {
-    transition: transform 0.22s var(--pr-ease);
+  .ins-pr-feat-status {
+    flex: none;
+    margin-left: auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+  }
+
+  .ins-pr-feat-status.is-check {
+    background-color: #dcfce7;
+    color: #16a34a;
+  }
+
+  .ins-pr-feat-status.is-cross {
+    background-color: #fee2e2;
+    color: #dc2626;
+  }
+
+  /* Simple Uniform Card Body & Price Block */
+  .ins-pr-card--fixed-tier .ins-pr-card-body {
+    padding-top: 18px;
+  }
+
+  .ins-pr-fixed-price-panel {
+    position: relative;
+    padding: 16px;
+    border-radius: 14px;
+    background-color: #f8fafc;
+    border: 1px solid #e6ecf5;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .ins-pr-fixed-price-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ins-pr-fixed-term-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    border: 1px solid #dbe4f8;
+    color: var(--pr-brand);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .ins-pr-fixed-price-top .ins-pr-duration-tabs {
+    height: 30px;
+    padding: 2px;
+    background-color: #ffffff;
+    border-color: #dbe4f8;
+  }
+
+  .ins-pr-fixed-price-top .ins-pr-duration-tab {
+    font-size: 11.5px;
+    padding: 0 6px;
+  }
+
+  .ins-pr-fixed-price-panel .ins-pr-price {
+    color: var(--pr-brand);
+  }
+
+  .ins-pr-fixed-price-divider {
+    height: 1px;
+    margin-top: 14px;
+    background-color: #edf1f7;
+  }
+
+  .ins-pr-card--spec-list .ins-pr-list-label {
+    margin: 14px 0 6px;
+  }
+
+  .ins-pr-card--spec-list .ins-pr-feat-list {
+    gap: 0;
+  }
+
+  .ins-pr-card--spec-list .ins-pr-feat-item--spec {
+    padding: 11px 6px;
+    border-bottom: 1px solid #edf1f7;
+    min-height: 46px;
+    border-radius: 8px;
+    transition: background-color 0.18s ease;
+  }
+
+  .ins-pr-card--spec-list .ins-pr-feat-item--spec:hover {
+    background-color: rgba(43, 67, 155, 0.03);
+  }
+
+  .ins-pr-card--spec-list .ins-pr-feat-item--spec:first-child {
+    padding-top: 9px;
+    min-height: 44px;
+  }
+
+  .ins-pr-card--spec-list .ins-pr-feat-item--spec:last-child {
+    border-bottom: 0;
+    padding-bottom: 6px;
+  }
+
+  .ins-pr-card--spec-list .ins-pr-feat-qty {
+    background-color: #eaf0fc;
+    border-color: #cfe0fa;
+    color: var(--pr-brand);
+    white-space: nowrap;
+  }
+
+  .ins-pr-price-box .ins-pr-price-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .ins-pr-price-box .ins-pr-price {
+    font-size: clamp(27px, 2.15vw, 34px);
+  }
+
+  .ins-pr-addon-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: var(--pr-brand-50);
+    border: 1px solid var(--pr-brand-100);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--pr-brand);
+  }
+
+  .ins-pr-addon-note svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--pr-brand);
+  }
+
+  .ins-pr-card-btn {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 46px;
+    width: 100%;
+    padding: 0 18px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 0;
+    background-color: var(--pr-brand);
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(43, 67, 155, 0.20);
+  }
+
+  .ins-pr-card-btn-arrow {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    place-items: center;
+    border-radius: 9999px;
+    background-color: rgba(24, 203, 150, 0.22);
+    color: var(--pr-mint);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .ins-pr-card-btn:hover {
-    background-color: var(--pr-brand);
+    background-color: var(--pr-brand-hover);
     color: #ffffff !important;
-    box-shadow: 0 12px 24px -12px rgba(43, 67, 155, 0.65);
+    box-shadow: 0 4px 12px rgba(43, 67, 155, 0.28);
   }
 
-  .ins-pr-card-btn:hover svg {
-    transform: translateX(3px);
-  }
-
-  .ins-pr-card.is-featured .ins-pr-card-btn {
-    border-color: #ffffff;
-    background-color: #ffffff;
-    color: var(--pr-navy) !important;
-    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.4);
-  }
-
-  .ins-pr-card.is-featured .ins-pr-card-btn:hover {
-    background-color: var(--pr-mint);
-    border-color: var(--pr-mint);
-    color: var(--pr-navy) !important;
+  .ins-pr-card-btn:hover .ins-pr-card-btn-arrow {
+    transform: translateX(2px);
   }
 
   .ins-pr-cards-foot {
@@ -1565,53 +1859,145 @@ $compare_rows = [
     </section>
   </div>
 
-  <!-- ===== 2. Three Upgraded Pricing Cards ===== -->
+  <!-- ===== 2. Four Upgraded Pricing Cards ===== -->
   <section id="pricing-plans" class="ins-pr-cards-sec" aria-labelledby="ins-pr-plans-label">
     <span id="ins-pr-plans-label" class="ins-pr-sr-only">Insuraa pricing plans</span>
     <div class="ins-pr-container">
+      <?php $demo_base_url = function_exists('lurl') ? lurl('book-demo') : base_url('book-demo'); ?>
       <div class="ins-pr-grid">
-        <?php foreach ($pricing_plans as $plan): ?>
-          <article class="ins-pr-card<?php echo !empty($plan['featured']) ? ' is-featured' : ''; ?>">
-            <div class="ins-pr-card-top">
-              <h2 class="ins-pr-plan-name"><?php echo $h($plan['name']); ?></h2>
-              <?php if (!empty($plan['badge'])): ?>
-                <span class="ins-pr-plan-badge"><?php echo $h($plan['badge']); ?></span>
+        <?php foreach ($pricing_plans as $plan):
+          $default_key = $plan['default_duration'];
+          $default_opt = $plan['durations'][$default_key];
+          $cta_url = $demo_base_url . '?plan=' . rawurlencode($plan['id']) . '&duration=' . rawurlencode($default_key);
+        ?>
+          <?php
+          $has_spec_list = !empty($plan['features']) && is_array(reset($plan['features']));
+          $card_cls = 'ins-pr-card ins-pr-card--fixed-tier';
+          if ($has_spec_list) {
+              $card_cls .= ' ins-pr-card--spec-list';
+          }
+          $price_period_text = $default_opt['period'] ?? ('/ ' . $default_opt['label']);
+          ?>
+          <article class="<?php echo $card_cls; ?>"
+                   data-pr-card="<?php echo $h($plan['id']); ?>"
+                   data-pr-base-url="<?php echo $h($demo_base_url); ?>"
+                   data-pr-durations="<?php echo $h(json_encode($plan['durations'], JSON_UNESCAPED_UNICODE)); ?>">
+            <header class="ins-pr-card-head">
+              <div class="ins-pr-card-head-inner">
+                <div class="ins-pr-card-top">
+                  <h2 class="ins-pr-plan-name"><?php echo $h($plan['name']); ?></h2>
+                  <?php if (!empty($plan['badge'])): ?>
+                    <span class="ins-pr-plan-badge"><?php echo $h($plan['badge']); ?></span>
+                  <?php endif; ?>
+                </div>
+                <p class="ins-pr-plan-tagline"><?php echo $h($plan['tagline']); ?></p>
+              </div>
+            </header>
+
+            <div class="ins-pr-card-body">
+              <div class="ins-pr-fixed-price-panel">
+                <div class="ins-pr-fixed-price-top">
+                  <?php if (!empty($plan['has_tabs'])): ?>
+                    <div class="ins-pr-duration-tabs" role="tablist" aria-label="<?php echo $h($plan['name']); ?> plan duration">
+                      <?php foreach ($plan['durations'] as $dur_key => $dur_info):
+                        $is_active = ($dur_key === $default_key);
+                      ?>
+                        <button type="button"
+                                class="ins-pr-duration-tab<?php echo $is_active ? ' is-active' : ''; ?>"
+                                role="tab"
+                                aria-selected="<?php echo $is_active ? 'true' : 'false'; ?>"
+                                data-pr-duration="<?php echo $h($dur_key); ?>">
+                          <?php echo $h($dur_info['label']); ?>
+                        </button>
+                      <?php endforeach; ?>
+                    </div>
+                  <?php else: ?>
+                    <span class="ins-pr-fixed-term-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      <span><?php echo ($plan['id'] === 'starter') ? 'Fixed 1 Year' : ($h($default_opt['label']) . ' Plan'); ?></span>
+                    </span>
+                  <?php endif; ?>
+                </div>
+                <div class="ins-pr-price-row">
+                  <span class="ins-pr-price" data-pr-price><?php echo $h($default_opt['price']); ?></span>
+                  <span class="ins-pr-price-period" data-pr-period><?php echo $h($price_period_text); ?></span>
+                </div>
+                <p class="ins-pr-cap">
+                  <span class="ins-pr-cap-dot" aria-hidden="true"></span>
+                  <span><?php echo $h($plan['cap']); ?></span>
+                </p>
+              </div>
+              <div class="ins-pr-fixed-price-divider" aria-hidden="true"></div>
+
+              <p class="ins-pr-list-label">What's included</p>
+              <ul class="ins-pr-feat-list">
+                <?php foreach ($plan['features'] as $feat_item): ?>
+                  <?php if (is_array($feat_item)): ?>
+                    <li class="ins-pr-feat-item ins-pr-feat-item--spec">
+                      <span class="ins-pr-feat-label"><?php echo $h($feat_item['label']); ?></span>
+                      <?php if (($feat_item['type'] ?? '') === 'badge'): ?>
+                        <span class="ins-pr-feat-qty"><?php echo $h($feat_item['value']); ?></span>
+                      <?php elseif (($feat_item['type'] ?? '') === 'text'): ?>
+                        <span class="ins-pr-feat-val"><?php echo $h($feat_item['value']); ?></span>
+                      <?php elseif (($feat_item['type'] ?? '') === 'check'): ?>
+                        <span class="ins-pr-feat-status is-check" role="img" aria-label="Included">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                        </span>
+                      <?php else: ?>
+                        <span class="ins-pr-feat-status is-cross" role="img" aria-label="Not included">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                          </svg>
+                        </span>
+                      <?php endif; ?>
+                    </li>
+                  <?php else: ?>
+                    <li class="ins-pr-feat-item">
+                      <span class="ins-pr-feat-icon" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                      <span><?php echo $h($feat_item); ?></span>
+                    </li>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </ul>
+
+              <?php if (!empty($plan['addon_note'])): ?>
+                <div class="ins-pr-addon-note">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  <span><?php echo $h($plan['addon_note']); ?></span>
+                </div>
               <?php endif; ?>
+
+              <a class="ins-pr-card-btn" href="<?php echo $h($cta_url); ?>" data-pr-cta>
+                <span><?php echo function_exists('t') ? t('common.cta.book_demo') : 'Book Free Demo'; ?></span>
+                <span class="ins-pr-card-btn-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                  </svg>
+                </span>
+              </a>
             </div>
-
-            <p class="ins-pr-plan-tagline"><?php echo $h($plan['tagline']); ?></p>
-
-            <div class="ins-pr-price-box">
-              <span class="ins-pr-price"><?php echo $h($plan['price']); ?></span>
-              <p class="ins-pr-cap"><?php echo $h($plan['cap']); ?></p>
-            </div>
-
-            <p class="ins-pr-list-label">What's included</p>
-            <ul class="ins-pr-feat-list">
-              <?php foreach ($plan['features'] as $feat_text): ?>
-                <li class="ins-pr-feat-item">
-                  <span class="ins-pr-feat-icon" aria-hidden="true">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span><?php echo $h($feat_text); ?></span>
-                </li>
-              <?php endforeach; ?>
-            </ul>
-
-            <a class="ins-pr-card-btn" href="<?php echo $plan['url']; ?>">
-              <span><?php echo $h($plan['cta']); ?></span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
           </article>
         <?php endforeach; ?>
       </div>
 
       <p class="ins-pr-cards-foot">
-        Clear customer capacity per plan · Data export &amp; secure cloud storage included from Basic · Talk to our team for custom agency onboarding
+        Clear customer capacity per plan · Data export &amp; secure cloud storage included · Talk to our team for agency onboarding
       </p>
     </div>
   </section>
@@ -1898,6 +2284,55 @@ $compare_rows = [
       link.addEventListener('click', function () {
         jumpLinks.forEach(function (l) { l.classList.remove('is-active'); });
         link.classList.add('is-active');
+      });
+    });
+
+    /* Independent duration switchers on Business & Advanced pricing cards */
+    document.querySelectorAll('[data-pr-card]').forEach(function (card) {
+      var tabs = card.querySelectorAll('[data-pr-duration]');
+      if (!tabs.length) return;
+
+      var durationsRaw = card.getAttribute('data-pr-durations') || '{}';
+      var durations = {};
+      try {
+        durations = JSON.parse(durationsRaw);
+      } catch (e) {
+        return;
+      }
+
+      var planId     = card.getAttribute('data-pr-card') || '';
+      var baseUrl    = card.getAttribute('data-pr-base-url') || '';
+      var priceEl    = card.querySelector('[data-pr-price]');
+      var periodEl   = card.querySelector('[data-pr-period]');
+      var ctaEl      = card.querySelector('[data-pr-cta]');
+      var priceTimer = null;
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-pr-duration');
+          var opt = durations[key];
+          if (!opt) return;
+
+          tabs.forEach(function (t) {
+            var active = (t === tab);
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          if (priceEl) {
+            if (priceTimer) window.clearTimeout(priceTimer);
+            priceEl.classList.add('is-switching');
+            priceTimer = window.setTimeout(function () {
+              priceEl.textContent = opt.price;
+              priceEl.classList.remove('is-switching');
+              priceTimer = null;
+            }, 90);
+          }
+          if (periodEl) periodEl.textContent = opt.period ? opt.period : ('/ ' + opt.label);
+          if (ctaEl && baseUrl) {
+            ctaEl.href = baseUrl + '?plan=' + encodeURIComponent(planId) + '&duration=' + encodeURIComponent(key);
+          }
+        });
       });
     });
 
